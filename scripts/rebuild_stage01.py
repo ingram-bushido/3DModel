@@ -78,3 +78,78 @@ g['asset']['extras']={**g['asset'].get('extras',{}),'stage01Working':'Bilateral 
 js=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();js+=b' '*((-len(js))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4)
 dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(bb))+struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(bb),0x004e4942)+bb)
 print(hashlib.sha256(dst.read_bytes()).hexdigest())
+
+# Deterministic continuation of stage01 static reconstruction; accepts previous working GLB.
+# The body index deletion is restricted to two detached eyebrow overlays, not the main head.
+import hashlib, json, struct, sys
+from pathlib import Path
+import numpy as np
+from scipy.interpolate import LinearNDInterpolator, PchipInterpolator
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+from scipy.sparse.linalg import spsolve
+
+def refine_stage01(src,dst):
+ raw=Path(src).read_bytes();assert hashlib.sha256(raw).hexdigest()=='8c1b381fc121d3b48ff76802d3754cd7b73ba6932be85c118ab9bd9cad62ddff'
+ n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);b=bytearray(raw[28+n:]);
+ def acc(i):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[x['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[x['type']];return np.ndarray((x['count'],nc),dtype=dt,buffer=b,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',dt.itemsize*nc),dt.itemsize)).copy()
+ def write(i,A):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];A=np.ascontiguousarray(A,dtype='<f4');assert x['componentType']==5126 and A.shape==(x['count'],3);o=v.get('byteOffset',0)+x.get('byteOffset',0);b[o:o+A.nbytes]=A.tobytes()
+  if 'min'in x:x['min']=A.min(0).tolist()
+  if 'max'in x:x['max']=A.max(0).tolist()
+ def cross(v,f):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+ def normals(v,f):
+  N=np.zeros_like(v);C=cross(v,f)
+  for i in range(3):np.add.at(N,f[:,i],C)
+  return N/np.maximum(np.linalg.norm(N,axis=1)[:,None],1e-20)
+ def test(v,d,f):
+  n=cross(v,f);nn=cross(d,f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>=1e-12)
+ body=g['meshes'][0]['primitives'][0];V=acc(body['attributes']['POSITION'])
+ for t in body['targets'][:2]:V+=acc(t['POSITION'])
+ F=acc(body['indices']).reshape(-1,3);P,iv=np.unique(np.round(V,7),axis=0,return_inverse=True);f=iv[F];E=np.unique(np.sort(np.concatenate([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),axis=1),axis=0);_,lab=connected_components(coo_matrix((np.ones(len(E)),(E[:,0],E[:,1])),shape=(len(P),len(P))),directed=False);rm=np.zeros(len(F),bool)
+ for k in np.unique(lab[f[:,0]]):
+  m=lab[f[:,0]]==k;vs=V[F[m]]
+  if len(vs)<100 and vs[:,:,2].min()>.424 and vs[:,:,2].max()<.433:rm|=m
+ assert rm.sum()==115 and not np.intersect1d(F[rm],F[~rm]).size
+ main=np.ascontiguousarray(F[~rm].ravel(),dtype='<u4');i=body['indices'];x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];o=v.get('byteOffset',0)+x.get('byteOffset',0);b[o:o+main.nbytes]=main.tobytes();x['count']=len(main);x['min']=[int(main.min())];x['max']=[int(main.max())]
+ # Skin depth obstacle solve, fixed wall ring 2 and outer ring 31; preserve y,z and edit quads.
+ patches=g['meshes'][0]['extras']['workingQuadTopology']['patches'];ids=[p['position_accessor'] for p in patches];R,N=32,160;updates={};center=acc(g['meshes'][2]['primitives'][1]['attributes']['POSITION'])[0];h=np.ptp(acc(g['meshes'][2]['primitives'][1]['attributes']['POSITION'])[:,2]);prof=PchipInterpolator([-1,-.5,0,.5,1],[.65,.65,.9,.9,.9])
+ def scale(v):return prof(np.clip((v[...,2]-center[2])/(h/2),-1,1))
+ def transform(v):
+  d=v.copy();d[:,0]=center[0]+scale(v)*(v[:,0]-center[0]);return d
+ for side,pa in enumerate(ids):
+  v=acc(pa).reshape(R,N,3);d=v.copy();eye=g['meshes'][side+1]['primitives'];sc=acc(eye[0]['attributes']['POSITION']);ir=acc(eye[1]['attributes']['POSITION']);sx=np.fmax(LinearNDInterpolator(sc[:,1:],sc[:,0])(v[:,:,1:]),LinearNDInterpolator(ir[:,1:],ir[:,0])(v[:,:,1:]));lo=np.where(np.isfinite(sx),sx+.0004,-np.inf)[3:-1].ravel();rows=[];cols=[];vals=[];rhs=np.zeros((R-4)*N)
+  for r in range(3,R-1):
+   for j in range(N):
+    k=(r-3)*N+j;tot=0
+    for rr,jj in [(r-1,j),(r+1,j),(r,(j-1)%N),(r,(j+1)%N)]:
+     dist=np.linalg.norm(v[r,j,1:]-v[rr,jj,1:]);w=1/max(dist,.00015)**2;tot+=w
+     if rr in [2,R-1]:rhs[k]+=w*d[rr,jj,0]
+     else:rows.append(k);cols.append((rr-3)*N+jj);vals.append(-w)
+    rows.append(k);cols.append(k);vals.append(tot)
+  M=coo_matrix((vals,(rows,cols)),shape=(len(rhs),len(rhs))).tocsr();X=spsolve(M,rhs);active=X<lo
+  for k in range(35):
+   X[active]=lo[active];free=~active;X[free]=spsolve(M[free][:,free],rhs[free]-M[free][:,active]@X[active]);grad=M@X-rhs;act=(active&(grad>=-1e-8))|((~active)&(X<lo-1e-9))
+   if np.array_equal(act,active):break
+   active=act
+  d[3:-1,:,0]=.5*v[3:-1,:,0]+.5*X.reshape(R-4,N);d=d.reshape(-1,3);r=np.repeat(np.arange(R),N);fade=np.cos(np.minimum(np.maximum(r-3,0)/28,1)*np.pi/2)**2;d[:,0]+=fade*(scale(d)-1)*(d[:,0]-center[0]);d[-N:]=v[-1];updates[pa]=d
+ for mi in [1,2]:
+  for pr in g['meshes'][mi]['primitives']:
+   pa=pr['attributes']['POSITION'];updates[pa]=transform(acc(pa))
+ # Write changed geometry and recompute iris morph positions/normals on transformed actual surface.
+ for mi in range(3):
+  by={}
+  for pr in g['meshes'][mi]['primitives']:
+   pa=pr['attributes']['POSITION']
+   if pa in updates:by.setdefault(pa,[]).append(pr)
+  for pa,prlist in by.items():
+   pr=prlist[0];F=np.concatenate([acc(p['indices']).reshape(-1,3).astype(np.int32) for p in prlist]);old=acc(pa);new=updates[pa];na=pr['attributes']['NORMAL'];oldN=acc(na);Nn=oldN+normals(new,F)-normals(old,F);Nn/=np.maximum(np.linalg.norm(Nn,axis=1,keepdims=True),1e-12);test(old,new,F)
+   if mi in [1,2] and pr['material']==30:
+    sc=updates[g['meshes'][mi]['primitives'][0]['attributes']['POSITION']];ip=LinearNDInterpolator(sc[:,1:],sc[:,0]);basegeo=normals(new,F)
+    for t in pr['targets']:
+     oldd=acc(t['POSITION']);T=transform(old+oldd);x=ip(T[:,1:]);assert np.isfinite(x).all();T[:,0]=x+.0002*scale(T);test(new,T,F);nt=Nn+normals(T,F)-basegeo;nt/=np.maximum(np.linalg.norm(nt,axis=1,keepdims=True),1e-12);write(t['POSITION'],T-new);write(t['NORMAL'],nt-Nn)
+   write(pa,new);write(na,Nn)
+ g['asset']['extras']={**g['asset'].get('extras',{}),'stage01Working':'Unapproved static candidate: detached redundant eyebrow overlay faces removed; fixed-boundary obstacle-constrained skin depth solve and bilateral tapered non-spherical eye; individual iris targets checked; reference/engine/composite motion incomplete.'}
+ js=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();js+=b' '*((-len(js))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4);out=struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(bb))+struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(bb),0x004e4942)+bb;Path(dst).write_bytes(out);return hashlib.sha256(out).hexdigest()
+print(refine_stage01(dst,dst))
