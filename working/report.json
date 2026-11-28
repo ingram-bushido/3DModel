@@ -1,70 +1,55 @@
 {
-  "stage": "01",
-  "status": "unapproved working candidate; static geometry only",
-  "source": {
-    "filename": "working_eye_rebuild(1).glb",
-    "sha256": "bea2c6fb3245c0b577b9f01f2c20ac69bbeff0e74c684dd6fdaa269d8601675c"
-  },
-  "output": {
-    "path": "working/model.glb",
-    "bytes": 117726592,
-    "sha256": "8c1b381fc121d3b48ff76802d3754cd7b73ba6932be85c118ab9bd9cad62ddff",
-    "binary_uploaded": false
-  },
+  "stage": "01 static eye shape",
+  "status": "unapproved working candidate",
+  "input_sha256": "8c1b381fc121d3b48ff76802d3754cd7b73ba6932be85c118ab9bd9cad62ddff",
+  "output_sha256": "ec44d8af74b4fee597af1ab6b67cd6530045acd2ba4f473c816baef737b6a7d0",
+  "binary_uploaded": false,
   "reproduction": {
     "script": "scripts/rebuild_stage01.py",
-    "numpy": "2.3.5",
-    "scipy": "1.17.0",
-    "local_reexecution_sha256_identical": true
+    "continuation_reexecuted_identical_sha256": true,
+    "combined_remote_script_not_reexecuted": true
   },
-  "params": {
-    "shared_sclera_depth_shear": 0.18,
-    "opening_trace_blend": 0.3,
-    "iris_center_outer_to_inner": 0.59,
-    "iris_surface_offset": 0.0002,
-    "wall_thinning": 0
+  "parameters": {
+    "skin_depth_blend": 0.5,
+    "obstacle_clearance": 0.0004,
+    "upper_depth_scale": 0.9,
+    "lower_depth_scale": 0.65
   },
   "geometry": {
-    "bilateral_sclera_mirror_max_abs_error": 0,
-    "bilateral_iris_mirror_max_abs_error": 0,
-    "common_iris_extent_yz": [
+    "detached_brow_triangles_removed": 115,
+    "body_index_triangles_before_after": [
+      18780,
+      18665
+    ],
+    "body_welded_boundary_edges_before_after": [
+      526,
+      463
+    ],
+    "body_welded_nonmanifold_edges_before_after": [
+      37,
+      37
+    ],
+    "quad_faces": 9920,
+    "quad_nonmanifold_edges": 0,
+    "outer_ring_unchanged": true,
+    "modified_geometry_new_degenerate_or_ge90_normal_change": 0,
+    "mirror_error_sclera_iris": 0,
+    "iris_extent_xyz": [
+      0.003484714776277542,
       0.01638020947575569,
       0.014791667461395264
     ],
-    "right_iris_center_yz": [
-      -0.02352299913764,
-      0.4106093943119049
-    ],
-    "left_iris_center_yz": [
-      0.02352299913764,
-      0.4106093943119049
-    ],
-    "quad_faces": 9920,
-    "new_degenerate_faces_in_modified_geometry": 0,
-    "faces_rotated_90_degrees_or_more_in_modified_geometry": 0,
-    "outer_ring_displacement": 0,
-    "quad_nonmanifold_edges": 0,
-    "reference_relative_opening_error_pct_width": {
-      "before": 7.344305108280196,
-      "after": 5.594892577728766,
-      "method": "manual normalized contour trace; not full head registration"
-    },
     "morph_individual_targets_checked": 64,
-    "morph_degenerate": 0,
-    "morph_face_rotations_ge_90": 0,
-    "morph_surface_extrapolation_vertices": 0
+    "min_approx_surface_clearance": 0.00012999906884346088
   },
-  "preserved": {
-    "embedded_images": 39,
-    "all_image_payloads_byte_identical": true,
-    "body_mesh_unchanged": true,
-    "skin_and_node_definitions_unchanged": true,
-    "animation_definitions_unchanged": true,
-    "index_uv_weight_payloads_unchanged": true,
-    "original_unavailable": "preservation verified against current input, not initial anime girl GLB"
+  "preservation": {
+    "all_body_vertex_attributes_and_morphs_equal": true,
+    "all_39_image_payloads_equal": true,
+    "skin_node_animation_material_texture_definitions_equal": true,
+    "original_initial_glb_unavailable": true
   },
-  "renders": {
-    "method": "CPU orthographic base-color rasterization; material ID and flood-filled interior background",
+  "render": {
+    "method": "CPU orthographic base-color, material-ID visibility and flood-fill background classification; saved GLB reloaded",
     "resolutions": [
       [
         880,
@@ -87,123 +72,129 @@
       90
     ],
     "count_before_after": 36,
-    "new_internal_background_all_conditions": 0,
-    "rows_1600x800_columns": [
-      "angle",
-      "iris_before_px",
-      "iris_after_px",
-      "lash_before_px",
-      "lash_after_px",
-      "internal_before_px",
-      "internal_after_px",
-      "new_exterior_background_px"
+    "all_internal_background_after": 0,
+    "internal_before_after": [
+      {
+        "angle": -70,
+        "resolution": [
+          880,
+          440
+        ],
+        "pixels": [
+          26,
+          0
+        ]
+      },
+      {
+        "angle": 70,
+        "resolution": [
+          880,
+          440
+        ],
+        "pixels": [
+          26,
+          0
+        ]
+      },
+      {
+        "angle": -70,
+        "resolution": [
+          1600,
+          800
+        ],
+        "pixels": [
+          74,
+          0
+        ]
+      },
+      {
+        "angle": 70,
+        "resolution": [
+          1600,
+          800
+        ],
+        "pixels": [
+          78,
+          0
+        ]
+      }
     ],
-    "rows_1600x800": [
-      [
-        0,
-        40039,
-        40055,
-        12683,
-        12893,
-        0,
-        0,
-        0
-      ],
+    "side_1600x800": [
+      {
+        "angle": -90,
+        "lash_extent_before_after": [
+          [
+            50,
+            102
+          ],
+          [
+            74,
+            96
+          ]
+        ],
+        "iris_area_before_after": [
+          4786,
+          4040
+        ],
+        "sclera_area_before_after": [
+          998,
+          3313
+        ]
+      },
+      {
+        "angle": 90,
+        "lash_extent_before_after": [
+          [
+            33,
+            102
+          ],
+          [
+            68,
+            96
+          ]
+        ],
+        "iris_area_before_after": [
+          3486,
+          3853
+        ],
+        "sclera_area_before_after": [
+          462,
+          1689
+        ]
+      }
+    ],
+    "far_eye_visible_at_true_side": 0,
+    "exterior_background_change_1600x800": [
       [
         -45,
-        28449,
-        26830,
-        8677,
-        9028,
-        0,
-        0,
-        2202
+        2970
       ],
       [
         45,
-        26455,
-        26823,
-        8768,
-        8722,
-        0,
-        0,
-        1023
+        1896
       ],
       [
         -70,
-        9294,
-        11045,
-        2718,
-        3103,
-        74,
-        74,
-        497
+        830
       ],
       [
         70,
-        8013,
-        10921,
-        2436,
-        2756,
-        78,
-        78,
-        0
-      ],
-      [
-        -85,
-        4085,
-        6364,
-        1077,
-        1776,
-        0,
-        0,
-        0
-      ],
-      [
-        85,
-        3453,
-        5634,
-        1103,
-        1437,
-        0,
-        0,
-        0
-      ],
-      [
-        -90,
-        2312,
-        4786,
-        511,
-        1273,
-        0,
-        0,
-        0
-      ],
-      [
-        90,
-        2295,
-        3486,
-        559,
-        974,
-        0,
-        0,
-        0
+        620
       ]
     ]
   },
   "rejected": [
-    "lateral eyelid-only recession: 90-degree normal changes",
-    "linear partial iris translation: iris sinking into sclera",
-    "undamped symmetric lid: large face normal rotation",
-    "radial lateral skin hump reduction: normal rotations and limited lash silhouette change"
+    "brow boundary fill: back-facing duplicate geometry",
+    "unconstrained skin solve: isolated sclera visibility",
+    "full constrained skin solve: face orientation changes",
+    "stronger depth taper: face orientation changes and sclera spill",
+    "upper-only blend: face orientation changes and one internal background pixel"
   ],
   "limitations": [
-    "stage 01 not approved; side lash profile and overall reference silhouette unresolved",
-    "existing holes at ±70 degrees; outer silhouette changed at oblique angles",
-    "complete reference landmark registration not completed",
-    "original body model missing; all 39 input images preserved but initial original texture cannot be compared",
-    "individual morph checks only, no composite or full blink animation; inactive old blink geometry not restored",
-    "no 3D collision or UE5 validation",
-    "GLB and comparison image binary transfer blocked by DNS; local files exist, not in GitHub"
+    "stage 01 not approved; white exposure and oblique exterior silhouette change remain",
+    "reference full landmark registration and 2% opening error goal not achieved",
+    "existing body nonmanifold edges and separated eye patch seam remain",
+    "no 3D collision, composite morph, continuous blink or UE5 checks",
+    "binary transfer remains blocked by DNS error"
   ]
 }
