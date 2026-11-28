@@ -153,3 +153,54 @@ def refine_stage01(src,dst):
  g['asset']['extras']={**g['asset'].get('extras',{}),'stage01Working':'Unapproved static candidate: detached redundant eyebrow overlay faces removed; fixed-boundary obstacle-constrained skin depth solve and bilateral tapered non-spherical eye; individual iris targets checked; reference/engine/composite motion incomplete.'}
  js=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();js+=b' '*((-len(js))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4);out=struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(bb))+struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(bb),0x004e4942)+bb;Path(dst).write_bytes(out);return hashlib.sha256(out).hexdigest()
 print(refine_stage01(dst,dst))
+
+# Shared registered coordinate warp; exact input SHA required. Static stage only.
+import hashlib,json,struct
+from pathlib import Path
+import numpy as np
+from scipy.interpolate import PchipInterpolator,RBFInterpolator,LinearNDInterpolator
+
+def register_stage01(src,dst):
+ raw=Path(src).read_bytes();assert hashlib.sha256(raw).hexdigest()=='ec44d8af74b4fee597af1ab6b67cd6530045acd2ba4f473c816baef737b6a7d0'
+ n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);b=bytearray(raw[28+n:]);
+ def acc(i):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[x['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[x['type']];return np.ndarray((x['count'],nc),dtype=dt,buffer=b,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',dt.itemsize*nc),dt.itemsize)).copy()
+ def write(i,A):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];A=np.ascontiguousarray(A,dtype='<f4');assert x['componentType']==5126 and A.shape==(x['count'],3) and np.isfinite(A).all();o=v.get('byteOffset',0)+x.get('byteOffset',0);b[o:o+A.nbytes]=A.tobytes()
+  if 'min'in x:x['min']=A.min(0).tolist()
+  if 'max'in x:x['max']=A.max(0).tolist()
+ def cross(v,f):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+ def normals(v,f):
+  N=np.zeros_like(v);C=cross(v,f)
+  for i in range(3):np.add.at(N,f[:,i],C)
+  return N/np.maximum(np.linalg.norm(N,axis=1)[:,None],1e-20)
+ def check(v,d,f):
+  n=cross(v,f);nn=cross(d,f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>=1e-12)
+ ids=[p['position_accessor'] for p in g['meshes'][0]['extras']['workingQuadTopology']['patches']];V0=[acc(i).reshape(32,160,3) for i in ids]
+ # Ref crop (570,65,950,430) doubled. Model full head orthographic at 6000 px/unit.
+ # Independent crown/chin registration: reference y=57,610; model y=30,909; center x=380,480.
+ scale=879/553;theta=np.arange(160)*2*np.pi/160;t=(1-np.cos(theta))/2;xx=233+89*t
+ up=PchipInterpolator([233,250,270,285,302,315,322],[392,391,391,395,400,404,410]);lo=PchipInterpolator([233,243,255,270,285,302,315,322],[392,413,425,433,434,431,423,410]);yy=np.where(theta<=np.pi,up(xx),lo(xx));ty=-scale*(xx-380)/6000;tz=.425-(30+scale*(yy-57)-480)/6000
+ base=(V0[0]+V0[1])/2;base[:,:,1]=(abs(V0[0][:,:,1])+V0[1][:,:,1])/2;q=base[0,::5,1:];p=base[-1,::5,1:];C=np.array([.025,.410]);ctrl=np.vstack([q,p]);vals=np.vstack([np.c_[ty[::5],tz[::5]]-q,np.zeros_like(p)]);rb=RBFInterpolator((ctrl-C)/.025,vals,smoothing=.001,kernel='thin_plate_spline')
+ upd={};prims={}
+ for mi in range(3):
+  for pr in g['meshes'][mi]['primitives']:
+   pa=pr['attributes']['POSITION']
+   if pa not in ids and mi not in [1,2]:continue
+   prims.setdefault(pa,[]).append((mi,pr));v=acc(pa);sg=-1 if (pa==ids[0] or mi==1) else 1;pts=v[:,1:].copy();pts[:,0]*=sg;dv=rb((pts-C)/.025);dv[:,0]*=sg;d=v.copy();d[:,1:]+=dv
+   if pa in ids:d[-160:]=v[-160:]
+   upd[pa]=d
+ # Central pupil and elliptical planar iris, shared dimensions. Reproject depth to sclera.
+ irp=g['meshes'][2]['primitives'][1]['attributes']['POSITION'];old=acc(irp);new=upd[irp];center=(new[:,1:].min(0)+new[:,1:].max(0))/2;ratio=np.ptp(new[:,1:],axis=0)/np.ptp(old[:,1:],axis=0)
+ for mi in [1,2]:
+  sc,ir=g['meshes'][mi]['primitives'];pa=ir['attributes']['POSITION'];old=acc(pa);s=upd[sc['attributes']['POSITION']];sg=-1 if mi==1 else 1;v=old.copy();v[:,1:]=center*np.array([sg,1])+(old[:,1:]-old[0,1:])*ratio;ip=LinearNDInterpolator(s[:,1:],s[:,0]);v[:,0]=ip(v[:,1:])+.00016;assert np.isfinite(v).all();upd[pa]=v
+ for pa in sorted(upd):
+  mi,pr=prims[pa][0];f=np.concatenate([acc(x['indices']).reshape(-1,3).astype(np.int32) for _,x in prims[pa]]);v=acc(pa);d=upd[pa];check(v,d,f);na=pr['attributes']['NORMAL'];N=acc(na)+normals(d,f)-normals(v,f);N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-12)
+  if mi in [1,2] and pr['material']==30:
+   sc=upd[g['meshes'][mi]['primitives'][0]['attributes']['POSITION']];ip=LinearNDInterpolator(sc[:,1:],sc[:,0]);geo=normals(d,f)
+   for t in pr['targets']:
+    oldd=acc(t['POSITION']);T=d.copy();T[:,1:]+=oldd[:,1:]*ratio;T[:,0]=ip(T[:,1:])+.00016;assert np.isfinite(T).all();check(d,T,f);nt=N+normals(T,f)-geo;nt/=np.maximum(np.linalg.norm(nt,axis=1,keepdims=True),1e-12);write(t['POSITION'],T-d);write(t['NORMAL'],nt-N)
+  write(pa,d);write(na,N)
+ g['asset']['extras']={**g['asset'].get('extras',{}),'stage01Working':'Unapproved: common registered planar warp from crown/chin and manual opening trace; fixed exterior; centered elliptical shared iris reprojected; side profile and animation incomplete.'}
+ js=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();js+=b' '*((-len(js))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4);out=struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(bb))+struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(bb),0x004e4942)+bb;Path(dst).write_bytes(out);return hashlib.sha256(out).hexdigest()
+print(register_stage01(dst,dst))
