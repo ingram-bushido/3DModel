@@ -204,3 +204,177 @@ def register_stage01(src,dst):
  g['asset']['extras']={**g['asset'].get('extras',{}),'stage01Working':'Unapproved: common registered planar warp from crown/chin and manual opening trace; fixed exterior; centered elliptical shared iris reprojected; side profile and animation incomplete.'}
  js=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();js+=b' '*((-len(js))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4);out=struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(bb))+struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(bb),0x004e4942)+bb;Path(dst).write_bytes(out);return hashlib.sha256(out).hexdigest()
 print(register_stage01(dst,dst))
+
+# Stage 01 continuation: rim contact, paired lower outer sections, provisional surface line.
+# Input SHA-256 checked. Dependencies: numpy, scipy, Pillow, numba.
+import numpy as np, json, struct, hashlib, io
+from pathlib import Path
+from PIL import Image
+from numba import njit
+from scipy.interpolate import PchipInterpolator, LinearNDInterpolator
+from scipy.ndimage import binary_fill_holes, gaussian_filter, distance_transform_edt, map_coordinates, binary_closing
+S=879/553
+
+class GLB:
+ def __init__(self,path):
+  raw=Path(path).read_bytes(); n=struct.unpack_from('<I',raw,12)[0];self.g=json.loads(raw[20:20+n]);self.b=bytearray(raw[28+n:]);self.sha=hashlib.sha256(raw).hexdigest()
+ def acc(self,i):
+  x=self.g['accessors'][i];v=self.g['bufferViews'][x['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[x['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[x['type']];return np.ndarray((x['count'],nc),dtype=dt,buffer=self.b,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',dt.itemsize*nc),dt.itemsize)).copy()
+ def write(self,i,a):
+  x=self.g['accessors'][i];v=self.g['bufferViews'][x['bufferView']];d=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[x['componentType']]);a=np.ascontiguousarray(a,dtype=d);assert len(a)==x['count'] and np.isfinite(a).all();o=v.get('byteOffset',0)+x.get('byteOffset',0);self.b[o:o+a.nbytes]=a.tobytes()
+  if 'min' in x:x['min']=a.reshape(x['count'],-1).min(0).tolist()
+  if 'max' in x:x['max']=a.reshape(x['count'],-1).max(0).tolist()
+ def save(self,path):
+  j=json.dumps(self.g,ensure_ascii=False,separators=(',',':')).encode();j+=b' '*((-len(j))%4);bb=bytes(self.b);bb+=b'\0'*((-len(bb))%4);out=struct.pack('<4sII',b'glTF',2,12+8+len(j)+8+len(bb))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(bb),0x004e4942)+bb;Path(path).write_bytes(out);return hashlib.sha256(out).hexdigest()
+ def image(self,i):
+  v=self.g['bufferViews'][self.g['images'][i]['bufferView']];o=v.get('byteOffset',0);return bytes(self.b[o:o+v['byteLength']])
+ def prims(self):
+  for mi in range(3):
+   for pr in self.g['meshes'][mi]['primitives']:
+    a=pr['attributes'];v=self.acc(a['POSITION']);uv=self.acc(a['TEXCOORD_0']);f=self.acc(pr['indices']).reshape(-1,3).astype(np.int32)
+    if mi==0:
+     for t in pr.get('targets',[])[:2]:v+=self.acc(t['POSITION'])
+    yield mi,pr,v,uv,f
+
+@njit
+def raster(v,uv,f,tex,mat,depth,im,ids,faceids,base):
+ H,W=depth.shape;th,tw=tex.shape[:2]
+ for i in range(len(f)):
+  a,b,c=f[i];x0,y0,z0=v[a];x1,y1,z1=v[b];x2,y2,z2=v[c];d=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+  if abs(d)<1e-10:continue
+  lx=max(0,int(np.floor(min(x0,x1,x2))));rx=min(W-1,int(np.ceil(max(x0,x1,x2))));ly=max(0,int(np.floor(min(y0,y1,y2))));ry=min(H-1,int(np.ceil(max(y0,y1,y2))))
+  for y in range(ly,ry+1):
+   for x in range(lx,rx+1):
+    u=((y1-y2)*(x+.5-x2)+(x2-x1)*(y+.5-y2))/d;w=((y2-y0)*(x+.5-x2)+(x0-x2)*(y+.5-y2))/d;t=1-u-w
+    if min(u,w,t)<-1e-6:continue
+    z=u*z0+w*z1+t*z2
+    if z<=depth[y,x]:continue
+    depth[y,x]=z;ids[y,x]=mat;faceids[y,x]=i+base
+    tx=int((u*uv[a,0]+w*uv[b,0]+t*uv[c,0])*tw)%tw;ty=int((u*uv[a,1]+w*uv[b,1]+t*uv[c,1])*th)%th
+    im[y,x]=tex[ty,tx]
+
+class Renderer:
+ def __init__(self,gl):
+  self.gl=gl;self.pr=list(gl.prims());self.tex={}
+  for _,p,*_ in self.pr:
+   m=p['material'];pbr=gl.g['materials'][m]['pbrMetallicRoughness'];t=pbr.get('baseColorTexture');factor=np.array(pbr.get('baseColorFactor',[1,1,1,1])[:3])
+   if t is not None:
+    i=gl.g['textures'][t['index']]['source'];self.tex[m]=np.ascontiguousarray(np.asarray(Image.open(io.BytesIO(gl.image(i))).convert('RGB')))
+   else:self.tex[m]=np.uint8((factor*255).reshape(1,1,3))
+ def render(self,angle,w=960,h=960,scale=6000,zc=.425,override=None,skip=()):
+  t=np.deg2rad(angle);c,s=np.cos(t),np.sin(t);dep=np.full((h,w),-1e9,np.float32);im=np.full((h,w,3),240,np.uint8);ids=np.full((h,w),-1,np.int16);fi=np.full((h,w),-1,np.int32);base=0
+  for mi,p,v,uv,f in self.pr:
+   pa=p['attributes']['POSITION'];m=p['material']
+   if override and pa in override:v=override[pa]
+   if m in skip:base+=len(f);continue
+   a=np.empty_like(v);a[:,0]=(v[:,1]*c-v[:,0]*s)*scale+w/2;a[:,1]=(zc-v[:,2])*scale+h/2;a[:,2]=v[:,0]*c+v[:,1]*s
+   raster(a,uv,f,self.tex[m],m,dep,im,ids,fi,base);base+=len(f)
+  return im,ids,dep,fi
+
+def cross(v,f):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+def getf(g,pa):return np.concatenate([f for _,p,v,uv,f in g.prims() if p['attributes']['POSITION']==pa])
+
+def rim(g,side):
+ p=g.g['meshes'][0]['extras']['workingQuadTopology']['patches'][side];pa=p['position_accessor'];v=g.acc(pa).reshape(32,160,3);d=v.copy();j=np.arange(160);w=np.exp(-.5*((j-43)/6)**4);eye=g.g['meshes'][side+1]['primitives'];sc=g.acc(eye[0]['attributes']['POSITION']);ir=g.acc(eye[1]['attributes']['POSITION']);f=LinearNDInterpolator(sc[:,1:],sc[:,0]);q=LinearNDInterpolator(ir[:,1:],ir[:,0])
+ for k in [1,2]:
+  d[k,:,1:]=v[k,:,1:]+w[:,None]*(v[0,:,1:]-v[k,:,1:]);s=np.fmax(f(d[k,:,1:]),q(d[k,:,1:]));goal=np.where(np.isfinite(s),np.maximum(v[k,:,0],s+(.00015 if k==1 else .00025)),v[k,:,0]);d[k,:,0]=v[k,:,0]+w*(goal-v[k,:,0])
+ d[2,:,0]+=w*np.maximum(d[1,:,0]+.00018-d[2,:,0],0)
+ req=w*np.maximum(d[2,:,0]+.00012-v[3,:,0],0);d[3,:,0]+=req;d[4,:,0]+=req*.3
+ return pa,d.reshape(-1,3)
+
+def symmetric(g,blend):
+ ov=dict(rim(g,s) for s in [0,1]);pids=list(ov);v=np.stack([ov[pa].reshape(32,160,3) for pa in pids]);r=np.arange(32);j=np.arange(160)
+ rw=np.exp(-.5*((r-5)/4.5)**4);rw[0]=0;rw[-1]=0;aw=np.exp(-.5*((j-142)/13)**4);w=rw[:,None]*aw[None,:];mean=v[:,:,:,0].max(0)
+ for s,pa in enumerate(pids):
+  old=g.acc(pa);base=v[s].copy();target=base.copy();target[:,:,0]+=blend*w*(mean-base[:,:,0]);f=getf(g,pa);n=cross(old,f);damp=np.ones((32,160))
+  for _ in range(30):
+   d=base+(target-base)*damp[:,:,None];nn=cross(d.reshape(-1,3),f);bad=((n*nn).sum(1)<=0)|(np.linalg.norm(nn,axis=1)<1e-12)
+   if not bad.any():break
+   damp.ravel()[np.unique(f[bad])]=0;damp=np.minimum(damp,gaussian_filter(damp,.85,mode=('nearest','wrap')))
+  else:raise RuntimeError('symmetry damping failed')
+  ov[pa]=d.reshape(-1,3).astype(np.float32)
+ return ov
+
+def base_render(r,angle,ov=None):
+ t=np.deg2rad(angle);c,s=np.cos(t),np.sin(t);w=h=960;scale=6000;zc=.425;dep=np.full((h,w),-1e9,np.float32);im=np.full((h,w,3),240,np.uint8);ids=np.full((h,w),-1,np.int16);fi=np.full((h,w),-1,np.int32);base=0
+ for mi,p,v,uv,f in r.pr:
+  pa=p['attributes']['POSITION'];m=p['material'];m=31 if m==2 and pa==1121 else 32 if m==2 else m
+  if ov and pa in ov:v=ov[pa]
+  a=np.empty_like(v);a[:,0]=(v[:,1]*c-v[:,0]*s)*scale+w/2;a[:,1]=(zc-v[:,2])*scale+h/2;a[:,2]=v[:,0]*c+v[:,1]*s
+  raster(a,uv,f,r.tex[m],m,dep,im,ids,fi,base);base+=len(f)
+ return im,ids,dep,fi
+
+def poly_sdf(x,upper,lower):
+ yy,xx=np.indices((960,960));a=PchipInterpolator(x,upper,extrapolate=False)(xx);b=PchipInterpolator(x,lower,extrapolate=False)(xx);return np.minimum.reduce([yy-a,b-yy,xx-x[0],x[-1]-xx])
+def signed(b):return gaussian_filter(distance_transform_edt(b)-distance_transform_edt(~b),1.1)
+
+class AnalyticField:
+ def __init__(self,r,over):
+  self.depth={a:base_render(r,a,over)[2] for a in [0,-90,90]};self.id={a:base_render(r,a,over)[1] for a in [0,-90,90]}
+  frontx=np.array([209,222,235,245,260,275,290,305,320,334]);ft=np.array([385,382,380,378,378,380,384,391,400,413]);fb=np.array([385,389,398,392,391,392,395,401,409,413])
+  xx=480+(frontx-380)*S;up=30+(ft-57)*S;lo=30+(fb-57)*S
+  fr=poly_sdf(xx,up,lo);fr=np.maximum(np.nan_to_num(fr,nan=-100),np.nan_to_num(fr[:,::-1],nan=-100))
+  sidex=np.array([171,178,185,195,205,212,218,222,226,232,245]);st=np.array([384,379,375,373,374,376,377,378,379,379,379]);sb=np.array([384,387,395,388,388,391,400,416,395,385,379]);sx=200+(sidex-116)*S;su=30+(st-57)*S;sl=30+(sb-57)*S;si=np.nan_to_num(poly_sdf(sx,su,sl),nan=-100)
+  self.mask={0:fr>0,90:si>0,-90:si[:,::-1]>0}
+  for angle,m in self.mask.items():
+   eye=np.isin(self.id[angle],[26,28,30])
+   for col in np.where(eye.any(0))[0]:
+    ys=np.where(eye[:,col])[0]; y=ys.min()
+    yy=np.where(m[:y+1,col])[0];top=max(0,y-4)
+    if len(yy) and y-yy[-1]<18:top=min(top,yy[-1])
+    if abs(angle)==90 and y>590 and (not len(yy) or y-yy[-1]>8):continue
+    m[top:y+1,col]=1
+   self.mask[angle]=binary_closing(m,iterations=2)
+  self.mask[0]=self.mask[0]|self.mask[0][:,::-1]
+  self.sdf={a:signed(b) for a,b in self.mask.items()}
+ def evaluate(self,x,y,z,blend=.6):
+  a=np.abs(y);px=480+y*6000;py=480+(.425-z)*6000;sx=480-x*6000
+  fx=map_coordinates(self.sdf[0],[py,px],order=1,mode='constant',cval=-100);s1=map_coordinates(self.sdf[90],[py,sx],order=1,mode='constant',cval=-100);s0=map_coordinates(self.sdf[-90],[py,960-sx],order=1,mode='constant',cval=-100);sv=np.where(y>0,s1,s0)
+  w0=np.clip((a-.027)/.018,0,1);w0=w0*w0*(3-2*w0);mix=.35+.65*w0;v=(1-mix)*fx+mix*sv
+  return np.clip(v+.5,0,1)
+
+@njit
+def uv_raster(v,uv,f,h,w,local):
+ pos=np.zeros((h,w,3),np.float32);ids=np.full((h,w),-1,np.int32);other=np.zeros((h,w),np.uint8)
+ for i in range(len(f)):
+  a,b,c=f[i];x0,y0=uv[a,0]*w,uv[a,1]*h;x1,y1=uv[b,0]*w,uv[b,1]*h;x2,y2=uv[c,0]*w,uv[c,1]*h;d=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+  if abs(d)<1e-10:continue
+  lx=max(0,int(np.floor(min(x0,x1,x2))));rx=min(w-1,int(np.ceil(max(x0,x1,x2))));ly=max(0,int(np.floor(min(y0,y1,y2))));ry=min(h-1,int(np.ceil(max(y0,y1,y2))))
+  for y in range(ly,ry+1):
+   for x in range(lx,rx+1):
+    u=((y1-y2)*(x+.5-x2)+(x2-x1)*(y+.5-y2))/d;q=((y2-y0)*(x+.5-x2)+(x0-x2)*(y+.5-y2))/d;t=1-u-q
+    if min(u,q,t)<-1e-6:continue
+    if not local[i]:other[y,x]=1;continue
+    pos[y,x]=u*v[a]+q*v[b]+t*v[c];ids[y,x]=i
+ return pos,ids,other
+
+def normals(v,f):
+ n=np.zeros_like(v);c=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+ for i in range(3):np.add.at(n,f[:,i],c)
+ return n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-20)
+
+def replace_images(gl,repl):
+ old=gl.b;new=bytearray();views=gl.g['bufferViews'];img_by_view={im['bufferView']:i for i,im in enumerate(gl.g['images'])}
+ for i,v in enumerate(views):
+  o=v.get('byteOffset',0);n=v['byteLength'];data=repl.get(img_by_view.get(i,-1),None)
+  if data is None:data=bytes(old[o:o+n])
+  v['byteOffset']=len(new);v['byteLength']=len(data);new.extend(data);new.extend(b'\0'*((-len(new))%4))
+ gl.b=new;gl.g['buffers'][0]['byteLength']=len(new)
+
+def update(src,dst):
+ gl=GLB(src);assert gl.sha=='dbf6867cfb50657b66d839385341d4b28a0f9f912bc951f83c8d4420981ed6b7';r=Renderer(gl);ov=symmetric(gl,.95);field=AnalyticField(r,ov);repl={};stats=[]
+ for pa,d in ov.items():
+  p=[p for _,p,*_ in r.pr if p['attributes']['POSITION']==pa][0];f=np.concatenate([f for _,p,v,uv,f in r.pr if p['attributes']['POSITION']==pa]);v=gl.acc(pa);n=gl.acc(p['attributes']['NORMAL']);a=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);b=np.cross(d[f[:,1]]-d[f[:,0]],d[f[:,2]]-d[f[:,0]]);assert np.all((a*b).sum(1)>0) and np.all(np.linalg.norm(b,axis=1)>1e-12);n=n+normals(d,f)-normals(v,f);n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-20);gl.write(pa,d);gl.write(p['attributes']['NORMAL'],n)
+ for mat in [20,31,32]:
+  prs=[(p,v,uv,f) for _,p,v,uv,f in r.pr if p['material']==mat or (p['material']==2 and p['attributes']['POSITION']==(1121 if mat==31 else 1131 if mat==32 else -1))];p,v,uv,_=prs[0];pa=p['attributes']['POSITION'];v=ov.get(pa,v);f=np.concatenate([q[3] for q in prs]);tex=r.tex[mat];h,w=tex.shape[:2]
+  V=v[f];local=((np.abs(V[:,:,1]).max(1)>.010)&(np.abs(V[:,:,1]).min(1)<.054)&(V[:,:,2].max(1)>.388)&(V[:,:,2].min(1)<.427)&(V[:,:,0].max(1)>.000)&(V[:,:,0].min(1)<.042));pos,ids,other=uv_raster(v,uv,f,h,w,local)
+  y,x=np.where(ids>=0);xyz=pos[y,x];alpha=field.evaluate(xyz[:,0],xyz[:,1],xyz[:,2],.68);mask=np.zeros((h,w),np.float32);mask[y,x]=alpha;collision=int(((mask>0)&(other>0)).sum());mask[other>0]=0
+  hits=mask>0;dist,nn=distance_transform_edt(~(ids>=0),return_indices=True);pad=(ids<0)&(other==0)&(dist<=2);mask[pad]=mask[nn[0][pad],nn[1][pad]]
+  col=np.array([55,15,10],float);out=np.rint(tex*(1-mask[:,:,None])+col*mask[:,:,None]).clip(0,255).astype(np.uint8);changed=np.any(out!=tex,axis=2);assert not np.any(changed&(other>0));buf=io.BytesIO();Image.fromarray(out).save(buf,format='PNG',compress_level=6);image=gl.g['textures'][gl.g['materials'][mat]['pbrMetallicRoughness']['baseColorTexture']['index']]['source'];repl[image]=buf.getvalue();stats.append(dict(material=mat,image=image,changed_pixels=int(changed.sum()),excluded_overlap_pixels=collision,original_bytes=len(gl.image(image)),new_bytes=len(repl[image])));print(stats[-1],flush=True)
+  del pos,ids,other,mask,dist,nn
+ for p in gl.g['meshes'][0]['primitives']:
+  if p['material']==2:p['material']=31 if p['attributes']['POSITION']==1121 else 32
+ for p in gl.g['meshes'][0]['extras']['workingQuadTopology']['patches']:
+  i=p['quad_material_accessor'];a=gl.acc(i);a[:]=31+p['side'];gl.write(i,a)
+ replace_images(gl,repl);gl.g['asset']['extras']={**gl.g['asset'].get('extras',{}),'stage01Working':'Unapproved: visible opening rim correction; temporary smooth registered front/side eyeliner design projected onto existing skin atlas; final texture and geometry/animation validation incomplete.'};sha=gl.save(dst);print('saved',sha,flush=True);return stats,sha
+update(dst,dst)
