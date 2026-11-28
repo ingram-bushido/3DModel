@@ -1,66 +1,86 @@
 {
   "stage": "01",
-  "status": "unapproved; visible side silhouette incomplete",
-  "input_sha256": "ec44d8af74b4fee597af1ab6b67cd6530045acd2ba4f473c816baef737b6a7d0",
+  "status": "unapproved working candidate; visible eyelid rim and provisional continuous surface eyeliner",
+  "source_sha256": "dbf6867cfb50657b66d839385341d4b28a0f9f912bc951f83c8d4420981ed6b7",
   "output": {
-    "sha256": "dbf6867cfb50657b66d839385341d4b28a0f9f912bc951f83c8d4420981ed6b7",
-    "bytes": 117726528,
+    "sha256": "1e3895a4c661b0f14b34099d8af75b7012c5e25d162c29bd1d1367408123e2cd",
+    "bytes": 117734480,
     "binary_uploaded": false
   },
-  "registration": {
-    "method": "manual crown/chin similarity registration and front center; side uses nose horizontal landmark",
-    "front_reference_crown_chin_y": [
-      57,
-      610
-    ],
-    "model_crown_chin_y": [
-      30,
-      909
-    ],
-    "scale": 1.589511754068716,
-    "opening_mean_ring_trace_error_pct_width_before_after": [
-      17.62061783185286,
-      0.139265433608001
-    ],
-    "note": "ring-to-input trace error, not independent visible contour error"
-  },
+  "comparison_sha256": "430a9f6e0ef72dfb6137a14ed2ae7b1b71634f4854cec4b77ee2ebb3efc4fa2b",
+  "local_report_sha256": "0b8ce6a26340079bb091a15ffa80bb5e2017895f807b147f8a7a0f3ed0edc5cc",
   "geometry": {
     "quad_faces": 9920,
-    "quad_nonmanifold_edges": 0,
-    "outer_ring_unchanged": true,
-    "modified_triangles_degenerate_or_ge90_orientation_change": 0,
-    "sclera_iris_mirror_error": 0,
-    "iris_extent_yz": [
-      0.015262346714735031,
-      0.014613300561904907
+    "new_faces": 0,
+    "changed_position_vertices": [
+      516,
+      101
     ],
-    "iris_center_yz": [
-      0.025144867599010468,
-      0.40646636486053467
+    "max_displacement": [
+      0.0019532812293618917,
+      0.000675900315400213
     ],
-    "iris_center_bbox_error_yz": [
-      1.862645149230957e-9,
-      0
+    "new_degenerate_faces": 0,
+    "orientation_changes_ge90": 0,
+    "outer_and_opening_rings_preserved": true,
+    "changed_accessors": [
+      1121,
+      1122,
+      1130,
+      1131,
+      1132,
+      1140
     ],
-    "individual_morphs_checked": 64,
-    "min_approx_morph_clearance": 0.00015999906871586728
+    "white_and_iris_geometry_unchanged": true
   },
-  "preservation": {
-    "all_other_accessors_equal": true,
-    "all_39_embedded_image_payloads_equal": true,
-    "mesh_skin_node_animation_material_texture_definitions_equal": true,
-    "previous_brow_removal_retained": true
+  "visible_upper_opening_error_px_at_960_square": {
+    "right": [
+      {
+        "mean": 0.7903622308197761,
+        "max": 6.255983502023696
+      },
+      {
+        "mean": 0.3654222738852924,
+        "max": 1.169556004028209
+      }
+    ],
+    "left": [
+      {
+        "mean": 0.4152933550881536,
+        "max": 2.818100885839044
+      },
+      {
+        "mean": 0.319690909317811,
+        "max": 1.2230318541866154
+      }
+    ],
+    "method": "sampled visible rim against registered manual opening trace, not fitted ring alone"
+  },
+  "reference_eyeliner_mask_iou": {
+    "method": "independent RGB threshold in actual supplied front and both side crops; approximate crown/chin/nose registration",
+    "front": [
+      0.2863247863247863,
+      0.4788259216691716
+    ],
+    "minus90": [
+      0.08457860131500299,
+      0.4649629018961253
+    ],
+    "plus90": [
+      0.11183597390493942,
+      0.5105438401775805
+    ]
   },
   "render": {
-    "method": "CPU orthographic base color and material-ID",
+    "method": "CPU local-space orthographic base color; saved GLB reloaded",
     "resolutions": [
       [
-        880,
-        440
+        960,
+        960
       ],
       [
         1600,
-        800
+        1600
       ]
     ],
     "angles": [
@@ -75,111 +95,116 @@
       90
     ],
     "before_after_count": 36,
-    "internal_background_after_all": 0,
+    "new_internal_background_total": 0,
+    "new_exterior_background_total": 0,
+    "existing_background_pixels_960_front": 2,
     "far_eye_visible_true_side": 0,
-    "white_area_1600x800_before_after": [
-      [
+    "side_1600_before_after": {
+      "minus90": {
+        "dark_width": [
+          71,
+          151
+        ],
+        "white_pixels": [
+          1935,
+          1806
+        ],
+        "iris_pixels": [
+          3064,
+          3008
+        ]
+      },
+      "plus90": {
+        "dark_width": [
+          66,
+          154
+        ],
+        "white_pixels": [
+          1079,
+          1079
+        ],
+        "iris_pixels": [
+          3006,
+          2990
+        ]
+      }
+    },
+    "additional_backface_culling_check": {
+      "resolution": [
+        960,
+        960
+      ],
+      "angles": [
         0,
-        17641,
-        13498
-      ],
-      [
         -45,
-        10804,
-        8381
-      ],
-      [
         45,
-        9019,
-        7451
-      ],
-      [
-        -70,
-        6499,
-        4614
-      ],
-      [
-        70,
-        4322,
-        3395
-      ],
-      [
-        -85,
-        4250,
-        3108
-      ],
-      [
-        85,
-        2396,
-        1939
-      ],
-      [
         -90,
-        3313,
-        2527
+        90
       ],
-      [
-        90,
-        1689,
-        1412
-      ]
-    ],
-    "side_lash_extent_before_after": [
-      [
-        -90,
+      "internal_before_after": [
         [
-          74,
-          96
+          2,
+          2
         ],
         [
-          82,
-          93
-        ]
-      ],
-      [
-        90,
-        [
-          68,
-          96
+          7,
+          7
         ],
         [
-          75,
-          93
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
         ]
-      ]
-    ],
-    "side_iris_pixels_before_after": [
-      [
-        -90,
-        4040,
-        4035
       ],
-      [
-        90,
-        3853,
-        3951
-      ]
-    ],
-    "new_exterior_background_px_1600x800": {
-      "-45": 1
+      "note": "existing tiny gaps at head/ear boundary, not newly introduced; CPU not UE5"
     }
   },
-  "rejected": [
-    "separate eyelid/iris displacement: orientation changes or excess white",
-    "graph-cut material partition: discontinuous/stepped visible dark region",
-    "root-connected radial strip: stepped contour and short side tip"
-  ],
+  "preservation": {
+    "unchanged_embedded_images": 36,
+    "total_images": 39,
+    "changed_derived_images": [
+      31,
+      37,
+      38
+    ],
+    "original_named_image_0_sha256": "82dcb1d90e44718d3ad76c898004eab825d399a05393f76e69992da6a6a8113e",
+    "initial_original_glb_unavailable": true,
+    "changed_texels": [
+      1435,
+      27702,
+      26710
+    ],
+    "changed_texels_on_nonlocal_uv": 0,
+    "other_accessors_unchanged": true,
+    "no_additional_images": true
+  },
   "reproduction": {
     "script": "scripts/rebuild_stage01.py",
     "latest_step_reexecuted_identical_sha256": true,
-    "combined_remote_script_not_reexecuted": true
+    "remote_combined_script_full_run": false,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "12.3.0",
+    "numba": "0.65.1"
   },
-  "local_comparison_sha256": "d5832d9d3b10c1d1a2753da3935aadb611f4455819cffde2b080456e23d63feb",
+  "rejected": [
+    "radial/angular remapping and direct wing displacement: face orientation changes and excess sclera",
+    "unconstrained thin contact section: orientation changes and more visible sclera",
+    "view-dependent depth blending: surface-boundary discontinuity",
+    "full bilateral depth envelope: orientation changes; damped local constraint used"
+  ],
   "limitations": [
-    "side lash/skin silhouette and exact reference match remain incomplete",
-    "2D manually chosen anchors; fitted ring error not independent visible contour check",
-    "no 3D collision, composite/continuous motion or UE5 verification",
-    "initial original GLB unavailable; input preservation only",
-    "GitHub binary transfer DNS failure"
+    "stage 01 not approved; dark strip thickness, irregular edges, side white asymmetry and skin junction remain",
+    "new provisional color in existing derived skin atlases is not stage 04 final texture",
+    "initial original model unavailable; preservation checked against input",
+    "3D intersection, composite morph, continuous animation, UE5 not verified",
+    "GLB and comparison image binary transfer failed: DNS github.com"
   ]
 }
