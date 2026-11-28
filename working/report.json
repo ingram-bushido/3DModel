@@ -1,0 +1,209 @@
+{
+  "stage": "01",
+  "status": "unapproved working candidate; static geometry only",
+  "source": {
+    "filename": "working_eye_rebuild(1).glb",
+    "sha256": "bea2c6fb3245c0b577b9f01f2c20ac69bbeff0e74c684dd6fdaa269d8601675c"
+  },
+  "output": {
+    "path": "working/model.glb",
+    "bytes": 117726592,
+    "sha256": "8c1b381fc121d3b48ff76802d3754cd7b73ba6932be85c118ab9bd9cad62ddff",
+    "binary_uploaded": false
+  },
+  "reproduction": {
+    "script": "scripts/rebuild_stage01.py",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "local_reexecution_sha256_identical": true
+  },
+  "params": {
+    "shared_sclera_depth_shear": 0.18,
+    "opening_trace_blend": 0.3,
+    "iris_center_outer_to_inner": 0.59,
+    "iris_surface_offset": 0.0002,
+    "wall_thinning": 0
+  },
+  "geometry": {
+    "bilateral_sclera_mirror_max_abs_error": 0,
+    "bilateral_iris_mirror_max_abs_error": 0,
+    "common_iris_extent_yz": [
+      0.01638020947575569,
+      0.014791667461395264
+    ],
+    "right_iris_center_yz": [
+      -0.02352299913764,
+      0.4106093943119049
+    ],
+    "left_iris_center_yz": [
+      0.02352299913764,
+      0.4106093943119049
+    ],
+    "quad_faces": 9920,
+    "new_degenerate_faces_in_modified_geometry": 0,
+    "faces_rotated_90_degrees_or_more_in_modified_geometry": 0,
+    "outer_ring_displacement": 0,
+    "quad_nonmanifold_edges": 0,
+    "reference_relative_opening_error_pct_width": {
+      "before": 7.344305108280196,
+      "after": 5.594892577728766,
+      "method": "manual normalized contour trace; not full head registration"
+    },
+    "morph_individual_targets_checked": 64,
+    "morph_degenerate": 0,
+    "morph_face_rotations_ge_90": 0,
+    "morph_surface_extrapolation_vertices": 0
+  },
+  "preserved": {
+    "embedded_images": 39,
+    "all_image_payloads_byte_identical": true,
+    "body_mesh_unchanged": true,
+    "skin_and_node_definitions_unchanged": true,
+    "animation_definitions_unchanged": true,
+    "index_uv_weight_payloads_unchanged": true,
+    "original_unavailable": "preservation verified against current input, not initial anime girl GLB"
+  },
+  "renders": {
+    "method": "CPU orthographic base-color rasterization; material ID and flood-filled interior background",
+    "resolutions": [
+      [
+        880,
+        440
+      ],
+      [
+        1600,
+        800
+      ]
+    ],
+    "angles": [
+      0,
+      -45,
+      45,
+      -70,
+      70,
+      -85,
+      85,
+      -90,
+      90
+    ],
+    "count_before_after": 36,
+    "new_internal_background_all_conditions": 0,
+    "rows_1600x800_columns": [
+      "angle",
+      "iris_before_px",
+      "iris_after_px",
+      "lash_before_px",
+      "lash_after_px",
+      "internal_before_px",
+      "internal_after_px",
+      "new_exterior_background_px"
+    ],
+    "rows_1600x800": [
+      [
+        0,
+        40039,
+        40055,
+        12683,
+        12893,
+        0,
+        0,
+        0
+      ],
+      [
+        -45,
+        28449,
+        26830,
+        8677,
+        9028,
+        0,
+        0,
+        2202
+      ],
+      [
+        45,
+        26455,
+        26823,
+        8768,
+        8722,
+        0,
+        0,
+        1023
+      ],
+      [
+        -70,
+        9294,
+        11045,
+        2718,
+        3103,
+        74,
+        74,
+        497
+      ],
+      [
+        70,
+        8013,
+        10921,
+        2436,
+        2756,
+        78,
+        78,
+        0
+      ],
+      [
+        -85,
+        4085,
+        6364,
+        1077,
+        1776,
+        0,
+        0,
+        0
+      ],
+      [
+        85,
+        3453,
+        5634,
+        1103,
+        1437,
+        0,
+        0,
+        0
+      ],
+      [
+        -90,
+        2312,
+        4786,
+        511,
+        1273,
+        0,
+        0,
+        0
+      ],
+      [
+        90,
+        2295,
+        3486,
+        559,
+        974,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "rejected": [
+    "lateral eyelid-only recession: 90-degree normal changes",
+    "linear partial iris translation: iris sinking into sclera",
+    "undamped symmetric lid: large face normal rotation",
+    "radial lateral skin hump reduction: normal rotations and limited lash silhouette change"
+  ],
+  "limitations": [
+    "stage 01 not approved; side lash profile and overall reference silhouette unresolved",
+    "existing holes at ±70 degrees; outer silhouette changed at oblique angles",
+    "complete reference landmark registration not completed",
+    "original body model missing; all 39 input images preserved but initial original texture cannot be compared",
+    "individual morph checks only, no composite or full blink animation; inactive old blink geometry not restored",
+    "no 3D collision or UE5 validation",
+    "GLB and comparison image binary transfer blocked by DNS; local files exist, not in GitHub"
+  ]
+}
