@@ -1,224 +1,163 @@
 {
   "stage": "01",
-  "status": "unapproved; inner contact gap reduced, two low-resolution eye gap pixels remain",
-  "source_sha256": "0eb839c93470d0ae9fb5dcc3a68dd00fbebbe36f7f8bb0c83412cd8d819317cb",
+  "status": "unapproved; inner contact improved; face-patch overlap and gaps remain",
+  "source_sha256": "f89efbb4057d2d96a10373a9293439a92f07d74150be41e93b7623166962d5ab",
   "output": {
-    "sha256": "f89efbb4057d2d96a10373a9293439a92f07d74150be41e93b7623166962d5ab",
-    "bytes": 117734552,
+    "sha256": "bea94c6bfc84a39430b1b02876fd8063b4a5fb930e752eb4f96d0f88d384c047",
+    "bytes": 117734544,
     "binary_uploaded": false
   },
-  "comparison_sha256": "3f64b1f437609ecb27ab08205cf5adf4ebf52f5f8feef84f0189f4f8d2a3128b",
-  "local_report_sha256": "46e7d3f5f9be2f5e06f5cba4c13e2492308343f4dabcdc39c4fe74b78b97b59e",
+  "comparison_sha256": "1a4799158b29f5f0b204822c0128aefae45e2b62432bd693f89fab71931ab223",
+  "local_report_sha256": "78656a6864a55beac24193cff9832715eee879fc27978be9b7a92de434d46599",
   "geometry": {
-    "changed_position_vertices": [
-      160,
-      160
+    "changed_vertices": [
+      158,
+      156
     ],
     "max_displacement": [
-      0.002109020948410034,
-      0.0021105799823999405
+      0.00011389888823032379,
+      0.0001242123544216156
     ],
-    "changed_accessors": [
-      1121,
-      1122,
-      1131,
-      1132
-    ],
+    "new_degenerate": 0,
+    "orientation_ge90": 0,
+    "quad_faces": 9920,
+    "ring1_to31_and_yz_equal": true,
     "changed_buffer_views": [
       1160,
       1161,
       1170,
       1171
     ],
-    "quad_faces": 9920,
-    "opening_yz_and_rings_1_to_31_unchanged": true,
-    "new_degenerate_faces": 0,
-    "orientation_ge90": 0,
-    "all_39_images_identical": true,
-    "mesh_skin_node_animation_material_texture_image_definitions_identical": true,
-    "eye_geometry_and_morphs_unchanged": true
+    "all_images_identical": true,
+    "mesh_skin_node_animation_material_texture_image_definitions_identical": true
   },
-  "strict_noncoplanar_crossings": {
-    "lid_sclera_left_right": [
-      0,
-      0
-    ],
-    "lid_iris_left_right": [
-      0,
-      0
-    ],
-    "iris_sclera_left_right": [
-      0,
-      0
-    ],
-    "before_after_all_zero": true,
-    "method": "strict interior edge triangle intersections; excludes tangent/coplanar contact"
-  },
-  "render": {
-    "method": "CPU local-space orthographic base color; both material culling and two-sided, saved GLB reloaded",
-    "resolutions": [
-      960,
-      1600
-    ],
-    "angles": [
-      0,
-      -45,
-      45,
-      -70,
-      70,
-      -85,
-      85,
-      -90,
-      90
-    ],
-    "before_after_renders_total": 72,
-    "cull_960_holes_before_after": [
+  "contact_depth": {
+    "units": "1e-6 model units",
+    "samples_per_side": 10400,
+    "median_before_after": [
       [
-        0,
-        2,
-        2
+        4.90881114911107,
+        0.40992139724999044
       ],
       [
-        -45,
-        4,
-        0
-      ],
-      [
-        45,
-        4,
-        0
-      ],
-      [
-        -70,
-        1,
-        1
-      ],
-      [
-        70,
-        1,
-        1
-      ],
-      [
-        -85,
-        0,
-        0
-      ],
-      [
-        85,
-        0,
-        0
-      ],
-      [
-        -90,
-        0,
-        0
-      ],
-      [
-        90,
-        0,
-        0
+        4.8041667974133,
+        0.5157867705718466
       ]
     ],
-    "cull_1600_holes_before_after": [
+    "p95_before_after": [
       [
-        0,
-        0,
-        0
+        19.852973173688568,
+        6.884282491046237
       ],
       [
-        -45,
-        9,
-        0
-      ],
-      [
-        45,
-        9,
-        0
-      ],
-      [
-        -70,
-        2,
-        0
-      ],
-      [
-        70,
-        2,
-        0
-      ],
-      [
-        -85,
-        0,
-        0
-      ],
-      [
-        85,
-        0,
-        0
-      ],
-      [
-        -90,
-        0,
-        0
-      ],
-      [
-        90,
-        0,
-        0
+        20.46574437264944,
+        5.288122219177652
       ]
     ],
-    "two_sided_960_holes_total_before_after": [
-      2,
-      2
-    ],
-    "two_sided_1600_holes_total_before_after": [
-      0,
-      0
-    ],
-    "new_internal_all": 0,
-    "new_external_all": 0,
-    "side_white_1600_before_after": [
+    "max_before_after": [
       [
-        -90,
-        1048,
-        1048
+        167.22865994542312,
+        159.9869260309264
       ],
       [
-        90,
-        1031,
-        1031
-      ]
-    ],
-    "side_iris_1600_before_after": [
-      [
-        -90,
-        2335,
-        2334
-      ],
-      [
-        90,
-        2335,
-        2334
+        169.88843130728154,
+        160.6030134541983
       ]
     ]
   },
-  "cause": "Previous face IDs were back-facing surfaces seen through the gap, not the cause. Front-facing pixel adjacency shows actual gap between inner wall rings 0-2 and eye surface. Contact edge separation up to about 0.0021 model units. Main eye sockets have 30 and 32 vertices; 160-vertex patch outer perimeter overlaps body rather than sharing the boundary.",
-  "rejected": [
-    "radial transition to face boundary and corner-resampled transition introduced many holes/normal changes",
-    "ordered face-boundary transition had normal changes and distorted eyelash/skin",
-    "surface-conforming outer overlap did not resolve actual inner gap",
-    "zero global contact clearance caused residual 1600 gaps",
-    "local planar opening shrink did not remove 960 gap"
-  ],
+  "strict_noncoplanar_crossings": {
+    "lid_sclera_lid_iris_iris_sclera_both_sides": 0,
+    "face_patch_pairs": [
+      269,
+      272
+    ],
+    "face_patch_total": 541,
+    "ring_range": [
+      15,
+      30
+    ],
+    "method": "strict interior segment-triangle intersection; main body triangles intersecting patch AABB; first two static morph targets applied; coplanar and tangent contacts excluded"
+  },
+  "render": {
+    "method": "CPU local-space orthographic base color with material culling; saved GLB reloaded",
+    "conditions_before_after_pairs": 48,
+    "resolutions_and_angles": {
+      "960": "-90 to +90 in 5 degree steps (37 views)",
+      "1600": [
+        0,
+        -45,
+        45,
+        -70,
+        70,
+        -85,
+        85,
+        -90,
+        90
+      ],
+      "2400": [
+        -70,
+        70
+      ]
+    },
+    "new_internal_total": 0,
+    "new_external_total": 0,
+    "holes_960_total_before_after": [
+      33,
+      30
+    ],
+    "holes_960_remaining": [
+      [
+        -65,
+        1
+      ],
+      [
+        -30,
+        1
+      ],
+      [
+        -15,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        30,
+        18
+      ],
+      [
+        50,
+        4
+      ],
+      [
+        60,
+        1
+      ],
+      [
+        65,
+        1
+      ]
+    ],
+    "holes_1600_all": 0,
+    "holes_2400_plus_minus70_each_before_after": [
+      1,
+      0
+    ]
+  },
   "reproduction": {
-    "script": "scripts/rebuild_stage01.py",
-    "latest_step_local_rerun_identical_sha256": true,
+    "latest_local_step_rerun_identical_sha256": true,
     "remote_full_pipeline_verified": false
   },
   "limitations": [
-    "960 front two existing ear pixels and ±70 one eye gap each remain; not approved",
-    "eyeliner shape, original reference appearance and patch/face seam incomplete",
-    "static noncoplanar crossing only, not coplanar or tangent contacts or dynamic collision",
-    "CPU renderer not UE5, no original GLB comparison",
+    "face-patch boundary overlaps; no integrated topology; original reference appearance and eyeliner unresolved",
+    "960 remaining contact, ear and outer boundary gaps",
+    "static strict noncoplanar test only; no coplanar/tangent or dynamic collision verification",
+    "CPU renderer only, not UE5; initial original GLB unavailable",
     "binary GitHub transfer failed DNS"
   ]
 }
