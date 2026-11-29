@@ -1222,3 +1222,47 @@ def rebuild_folded_transition_stage01(src,dst):
  Path(dst).write_bytes(struct.pack('<4sII',b'glTF',2,28+len(j)+len(bb))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(bb),0x004e4942)+bb)
  return hashlib.sha256(Path(dst).read_bytes()).hexdigest()
 rebuild_folded_transition_stage01(dst,dst)
+
+# Rounded inner wall cross-section, with fixed contact ring and protected canthi.
+# Local standalone processing replayed twice with identical output hash.
+def round_inner_wall_stage01(src,dst):
+ import numpy as np,struct,json,hashlib
+ from pathlib import Path
+ from matplotlib.tri import Triangulation,LinearTriInterpolator
+ raw=Path(src).read_bytes()
+ assert hashlib.sha256(raw).hexdigest()=='843966d61b350eac723f38041b50bf273d203aee2606cb1fcb58b3288d0692b1'
+ n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);b=bytearray(raw[28+n:])
+ def a(i):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[x['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[x['type']]
+  return np.ndarray((x['count'],nc),dtype=dt,buffer=b,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+ def put(i,z):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];z=np.ascontiguousarray(z,dtype=a(i).dtype);assert z.shape==a(i).shape;o=v.get('byteOffset',0)+x.get('byteOffset',0);b[o:o+z.nbytes]=z.tobytes()
+  if 'min' in x:x['min']=z.min(0).tolist()
+  if 'max' in x:x['max']=z.max(0).tolist()
+ def cross(v,f):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+ def unit(v):return v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-30)
+ def normal(v,f):
+  n=np.zeros_like(v);c=cross(v,f)
+  for j in range(3):np.add.at(n,f[:,j],c)
+  return unit(n)
+ for mi,pa in [(1,1121),(2,1131)]:
+  prs=[p for p in g['meshes'][0]['primitives'] if p['attributes']['POSITION']==pa];p=prs[0];f=np.concatenate([a(p['indices']).reshape(-1,3).astype(np.int32) for p in prs])
+  v=a(pa);d=v.copy();V=v[:1760].reshape(11,160,3).astype(float);D=d[:1760].reshape(11,160,3);ips=[]
+  for eye in g['meshes'][mi]['primitives']:
+   q=a(eye['attributes']['POSITION']);ff=a(eye['indices']).reshape(-1,3);ips.append(LinearTriInterpolator(Triangulation(q[:,1],q[:,2],ff),q[:,0]))
+  start=V[0];end=V[5];T=end-start;tan0=np.c_[np.maximum(T[:,0],.0004),np.zeros((160,2))];tan1=V[6]-V[5];tan1*=np.linalg.norm(T,axis=1,keepdims=True)/np.maximum(np.linalg.norm(tan1,axis=1,keepdims=True),1e-10);tan1*=.8
+  length=np.linalg.norm(np.diff(V[:6],axis=0),axis=2);par=np.vstack([np.zeros(160),np.cumsum(length,axis=0)]);par/=par[-1]
+  for k in range(1,5):
+   t=par[k,:,None];D[k]=(2*t**3-3*t**2+1)*start+(t**3-2*t**2+t)*tan0+(-2*t**3+3*t**2)*end+(t**3-t**2)*tan1
+  for k in range(1,5):
+   q=D[k];surface=np.fmax(*[np.asarray(ip(q[:,1],q[:,2]).filled(np.nan)) for ip in ips]);q[:,0]=np.maximum(q[:,0],np.nan_to_num(surface,nan=-1)+.00003)
+  j=np.arange(160);dist=np.minimum.reduce([j,160-j,abs(j-80)]);w=np.clip((dist-5)/12,0,1);w=w*w*(3-2*w);D[1:5]=V[1:5]+w[None,:,None]*(D[1:5]-V[1:5])
+  vv=v.copy();dd=d.copy()
+  for t in p['targets'][:2]:vv+=a(t['POSITION']);dd+=a(t['POSITION'])
+  n0=cross(vv,f);n1=cross(dd,f);assert np.all((n0*n1).sum(1)>0) and np.all(np.linalg.norm(n1,axis=1)>1e-12)
+  changed=np.any(dd!=vv,1);affected=np.unique(f[np.any(changed[f],axis=1)]);affected=affected[affected<1840];na=p['attributes']['NORMAL'];N=a(na);N[affected]=unit(N[affected]+normal(dd,f)[affected]-normal(vv,f)[affected]);put(pa,d);put(na,N)
+ g['asset']['extras']['stage01Working']='Unapproved: rounded inner-wall cross section, fixed contact rim and canthi, retained outer seam and UV; reference appearance incomplete.'
+ j=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();j+=b' '*((-len(j))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4)
+ Path(dst).write_bytes(struct.pack('<4sII',b'glTF',2,len(j)+len(bb)+28)+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(bb),0x004e4942)+bb)
+ return hashlib.sha256(Path(dst).read_bytes()).hexdigest()
+round_inner_wall_stage01(dst,dst)
