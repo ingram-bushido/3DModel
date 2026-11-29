@@ -1,100 +1,141 @@
 {
   "stage": "01",
-  "status": "unapproved canthus transition candidate",
-  "source_sha256": "49f70b780585edb17bb4b53806440eb247f6b6e47288a3bf457553e159b32456",
+  "status": "unapproved; no new candidate accepted; previous GLB retained",
   "output": {
     "sha256": "2bdbc736429adacbe15b550898f4ba0860e57702bcb666efdd1d29094182c2b6",
+    "bytes": 117285160,
     "binary_uploaded": false
   },
-  "comparison_sha256": "58eedc15924d60a476b638ec85fcc904f9bb2b683771e30507ebe13b08c75963",
-  "local_report_sha256": "0916006f90855793ff013881d97b1212540fb808e81f817cc938c8891b82d528",
-  "geometry": {
-    "changed_vertices": [
-      105,
-      210
+  "model_changed": false,
+  "comparison_sha256": "f6469d58d71b7f7ca38d12e95065a0ab145d00c32570f7161a33ecbeb205ac54",
+  "local_report_sha256": "e932a1c33ebdffdc499980b8ac929240a34c638192a4aa1a80832ef756e3a686",
+  "registration": {
+    "source_crop": [
+      570,
+      65,
+      950,
+      430
     ],
-    "max_displacement": [
-      0.00043622893281280994,
-      0.0004380270838737488
+    "resized": [
+      760,
+      730
     ],
-    "over90_before_after": [
-      [
-        6,
-        0
+    "scale": 1.589511754068716,
+    "y_anchors": [
+      57,
+      30
+    ],
+    "front_x_anchors": [
+      380,
+      480
+    ],
+    "side_x_anchors": {
+      "90": [
+        116,
+        200
       ],
-      [
-        13,
-        0
+      "-90": [
+        642,
+        760
       ]
-    ],
-    "max_dihedral_before_after": [
-      [
-        113.63973999023438,
-        89.71229553222656
-      ],
-      [
-        131.5164031982422,
-        73.55339050292969
-      ]
-    ],
-    "max_face_normal_change": [
-      85.82714080810547,
-      87.49407958984375
-    ],
-    "min_double_area": [
-      1.3942766940999718e-9,
-      1.0179942444565881e-9
-    ],
-    "strict_static_noncoplanar_face_patch_self_lid_eye_crossings": 0,
-    "quad_faces": 3551,
-    "seam_edges": 62,
-    "changed_accessors": [
-      1121,
-      1122,
-      1131,
-      1132
-    ],
-    "image_payloads_unchanged": 39
+    },
+    "approximate": true
   },
-  "render": {
-    "method": "CPU orthographic base color; material culling with double-sided eye surfaces; first two static body morphs; eight-connected background",
-    "size": 960,
-    "angles": "-90 to +90 every 5 degrees",
-    "before_after_pairs": 37,
-    "holes_before_after": [
+  "dark_iou": {
+    "threshold": "R<125 G<80 B<80",
+    "angles": [
       0,
-      0
+      -90,
+      90
     ],
-    "new_internal": 0,
-    "new_external": 26,
-    "new_covered": 0,
-    "front_white": [
-      4674,
-      4674
+    "current": [
+      0.5541,
+      0.4916,
+      0.5157
     ],
-    "front_iris": [
-      8828,
-      8828
+    "lower_rim_replacement": [
+      0.5948,
+      0.4339,
+      0.4836
     ],
-    "minus90_white": [
-      648,
-      648
+    "lower_rim_add_only": [
+      0.5885,
+      0.4672,
+      0.4881
     ],
-    "plus90_white": [
-      629,
-      632
+    "joint_depth_color": [
+      0.5947544355875546,
+      0.4313356624563289,
+      0.4811925327389245
     ]
   },
-  "reproduction": {
-    "standalone_two_runs_identical": true,
-    "saved_reload_exact": true,
-    "remote_integrated_pipeline_verified": false
+  "visible_outer_skin": {
+    "method": "UV barycentric raster of ring angle and projected distance to corresponding contact-ring vertex; nearest texture sampling, side white adjacent skin, rows 563 to 619 by 4 pixels; not 3D geodesic",
+    "minus90_samples_px": [
+      12,
+      14,
+      15,
+      16,
+      16,
+      16,
+      13,
+      12,
+      11,
+      11,
+      9,
+      9,
+      8,
+      7,
+      10
+    ],
+    "plus90_samples_px": [
+      16,
+      15,
+      12,
+      14,
+      16,
+      14,
+      13,
+      12,
+      11,
+      11,
+      9,
+      8,
+      8,
+      7,
+      10
+    ]
   },
+  "render": {
+    "method": "CPU orthographic base color, material culling, first two static body morphs applied, eight-connected background",
+    "conditions": 48,
+    "angles_960": "-90 to +90 every 5 degrees",
+    "angles_1600": [
+      0,
+      -45,
+      45,
+      -70,
+      70,
+      -85,
+      85,
+      -90,
+      90
+    ],
+    "angles_2400": [
+      -70,
+      70
+    ],
+    "closed_background_total": 0
+  },
+  "rejected": [
+    "lower rim replacement and add-only: both sides regress",
+    "shared depth warp 0.0008: side white 525/512px; 0.0014: one face direction change >=90 degrees; 0.002: three such changes and one new closed background pixel",
+    "joint depth and surface color: both sides regress"
+  ],
   "limitations": [
-    "Full original reference contour acceptance incomplete, upper lash/eyeliner appearance unresolved",
-    "External silhouette changed by 26 pixels; slight white area changes",
-    "960 square only; no other resolutions in this pass",
-    "Strict noncoplanar only; no tangent/coplanar/dynamic or UE5 tests",
-    "Initial original GLB unavailable; binary transfer not completed"
+    "No new accepted GLB or geometry improvement",
+    "No new 3D intersection tests; previous tests remain historical",
+    "Approximate registration and threshold masks are not full contour acceptance",
+    "Initial original GLB unavailable; UE5 not tested; binary git transfer DNS failure"
   ]
 }
