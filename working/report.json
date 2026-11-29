@@ -1,170 +1,100 @@
 {
   "stage": "01",
-  "status": "unapproved; inner-wall cross-section rebuilt, appearance still incomplete",
-  "source_sha256": "843966d61b350eac723f38041b50bf273d203aee2606cb1fcb58b3288d0692b1",
+  "status": "unapproved canthus transition candidate",
+  "source_sha256": "49f70b780585edb17bb4b53806440eb247f6b6e47288a3bf457553e159b32456",
   "output": {
-    "sha256": "49f70b780585edb17bb4b53806440eb247f6b6e47288a3bf457553e159b32456",
-    "bytes": 117285160,
+    "sha256": "2bdbc736429adacbe15b550898f4ba0860e57702bcb666efdd1d29094182c2b6",
     "binary_uploaded": false
   },
-  "comparison_sha256": "3610b5b227a32b9d128e7555aea7aba0b6f977d4120c9e8a7870eca81c2b7340",
-  "local_report_sha256": "569b9e11160cf321fd124feaba16f40fad6e61969b5e3b0af02d646a753e7695",
+  "comparison_sha256": "58eedc15924d60a476b638ec85fcc904f9bb2b683771e30507ebe13b08c75963",
+  "local_report_sha256": "0916006f90855793ff013881d97b1212540fb808e81f817cc938c8891b82d528",
   "geometry": {
-    "quad_faces": 3551,
-    "seam_edges": 62,
-    "changed_position_vertices": [
-      552,
-      552
+    "changed_vertices": [
+      105,
+      210
     ],
     "max_displacement": [
-      0.0020097503438591957,
-      0.0020694604609161615
+      0.00043622893281280994,
+      0.0004380270838737488
     ],
-    "max_face_angle_change_deg": [
-      80.6526870727539,
-      83.79932403564453
-    ],
-    "patch_internal_edges_over90_before_after": [
+    "over90_before_after": [
       [
-        59,
-        6
+        6,
+        0
       ],
       [
-        69,
-        13
+        13,
+        0
       ]
     ],
-    "new_over90_edges": 0,
-    "patch_internal_max_dihedral_before_after": [
+    "max_dihedral_before_after": [
       [
-        119.59029388427734,
-        113.63973999023438
+        113.63973999023438,
+        89.71229553222656
       ],
       [
         131.5164031982422,
-        131.5164031982422
+        73.55339050292969
       ]
     ],
-    "degenerate_faces": 0,
-    "face_direction_changes_ge90": 0,
-    "strict_noncoplanar_patch_face_self_eye_crossings": 0,
+    "max_face_normal_change": [
+      85.82714080810547,
+      87.49407958984375
+    ],
+    "min_double_area": [
+      1.3942766940999718e-9,
+      1.0179942444565881e-9
+    ],
+    "strict_static_noncoplanar_face_patch_self_lid_eye_crossings": 0,
+    "quad_faces": 3551,
+    "seam_edges": 62,
     "changed_accessors": [
       1121,
       1122,
       1131,
       1132
     ],
-    "contact_ring_and_rings5_onward_unchanged": true,
-    "canthi_center_protected": true
+    "image_payloads_unchanged": 39
   },
   "render": {
-    "method": "CPU orthographic base color, material culling, first two static body morphs, 8-connected background; directional diffuse preview not UE5",
-    "before_after_pairs": 48,
-    "angles_960": "-90 to +90 every 5 degrees",
-    "angles_1600": [
-      0,
-      -45,
-      45,
-      -70,
-      70,
-      -85,
-      85,
-      -90,
-      90
-    ],
-    "angles_2400": [
-      -70,
-      70
-    ],
-    "closed_background_before_after": [
+    "method": "CPU orthographic base color; material culling with double-sided eye surfaces; first two static body morphs; eight-connected background",
+    "size": 960,
+    "angles": "-90 to +90 every 5 degrees",
+    "before_after_pairs": 37,
+    "holes_before_after": [
       0,
       0
     ],
-    "new_internal_total": 0,
-    "new_external_total": 130,
-    "white_960_before_after": {
-      "0": [
-        4652,
-        4674
-      ],
-      "45": [
-        2709,
-        2884
-      ],
-      "90": [
-        573,
-        629
-      ],
-      "-90": [
-        592,
-        648
-      ],
-      "-45": [
-        2700,
-        2866
-      ]
-    },
-    "iris_960_before_after": {
-      "0": [
-        8828,
-        8828
-      ],
-      "45": [
-        6161,
-        6240
-      ],
-      "90": [
-        828,
-        829
-      ],
-      "-90": [
-        828,
-        829
-      ],
-      "-45": [
-        6161,
-        6239
-      ]
-    }
+    "new_internal": 0,
+    "new_external": 26,
+    "new_covered": 0,
+    "front_white": [
+      4674,
+      4674
+    ],
+    "front_iris": [
+      8828,
+      8828
+    ],
+    "minus90_white": [
+      648,
+      648
+    ],
+    "plus90_white": [
+      629,
+      632
+    ]
   },
-  "reference": {
-    "registration": "approximate head crown/chin/center and side nose registration",
-    "dark_iou_before_after": {
-      "0": [
-        0.550427507584812,
-        0.5477396188196298
-      ],
-      "90": [
-        0.5137127690946623,
-        0.5137289636846767
-      ],
-      "-90": [
-        0.5145056246299585,
-        0.5145142180094787
-      ]
-    },
-    "note": "not an independent full contour acceptance test; front dark mask slight regression"
-  },
-  "preservation": {
-    "all_other_accessors_equal": true,
-    "all_39_images_byte_identical": true,
-    "eye_geometry_uv_morph_and_skin_unchanged": true,
-    "initial_original_glb_unavailable": true
-  },
-  "rejected": [
-    "registered side contour depth fit: 11 new >90 degree wall edges despite zero strict crossings",
-    "same fit with sharp edges locked and tighter constraints: new closed background 36/33 pixels at -45/+45",
-    "unrestricted Hermite wall reconstruction: new folds at canthi; angular taper added"
-  ],
   "reproduction": {
-    "standalone_local_two_runs_sha256_identical": true,
+    "standalone_two_runs_identical": true,
+    "saved_reload_exact": true,
     "remote_integrated_pipeline_verified": false
   },
   "limitations": [
-    "stage01 unapproved; eye lash profile, overall reference fit and canthi geometry incomplete",
-    "sharp edges counted including deliberate canthus bends; angle alone does not prove a defective fold",
-    "front dark mask slight regression and oblique external silhouette changes",
-    "strict static noncoplanar only; tangent/coplanar and dynamic untested",
-    "initial original GLB not recovered; UE5 not tested; DNS failed, binary upload not done"
+    "Full original reference contour acceptance incomplete, upper lash/eyeliner appearance unresolved",
+    "External silhouette changed by 26 pixels; slight white area changes",
+    "960 square only; no other resolutions in this pass",
+    "Strict noncoplanar only; no tangent/coplanar/dynamic or UE5 tests",
+    "Initial original GLB unavailable; binary transfer not completed"
   ]
 }
