@@ -1104,3 +1104,48 @@ def run_side_depth_stage01(src,dst):
  with tempfile.TemporaryDirectory() as tmp:
   p=Path(tmp)/'intermediate.glb';ov=solve(g,.0007);save(g,ov,p);finish(src,p,dst)
 run_side_depth_stage01(dst,dst)
+
+# Stage 01 continuation: uncollapse the two inner wall UV strips, preserve geometry.
+# Uses the preceding G reader and existing GLB buffer order; no new images or faces.
+from shapely.geometry import Polygon
+from shapely.strtree import STRtree
+from scipy.ndimage import distance_transform_edt
+from PIL import Image
+import io, hashlib
+from numba import njit
+
+def wall_uvcheck(u,f):
+ T=u[f].astype(float);A=T[:,1]-T[:,0];B=T[:,2]-T[:,0];area=A[:,0]*B[:,1]-A[:,1]*B[:,0];polys=[Polygon(t) for t in T];tree=STRtree(polys);overlap=0
+ for i,p in enumerate(polys):
+  if p.area<1e-14:continue
+  for j in tree.query(p,predicate='intersects'):
+   if j>i and p.intersection(polys[j]).area>1e-12:overlap+=1
+ return {'zero_area':int((abs(area)<1e-12).sum()),'positive':int((area>1e-12).sum()),'negative':int((area<-1e-12).sum()),'positive_area_overlaps':overlap,'min_nonzero_abs_double_area':float(np.min(abs(area[abs(area)>=1e-12])))}
+
+@njit
+def wall_uvbake(U,oldU,F,T,output,mask):
+ h,w=T.shape[:2]
+ for a,b,c in F:
+  x0,y0=U[a,0]*w,U[a,1]*h;x1,y1=U[b,0]*w,U[b,1]*h;x2,y2=U[c,0]*w,U[c,1]*h;d=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+  if abs(d)<1e-10:continue
+  for y in range(max(0,int(np.floor(min(y0,y1,y2)))),min(h-1,int(np.ceil(max(y0,y1,y2))))+1):
+   for x in range(max(0,int(np.floor(min(x0,x1,x2)))),min(w-1,int(np.ceil(max(x0,x1,x2))))+1):
+    u=((y1-y2)*(x+.5-x2)+(x2-x1)*(y+.5-y2))/d;v=((y2-y0)*(x+.5-x2)+(x0-x2)*(y+.5-y2))/d;t=1-u-v
+    if min(u,v,t)<-1e-7:continue
+    z=u*oldU[a]+v*oldU[b]+t*oldU[c];xx=int(z[0]*w)%w;yy=int(z[1]*h)%h;output[y,x]=T[yy,xx];mask[y,x]=1
+
+def repair_wall_uv_stage01(src,dst):
+ g=G(src);assert g.sha=='addb8169725d0f2fd8a40b6737adfcee6a49fe9587f4f5f2344fbfdd7556dfe5';repl={};stats=[]
+ for s,pa in enumerate([1121,1131]):
+  prs=[(p,v,f,g.a(p['attributes']['TEXCOORD_0'])) for m,p,v,f in g.prim() if p['attributes']['POSITION']==pa];p,v,_,u=prs[0];f=np.concatenate([x[2] for x in prs]);v0=u[:160].copy();assert np.array_equal(v0,u[160:320]) and np.array_equal(v0,u[320:480]);c=v0.mean(0);d=u.copy();d[:160]=c+(v0-c)*.88;d[160:320]=c+(v0-c)*.94
+  before=wall_uvcheck(u,f);after=wall_uvcheck(d,f);assert after['zero_area']==after['positive']==after['positive_area_overlaps']==0,after
+  wall=f[np.any(f<320,axis=1)];assert len(wall)==640;ii=37+s;tex=np.asarray(Image.open(io.BytesIO(g.image(ii))).convert('RGB'));new=tex.copy();mask=np.zeros(tex.shape[:2],np.uint8);wall_uvbake(d,u,wall,tex,new,mask)
+  other=np.zeros_like(mask);scratch=tex.copy();rest=f[~np.any(f<320,axis=1)];wall_uvbake(u,u,rest,tex,scratch,other);assert not np.any((mask>0)&(other>0));dist,ix=distance_transform_edt(mask==0,return_indices=True);padding=(mask==0)&(other==0)&(dist<=1);new[padding]=new[ix[0][padding],ix[1][padding]];changed=np.any(new!=tex,axis=2);assert not np.any(changed&(other>0));bio=io.BytesIO();Image.fromarray(new).save(bio,format='PNG',compress_level=6);repl[ii]=bio.getvalue()
+  ai=p['attributes']['TEXCOORD_0'];acc=g.g['accessors'][ai];view=g.g['bufferViews'][acc['bufferView']];d=np.ascontiguousarray(d,dtype=g.a(ai).dtype);o=view.get('byteOffset',0)+acc.get('byteOffset',0);g.b[o:o+d.nbytes]=d.tobytes()
+  if 'min' in acc:acc['min']=d.min(0).tolist()
+  if 'max' in acc:acc['max']=d.max(0).tolist()
+  stats.append({'position_accessor':pa,'uv_accessor':ai,'before':before,'after':after,'changed_uv_vertices':int(np.any(d!=u,axis=1).sum()),'wall_triangles':len(wall),'wall_uv_texels':int(mask.sum()),'changed_texture_pixels':int(changed.sum()),'changed_outer_texels':0,'image':ii})
+ g.g['asset']['extras']['stage01Working']='Unapproved: inner-wall UV uncollapsed into two annular strips; geometry and outer UV preserved; original wall colors rebaked into previously unused atlas area; appearance unresolved.'
+ g.save(dst,repl)
+ print(json.dumps(stats,indent=2));return stats
+repair_wall_uv_stage01(dst,dst)
