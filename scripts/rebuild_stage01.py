@@ -520,3 +520,46 @@ def close_contact_stage01(src,dst):
  g.g['asset']['extras']['stage01Working']='Unapproved: exact piecewise eye surface contact edge with local crossing constraints; visible eye gaps reduced, existing low-resolution gaps and original-reference appearance remain.'
  g.save(dst)
 close_contact_stage01(dst,dst)
+
+# Stage01: projected-triangle overlap constraints on continuous inner contact.
+from shapely.geometry import Polygon
+from shapely.strtree import STRtree
+from scipy.optimize import linprog
+from scipy.sparse import coo_matrix
+from matplotlib.tri import Triangulation,LinearTriInterpolator
+
+def continuous_contact_stage01(src,dst):
+ g=GLB(src);assert g.sha=='f89efbb4057d2d96a10373a9293439a92f07d74150be41e93b7623166962d5ab'
+ for mi,pa in [(1,1121),(2,1131)]:
+  old=g.acc(pa).astype(float);f=getf(g,pa);F=f[np.any(f<160,axis=1)];Bs=[q[ff].astype(np.float64) for m,p,q,uv,ff in g.prims() if m==mi];B=np.concatenate(Bs);polys=[Polygon(t[:,1:]) for t in B];tree=STRtree(polys);rows=[];cols=[];vals=[];rhs=[];cnt=0
+  for tri in F:
+   T=old[tri];poly=Polygon(T[:,1:]);mat=np.vstack([T[:,1:].T,np.ones(3)])
+   if abs(np.linalg.det(mat))<1e-18:continue
+   inv=np.linalg.inv(mat)
+   for j in tree.query(poly,predicate='intersects'):
+    Q=B[j];inter=poly.intersection(polys[j])
+    if inter.is_empty or inter.geom_type!='Polygon' or inter.area<1e-20:continue
+    M=np.vstack([Q[:,1:].T,np.ones(3)])
+    if abs(np.linalg.det(M))<1e-18:continue
+    pts=np.array(inter.exterior.coords)[:-1];W=np.c_[pts,np.ones(len(pts))]@inv.T;X=np.c_[pts,np.ones(len(pts))]@np.linalg.inv(M).T@Q[:,0]
+    for w,x in zip(W,X):
+     ids=tri<160;coeff=w[ids];rhs.append(-(x+1e-8-w[~ids]@T[~ids,0])*1e6);rows.extend([cnt]*sum(ids));cols.extend(tri[ids]);vals.extend(-coeff);cnt+=1
+  for tri in F:
+   T=old[tri];n=np.cross(T[1]-T[0],T[2]-T[0]);ids=tri<160;c=[]
+   for j in np.where(ids)[0]:
+    Q=T.copy();Q[j,0]+=1e-6;c.append(np.dot(np.cross(Q[1]-Q[0],Q[2]-Q[0])-n,n))
+   c=np.array(c);norm=np.linalg.norm(c)
+   if norm<1e-30:continue
+   c/=norm;rows.extend([cnt]*sum(ids));cols.extend(tri[ids]);vals.extend(-c);rhs.append(.8*np.dot(n,n)/norm-c@(T[ids,0]*1e6));cnt+=1
+  A=coo_matrix((vals,(rows,cols)),shape=(cnt,160)).tocsr();res=linprog(np.ones(160),A_ub=A,b_ub=rhs,bounds=[(x*1e6-300,x*1e6+300) for x in old[:160,0]],method='highs');assert res.success
+  d=old.copy();d[:160,0]=res.x/1e6;d=d.astype(np.float32)
+  for k in range(10):
+   AA=d[f].astype(float);H=sum(stage01_ring_hits(AA,b,AA.min(1),AA.max(1),b.min(1),b.max(1)) for b in Bs);bad=H>0
+   if not bad.any():break
+   ix=np.unique(f[bad]);ix=ix[ix<160];d[ix,0]=old[ix,0]
+  assert not bad.any()
+  v=g.acc(pa);nn=cross(d,f);assert np.all((cross(v,f)*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>=1e-12)
+  pr=next(p for _,p,*_ in g.prims() if p['attributes']['POSITION']==pa);na=pr['attributes']['NORMAL'];N=g.acc(na)+normals(d,f)-normals(v,f);N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-20);g.write(pa,d);g.write(na,N)
+ g.g['asset']['extras']['stage01Working']='Unapproved: projected-triangle overlap linear constraints minimize inner wall depth gap; strict intersections checked; outer face seam and reference appearance incomplete.'
+ g.save(dst)
+continuous_contact_stage01(dst,dst)
