@@ -935,3 +935,172 @@ def jfinish(src,dst):
    T=v+g.a(t['POSITION']);T[:,0]=x(T)+off;assert np.isfinite(T).all();nn=jc(T,f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>1e-12);nnn=N+jn(T,f)-geo;nnn/=np.maximum(np.linalg.norm(nnn,axis=1,keepdims=True),1e-20);g.w(t['POSITION'],T-v);g.w(t['NORMAL'],nnn-N)
  g.g['asset']['extras']['stage01Working']='Unapproved: registered bilateral iris vertical fit, continuous lid contact, common lower sclera contact envelope; strict static crossings checked, individual iris morphs updated; original appearance incomplete.';g.save(dst)
 jfirst(dst,dst);jfinish(dst,dst)
+
+# Stage 01: constrain side opening depth; no new texture or lash geometry.
+# Input: exact previous working GLB; output: verified candidate.
+import numpy as np,json,struct,hashlib
+from pathlib import Path
+from numba import njit
+from shapely.geometry import Polygon
+from shapely import points,distance,contains_xy,polygons
+from shapely.strtree import STRtree
+from scipy.spatial import cKDTree
+from scipy.sparse import coo_matrix
+from scipy.optimize import linprog
+from matplotlib.tri import Triangulation,LinearTriInterpolator
+class G:
+ def __init__(self,p):
+  raw=Path(p).read_bytes();n=struct.unpack_from('<I',raw,12)[0];self.g=json.loads(raw[20:20+n]);self.b=bytearray(raw[28+n:]);self.sha=hashlib.sha256(raw).hexdigest()
+ def a(self,i):
+  a=self.g['accessors'][i];v=self.g['bufferViews'][a['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[a['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']];return np.ndarray((a['count'],nc),dtype=dt,buffer=self.b,offset=v.get('byteOffset',0)+a.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+ def image(self,i):
+  v=self.g['bufferViews'][self.g['images'][i]['bufferView']];o=v.get('byteOffset',0);return bytes(self.b[o:o+v['byteLength']])
+ def prim(self):
+  for m in range(3):
+   for p in self.g['meshes'][m]['primitives']:
+    v=self.a(p['attributes']['POSITION']);f=self.a(p['indices']).reshape(-1,3).astype(np.int32)
+    if m==0:
+     for t in p.get('targets',[])[:2]:v+=self.a(t['POSITION'])
+    yield m,p,v,f
+ def put(self,i,a):
+  x=self.g['accessors'][i];v=self.g['bufferViews'][x['bufferView']];a=np.ascontiguousarray(a,dtype=self.a(i).dtype);self.b.extend(b'\0'*((-len(self.b))%4));v['byteOffset']=len(self.b);v['byteLength']=a.nbytes;self.b.extend(a.tobytes());x['count']=len(a);x.pop('byteOffset',None)
+  if 'min' in x:x['min']=a.reshape(len(a),-1).min(0).tolist()
+  if 'max' in x:x['max']=a.reshape(len(a),-1).max(0).tolist()
+ def add(self,a,template):
+  import copy
+  x=copy.deepcopy(self.g['accessors'][template]);v=copy.deepcopy(self.g['bufferViews'][x['bufferView']]);x['bufferView']=len(self.g['bufferViews']);self.g['bufferViews'].append(v);i=len(self.g['accessors']);self.g['accessors'].append(x);self.put(i,a);return i
+ def save(self,p,repl={}):
+  old=self.b;new=bytearray();iv={im['bufferView']:i for i,im in enumerate(self.g['images'])}
+  for i,v in enumerate(self.g['bufferViews']):
+   a=repl.get(iv.get(i,-1),bytes(old[v.get('byteOffset',0):v.get('byteOffset',0)+v['byteLength']]));new.extend(b'\0'*((-len(new))%4));v['byteOffset']=len(new);v['byteLength']=len(a);new.extend(a)
+  new.extend(b'\0'*((-len(new))%4));self.g['buffers'][0]['byteLength']=len(new);j=json.dumps(self.g,ensure_ascii=False,separators=(',',':')).encode();j+=b' '*((-len(j))%4);Path(p).write_bytes(struct.pack('<4sII',b'glTF',2,len(j)+len(new)+28)+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(new),0x004e4942)+new)
+def normals(v,f):
+ n=np.zeros_like(v);c=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+ for j in range(3):np.add.at(n,f[:,j],c)
+ return n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-20)
+@njit
+def seg(p,q,a,b,c):
+ d=q-p;e1=b-a;e2=c-a;h=np.cross(d,e2);det=np.dot(e1,h)
+ if abs(det)<1e-15:return False
+ s=p-a;u=np.dot(s,h)/det
+ if u<1e-7 or u>1-1e-7:return False
+ j=np.cross(s,e1);v=np.dot(d,j)/det
+ if v<1e-7 or u+v>1-1e-7:return False
+ t=np.dot(e2,j)/det
+ return t>1e-7 and t<1-1e-7
+@njit
+def hits(A,B,amin,amax,bmin,bmax,selftest=False):
+ n=0
+ for i in range(len(A)):
+  for j in range(i+1 if selftest else 0,len(B)):
+   if amax[i,0]<bmin[j,0] or amin[i,0]>bmax[j,0] or amax[i,1]<bmin[j,1] or amin[i,1]>bmax[j,1] or amax[i,2]<bmin[j,2] or amin[i,2]>bmax[j,2]:continue
+   for k in range(3):
+    if seg(A[i,k],A[i,(k+1)%3],B[j,0],B[j,1],B[j,2]) or seg(B[j,k],B[j,(k+1)%3],A[i,0],A[i,1],A[i,2]):n+=1;break
+ return n
+def field(g):
+ polys=[]
+ for m in g.g['meshes'][0]['extras']['workingQuadTopology']['patches']:
+  v=g.a(m['position_accessor'])[m['patch_boundary_vertex_indices']];v[:,1]=abs(v[:,1]);polys.append(Polygon(v[:,1:]))
+ def smooth(t):t=np.clip(t,0,1);return t*t*(3-2*t)
+ def fun(v,amp):
+  q=v[:,1:].copy();q[:,0]=abs(q[:,0]);d=np.min([np.where(contains_xy(p,q[:,0],q[:,1]),distance(points(q),p.boundary),0) for p in polys],0);w=smooth(d/.0015)*smooth((q[:,0]-.0326)/.0045)*smooth((q[:,1]-.397)/.006)*smooth((.418-q[:,1])/.005);return -amp*w
+ return fun
+
+def solve(g,amp=.002):
+ # mm coordinates, common bilateral deformation field, fixed neutral iris and socket seam.
+ fn=field(g);V={};F={};lookup={};target=[]
+ for pa in [1121,1131,960,828,894,1026]:
+  v=g.a(pa);V[pa]=v.astype(float)*1000;F[pa]=np.concatenate([f for m,p,v,f in g.prim() if p['attributes']['POSITION']==pa]);d=fn(v,amp)*1000;ix=np.where(abs(d)>1e-8)[0];L=np.full(len(v),-1,int)
+  if pa==828:
+   q=v.copy();q[:,1]*=-1;near=cKDTree(g.a(960)).query(q)[1];assert np.max(np.linalg.norm(q-g.a(960)[near],axis=1))<1e-7;L=lookup[960][near]
+  elif pa not in [894,1026]:L[ix]=np.arange(len(target),len(target)+len(ix));target.extend(d[ix])
+  lookup[pa]=L
+ target=np.array(target);n=len(target);print('variables',n,flush=True);rows=[];cols=[];values=[];rhs=[]
+ def add(ids,coef,lim):
+  m=ids>=0;ids=ids[m];coef=coef[m];good=abs(coef)>1e-12;ids=ids[good];coef=coef[good]
+  if not len(ids):return
+  rows.extend([len(rhs)]*len(ids));cols.extend(ids);values.extend(coef);rhs.append(max(0.,float(lim)))
+ def polys(pa):
+  f=F[pa];t=V[pa][f];p=polygons(t[:,:,1:]);M=np.concatenate([t[:,:,1:].transpose(0,2,1),np.ones((len(f),1,3))],1);ok=abs(np.linalg.det(M))>1e-10;inv=np.zeros_like(M);inv[ok]=np.linalg.inv(M[ok]);return t,p,inv,ok
+ data={pa:polys(pa) for pa in V}
+ def constraints(a,b,selftest=False):
+  A,AP,AI,AO=data[a];B,BP,BI,BO=data[b];tree=STRtree(BP);f=F[a];k=F[b];L=lookup[a][f];M=lookup[b][k];changedA=np.any(L>=0,axis=1);changedB=np.any(M>=0,axis=1);count=0
+  for i in np.where(AO)[0]:
+   for j in tree.query(AP[i],predicate='intersects'):
+    if (selftest and (j<=i or np.intersect1d(f[i],k[j]).size)) or not BO[j] or not (changedA[i] or changedB[j]):continue
+    inter=AP[i].intersection(BP[j]);
+    if inter.is_empty or inter.geom_type!='Polygon' or inter.area<1e-10:continue
+    pts=np.array(inter.exterior.coords)[:-1];H=np.c_[pts,np.ones(len(pts))];u=H@AI[i].T;w=H@BI[j].T;gap=u@A[i,:,0]-w@B[j,:,0];sg=1. if gap.mean()>=0 else -1.;old=sg*gap
+    for x,y,z in zip(u,w,old):add(np.r_[L[i],M[j]],-sg*np.r_[x,-y],z-min(z,.001));count+=1
+  # Projectively degenerate wall triangles are line segments, not empty polygons.
+  # Constrain each edge over its line overlap with the opposing 2D triangle.
+  from shapely.geometry import LineString,Point
+  if not selftest:
+   for i in np.where(~AO & changedA)[0]:
+    for k0,k1 in [(0,1),(1,2),(2,0)]:
+     p0=A[i,k0,1:];p1=A[i,k1,1:];vec=p1-p0;ln=float(vec@vec)
+     line=LineString([p0,p1]) if ln>1e-18 else Point(p0)
+     for j in tree.query(line,predicate='intersects'):
+      if not BO[j]:continue
+      inter=line.intersection(BP[j]);
+      if inter.is_empty or inter.geom_type not in ['Point','LineString']:continue
+      pts=np.array(inter.coords);q=np.c_[pts,np.ones(len(pts))]@BI[j].T
+      if ln>1e-18:
+       t=np.clip((pts-p0)@vec/ln,0,1);u=np.zeros((len(t),3));u[:,k0]=1-t;u[:,k1]=t
+      else:
+       u=np.zeros((2,3));u[0,k0]=1;u[1,k1]=1;q=np.repeat(q[:1],2,axis=0)
+      gap=u@A[i,:,0]-q@B[j,:,0];sg=1. if gap.mean()>=0 else -1.;old=sg*gap
+      for x,y,z in zip(u,q,old):add(np.r_[L[i],M[j]],-sg*np.r_[x,-y],z-min(z,.001));count+=1
+  print(a,b,'constraints',count,flush=True)
+ for a,b,c in [(1121,828,894),(1131,960,1026)]:
+  constraints(a,b);constraints(a,c);constraints(b,c);constraints(a,a,True)
+ # Preserve each triangle's orientation and bound changes of the actual area vector.
+ for pa in [1121,1131,828,960]:
+  v=V[pa];L=lookup[pa];f=F[pa];
+  for t in f[np.any(L[f]>=0,axis=1)]:
+   P=v[t];N=np.cross(P[1]-P[0],P[2]-P[0]);nrm=np.linalg.norm(N);co=[]
+   for j in range(3):
+    Q=P.copy();Q[j,0]+=1;co.append((np.cross(Q[1]-Q[0],Q[2]-Q[0])-N)/nrm)
+   co=np.array(co);add(L[t],-(co@N)/nrm,.65)
+   # conservative derivative bound, allows broad smooth depth warp but not abrupt folds
+   for i in [1,2]:add(L[t],co[:,i],.7);add(L[t],-co[:,i],.7)
+  e=np.unique(np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),axis=1),axis=0)
+  for i,j in e:
+   if L[i]<0 and L[j]<0:continue
+   # Avoid discontinuous changes in the depth deformation.
+   lim=max(.018,float(np.linalg.norm(v[i,1:]-v[j,1:]))*.6);add(L[[i,j]],np.array([1.,-1.]),lim);add(L[[i,j]],np.array([-1.,1.]),lim)
+ A=coo_matrix((values,(rows,cols)),shape=(len(rhs),len(target))).tocsr();print('solve',A.shape,A.nnz,flush=True);res=linprog(np.ones(len(target)),A_ub=A,b_ub=rhs,bounds=[(float(x),0) for x in target],method='highs');assert res.success,res.message
+ print('target/actual',target.min(),res.x.min(),res.x.sum()/target.sum(),flush=True);ov={}
+ for pa in V:
+  v=g.a(pa);L=lookup[pa];v[L>=0,0]+=res.x[L[L>=0]]/1000;ov[pa]=v
+ return ov
+
+def save(g,ov,dst):
+ for pa,d in ov.items():
+  v=g.a(pa);pr=next(p for m,p,w,f in g.prim() if p['attributes']['POSITION']==pa);f=np.concatenate([f for m,p,w,f in g.prim() if p['attributes']['POSITION']==pa]);
+  if np.array_equal(d,v):continue
+  N=g.a(pr['attributes']['NORMAL']);changed=np.any(d!=v,1);affected=np.unique(f[np.any(changed[f],axis=1)]);affected=affected[affected<1840] if pa in [1121,1131] else affected;N[affected]+=normals(d,f)[affected]-normals(v,f)[affected];N[affected]/=np.maximum(np.linalg.norm(N[affected],axis=1,keepdims=True),1e-20);g.put(pa,d);g.put(pr['attributes']['NORMAL'],N);n=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);nn=np.cross(d[f[:,1]]-d[f[:,0]],d[f[:,2]]-d[f[:,0]]);print(pa,changed.sum(),((n*nn).sum(1)<=0).sum(),np.max(np.linalg.norm(d-v,axis=1)),flush=True)
+ g.save(dst)
+def finish(src,solved,dst):
+ a=G(src);b=G(solved);oldip=[];newip=[];report={}
+ for mi in [1,2]:
+  p=a.g['meshes'][mi]['primitives'][0];pa=p['attributes']['POSITION'];f=a.a(p['indices']).reshape(-1,3);v=a.a(pa);w=b.a(pa);oldip.append(LinearTriInterpolator(Triangulation(v[:,1],v[:,2],f),v[:,0]));newip.append(LinearTriInterpolator(Triangulation(w[:,1],w[:,2],f),w[:,0]))
+ def dep(ips,q,mi):return np.maximum(np.asarray(ips[mi-1](q[:,1],q[:,2]).filled(np.nan)),np.asarray(ips[2-mi](-q[:,1],q[:,2]).filled(np.nan)))
+ for mi in [1,2]:
+  p=a.g['meshes'][mi]['primitives'][1];pa=p['attributes']['POSITION'];v=a.a(pa);F=a.a(p['indices']).reshape(-1,3);N=a.a(p['attributes']['NORMAL']);assert np.array_equal(v,b.a(pa));off=v[:,0]-dep(newip,v,mi);assert np.isfinite(off).all() and off.min()>0;mins=[];changed=0
+  n=np.cross(v[F[:,1]]-v[F[:,0]],v[F[:,2]]-v[F[:,0]])
+  for t in p['targets']:
+   D=a.a(t['POSITION']);T=v+D;delta=dep(newip,T,mi)-dep(oldip,T,mi);assert np.isfinite(delta).all();U=T.copy();U[:,0]+=delta;mins.append(float(np.min(U[:,0]-dep(newip,U,mi))));assert mins[-1]>0;nn=np.cross(U[F[:,1]]-U[F[:,0]],U[F[:,2]]-U[F[:,0]]);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>1e-12)
+   if not np.array_equal(U,T):
+    D2=D.copy();D2[:,0]+=U[:,0]-T[:,0];b.put(t['POSITION'],D2);oldN=a.a(t['NORMAL']);nnn=N+oldN+normals(U,F)-normals(T,F);nnn/=np.maximum(np.linalg.norm(nnn,axis=1,keepdims=True),1e-20);b.put(t['NORMAL'],nnn-N);changed+=1
+  report[str(mi)]={'neutral_clearance':float(off.min()),'morph_clearance_min':min(mins),'targets':len(mins),'changed':changed}
+  sc=b.g['meshes'][mi]['primitives'][0];S=b.a(sc['attributes']['POSITION'])[b.a(sc['indices']).reshape(-1,3)].astype(float);I=v[F].astype(float);assert hits(S,I,S.min(1),S.max(1),I.min(1),I.max(1))==0
+ b.g['asset']['extras']['stage01Working']='Unapproved: shared bilateral constrained depth reconstruction of side-visible outer eyelid and sclera, preserves neutral iris and socket seam; strict static crossings checked; reference appearance incomplete.';b.save(dst);print('morphs',report);return report
+
+def run_side_depth_stage01(src,dst):
+ import tempfile
+ g=G(src);assert g.sha=='00391f261236a4130abd9d2c0b88948a8dc641b7e1dca829087b921152490382'
+ # Preserve the exact pre-stage input even when the pipeline uses the same output path.
+ with tempfile.TemporaryDirectory() as tmp:
+  p=Path(tmp)/'intermediate.glb';ov=solve(g,.0007);save(g,ov,p);finish(src,p,dst)
+run_side_depth_stage01(dst,dst)
