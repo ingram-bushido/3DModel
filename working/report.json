@@ -1,78 +1,80 @@
 {
   "stage": "01",
-  "status": "unapproved working candidate; visible eyelid rim and provisional continuous surface eyeliner",
-  "source_sha256": "dbf6867cfb50657b66d839385341d4b28a0f9f912bc951f83c8d4420981ed6b7",
+  "status": "unapproved; static strict noncoplanar crossings removed, cull-visible gaps remain",
+  "source_sha256": "1e3895a4c661b0f14b34099d8af75b7012c5e25d162c29bd1d1367408123e2cd",
   "output": {
-    "sha256": "1e3895a4c661b0f14b34099d8af75b7012c5e25d162c29bd1d1367408123e2cd",
-    "bytes": 117734480,
+    "sha256": "0eb839c93470d0ae9fb5dcc3a68dd00fbebbe36f7f8bb0c83412cd8d819317cb",
+    "bytes": 117734592,
     "binary_uploaded": false
   },
-  "comparison_sha256": "430a9f6e0ef72dfb6137a14ed2ae7b1b71634f4854cec4b77ee2ebb3efc4fa2b",
-  "local_report_sha256": "0b8ce6a26340079bb091a15ffa80bb5e2017895f807b147f8a7a0f3ed0edc5cc",
+  "comparison_sha256": "499c4e2185a7aa973bdd8a6e8ac687e2351c466379e71dd27a910851a9864e63",
+  "local_report_sha256": "0b184c0449205ec57c5577f9864fde6d221e5649712e868c1ea47bdf403066a3",
   "geometry": {
     "quad_faces": 9920,
-    "new_faces": 0,
-    "changed_position_vertices": [
-      516,
-      101
+    "outer_two_rings_unchanged": true,
+    "opening_yz_preserved": true,
+    "modified_triangles_new_degenerate_or_ge90_changes": 0,
+    "white_and_iris_mirror_max_nearest_error": 0,
+    "iris_extent_yz": [
+      0.01465185359120369,
+      0.014028757810592651
     ],
-    "max_displacement": [
-      0.0019532812293618917,
-      0.000675900315400213
-    ],
-    "new_degenerate_faces": 0,
-    "orientation_changes_ge90": 0,
-    "outer_and_opening_rings_preserved": true,
-    "changed_accessors": [
-      1121,
-      1122,
-      1130,
-      1131,
-      1132,
-      1140
-    ],
-    "white_and_iris_geometry_unchanged": true
+    "individual_morphs_recomputed": 64,
+    "min_sampled_morph_vertex_clearance": 0.00015999906867880664
   },
-  "visible_upper_opening_error_px_at_960_square": {
-    "right": [
-      {
-        "mean": 0.7903622308197761,
-        "max": 6.255983502023696
-      },
-      {
-        "mean": 0.3654222738852924,
-        "max": 1.169556004028209
-      }
-    ],
-    "left": [
-      {
-        "mean": 0.4152933550881536,
-        "max": 2.818100885839044
-      },
-      {
-        "mean": 0.319690909317811,
-        "max": 1.2230318541866154
-      }
-    ],
-    "method": "sampled visible rim against registered manual opening trace, not fitted ring alone"
+  "static_triangle_crossings": {
+    "method": "AABB broadphase and strict interior segment/triangle intersections, noncoplanar only; tangential and coplanar contacts excluded",
+    "before": {
+      "right_lid_sclera": 556,
+      "left_lid_sclera": 443,
+      "right_lid_iris": 296,
+      "left_lid_iris": 284,
+      "iris_sclera": 0,
+      "total": 1579
+    },
+    "after": {
+      "right_lid_sclera": 0,
+      "left_lid_sclera": 0,
+      "right_lid_iris": 0,
+      "left_lid_iris": 0,
+      "iris_sclera": 0,
+      "total": 0
+    }
   },
-  "reference_eyeliner_mask_iou": {
-    "method": "independent RGB threshold in actual supplied front and both side crops; approximate crown/chin/nose registration",
+  "registered_reference_rgb_iris_mask": {
+    "method": "approximate crown/chin/nose registered supplied references, blue RGB threshold, 960 square; not overall appearance or independent contour distance",
     "front": [
-      0.2863247863247863,
-      0.4788259216691716
+      0.8129700166031839,
+      0.8522809558291093
     ],
     "minus90": [
-      0.08457860131500299,
-      0.4649629018961253
+      0.2903899721448468,
+      0.6268958543983822
     ],
     "plus90": [
-      0.11183597390493942,
-      0.5105438401775805
-    ]
+      0.16869009584664538,
+      0.4382326420198377
+    ],
+    "area_ref_before_after": {
+      "front": [
+        8746,
+        9817,
+        9160
+      ],
+      "minus90": [
+        769,
+        1084,
+        840
+      ],
+      "plus90": [
+        755,
+        1074,
+        840
+      ]
+    }
   },
   "render": {
-    "method": "CPU local-space orthographic base color; saved GLB reloaded",
+    "method": "CPU orthographic base color; saved model reloaded; both two-sided and material backface-culling checks",
     "resolutions": [
       [
         960,
@@ -94,117 +96,128 @@
       -90,
       90
     ],
-    "before_after_count": 36,
-    "new_internal_background_total": 0,
-    "new_exterior_background_total": 0,
-    "existing_background_pixels_960_front": 2,
-    "far_eye_visible_true_side": 0,
-    "side_1600_before_after": {
-      "minus90": {
-        "dark_width": [
-          71,
-          151
-        ],
-        "white_pixels": [
-          1935,
-          1806
-        ],
-        "iris_pixels": [
-          3064,
-          3008
-        ]
-      },
-      "plus90": {
-        "dark_width": [
-          66,
-          154
-        ],
-        "white_pixels": [
-          1079,
-          1079
-        ],
-        "iris_pixels": [
-          3006,
-          2990
-        ]
-      }
-    },
-    "additional_backface_culling_check": {
-      "resolution": [
-        960,
-        960
-      ],
-      "angles": [
-        0,
-        -45,
-        45,
+    "before_after_count_each_method": 36,
+    "two_sided_new_internal_background_total": 0,
+    "existing_front_960_internal_background": 2,
+    "far_eye_all_pixels_at_true_side": 0,
+    "side_1600_white_before_after": [
+      [
         -90,
-        90
+        1806,
+        1048
       ],
-      "internal_before_after": [
-        [
-          2,
-          2
-        ],
-        [
-          7,
-          7
-        ],
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          0
-        ]
+      [
+        90,
+        1079,
+        1031
+      ]
+    ],
+    "side_1600_iris_before_after": [
+      [
+        -90,
+        3008,
+        2335
       ],
-      "note": "existing tiny gaps at head/ear boundary, not newly introduced; CPU not UE5"
-    }
+      [
+        90,
+        2990,
+        2335
+      ]
+    ],
+    "two_sided_new_external_background": [
+      {
+        "resolution": 960,
+        "angle": -45,
+        "pixels": 225
+      },
+      {
+        "resolution": 960,
+        "angle": 45,
+        "pixels": 173
+      },
+      {
+        "resolution": 1600,
+        "angle": -45,
+        "pixels": 625
+      },
+      {
+        "resolution": 1600,
+        "angle": 45,
+        "pixels": 480
+      }
+    ],
+    "backface_culling_new_internal": [
+      {
+        "resolution": 960,
+        "angle": -45,
+        "pixels": 2
+      },
+      {
+        "resolution": 960,
+        "angle": 45,
+        "pixels": 4
+      },
+      {
+        "resolution": 960,
+        "angle": -70,
+        "pixels": 1
+      },
+      {
+        "resolution": 960,
+        "angle": 70,
+        "pixels": 1
+      },
+      {
+        "resolution": 1600,
+        "angle": -45,
+        "pixels": 7
+      },
+      {
+        "resolution": 1600,
+        "angle": 45,
+        "pixels": 9
+      },
+      {
+        "resolution": 1600,
+        "angle": -70,
+        "pixels": 2
+      },
+      {
+        "resolution": 1600,
+        "angle": 70,
+        "pixels": 2
+      }
+    ],
+    "cull_hole_source": "at ±45 outer patch rings 25–27, at ±70 existing main face backface; stronger outer fade failed; no material flag change"
   },
   "preservation": {
-    "unchanged_embedded_images": 36,
-    "total_images": 39,
-    "changed_derived_images": [
-      31,
-      37,
-      38
-    ],
-    "original_named_image_0_sha256": "82dcb1d90e44718d3ad76c898004eab825d399a05393f76e69992da6a6a8113e",
-    "initial_original_glb_unavailable": true,
-    "changed_texels": [
-      1435,
-      27702,
-      26710
-    ],
-    "changed_texels_on_nonlocal_uv": 0,
-    "other_accessors_unchanged": true,
-    "no_additional_images": true
+    "all_39_embedded_images_byte_identical": true,
+    "non_eye_accessors_unchanged": true,
+    "skin_node_material_animation_texture_mesh_definitions_unchanged": true,
+    "initial_original_glb_unavailable": true
   },
   "reproduction": {
     "script": "scripts/rebuild_stage01.py",
-    "latest_step_reexecuted_identical_sha256": true,
-    "remote_combined_script_full_run": false,
+    "latest_continuation_local_rerun_sha256_identical": true,
+    "remote_full_pipeline_not_reexecuted": true,
     "numpy": "2.3.5",
     "scipy": "1.17.0",
-    "pillow": "12.3.0",
+    "matplotlib": "3.10.8",
     "numba": "0.65.1"
   },
   "rejected": [
-    "radial/angular remapping and direct wing displacement: face orientation changes and excess sclera",
-    "unconstrained thin contact section: orientation changes and more visible sclera",
-    "view-dependent depth blending: surface-boundary discontinuity",
-    "full bilateral depth envelope: orientation changes; damped local constraint used"
+    "local depth averaging or direct envelope: remaining asymmetry or orientation problems",
+    "profile translation without affine fit: excessive curvature",
+    "uniform 0.00012 contact clearance: true-side gaps",
+    "uniform 0.00004 clearance: gaps and residual crossings",
+    "stronger outer-ring fade: cull-visible gaps remain"
   ],
   "limitations": [
-    "stage 01 not approved; dark strip thickness, irregular edges, side white asymmetry and skin junction remain",
-    "new provisional color in existing derived skin atlases is not stage 04 final texture",
-    "initial original model unavailable; preservation checked against input",
-    "3D intersection, composite morph, continuous animation, UE5 not verified",
-    "GLB and comparison image binary transfer failed: DNS github.com"
+    "stage 01 unapproved; provisional eyeliner, lid/skin shape and visible reference fit remain incomplete",
+    "new cull-visible gaps and oblique exterior silhouette change",
+    "static strict noncoplanar crossing only; coplanar/tangent contacts and dynamic collisions not checked",
+    "full original GLB unavailable; preservation against input only",
+    "no UE5, continuous or composite animation verification",
+    "binary GitHub transfer failed DNS github.com"
   ]
 }
