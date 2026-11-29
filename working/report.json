@@ -1,117 +1,170 @@
 {
   "stage": "01",
-  "status": "unapproved; inner contact improved; face-patch overlap and gaps remain",
-  "source_sha256": "f89efbb4057d2d96a10373a9293439a92f07d74150be41e93b7623166962d5ab",
+  "status": "unapproved; face-patch overlap eliminated, outer seam explicit; reference appearance remains incomplete",
+  "source_sha256": "bea94c6bfc84a39430b1b02876fd8063b4a5fb930e752eb4f96d0f88d384c047",
   "output": {
-    "sha256": "bea94c6bfc84a39430b1b02876fd8063b4a5fb930e752eb4f96d0f88d384c047",
-    "bytes": 117734544,
+    "sha256": "6adffd84b0a7a2cefcf155dc569c3b6e1b5a85b4d2913ab54afcc255a0f6b7c0",
+    "bytes": 117285548,
     "binary_uploaded": false
   },
-  "comparison_sha256": "1a4799158b29f5f0b204822c0128aefae45e2b62432bd693f89fab71931ab223",
-  "local_report_sha256": "78656a6864a55beac24193cff9832715eee879fc27978be9b7a92de434d46599",
+  "comparison_sha256": "d7c3e5153e063cc5abb6fe095b72bffee34d309eb1e66f3549da2cccef4aa6a6",
+  "local_report_sha256": "1ccf0c472ae842d05de8298084bce8f6928997abd7b62f2d96458c2b59ac11f1",
   "geometry": {
-    "changed_vertices": [
-      158,
-      156
+    "quad_faces_before_after": [
+      9920,
+      3551
     ],
-    "max_displacement": [
-      0.00011389888823032379,
-      0.0001242123544216156
+    "new_transition_quads": [
+      175,
+      176
     ],
-    "new_degenerate": 0,
-    "orientation_ge90": 0,
-    "quad_faces": 9920,
-    "ring1_to31_and_yz_equal": true,
-    "changed_buffer_views": [
-      1160,
-      1161,
-      1170,
-      1171
-    ],
-    "all_images_identical": true,
-    "mesh_skin_node_animation_material_texture_image_definitions_identical": true
-  },
-  "contact_depth": {
-    "units": "1e-6 model units",
-    "samples_per_side": 10400,
-    "median_before_after": [
+    "vertices_per_patch_before_after": [
       [
-        4.90881114911107,
-        0.40992139724999044
+        5120,
+        1870
       ],
       [
-        4.8041667974133,
-        0.5157867705718466
+        5120,
+        1872
       ]
     ],
-    "p95_before_after": [
+    "triangles_per_patch_before_after": [
       [
-        19.852973173688568,
-        6.884282491046237
+        9920,
+        3550
       ],
       [
-        20.46574437264944,
-        5.288122219177652
+        9920,
+        3552
       ]
     ],
-    "max_before_after": [
+    "retained_full_rings": 11,
+    "intermediate_ring_vertices": 80,
+    "face_socket_vertices": [
+      30,
+      32
+    ],
+    "matched_opposite_winding_edges": [
+      30,
+      32
+    ],
+    "seam_base_position_normal_joints_weights_and_two_morph_position_normal_deltas_exact": true,
+    "logical_seam": "UV-split distinct GLB vertex indices, explicit correspondence to body vertices; not a single welded index buffer",
+    "seam_dihedral_degrees_median_p95_max": [
       [
-        167.22865994542312,
-        159.9869260309264
+        21.650979,
+        44.277981,
+        51.924686
       ],
       [
-        169.88843130728154,
-        160.6030134541983
+        16.802066,
+        39.608141,
+        52.173111
       ]
-    ]
-  },
-  "strict_noncoplanar_crossings": {
-    "lid_sclera_lid_iris_iris_sclera_both_sides": 0,
-    "face_patch_pairs": [
-      269,
-      272
     ],
-    "face_patch_total": 541,
-    "ring_range": [
-      15,
-      30
-    ],
-    "method": "strict interior segment-triangle intersection; main body triangles intersecting patch AABB; first two static morph targets applied; coplanar and tangent contacts excluded"
-  },
-  "render": {
-    "method": "CPU local-space orthographic base color with material culling; saved GLB reloaded",
-    "conditions_before_after_pairs": 48,
-    "resolutions_and_angles": {
-      "960": "-90 to +90 in 5 degree steps (37 views)",
-      "1600": [
-        0,
-        -45,
-        45,
-        -70,
-        70,
-        -85,
-        85,
-        -90,
-        90
+    "transition_triangle_aspect_median_p95_max": [
+      [
+        2.599954,
+        10.034111,
+        34.17038
       ],
-      "2400": [
-        -70,
-        70
+      [
+        2.539442,
+        9.998266,
+        31.013042
+      ]
+    ],
+    "degenerate_triangles": 0,
+    "patch_quad_nonmanifold_edges": 0,
+    "coordinate_welded_body_and_patch_edges": {
+      "boundary": [
+        1103,
+        721
+      ],
+      "nonmanifold": [
+        37,
+        37
       ]
     },
-    "new_internal_total": 0,
-    "new_external_total": 0,
-    "holes_960_total_before_after": [
-      33,
-      30
-    ],
-    "holes_960_remaining": [
+    "fold_reconstruction": {
+      "side": 0,
+      "rings": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "changed_vertices": 115,
+      "max_displacement": 0.0014099169056862593,
+      "relative_face_normal_changes_ge90": 32,
+      "old_backward_projected_triangles_corrected": 8,
+      "new_backward_projected_triangles": 0
+    }
+  },
+  "strict_noncoplanar_crossings": {
+    "face_patch_before_after": [
       [
-        -65,
-        1
+        269,
+        0
       ],
       [
-        -30,
+        272,
+        0
+      ]
+    ],
+    "patch_self_before_after": [
+      [
+        24,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "lid_eye_before_after_zero": true,
+    "method": "strict interior segment/triangle test; coplanar and tangent contacts excluded"
+  },
+  "preservation": {
+    "body_accessors_byte_identical": true,
+    "eye_accessors_and_morphs_byte_identical": true,
+    "opening_inner_ring_unchanged": true,
+    "embedded_images_byte_identical": 39,
+    "skins_nodes_animations_materials_textures_images_definitions_unchanged": true,
+    "initial_original_glb_unavailable": true
+  },
+  "validation": {
+    "accessor_range_errors": 0,
+    "active_primitive_index_attribute_target_errors": 0,
+    "official_gltf_validator_not_run": true
+  },
+  "render": {
+    "method": "CPU local-space orthographic base color with material culling, saved GLB reloaded",
+    "conditions_before_after_pairs": 48,
+    "angles_960": "-90 to +90 every 5 degrees",
+    "angles_1600": [
+      0,
+      -45,
+      45,
+      -70,
+      70,
+      -85,
+      85,
+      -90,
+      90
+    ],
+    "angles_2400": [
+      -70,
+      70
+    ],
+    "holes_960_before_after": [
+      30,
+      6
+    ],
+    "remaining_960": [
+      [
+        -65,
         1
       ],
       [
@@ -127,37 +180,59 @@
         1
       ],
       [
-        30,
-        18
-      ],
-      [
-        50,
-        4
-      ],
-      [
-        60,
-        1
-      ],
-      [
         65,
         1
       ]
     ],
-    "holes_1600_all": 0,
-    "holes_2400_plus_minus70_each_before_after": [
-      1,
-      0
+    "new_internal_total": 0,
+    "new_external_total": 5836,
+    "max_new_external_per_condition": {
+      "resolution": 960,
+      "angle": -20,
+      "pixels": 770
+    },
+    "side_1600_white_before_after": [
+      [
+        -90,
+        1048,
+        1080
+      ],
+      [
+        90,
+        1031,
+        1031
+      ]
+    ],
+    "side_1600_iris_before_after": [
+      [
+        -90,
+        2333,
+        2333
+      ],
+      [
+        90,
+        2334,
+        2334
+      ]
     ]
   },
   "reproduction": {
-    "latest_local_step_rerun_identical_sha256": true,
-    "remote_full_pipeline_verified": false
+    "two_local_runs_sha256_identical": true,
+    "remote_combined_script_full_run": false,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "shapely": "2.1.2"
   },
+  "rejected": [
+    "direct 160-to-30/32 strip: thin triangles, max aspect 76.2 and depending retained ring seam angle up to 133.4 deg",
+    "80-vertex ring12 transition: seam fold 133.4 deg; use ring11"
+  ],
   "limitations": [
-    "face-patch boundary overlaps; no integrated topology; original reference appearance and eyeliner unresolved",
-    "960 remaining contact, ear and outer boundary gaps",
-    "static strict noncoplanar test only; no coplanar/tangent or dynamic collision verification",
-    "CPU renderer only, not UE5; initial original GLB unavailable",
-    "binary GitHub transfer failed DNS"
+    "stage01 unapproved: residual appearance, eyeliner, geometric seam angle, outer silhouette change and six pixels of remaining internal background across 37 views",
+    "existing body nonmanifold edges 37 unchanged",
+    "static strict noncoplanar tests only; no coplanar/tangent or dynamic collision checks",
+    "logical seam duplicates vertices for separate UV/material; full deformation unverified",
+    "initial original GLB and UE5 unavailable",
+    "git ls-remote failed DNS github.com; binaries not uploaded"
   ]
 }
