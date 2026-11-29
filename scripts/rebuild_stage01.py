@@ -378,3 +378,120 @@ def update(src,dst):
   i=p['quad_material_accessor'];a=gl.acc(i);a[:]=31+p['side'];gl.write(i,a)
  replace_images(gl,repl);gl.g['asset']['extras']={**gl.g['asset'].get('extras',{}),'stage01Working':'Unapproved: visible opening rim correction; temporary smooth registered front/side eyeliner design projected onto existing skin atlas; final texture and geometry/animation validation incomplete.'};sha=gl.save(dst);print('saved',sha,flush=True);return stats,sha
 update(dst,dst)
+
+# Run independently from the immediately preceding working model, or append after the old pipeline.
+from scipy import sparse as sp
+from scipy.sparse.linalg import factorized
+from matplotlib.tri import Triangulation, LinearTriInterpolator
+from scipy.ndimage import gaussian_filter
+from numba import njit
+import numpy as np
+
+def coupled_stage01(g,weight=1.,margin=.25):
+ ids=[1121,1131];v=np.array([g.acc(i).reshape(32,160,3) for i in ids]);fs=[getf(g,i) for i in ids];N=5120;nv=2*N;old=v.reshape(nv,3).astype(float);R=np.arange(32)[:,None];fade=np.cos(np.minimum(R/30,1)*np.pi/2)**2;target=weight*v[:,:,:,0].max(0)+(1-weight)*v[:,:,:,0].min(0);goal=(fade*(target-v[:,:,:,0])*1000).ravel()
+ free=np.where(np.tile(np.repeat(np.arange(32)<30,160),2))[0];edges=[]
+ for s in range(2):
+  for rr in range(32):
+   for j in range(160):
+    i=s*N+rr*160+j;edges.append((i,s*N+rr*160+(j+1)%160))
+    if rr<31:edges.append((i,i+160))
+ e=np.array(edges);E=sp.coo_matrix((np.tile([1.,-1.],len(e)),(np.repeat(np.arange(len(e)),2),e.ravel())),shape=(len(e),nv)).tocsr()[:,free]
+ idx=np.arange(N);S=sp.coo_matrix((np.tile([1.,-1.],N),(np.repeat(idx,2),np.column_stack([idx,idx+N]).ravel())),shape=(N,nv)).tocsr()[:,free];pair=(v[1,:,:,0]-v[0,:,:,0]).ravel()*1000;sw=(fade*np.ones((1,160))).ravel()*3
+ H=sp.eye(len(free))+.12*(E.T@E)+S.T@sp.diags(sw)@S;rhs=goal[free]+S.T@(sw*pair)
+ F=np.concatenate([fs[0],fs[1]+N]);P=old[F];normal=cross(old,F);n2=(normal*normal).sum(1);coef=np.zeros((len(F),3))
+ for j in range(3):
+  PP=P.copy();PP[:,j,0]+=.001;nn=np.cross(PP[:,1]-PP[:,0],PP[:,2]-PP[:,0]);coef[:,j]=((nn-normal)*normal).sum(1)
+ norm=np.linalg.norm(coef,axis=1);good=norm>1e-30;A=sp.coo_matrix(((coef[good]/norm[good,None]).ravel(),(np.repeat(np.arange(good.sum()),3),F[good].ravel())),shape=(good.sum(),nv)).tocsr()[:,free];lo=-(1-margin)*n2[good]/norm[good];rho=10.;L=factorized((H+rho*(A.T@A)).tocsc());x=np.zeros(len(free));z=A@x;u=np.zeros(len(z))
+ for k in range(800):
+  x=L(rhs+rho*A.T@(z-u));a=A@x;zold=z;z=np.maximum(a+u,lo);u+=a-z
+  if np.max(lo-a)<1e-6 and np.max(abs(z-zold))<1e-6:break
+ d=np.zeros(nv);d[free]=x;out=old.copy();out[:,0]+=d/1000;out=out.astype(np.float32)
+ for k in range(50):
+  nn=cross(out,F);bad=((nn*normal).sum(1)<=0)|(np.linalg.norm(nn,axis=1)<1e-12)
+  if not bad.any():break
+  d*=.98;out=old.copy();out[:,0]+=d/1000;out=out.astype(np.float32)
+ assert not bad.any();return {pa:out[s*N:(s+1)*N] for s,pa in enumerate(ids)}
+
+def fit_profile_stage01(g,base,blend=1.,ratio=.96,depth_scale=.84):
+ Y=np.array([565,575,585,595,605,615],float);old=np.array([627,631.5,632.5,633,635,635],float);ref=np.array([628,626.5,623,620,623,624.5],float);oldpoly=np.polyfit(Y-590,old,2);refpoly=np.polyfit(Y-590,ref,1)
+ def tf(v):
+  q=v.copy();y=480+(.425-v[...,2])*6000;t=np.clip(y-590,-70,70);x0=(np.polyval(oldpoly,t)-480)/6000;x1=(np.polyval(refpoly,t)-480)/6000;q[...,0]=v[...,0]+blend*(x1-x0+(depth_scale-1)*(v[...,0]-x0));return q
+ ov={}
+ for pa,d in base.items():
+  v=d.reshape(32,160,3);q=tf(v);fade=np.cos(np.minimum(np.arange(32)/30,1)*np.pi/2)**2;q=v+(q-v)*fade[:,None,None];ov[pa]=q.reshape(-1,3).astype(np.float32)
+ for mi in [1,2]:
+  sc,ir=g.g['meshes'][mi]['primitives'];pa=sc['attributes']['POSITION'];v=g.acc(pa);d=tf(v).astype(np.float32);ov[pa]=d
+  pa=ir['attributes']['POSITION'];v=g.acc(pa);d=v.copy();d[:,1:]=v[0,1:]+(v[:,1:]-v[0,1:])*ratio;d[:,2]+=.00045;ip=LinearNDInterpolator(ov[sc['attributes']['POSITION']][:,1:],ov[sc['attributes']['POSITION']][:,0]);d[:,0]=ip(d[:,1:])+.00016;assert np.isfinite(d).all();ov[pa]=d
+ return ov
+
+def mesh_surface_stage01(v,f):
+ tri=Triangulation(v[:,1],v[:,2],f);interp=LinearTriInterpolator(tri,v[:,0]);return lambda q: np.asarray(interp(q[:,0],q[:,1]).filled(np.nan))
+
+def profile_stage01(src,dst):
+ g=GLB(src);assert g.sha=='1e3895a4c661b0f14b34099d8af75b7012c5e25d162c29bd1d1367408123e2cd';base=coupled_stage01(g,1.);ov=fit_profile_stage01(g,base,1.,.96,.84)
+ for pa in [1121,1131]:
+  f=getf(g,pa);old=g.acc(pa);n=cross(old,f);v=base[pa];d=ov[pa];w=np.ones((32,160))
+  for _ in range(50):
+   a=v+(d-v)*w.ravel()[:,None];nn=cross(a,f);bad=((n*nn).sum(1)<=0)|(np.linalg.norm(nn,axis=1)<1e-12)
+   if not bad.any():break
+   w.ravel()[np.unique(f[bad])]=0;w=np.minimum(w,gaussian_filter(w,.85,mode=('nearest','wrap')))
+  assert not bad.any();ov[pa]=a.astype(np.float32)
+ surfaces=[mesh_surface_stage01(ov[g.g['meshes'][mi]['primitives'][0]['attributes']['POSITION']],getf(g,g.g['meshes'][mi]['primitives'][0]['attributes']['POSITION'])) for mi in [1,2]]
+ for mi,p,_,uv,f in list(g.prims()):
+  pa=p['attributes']['POSITION']
+  if pa not in ov:continue
+  old=g.acc(pa);d=ov.pop(pa);F=getf(g,pa);na=p['attributes']['NORMAL'];oldn=g.acc(na)
+  if mi in [1,2] and p['material']==30:
+   ip=lambda q: np.maximum(surfaces[mi-1](q),surfaces[2-mi](q*np.array([-1,1])));x=ip(d[:,1:]);assert np.isfinite(x).all();d[:,0]=x+.00016
+  nn=cross(d,F);n=cross(old,F);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>=1e-12)
+  N=oldn+normals(d,F)-normals(old,F);N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-20)
+  if mi in [1,2] and p['material']==30:
+   geo=normals(d,F)
+   for t in p['targets']:
+    od=g.acc(t['POSITION']);T=d.copy();T[:,1:]+=od[:,1:]*.96;x=ip(T[:,1:]);assert np.isfinite(x).all();T[:,0]=x+.00016;tn=cross(T,F);assert np.all((nn*tn).sum(1)>0) and np.all(np.linalg.norm(tn,axis=1)>=1e-12);nt=N+normals(T,F)-geo;nt/=np.maximum(np.linalg.norm(nt,axis=1,keepdims=True),1e-20);g.write(t['POSITION'],T-d);g.write(t['NORMAL'],nt-N)
+  g.write(pa,d);g.write(na,N)
+ g.g['asset']['extras']={**g.g['asset'].get('extras',{}),'stage01Working':'Unapproved: coupled depth cross-section constraint solve; registered side iris profile and common sclera affine depth warp; exact piecewise mesh surface sampled for iris and individual morphs; provisional surface line retained.'};return g.save(dst)
+
+@njit
+def stage01_segment_tri(p,q,a,b,c):
+ d=q-p;e1=b-a;e2=c-a;h=np.cross(d,e2);det=np.dot(e1,h)
+ if abs(det)<1e-15:return False
+ s=p-a;u=np.dot(s,h)/det
+ if u<1e-7 or u>1-1e-7:return False
+ j=np.cross(s,e1);v=np.dot(d,j)/det
+ if v<1e-7 or u+v>1-1e-7:return False
+ t=np.dot(e2,j)/det
+ return t>1e-7 and t<1-1e-7
+@njit
+def stage01_intersects(a,b):
+ for i in range(3):
+  if stage01_segment_tri(a[i],a[(i+1)%3],b[0],b[1],b[2]) or stage01_segment_tri(b[i],b[(i+1)%3],a[0],a[1],a[2]):return True
+ return False
+@njit
+def stage01_ring_hits(A,B,amin,amax,bmin,bmax):
+ hits=np.zeros(len(A),np.int32)
+ for i in range(len(A)):
+  for j in range(len(B)):
+   if amax[i,0]<bmin[j,0] or amin[i,0]>bmax[j,0] or amax[i,1]<bmin[j,1] or amin[i,1]>bmax[j,1] or amax[i,2]<bmin[j,2] or amin[i,2]>bmax[j,2]:continue
+   if stage01_intersects(A[i],B[j]):hits[i]+=1
+ return hits
+
+def contact_stage01(src,dst):
+ g=GLB(src);assert g.sha=='7711e53a337f1de18ff9491833386a5105d9d537d0df88ff5d12f82571b7de79';ov={}
+ for mi,pa in [(1,1121),(2,1131)]:
+  v=g.acc(pa).reshape(32,160,3);f=getf(g,pa);n=cross(v.reshape(-1,3),f);sc,ir=g.g['meshes'][mi]['primitives'];a=sc['attributes']['POSITION'];b=ir['attributes']['POSITION'];ips=[mesh_surface_stage01(g.acc(i),getf(g,i)) for i in [a,b]];x=np.fmax(*[ip(v.reshape(-1,3)[:,1:]).reshape(32,160) for ip in ips]);dif=x+.00001-v[:,:,0];d=v.copy();req=np.maximum(np.nan_to_num(dif,nan=0),0);req[4:]=0;d[:,:,0]+=req
+  for k in range(1,6):
+   extra=np.maximum(d[k-1,:,0]+np.minimum(np.maximum(v[k,:,0]-v[k-1,:,0],0),.00012)-d[k,:,0],0);d[k,:,0]+=extra
+  delta=d[:,:,0]-v[:,:,0];delta=np.maximum(delta,gaussian_filter(delta,(1.0,1.3),mode=('nearest','wrap')));delta[8:]=0;d[:,:,0]=v[:,:,0]+delta;nn=cross(d.reshape(-1,3),f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>=1e-12);ov[pa]=d.reshape(-1,3)
+ for mi,pa in [(1,1121),(2,1131)]:
+  f=getf(g,pa);v=ov[pa].copy();old=g.acc(pa);n=cross(old,f);sc,ir=g.g['meshes'][mi]['primitives'];p=ir['attributes']['POSITION'];B=g.acc(p)[getf(g,p)].astype(float);bbmin=B.min(1);bbmax=B.max(1)
+  for k in range(6):
+   A=v[f].astype(float);h=stage01_ring_hits(A,B,A.min(1),A.max(1),bbmin,bbmax);bad=h>0
+   if not bad.any():break
+   req=np.zeros((32,160));req.ravel()[np.unique(f[bad])]=.00004;req=np.maximum(req,gaussian_filter(req,(.6,1.0),mode=('nearest','wrap')));v[:,0]+=req.ravel()
+  nn=cross(v,f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>1e-12);ov[pa]=v
+ for pa,d in ov.items():
+  f=getf(g,pa);old=g.acc(pa);n=cross(old,f);nn=cross(d,f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>1e-12);pr=next(p for _,p,*_ in g.prims() if p['attributes']['POSITION']==pa);na=pr['attributes']['NORMAL'];N=g.acc(na)+normals(d,f)-normals(old,f);N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-20);g.write(pa,d);g.write(na,N)
+ g.g['asset']['extras']['stage01Working']='Unapproved: coupled eyelid profile, bilateral shared eye surface, piecewise-triangle iris projection, clearance-constrained two inner wall rings; strict static crossings checked; final appearance and animation incomplete.';return g.save(dst)
+
+print(profile_stage01(dst,dst));print(contact_stage01(dst,dst))
