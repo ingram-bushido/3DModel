@@ -563,3 +563,110 @@ def continuous_contact_stage01(src,dst):
  g.g['asset']['extras']['stage01Working']='Unapproved: projected-triangle overlap linear constraints minimize inner wall depth gap; strict intersections checked; outer face seam and reference appearance incomplete.'
  g.save(dst)
 continuous_contact_stage01(dst,dst)
+
+# All-quad replacement of overlapping outer eye patches with exact face socket seam.
+# Validated locally from the pinned input with NumPy 2.3.5, SciPy 1.17.0, Shapely 2.1.2.
+from scipy.spatial import cKDTree
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+from shapely.geometry import Polygon
+from shapely import covers, linestrings
+from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
+def socket_boundary_stage01(g):
+ _,pr,v,uv,f=next(g.prims());p,inv=np.unique(np.round(v,7),axis=0,return_inverse=True);ff=inv[f];e=np.sort(np.concatenate([ff[:,[0,1]],ff[:,[1,2]],ff[:,[2,0]]]),axis=1);ee,c=np.unique(e,axis=0,return_counts=True);be=ee[c==1];b=np.unique(be);_,lab=connected_components(coo_matrix((np.ones(len(be)),(be[:,0],be[:,1])),shape=(len(p),len(p))),directed=False);out=[]
+ for sign in [-1,1]:
+  for k in np.unique(lab[b]):
+   ix=b[lab[b]==k];pts=p[ix]
+   if len(ix) not in [30,32] or pts[:,2].min()<.39 or np.any(pts[:,1]*sign<0):continue
+   adj={i:[] for i in ix}
+   for a,b0 in be[lab[be[:,0]]==k]:adj[a].append(b0);adj[b0].append(a)
+   order=[ix[0]];prev=-1
+   while True:
+    j=next(x for x in adj[order[-1]] if x!=prev)
+    if j==order[0]:break
+    prev=order[-1];order.append(j)
+   assert len(order)==len(ix);out.append(p[order]);break
+ assert len(out)==2
+ return out
+def quad_strip_stage01(inner,outer):
+ def area(v):return np.sum(v[:,1]*np.roll(v[:,2],-1)-v[:,2]*np.roll(v[:,1],-1))
+ if area(inner)<0:inner=inner[::-1];ii=np.arange(len(inner))[::-1]
+ else:ii=np.arange(len(inner))
+ if area(outer)<0:outer=outer[::-1];oo=np.arange(len(outer))[::-1]
+ else:oo=np.arange(len(outer))
+ n,m=len(inner),len(outer);p=Polygon(outer[:,1:],holes=[inner[:,1:]]);assert p.is_valid
+ a=np.broadcast_to(inner[:,None,1:],(n,m,2));b=np.broadcast_to(outer[None,:,1:],(n,m,2));valid=covers(p.buffer(1e-10),linestrings(np.stack([a,b],2).reshape(-1,2,2))).reshape(n,m)
+ dist=np.linalg.norm(inner[:,None]-outer[None,:],axis=2);i0,j0=np.unravel_index(np.argmin(np.where(valid,dist,np.inf)),dist.shape)
+ I=np.roll(np.arange(n),-i0);J=np.roll(np.arange(m),-j0);I=np.r_[I,I[0]];J=np.r_[J,J[0]];V=np.vstack([inner,outer])
+ def tri(t):
+  q=V[t];nn=np.cross(q[1]-q[0],q[2]-q[0])
+  if nn[0]<=1e-12:return np.inf
+  return float(np.sum((q-np.roll(q,1,axis=0))**2)/np.linalg.norm(nn))
+ dp=np.full((n+1,m+1),np.inf);dp[0,0]=0;prev={}
+ for i in range(n+1):
+  for j in range(m+1):
+   if not np.isfinite(dp[i,j]):continue
+   a,b=I[i],J[j]+n
+   for di,dj in [(1,1),(2,0),(0,2)]:
+    if i+di>n or j+dj>m or not valid[I[i+di],J[j+dj]]:continue
+    c,d=I[i+di],J[j+dj]+n
+    if di==2:
+     mid=I[i+1]
+     if not valid[mid,J[j]]:continue
+     Q=[c,mid,a,b];T=[[c,mid,b],[mid,a,b]]
+    elif dj==2:
+     mid=J[j+1]+n
+     if not valid[I[i],J[j+1]]:continue
+     Q=[a,b,mid,d];T=[[a,b,mid],[a,mid,d]]
+    else:
+     Q=[c,a,b,d];opts=[]
+     if valid[I[i],J[j+1]]:opts.append([[c,a,d],[a,b,d]])
+     if valid[I[i+1],J[j]]:opts.append([[c,a,b],[c,b,d]])
+     if not opts:continue
+     T=min(opts,key=lambda ts:sum(tri(t) for t in ts))
+    cost=sum(tri(t) for t in T);val=dp[i,j]+cost
+    if val<dp[i+di,j+dj]:dp[i+di,j+dj]=val;prev[i+di,j+dj]=(i,j,Q,T)
+ assert np.isfinite(dp[n,m])
+ q=[];f=[];i,j=n,m
+ while i or j:
+  i,j,Q,T=prev[i,j];q.append(Q);f.extend(T)
+ mapping=np.r_[ii,oo+n];q=mapping[np.array(q)];f=mapping[np.array(f)];return q,f,float(dp[n,m])
+def rebuild_socket_stage01(src,dst):
+ g=GLB(src);assert g.sha=='bea94c6bfc84a39430b1b02876fd8063b4a5fb930e752eb4f96d0f88d384c047';bp=g.g['meshes'][0]['primitives'][0];bv=next(g.prims())[2];loops=socket_boundary_stage01(g);k=10;mid=(11,2)
+ def put(i,a):
+  x=g.g['accessors'][i];view=g.g['bufferViews'][x['bufferView']];a=np.ascontiguousarray(a,dtype=g.acc(i).dtype)
+  if a.nbytes>view['byteLength']:
+   g.b.extend(b'\0'*((-len(g.b))%4));view['byteOffset']=len(g.b);g.b.extend(a.tobytes())
+  else:
+   o=view.get('byteOffset',0)+x.get('byteOffset',0);g.b[o:o+a.nbytes]=a.tobytes()
+  x['count']=len(a);view['byteLength']=a.nbytes
+  if 'min' in x:x['min']=a.reshape(len(a),-1).min(0).tolist()
+  if 'max' in x:x['max']=a.reshape(len(a),-1).max(0).tolist()
+ def add(a):
+  a=np.ascontiguousarray(a,dtype='<f4');g.b.extend(b'\0'*((-len(g.b))%4));o=len(g.b);g.b.extend(a.tobytes());bi=len(g.g['bufferViews']);g.g['bufferViews'].append({'buffer':0,'byteOffset':o,'byteLength':a.nbytes});i=len(g.g['accessors']);g.g['accessors'].append({'bufferView':bi,'componentType':5126,'count':len(a),'type':'VEC3','min':a.min(0).tolist(),'max':a.max(0).tolist()});return i
+ for s,pa in enumerate([1121,1131]):
+  v=g.acc(pa).reshape(32,160,3);ix=cKDTree(bv).query(loops[s])[1];outer=bv[ix];count=(k+1)*160;retained=np.arange(count);prev=v[k];prev_ids=np.arange(k*160,count);allQ=[];allF=[]
+  rid,step=mid;inds=np.arange(rid*160,(rid+1)*160,step);mv=v.reshape(-1,3)[inds];Q,F,_=quad_strip_stage01(prev,mv);mp=np.r_[prev_ids,np.arange(count,count+len(inds))];allQ.append(mp[Q]);allF.append(mp[F]);prev=mv;prev_ids=np.arange(count,count+len(inds));retained=np.r_[retained,inds];count=len(retained)
+  Q,F,_=quad_strip_stage01(prev,outer);mp=np.r_[prev_ids,np.arange(count,count+len(outer))];allQ.append(mp[Q]);allF.append(mp[F]);Q=np.vstack(allQ);F=np.vstack(allF);prs=[p for p in g.g['meshes'][0]['primitives'] if p['attributes']['POSITION']==pa];p=prs[0];meta=g.g['meshes'][0]['extras']['workingQuadTopology']['patches'][s];q0=g.acc(meta['quad_index_accessor']).reshape(-1,4);keep=q0[np.max(q0,1)<(k+1)*160];Q=np.vstack([keep,Q]);f0=g.acc(prs[0]['indices']).reshape(-1,3);f1=g.acc(prs[1]['indices']).reshape(-1,3);f0=f0[np.max(f0,1)<(k+1)*160];f1=f1[np.max(f1,1)<(k+1)*160];F=np.vstack([f1,F])
+  uv=g.acc(p['attributes']['TEXCOORD_0']);xy=v[3:,:,1:].reshape(-1,2);uv0=uv.reshape(32,160,2)[3:].reshape(-1,2);unique,ui=np.unique(xy,axis=0,return_index=True);ip=LinearNDInterpolator(unique,uv0[ui]);newuv=ip(outer[:,1:]);bad=~np.isfinite(newuv).all(1);newuv[bad]=NearestNDInterpolator(unique,uv0[ui])(outer[bad,1:])
+  for attr,ai in p['attributes'].items():
+   old=g.acc(ai);vals=newuv if attr=='TEXCOORD_0' else g.acc(bp['attributes'][attr])[ix];put(ai,np.vstack([old[retained],vals]))
+  targets=[]
+  for t in bp['targets']:targets.append({a:add(np.vstack([np.zeros((count,3),np.float32),g.acc(i)[ix]])) for a,i in t.items()})
+  for pr in prs:pr['targets']=targets
+  put(prs[0]['indices'],f0.ravel()[:,None]);put(prs[1]['indices'],F.ravel()[:,None]);put(meta['quad_index_accessor'],Q.ravel()[:,None]);put(meta['quad_material_accessor'],np.full((len(Q),1),31+s));meta.update({'vertices':count+len(ix),'quads':len(Q),'triangles':len(f0)+len(F),'quad_boundary_edges':160+len(ix),'face_boundary_vertex_indices':ix.tolist(),'patch_boundary_vertex_indices':list(range(count,count+len(ix))),'ring_count_retained':k+1,'transition_mid_ring':mid,'topology_note':'UV-split GLB vertices; exact face base positions, morph deltas and weights copied; logical seam correspondences explicit.'})
+  vv=np.vstack([v.reshape(-1,3)[retained],outer]);n=cross(vv,np.vstack([f0,F]));assert np.all(np.linalg.norm(n,axis=1)>1e-12);ee=np.sort(np.vstack([Q[:,[0,1]],Q[:,[1,2]],Q[:,[2,3]],Q[:,[3,0]]]),axis=1);_,ec=np.unique(ee,axis=0,return_counts=True);assert (ec>2).sum()==0 and (ec==1).sum()==160+len(ix)
+ oldb=g.b;newb=bytearray()
+ for view in g.g['bufferViews']:
+  o=view.get('byteOffset',0);n=view['byteLength'];newb.extend(b'\0'*((-len(newb))%4));view['byteOffset']=len(newb);newb.extend(oldb[o:o+n])
+ g.b=newb;g.g['buffers'][0]['byteLength']=len(g.b)
+ # Reconstruct the folded outer-corner section on side 0 between fixed rings 4 and 10.
+ pa=1121;v=g.acc(pa);d=v.copy();V=v[:1760].reshape(11,160,3);D=d[:1760].reshape(11,160,3);j=np.arange(160);a=np.minimum(j,160-j);w=np.cos(np.clip((a-4)/8,0,1)*np.pi/2)**2
+ for rr in range(5,10):
+  t=(rr-4)/6;goal=(1-t)*V[4]+t*V[10];D[rr]=V[rr]+w[:,None]*(goal-V[rr])
+ f=np.concatenate([f for _,p,_,_,f in g.prims() if p['attributes']['POSITION']==pa]);nn=cross(d,f);assert np.all(np.linalg.norm(nn,axis=1)>=1e-12)
+ A=d[f].astype(float);assert not stage01_ring_hits(A,A,A.min(1),A.max(1),A.min(1),A.max(1)).any()
+ pr=next(p for _,p,*_ in g.prims() if p['attributes']['POSITION']==pa);na=pr['attributes']['NORMAL'];N=g.acc(na);affected=np.unique(f[np.any(np.any(v!=d,axis=1)[f],axis=1)]);nn0=normals(d,f)-normals(v,f);N[affected]+=nn0[affected];N[affected]/=np.maximum(np.linalg.norm(N[affected],axis=1,keepdims=True),1e-20);g.write(pa,d);g.write(na,N)
+ g.g['asset']['extras']['stage01Working']='Unapproved: all-quad 160/80/face socket transition; exact UV-split seam attributes; local outer-corner fold reconstructed; reference and deformation incomplete.'
+ g.save(dst)
+rebuild_socket_stage01(dst,dst)
