@@ -495,3 +495,28 @@ def contact_stage01(src,dst):
  g.g['asset']['extras']['stage01Working']='Unapproved: coupled eyelid profile, bilateral shared eye surface, piecewise-triangle iris projection, clearance-constrained two inner wall rings; strict static crossings checked; final appearance and animation incomplete.';return g.save(dst)
 
 print(profile_stage01(dst,dst));print(contact_stage01(dst,dst))
+
+# Reconstruct the actual inner contact edge instead of changing the back-facing surfaces seen through gaps.
+from matplotlib.tri import Triangulation, LinearTriInterpolator
+import numpy as np
+
+def close_contact_stage01(src,dst):
+ g=GLB(src);assert g.sha=='0eb839c93470d0ae9fb5dcc3a68dd00fbebbe36f7f8bb0c83412cd8d819317cb'
+ for mi,pa in [(1,1121),(2,1131)]:
+  v=g.acc(pa).reshape(32,160,3);f=getf(g,pa);ips=[];Bs=[]
+  for m,p,q,uv,ff in g.prims():
+   if m!=mi:continue
+   ips.append(LinearTriInterpolator(Triangulation(q[:,1],q[:,2],ff),q[:,0]));Bs.append(q[ff].astype(np.float64))
+  x=np.fmax(*[np.asarray(ip(v[0,:,1],v[0,:,2]).filled(np.nan)) for ip in ips]);assert np.isfinite(x).all();d=v.copy();d[0,:,0]=x+.000005;sel=np.any(f<160,axis=1);ff=f[sel]
+  for k in range(100):
+   A=d.reshape(-1,3)[ff].astype(np.float64);h=sum(stage01_ring_hits(A,B,A.min(1),A.max(1),B.min(1),B.max(1)) for B in Bs);bad=h>0
+   if not bad.any():break
+   ix=np.unique(ff[bad]);ix=ix[ix<160];assert len(ix);d[0,ix,0]+=.00001
+  else:raise RuntimeError('unresolved strict intersections at contact edge')
+  old=v.reshape(-1,3);d=d.reshape(-1,3);n=cross(old,f);nn=cross(d,f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>=1e-12)
+  A=d[f].astype(np.float64)
+  for B in Bs:assert not stage01_ring_hits(A,B,A.min(1),A.max(1),B.min(1),B.max(1)).any()
+  pr=next(p for _,p,*_ in g.prims() if p['attributes']['POSITION']==pa);na=pr['attributes']['NORMAL'];N=g.acc(na)+normals(d,f)-normals(old,f);N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-20);g.write(pa,d);g.write(na,N)
+ g.g['asset']['extras']['stage01Working']='Unapproved: exact piecewise eye surface contact edge with local crossing constraints; visible eye gaps reduced, existing low-resolution gaps and original-reference appearance remain.'
+ g.save(dst)
+close_contact_stage01(dst,dst)
