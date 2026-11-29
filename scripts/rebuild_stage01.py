@@ -1149,3 +1149,76 @@ def repair_wall_uv_stage01(src,dst):
  g.save(dst,repl)
  print(json.dumps(stats,indent=2));return stats
 repair_wall_uv_stage01(dst,dst)
+
+# Stage01: reconstruct folded outer transition on the fixed inner and face boundaries.
+# Direct unit-normal objective; no UV, material, topology, or body edits.
+def rebuild_folded_transition_stage01(src,dst):
+ import numpy as np,struct,json,hashlib
+ from pathlib import Path
+ from collections import defaultdict
+ from scipy.interpolate import RBFInterpolator
+ from scipy.optimize import least_squares
+ from scipy.sparse import lil_matrix
+ raw=Path(src).read_bytes()
+ assert hashlib.sha256(raw).hexdigest()=='fdab732fd5fe079a560d3c8c83efd65a5edfb7881a6986baee08433dddab1fcd'
+ n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);b=bytearray(raw[28+n:])
+ def a(i):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[x['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[x['type']]
+  return np.ndarray((x['count'],nc),dtype=dt,buffer=b,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+ def put(i,z):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];z=np.ascontiguousarray(z,dtype=a(i).dtype);assert z.shape==a(i).shape
+  o=v.get('byteOffset',0)+x.get('byteOffset',0);b[o:o+z.nbytes]=z.tobytes()
+  if 'min' in x:x['min']=z.min(0).tolist()
+  if 'max' in x:x['max']=z.max(0).tolist()
+ def cross(v,f):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+ def unit(x):return x/np.maximum(np.linalg.norm(x,axis=-1,keepdims=True),1e-30)
+ def geom(v,f):
+  n=np.zeros_like(v);c=cross(v,f)
+  for j in range(3):np.add.at(n,f[:,j],c)
+  return unit(n)
+ def emap(f):
+  d=defaultdict(list)
+  for i,t in enumerate(f):
+   for x,y in zip(t,np.roll(t,-1)):d[tuple(sorted((int(x),int(y))))].append(i)
+  return d
+ bp=g['meshes'][0]['primitives'][0];bv=a(303)
+ for t in bp['targets'][:2]:bv+=a(t['POSITION'])
+ bf=a(bp['indices']).reshape(-1,3);bn=unit(cross(bv,bf));keys=np.round(bv,7);be=defaultdict(list)
+ for i,t in enumerate(bf):
+  for x,y in zip(t,np.roll(t,-1)):be[tuple(sorted((tuple(keys[x]),tuple(keys[y]))))].append(i)
+ for pa,weight in [(1121,2),(1131,4)]:
+  m=next(m for m in g['meshes'][0]['extras']['workingQuadTopology']['patches'] if m['position_accessor']==pa)
+  prs=[pr for pr in g['meshes'][0]['primitives'] if pr['attributes']['POSITION']==pa];v=a(pa);f=np.concatenate([a(q['indices']).reshape(-1,3) for q in prs]);na=prs[0]['attributes']['NORMAL'];N=a(na)
+  for t in prs[0]['targets'][:2]:v+=a(t['POSITION']);N+=a(t['NORMAL'])
+  static=v.copy();v=v.astype(float)*1000;free=np.arange(1440,1840);lookup=np.full(len(v),-1);lookup[free]=np.arange(len(free));fixed=np.r_[np.arange(1280,1440),np.arange(1840,len(v))]
+  r=RBFInterpolator(v[fixed,1:],v[fixed,0],smoothing=0,kernel='thin_plate_spline');target=r(v[free,1:])
+  em=emap(f);mp=dict(zip(m['patch_boundary_vertex_indices'],m['face_boundary_vertex_indices']));pairs=[];seams=[];bodyids=[]
+  for e,ii in em.items():
+   if len(ii)==2 and np.any(lookup[f[ii]]>=0):pairs.append(ii)
+   if len(ii)==1 and all(i in mp for i in e):
+    j=be[tuple(sorted(tuple(keys[mp[i]]) for i in e))][0];seams.append(ii[0]);bodyids.append(j)
+  pairs=np.array(pairs);seams=np.array(seams);bodyids=np.array(bodyids)
+  def res(x):
+   d=v.copy();d[free,0]=x;ng=unit(cross(d,f));return np.r_[(ng[pairs[:,0]]-ng[pairs[:,1]]).ravel(),weight*(ng[seams]-bn[bodyids]).ravel(),.12*(x-target),.07*(x-v[free,0])]
+  sp=lil_matrix((3*len(pairs)+3*len(seams)+2*len(free),len(free)),dtype=np.int8)
+  for i,ii in enumerate(pairs):
+   ids=np.unique(lookup[f[ii]]);ids=ids[ids>=0];sp[3*i:3*i+3,ids]=1
+  o=3*len(pairs)
+  for i,j in enumerate(seams):
+   ids=lookup[f[j]];ids=ids[ids>=0];sp[o+3*i:o+3*i+3,ids]=1
+  o+=3*len(seams)
+  for i in range(len(free)):sp[o+i,i]=1;sp[o+len(free)+i,i]=1
+  x0=v[free,0];sol=least_squares(res,x0,jac_sparsity=sp.tocsr(),bounds=(x0-1.6,x0+1.6),max_nfev=120,ftol=1e-5,gtol=1e-5)
+  d=v.copy();d[free,0]=sol.x;d=(d/1000).astype(np.float32);n0=cross(static,f);n1=cross(d,f)
+  assert np.all(np.linalg.norm(n1,axis=1)>1e-12) and not np.any(n0[:,0]*n1[:,0]<0)
+  changed=np.any(d!=static,axis=1);assert np.all(np.where(changed)[0]<1840) and not changed[:1440].any()
+  affected=np.unique(f[np.any(changed[f],axis=1)]);affected=affected[affected<1840]
+  # The retained interior has zero static morph deltas; preserve the actual seam attributes.
+  for t in prs[0]['targets'][:2]:
+   assert not np.any(a(t['POSITION'])[free]) and not np.any(a(t['NORMAL'])[affected])
+  base=a(pa);base[free]=d[free];normal=a(na);normal[affected]=geom(d,f)[affected];put(pa,base);put(na,normal)
+ g['asset']['extras']['stage01Working']='Unapproved: fixed boundary outer transition reconstructed using unit-normal continuity; pre-existing severe folds corrected, reference appearance and full engine validation incomplete.'
+ j=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();j+=b' '*((-len(j))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4)
+ Path(dst).write_bytes(struct.pack('<4sII',b'glTF',2,28+len(j)+len(bb))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(bb),0x004e4942)+bb)
+ return hashlib.sha256(Path(dst).read_bytes()).hexdigest()
+rebuild_folded_transition_stage01(dst,dst)
