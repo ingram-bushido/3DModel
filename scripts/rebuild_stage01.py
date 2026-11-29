@@ -797,3 +797,141 @@ def smooth_socket_stage01(src,dst):
   old=g.a(pa);base=old.copy();base[1440:1840]=q[1440:1840];na=p['attributes']['NORMAL'];N=g.a(na);affected=np.unique(f[np.any(np.any(base!=old,axis=1)[f],axis=1)]);affected=affected[affected<1840];N[affected]=norm(N[affected]+normals(q,f)[affected]-normals(v.astype(np.float32),f)[affected]);g.w(pa,base);g.w(na,N);report.append(dict(pa=pa,blend=t,angles_before=np.percentile(b,[50,95,100]).tolist(),angles_after=np.percentile(ang,[50,95,100]).tolist(),changed=int(np.any(base!=old,1).sum()),max_displacement=float(np.max(np.linalg.norm(base-old,axis=1))),crossings=h))
  g.g['asset']['extras']['stage01Working']='Unapproved: fixed-boundary gradient-continuity solve on socket transition; static strict crossings checked; reference appearance incomplete.';g.save(dst);print(json.dumps(report),flush=True);return report
 smooth_socket_stage01(dst,dst)
+
+# Joint registered iris fit and bilateral sclera contact correction.
+# Continuation uses the verified preceding working model. Remote integration not replayed.
+from scipy.spatial import cKDTree
+from scipy.optimize import linprog
+from scipy.sparse import coo_matrix
+from shapely.geometry import Polygon
+from shapely.strtree import STRtree
+from matplotlib.tri import Triangulation, LinearTriInterpolator
+class JointGL(GLB):
+ a=GLB.acc
+ w=GLB.write
+ prim=GLB.prims
+def jc(v,f):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+def jn(v,f):
+ n=np.zeros_like(v);c=jc(v,f)
+ for i in range(3):np.add.at(n,f[:,i],c)
+ return n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-20)
+def jsurface(g,mi):
+ p=g.g['meshes'][mi]['primitives'][0];v=g.a(p['attributes']['POSITION']);f=g.a(p['indices']).reshape(-1,3);return LinearTriInterpolator(Triangulation(v[:,1],v[:,2],f),v[:,0])
+def jiris(g,shift,ratio):
+ ov={};ip=[jsurface(g,i) for i in [1,2]]
+ for mi in [1,2]:
+  p=g.g['meshes'][mi]['primitives'][1];pa=p['attributes']['POSITION'];v=g.a(pa);d=v.copy();d[:,2]=v[0,2]+(v[:,2]-v[0,2])*ratio+shift;X=np.maximum(np.asarray(ip[mi-1](d[:,1],d[:,2]).filled(np.nan)),np.asarray(ip[2-mi](-d[:,1],d[:,2]).filled(np.nan)));d[:,0]=X+.00016;assert np.isfinite(d).all();ov[pa]=d
+ return ov
+def jcontact(g,ov):
+ for mi,pa in [(1,1121),(2,1131)]:
+  old=g.a(pa).astype(float);f=np.concatenate([k for m,p,w,uv,k in g.prim() if p['attributes']['POSITION']==pa]);F=f[np.any(f<160,axis=1)];Bs=[]
+  for m,p,q,uv,ff in g.prim():
+   if m==mi:Bs.append(ov.get(p['attributes']['POSITION'],q)[ff].astype(float))
+  B=np.concatenate(Bs);polys=[Polygon(t[:,1:]) for t in B];tree=STRtree(polys);rows=[];cols=[];vals=[];rhs=[];cnt=0
+  for tri in F:
+   T=old[tri];poly=Polygon(T[:,1:]);mat=np.vstack([T[:,1:].T,np.ones(3)])
+   if abs(np.linalg.det(mat))<1e-18:continue
+   inv=np.linalg.inv(mat)
+   for j in tree.query(poly,predicate='intersects'):
+    Q=B[j];inter=poly.intersection(polys[j]);M=np.vstack([Q[:,1:].T,np.ones(3)])
+    if inter.is_empty or inter.geom_type!='Polygon' or inter.area<1e-20 or abs(np.linalg.det(M))<1e-18:continue
+    pts=np.array(inter.exterior.coords)[:-1];W=np.c_[pts,np.ones(len(pts))]@inv.T;X=np.c_[pts,np.ones(len(pts))]@np.linalg.inv(M).T@Q[:,0]
+    for w,x in zip(W,X):
+     ids=tri<160;coef=w[ids];rhs.append(-(x+2e-8-w[~ids]@T[~ids,0])*1e6);rows.extend([cnt]*sum(ids));cols.extend(tri[ids]);vals.extend(-coef);cnt+=1
+  for tri in F:
+   T=old[tri];n=np.cross(T[1]-T[0],T[2]-T[0]);ids=tri<160;c=[]
+   for j in np.where(ids)[0]:
+    Q=T.copy();Q[j,0]+=1e-6;c.append(np.dot(np.cross(Q[1]-Q[0],Q[2]-Q[0])-n,n))
+   c=np.array(c);norm=np.linalg.norm(c)
+   if norm<1e-30:continue
+   c/=norm;rows.extend([cnt]*sum(ids));cols.extend(tri[ids]);vals.extend(-c);rhs.append(.7*np.dot(n,n)/norm-c@(T[ids,0]*1e6));cnt+=1
+  A=coo_matrix((vals,(rows,cols)),shape=(cnt,160)).tocsr();res=linprog(np.ones(160),A_ub=A,b_ub=rhs,bounds=[(x*1e6,x*1e6+500) for x in old[:160,0]],method='highs');assert res.success,res.message
+  d=old.copy();d[:160,0]=res.x/1e6;d=d.astype(np.float32)
+  for k in range(30):
+   AA=d[F].astype(float);bad=[]
+   for ix,T in enumerate(AA):
+    near=B[np.all(B.max(1)>=T.min(0),1)&np.all(B.min(1)<=T.max(0),1)]
+    if len(near) and hits(T[None],near,T.min(0)[None],T.max(0)[None],near.min(1),near.max(1)):bad.extend(F[ix][F[ix]<160])
+   if not bad:break
+   d[np.unique(bad),0]+=1e-5
+  assert not bad
+  v=g.a(pa);n=jc(v,f);nn=jc(d,f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>1e-12);ov[pa]=d
+ return ov
+def jvalidate(g,ov):
+ out=[]
+ for mi,pa in [(1,1121),(2,1131)]:
+  F=np.concatenate([k for m,p,w,uv,k in g.prim() if p['attributes']['POSITION']==pa]);d=ov[pa].copy();pr=next(p for m,p,w,uv,k in g.prim() if p['attributes']['POSITION']==pa)
+  for t in pr.get('targets',[])[:2]:d+=g.a(t['POSITION'])
+  A=d[F].astype(float);counts=[]
+  for m,p,w,uv,k in g.prim():
+   if m not in [mi] and p['attributes']['POSITION']!=303:continue
+   B=ov.get(p['attributes']['POSITION'],w)[k].astype(float);mask=np.all(B.max(1)>=A.min((0,1)),1)&np.all(B.min(1)<=A.max((0,1)),1);B=B[mask];counts.append(int(hits(A,B,A.min(1),A.max(1),B.min(1),B.max(1))))
+  counts.append(int(hits(A,A,A.min(1),A.max(1),A.min(1),A.max(1))))
+  sc,ir=g.g['meshes'][mi]['primitives'];B=ov[ir['attributes']['POSITION']][g.a(ir['indices']).reshape(-1,3)].astype(float);C=ov.get(sc['attributes']['POSITION'],g.a(sc['attributes']['POSITION']))[g.a(sc['indices']).reshape(-1,3)].astype(float);counts.append(int(hits(B,C,B.min(1),B.max(1),C.min(1),C.max(1))))
+  out.append(counts)
+ return out
+def jfirst(src,dst,shift=.00035,ratio=.99):
+ g=JointGL(src);assert g.sha=='963cf0734fbbe1264d1432cbb7f39dfe71e4da890e9b6f5aa8ff1bcac35c6845';ov=jcontact(g,jiris(g,shift,ratio));assert not any(sum(x) for x in jvalidate(g,ov));ip=[jsurface(g,i) for i in [1,2]]
+ for pa,d in ov.items():
+  prs=[(m,p,k) for m,p,w,uv,k in g.prim() if p['attributes']['POSITION']==pa];mi,p,_=prs[0];f=np.concatenate([i[2] for i in prs]);v=g.a(pa);na=p['attributes']['NORMAL'];n=jc(v,f);nn=jc(d,f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>1e-12);N=g.a(na)+jn(d,f)-jn(v,f);N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-20)
+  if mi in [1,2]:
+   for t in p['targets']:
+    old=g.a(t['POSITION']);T=d.copy();T[:,1]+=old[:,1];T[:,2]+=old[:,2]*ratio;X=np.maximum(np.asarray(ip[mi-1](T[:,1],T[:,2]).filled(np.nan)),np.asarray(ip[2-mi](-T[:,1],T[:,2]).filled(np.nan)));assert np.isfinite(X).all();T[:,0]=X+.00016;nt=jc(T,f);assert np.all((nn*nt).sum(1)>0) and np.all(np.linalg.norm(nt,axis=1)>1e-12);tn=N+jn(T,f)-jn(d,f);tn/=np.maximum(np.linalg.norm(tn,axis=1,keepdims=True),1e-20);g.w(t['POSITION'],T-d);g.w(t['NORMAL'],tn-N)
+  if mi==0:
+   changed=np.any(d!=v,1);affected=np.unique(f[np.any(changed[f],axis=1)]);oldN=g.a(na);oldN[affected]=N[affected];N=oldN
+  g.w(pa,d);g.w(na,N)
+ g.g['asset']['extras']['stage01Working']='Unapproved: registered common iris vertical fit and continuous triangle-constrained eyelid contact, strict static crossings checked; reference appearance incomplete.';g.save(dst)
+def jfix_sclera(g):
+ sc=g.g['meshes'][2]['primitives'][0];pa=sc['attributes']['POSITION'];v=g.a(pa).astype(float);f=g.a(sc['indices']).reshape(-1,3);rim=g.a(1131)[:160];dist=cKDTree(rim[95:151,1:]).query(v[:,1:])[0];w=np.exp(-.5*(dist/.0012)**2);w[(v[:,2]>.4055)|(dist>.0025)]=0;free=np.where(w>0)[0];lookup=np.full(len(v),-1);lookup[free]=np.arange(len(free));F=f[np.any(lookup[f]>=0,axis=1)];rows=[];cols=[];vals=[];rhs=[]
+ def add(ids,coef,lim):
+  m=lookup[ids]>=0;rows.extend([len(rhs)]*sum(m));cols.extend(lookup[ids[m]]);vals.extend(coef[m]);rhs.append(lim)
+ for mi,lid in [(1,1121),(2,1131)]:
+  B=[]
+  for m,p,z,uv,k in g.prim():
+   if p['attributes']['POSITION']==lid or (m==mi and p['material']==30):
+    q=z[k].astype(float)
+    if mi==1:q[:,:,1]*=-1
+    B.extend(q)
+  B=np.array(B);polys=[Polygon(t[:,1:]) for t in B];tree=STRtree(polys)
+  for tri in F:
+   T=v[tri];poly=Polygon(T[:,1:]);M=np.vstack([T[:,1:].T,np.ones(3)])
+   if abs(np.linalg.det(M))<1e-18:continue
+   inv=np.linalg.inv(M)
+   for j in tree.query(poly,predicate='intersects'):
+    Q=B[j];inter=poly.intersection(polys[j]);P=np.vstack([Q[:,1:].T,np.ones(3)])
+    if inter.is_empty or inter.geom_type!='Polygon' or inter.area<1e-20 or abs(np.linalg.det(P))<1e-18:continue
+    pts=np.array(inter.exterior.coords)[:-1];W=np.c_[pts,np.ones(len(pts))]@inv.T;X=np.c_[pts,np.ones(len(pts))]@np.linalg.inv(P).T@Q[:,0]
+    for a,x in zip(W,X):add(tri,a,max(0,(x-a@T[:,0]-2e-8)*1e6))
+ edges=np.unique(np.sort(np.concatenate([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),1),axis=0)
+ for i,j in edges:
+  if lookup[i]<0 and lookup[j]<0:continue
+  lim=np.linalg.norm(v[i,1:]-v[j,1:])*1e6*.08;add(np.array([i,j]),np.array([1.,-1.]),lim);add(np.array([i,j]),np.array([-1.,1.]),lim)
+ A=coo_matrix((vals,(rows,cols)),shape=(len(rhs),len(free))).tocsr();res=linprog(-w[free],A_ub=A,b_ub=rhs,bounds=[(0,150*x) for x in w[free]],method='highs');assert res.success
+ d=v.copy();d[free,0]+=res.x/1e6;d=d.astype(np.float32);p1=g.g['meshes'][1]['primitives'][0];u=g.a(p1['attributes']['POSITION']);mirror=u.copy();mirror[:,1]*=-1;ix=cKDTree(v).query(mirror)[1];assert np.max(np.linalg.norm(v[ix]-mirror,axis=1))<1e-7;d1=d[ix].copy();d1[:,1]*=-1;return {pa:d,p1['attributes']['POSITION']:d1}
+def jdamp_sclera(g,ov):
+ s=g.g['meshes'][2]['primitives'][0];pa=s['attributes']['POSITION'];base=g.a(pa);new=ov[pa].copy();d=new-base;s1=g.g['meshes'][1]['primitives'][0];p1=s1['attributes']['POSITION'];old1=g.a(p1);m=old1.copy();m[:,1]*=-1;ix=cKDTree(base).query(m)[1];fs=[g.a(s1['indices']).reshape(-1,3),g.a(s['indices']).reshape(-1,3)];w=np.ones(len(base));Bs=[]
+ for mi,lid in [(1,1121),(2,1131)]:
+  B=np.concatenate([q[k] for m,p,q,uv,k in g.prim() if p['attributes']['POSITION']==lid or (m==mi and p['material']==30)]).astype(float);Bs.append(B)
+ for it in range(16):
+  v=base+d*w[:,None];v=v.astype(np.float32);v1=v[ix].copy();v1[:,1]*=-1;bad=[]
+  for z,f,B,mapping in [(v1,fs[0],Bs[0],ix),(v,fs[1],Bs[1],np.arange(len(base)))]:
+   ff=f[np.any(w[mapping[f]]*d[mapping[f],0]!=0,axis=1)];AA=z[ff].astype(float);bmin=B.min(1);bmax=B.max(1)
+   for i,T in enumerate(AA):
+    near=B[np.all(bmax>=T.min(0),1)&np.all(bmin<=T.max(0),1)]
+    if len(near) and hits(T[None],near,T.min(0)[None],T.max(0)[None],near.min(1),near.max(1)):bad.extend(mapping[ff[i]])
+  if not bad:break
+  w[np.unique(bad)]*=.6
+ else:raise RuntimeError('remaining sclera intersections')
+ return {pa:v,p1:v1}
+def jfinish(src,dst):
+ g=JointGL(src);ov=jdamp_sclera(g,jfix_sclera(g));ov.update({i:g.a(i) for i in [1121,1131,894,1026]});assert not any(sum(x) for x in jvalidate(g,ov));ips=[]
+ for mi in [1,2]:
+  p=g.g['meshes'][mi]['primitives'][0];pa=p['attributes']['POSITION'];v=g.a(pa);d=ov[pa];f=g.a(p['indices']).reshape(-1,3);n=jc(v,f);nn=jc(d,f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>1e-12);na=p['attributes']['NORMAL'];N=g.a(na);affected=np.unique(f[np.any(np.any(d!=v,axis=1)[f],axis=1)]);nnew=N[affected]+jn(d,f)[affected]-jn(v,f)[affected];N[affected]=nnew/np.maximum(np.linalg.norm(nnew,axis=1,keepdims=True),1e-20);g.w(pa,d);g.w(na,N);ips.append(LinearTriInterpolator(Triangulation(d[:,1],d[:,2],f),d[:,0]))
+ for mi in [1,2]:
+  p=g.g['meshes'][mi]['primitives'][1];v=g.a(p['attributes']['POSITION']);f=g.a(p['indices']).reshape(-1,3);N=g.a(p['attributes']['NORMAL']);geo=jn(v,f);n=jc(v,f)
+  def x(q):return np.maximum(np.asarray(ips[mi-1](q[:,1],q[:,2]).filled(np.nan)),np.asarray(ips[2-mi](-q[:,1],q[:,2]).filled(np.nan)))
+  off=v[:,0]-x(v);assert np.min(off)>0
+  for t in p['targets']:
+   T=v+g.a(t['POSITION']);T[:,0]=x(T)+off;assert np.isfinite(T).all();nn=jc(T,f);assert np.all((n*nn).sum(1)>0) and np.all(np.linalg.norm(nn,axis=1)>1e-12);nnn=N+jn(T,f)-geo;nnn/=np.maximum(np.linalg.norm(nnn,axis=1,keepdims=True),1e-20);g.w(t['POSITION'],T-v);g.w(t['NORMAL'],nnn-N)
+ g.g['asset']['extras']['stage01Working']='Unapproved: registered bilateral iris vertical fit, continuous lid contact, common lower sclera contact envelope; strict static crossings checked, individual iris morphs updated; original appearance incomplete.';g.save(dst)
+jfirst(dst,dst);jfinish(dst,dst)
