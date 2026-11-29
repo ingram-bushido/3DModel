@@ -1,103 +1,99 @@
 {
   "stage": "01",
-  "status": "unapproved; adopted inner-wall UV repair only; outer lash relief trials rejected",
-  "source_sha256": "addb8169725d0f2fd8a40b6737adfcee6a49fe9587f4f5f2344fbfdd7556dfe5",
+  "status": "unapproved; outer transition fold reconstruction, appearance still incomplete",
+  "source_sha256": "fdab732fd5fe079a560d3c8c83efd65a5edfb7881a6986baee08433dddab1fcd",
   "output": {
-    "sha256": "fdab732fd5fe079a560d3c8c83efd65a5edfb7881a6986baee08433dddab1fcd",
-    "bytes": 117285204,
+    "sha256": "843966d61b350eac723f38041b50bf273d203aee2606cb1fcb58b3288d0692b1",
+    "bytes": 117285208,
     "binary_uploaded": false
   },
-  "comparison_sha256": "f82299edc48965b4fe590a8bc6f5e6901d9c35644eee1d60843c8708f7f1b957",
-  "local_report_sha256": "5747d981201e9d1aa244ce4ab195674fde21372ff86723d5546c67fe64cb8b2a",
-  "uv": {
-    "inner_wall_rings_0_1_2_identical_before": true,
-    "scale_ring0": 0.88,
-    "scale_ring1": 0.94,
-    "ring2_and_exterior_unchanged": true,
-    "zero_area_triangles_before_after": [
-      [
-        640,
-        0
-      ],
-      [
-        640,
-        0
-      ]
-    ],
-    "all_signed_areas_negative_after": [
-      3550,
-      3552
-    ],
-    "positive_area_overlaps_before_after": 0,
-    "changed_uv_vertices": [
-      320,
-      320
-    ],
-    "wall_uv_texels": [
-      11890,
-      12053
-    ],
-    "changed_derived_texels": [
-      8722,
-      8944
-    ],
-    "changed_outer_texels": 0
-  },
-  "root_cause": {
-    "reference_dark_pixels_on_main_face": {
-      "0": [
-        86,
-        8042
-      ],
-      "90": [
-        660,
-        2301
-      ],
-      "-90": [
-        612,
-        2309
-      ]
-    },
-    "main_face_triangle_ids": {
-      "90": [
-        13815,
-        13816,
-        13823
-      ],
-      "-90": [
-        5085,
-        5089,
-        5090
-      ]
-    },
-    "note": "Registered threshold-mask fractions indicate a patch-only lash design cannot cover all target pixels on current geometry; not exact 3D lash root correspondence.",
-    "ear_background": {
-      "four_connected_count": 4,
-      "eight_connected_count": 0,
-      "region_welded_open_edges": 0,
-      "region_welded_nonmanifold_edges": 0,
-      "region": "abs(y)>.045, .410<z<.435 for edge midpoints, coordinate round 7 decimals; nonmanifold upper region abs(y)>.045,z>.410",
-      "note": "sampled background pixels connect diagonally to external silhouette; not true closed raster holes; not whole mesh watertightness proof"
-    }
-  },
+  "comparison_sha256": "3b57ba0f848d021c7e42aaf36ea76636f66fc3a93016360f329d50931fdd9fb7",
+  "local_report_sha256": "c663824c2164f72d3980effc38e6c4bf5cb917c3c6e675a721164e14f8875df4",
   "geometry": {
     "quad_faces": 3551,
     "seam_edges": 62,
-    "all_position_normal_index_skin_morph_accessors_unchanged": true,
+    "changed_vertices": [
+      400,
+      400
+    ],
+    "max_displacement": [
+      0.0008020829409360886,
+      0.0015999991446733475
+    ],
+    "internal_dihedral_deg_median_p95_p99_max_before": [
+      [
+        3.850688815,
+        18.896052265,
+        63.55717762,
+        153.7946167
+      ],
+      [
+        3.91063714,
+        16.69581871,
+        48.361468735,
+        125.777572632
+      ]
+    ],
+    "internal_dihedral_deg_median_p95_p99_max_after": [
+      [
+        2.387146711,
+        14.157031345,
+        27.772425518,
+        49.225975037
+      ],
+      [
+        3.117154598,
+        17.134475899,
+        36.778967476,
+        58.409812927
+      ]
+    ],
+    "internal_over90_before_after": [
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "seam_dihedral_deg_max_before_after": [
+      [
+        62.740543365,
+        43.167667389
+      ],
+      [
+        46.019130707,
+        38.117427826
+      ]
+    ],
+    "normal_to_geometry_deg_max_before_after": [
+      [
+        123.508735657,
+        36.384132385
+      ],
+      [
+        78.730041504,
+        36.058425903
+      ]
+    ],
+    "face_direction_changes_ge90": [
+      3,
+      2
+    ],
+    "projected_orientation_changes": 0,
+    "degenerate_faces": 0,
+    "strict_noncoplanar_patch_face_self_eye_crossings": 0,
     "changed_accessors": [
-      1123,
-      1133
-    ],
-    "changed_buffer_views": [
-      1083,
-      1091,
-      1162,
-      1172
-    ],
-    "strict_static_noncoplanar_patch_face_eye_self_crossings": 0
+      1121,
+      1122,
+      1131,
+      1132
+    ]
   },
   "render": {
-    "method": "CPU orthographic base color with nearest sampling and material culling, first two body morphs, saved GLB reloaded; 8-connected background",
+    "method": "CPU orthographic base color and material culling; comparison also uses illustrative directional diffuse shading, not UE5 PBR",
     "before_after_pairs": 48,
     "angles_960": "-90 to +90 every 5 degrees",
     "angles_1600": [
@@ -120,49 +116,61 @@
       0
     ],
     "new_internal_total": 0,
-    "new_exterior_total": 0,
-    "new_covered_total": 0,
-    "white_and_iris_area_unchanged_all_conditions": true,
-    "reference_dark_iou": {
+    "new_external_total": 1765,
+    "new_covered_total": 485,
+    "side_white_960": [
+      592,
+      573
+    ],
+    "side_iris_960": [
+      828,
+      828
+    ],
+    "side_white_1600": [
+      1643,
+      1594
+    ],
+    "side_iris_1600": [
+      2290,
+      2291
+    ],
+    "side_area_before_after_equal": true
+  },
+  "reference": {
+    "registration": "approximate crown/chin and side nose alignment",
+    "dark_iou_before_after": {
       "0": [
-        0.5665362968615855,
-        0.5665362968615855
+        0.4718817254608403,
+        0.4718817254608403
       ],
       "90": [
-        0.5662731871838111,
-        0.5666554168072899
+        0.4884626910398562,
+        0.48364069006543725
       ],
       "-90": [
-        0.5608536178726242,
-        0.5608536178726242
+        0.4911966577141152,
+        0.4832393948383269
       ]
     },
-    "note": "Reference registration approximate, RGB mask threshold not independent contour acceptance; thresholds differ from preceding report."
+    "note": "threshold masks, not independent silhouette acceptance; slight side regression"
   },
   "preservation": {
-    "changed_derived_images": [
-      37,
-      38
-    ],
-    "unchanged_images": 37,
-    "total_images": 39,
-    "original_named_4k_sha256": "82dcb1d90e44718d3ad76c898004eab825d399a05393f76e69992da6a6a8113e",
-    "initial_original_glb_unavailable": true,
-    "mesh_skin_node_animation_material_texture_image_scene_definitions_equal": true
+    "all_other_accessors_identical": true,
+    "all_39_images_identical": true,
+    "mesh_skin_node_animation_material_texture_image_definitions_equal": true,
+    "initial_original_glb_unavailable": true
   },
-  "rejected": [
-    "connected ring-width fit and extended surface spline: side regressions despite front improvement",
-    "outer-lower relief and provisional guide color: oblique stripes and side regression",
-    "outer-lower relief after UV repair: side regression remained; no geometry change adopted"
-  ],
   "reproduction": {
-    "local_two_runs_sha256_identical": true,
-    "remote_integrated_pipeline_verified": false
+    "two_local_runs_identical": true,
+    "saved_arrays_equal_validated_candidate": true,
+    "remote_pipeline_replay": false
   },
   "limitations": [
-    "stage01 not approved; actual upper lash and outer-corner taper, skin transition curvature and overall reference appearance remain incomplete",
-    "UV repair preserves geometry; does not complete appearance",
-    "no tangent/coplanar/dynamic collision or UE5 validation",
-    "initial original GLB unavailable; git DNS failure, binaries not uploaded"
+    "shape still unapproved; upper lash/eyeliner and lower lid contour differ from reference",
+    "side dark IoU slightly decreased; oblique exterior silhouette changed",
+    "5 faces changed directions >=90 degrees to correct existing folds; projected orientation unchanged",
+    "strict noncoplanar intersections only; dynamic, coplanar, tangent and UE5 tests not done",
+    "original GLB not recovered; binary upload not done",
+    "previous mounted working directory read-only; same-named outputs in stage01/working"
   ]
 }
