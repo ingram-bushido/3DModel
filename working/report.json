@@ -1,99 +1,64 @@
 {
   "stage": "01",
-  "status": "unapproved; outer transition fold reconstruction, appearance still incomplete",
-  "source_sha256": "fdab732fd5fe079a560d3c8c83efd65a5edfb7881a6986baee08433dddab1fcd",
+  "status": "unapproved; inner-wall cross-section rebuilt, appearance still incomplete",
+  "source_sha256": "843966d61b350eac723f38041b50bf273d203aee2606cb1fcb58b3288d0692b1",
   "output": {
-    "sha256": "843966d61b350eac723f38041b50bf273d203aee2606cb1fcb58b3288d0692b1",
-    "bytes": 117285208,
+    "sha256": "49f70b780585edb17bb4b53806440eb247f6b6e47288a3bf457553e159b32456",
+    "bytes": 117285160,
     "binary_uploaded": false
   },
-  "comparison_sha256": "3b57ba0f848d021c7e42aaf36ea76636f66fc3a93016360f329d50931fdd9fb7",
-  "local_report_sha256": "c663824c2164f72d3980effc38e6c4bf5cb917c3c6e675a721164e14f8875df4",
+  "comparison_sha256": "3610b5b227a32b9d128e7555aea7aba0b6f977d4120c9e8a7870eca81c2b7340",
+  "local_report_sha256": "569b9e11160cf321fd124feaba16f40fad6e61969b5e3b0af02d646a753e7695",
   "geometry": {
     "quad_faces": 3551,
     "seam_edges": 62,
-    "changed_vertices": [
-      400,
-      400
+    "changed_position_vertices": [
+      552,
+      552
     ],
     "max_displacement": [
-      0.0008020829409360886,
-      0.0015999991446733475
+      0.0020097503438591957,
+      0.0020694604609161615
     ],
-    "internal_dihedral_deg_median_p95_p99_max_before": [
+    "max_face_angle_change_deg": [
+      80.6526870727539,
+      83.79932403564453
+    ],
+    "patch_internal_edges_over90_before_after": [
       [
-        3.850688815,
-        18.896052265,
-        63.55717762,
-        153.7946167
+        59,
+        6
       ],
       [
-        3.91063714,
-        16.69581871,
-        48.361468735,
-        125.777572632
+        69,
+        13
       ]
     ],
-    "internal_dihedral_deg_median_p95_p99_max_after": [
+    "new_over90_edges": 0,
+    "patch_internal_max_dihedral_before_after": [
       [
-        2.387146711,
-        14.157031345,
-        27.772425518,
-        49.225975037
+        119.59029388427734,
+        113.63973999023438
       ],
       [
-        3.117154598,
-        17.134475899,
-        36.778967476,
-        58.409812927
+        131.5164031982422,
+        131.5164031982422
       ]
     ],
-    "internal_over90_before_after": [
-      [
-        6,
-        0
-      ],
-      [
-        6,
-        0
-      ]
-    ],
-    "seam_dihedral_deg_max_before_after": [
-      [
-        62.740543365,
-        43.167667389
-      ],
-      [
-        46.019130707,
-        38.117427826
-      ]
-    ],
-    "normal_to_geometry_deg_max_before_after": [
-      [
-        123.508735657,
-        36.384132385
-      ],
-      [
-        78.730041504,
-        36.058425903
-      ]
-    ],
-    "face_direction_changes_ge90": [
-      3,
-      2
-    ],
-    "projected_orientation_changes": 0,
     "degenerate_faces": 0,
+    "face_direction_changes_ge90": 0,
     "strict_noncoplanar_patch_face_self_eye_crossings": 0,
     "changed_accessors": [
       1121,
       1122,
       1131,
       1132
-    ]
+    ],
+    "contact_ring_and_rings5_onward_unchanged": true,
+    "canthi_center_protected": true
   },
   "render": {
-    "method": "CPU orthographic base color and material culling; comparison also uses illustrative directional diffuse shading, not UE5 PBR",
+    "method": "CPU orthographic base color, material culling, first two static body morphs, 8-connected background; directional diffuse preview not UE5",
     "before_after_pairs": 48,
     "angles_960": "-90 to +90 every 5 degrees",
     "angles_1600": [
@@ -116,61 +81,90 @@
       0
     ],
     "new_internal_total": 0,
-    "new_external_total": 1765,
-    "new_covered_total": 485,
-    "side_white_960": [
-      592,
-      573
-    ],
-    "side_iris_960": [
-      828,
-      828
-    ],
-    "side_white_1600": [
-      1643,
-      1594
-    ],
-    "side_iris_1600": [
-      2290,
-      2291
-    ],
-    "side_area_before_after_equal": true
-  },
-  "reference": {
-    "registration": "approximate crown/chin and side nose alignment",
-    "dark_iou_before_after": {
+    "new_external_total": 130,
+    "white_960_before_after": {
       "0": [
-        0.4718817254608403,
-        0.4718817254608403
+        4652,
+        4674
+      ],
+      "45": [
+        2709,
+        2884
       ],
       "90": [
-        0.4884626910398562,
-        0.48364069006543725
+        573,
+        629
       ],
       "-90": [
-        0.4911966577141152,
-        0.4832393948383269
+        592,
+        648
+      ],
+      "-45": [
+        2700,
+        2866
       ]
     },
-    "note": "threshold masks, not independent silhouette acceptance; slight side regression"
+    "iris_960_before_after": {
+      "0": [
+        8828,
+        8828
+      ],
+      "45": [
+        6161,
+        6240
+      ],
+      "90": [
+        828,
+        829
+      ],
+      "-90": [
+        828,
+        829
+      ],
+      "-45": [
+        6161,
+        6239
+      ]
+    }
+  },
+  "reference": {
+    "registration": "approximate head crown/chin/center and side nose registration",
+    "dark_iou_before_after": {
+      "0": [
+        0.550427507584812,
+        0.5477396188196298
+      ],
+      "90": [
+        0.5137127690946623,
+        0.5137289636846767
+      ],
+      "-90": [
+        0.5145056246299585,
+        0.5145142180094787
+      ]
+    },
+    "note": "not an independent full contour acceptance test; front dark mask slight regression"
   },
   "preservation": {
-    "all_other_accessors_identical": true,
-    "all_39_images_identical": true,
-    "mesh_skin_node_animation_material_texture_image_definitions_equal": true,
+    "all_other_accessors_equal": true,
+    "all_39_images_byte_identical": true,
+    "eye_geometry_uv_morph_and_skin_unchanged": true,
     "initial_original_glb_unavailable": true
   },
+  "rejected": [
+    "registered side contour depth fit: 11 new >90 degree wall edges despite zero strict crossings",
+    "same fit with sharp edges locked and tighter constraints: new closed background 36/33 pixels at -45/+45",
+    "unrestricted Hermite wall reconstruction: new folds at canthi; angular taper added"
+  ],
   "reproduction": {
-    "two_local_runs_identical": true,
-    "saved_arrays_equal_validated_candidate": true,
-    "remote_pipeline_replay": false
+    "standalone_local_two_runs_sha256_identical": true,
+    "remote_integrated_pipeline_verified": false
   },
   "limitations": [
-    "shape still unapproved; upper lash/eyeliner and lower lid contour differ from reference",
-    "side dark IoU slightly decreased; oblique exterior silhouette changed",
-    "5 faces changed directions >=90 degrees to correct existing folds; projected orientation unchanged",
-    "strict noncoplanar intersections only; dynamic, coplanar, tangent and UE5 tests not done",
-    "original GLB not recovered; binary upload not done",
-    "previous mounted working directory read-only; same-named outputs in stage01/working"
+    "stage01 unapproved; eye lash profile, overall reference fit and canthi geometry incomplete",
+    "sharp edges counted including deliberate canthus bends; angle alone does not prove a defective fold",
+    "front dark mask slight regression and oblique external silhouette changes",
+    "strict static noncoplanar only; tangent/coplanar and dynamic untested",
+    "initial original GLB not recovered; UE5 not tested; DNS failed, binary upload not done"
   ]
 }
