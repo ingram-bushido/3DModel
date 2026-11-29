@@ -1266,3 +1266,48 @@ def round_inner_wall_stage01(src,dst):
  Path(dst).write_bytes(struct.pack('<4sII',b'glTF',2,len(j)+len(bb)+28)+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(bb),0x004e4942)+bb)
  return hashlib.sha256(Path(dst).read_bytes()).hexdigest()
 round_inner_wall_stage01(dst,dst)
+
+# Reconstruct local canthus transitions in 3D; fixed contact and outer seam.
+# Replay: OPENBLAS_NUM_THREADS=1, NumPy 2.3.5, SciPy 1.17.0.
+def reconstruct_canthi_stage01(src,dst):
+ import numpy as np,struct,json,hashlib
+ from pathlib import Path
+ from collections import defaultdict
+ from scipy.optimize import least_squares
+ from scipy.sparse import lil_matrix
+ raw=Path(src).read_bytes()
+ assert hashlib.sha256(raw).hexdigest()=='49f70b780585edb17bb4b53806440eb247f6b6e47288a3bf457553e159b32456'
+ n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);b=bytearray(raw[28+n:])
+ def a(i):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[x['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[x['type']]
+  return np.ndarray((x['count'],nc),dtype=dt,buffer=b,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+ def cross(v,f):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+ def unit(v):return v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-30)
+ def put(i,x):
+  t=g['accessors'][i];w=g['bufferViews'][t['bufferView']];x=np.ascontiguousarray(x,dtype=a(i).dtype);o=w.get('byteOffset',0)+t.get('byteOffset',0);assert x.shape==a(i).shape;b[o:o+x.nbytes]=x.tobytes()
+  if 'min'in t:t['min']=x.min(0).tolist()
+  if 'max'in t:t['max']=x.max(0).tolist()
+ def normals(v,f):
+  n=np.zeros_like(v);c=cross(v,f)
+  for j in range(3):np.add.at(n,f[:,j],c)
+  return unit(n)
+ for side,pa in enumerate([1121,1131]):
+  prs=[p for p in g['meshes'][0]['primitives'] if p['attributes']['POSITION']==pa];f=np.concatenate([a(p['indices']).reshape(-1,3) for p in prs]);v=a(pa).astype(float)*1000;ed=defaultdict(list)
+  for i,t in enumerate(f):
+   for x,y in zip(t,np.roll(t,-1)):ed[tuple(sorted([x,y]))].append(i)
+  pairs=np.array([ix for ix in ed.values() if len(ix)==2]);j=np.arange(160);dist=np.minimum.reduce([j,160-j,abs(j-80)]) if side else abs(j-80);free=np.array([r*160+k for r in range(2,9) for k in range(160) if dist[k]<=7]);L=np.full(len(v),-1);L[free]=np.arange(len(free));pp=pairs[np.any(L[f[pairs]]>=0,axis=(1,2))];ff=f[np.any(L[f]>=0,axis=1)];n0=unit(cross(v,ff));area0=np.linalg.norm(cross(v,ff),axis=1);x0=v[free].ravel()
+  def res(x):
+   d=v.copy();d[free]=x.reshape(-1,3);n=unit(cross(d,f));c=cross(d,ff);l=np.linalg.norm(c,axis=1);dot=(unit(c)*n0).sum(1);return np.r_[(n[pp[:,0]]-n[pp[:,1]]).ravel(),2*np.minimum(dot-.1,0),2*np.minimum(l/area0-.3,0),.5*(x-x0)]
+  sp=lil_matrix((3*len(pp)+2*len(ff)+len(x0),len(x0)),dtype=np.int8)
+  for i,p in enumerate(pp):
+   ids=np.unique(L[f[p]]);ids=ids[ids>=0];sp[3*i:3*i+3,(ids[:,None]*3+np.arange(3)).ravel()]=1
+  o=3*len(pp)
+  for i,t in enumerate(ff):
+   ids=L[t];ids=ids[ids>=0];ix=(ids[:,None]*3+np.arange(3)).ravel();sp[o+i,ix]=1;sp[o+len(ff)+i,ix]=1
+  o+=2*len(ff)
+  for i in range(len(x0)):sp[o+i,i]=1
+  sol=least_squares(res,x0,jac_sparsity=sp.tocsr(),bounds=(x0-.5,x0+.5),max_nfev=80,ftol=1e-5);d=v.copy();d[free]=sol.x.reshape(-1,3);d=(d/1000).astype(np.float32);v=a(pa);change=np.any(v!=d,axis=1);ix=np.unique(f[np.any(change[f],axis=1)]);na=prs[0]['attributes']['NORMAL'];N=a(na);N[ix]=unit(N[ix]+normals(d,f)[ix]-normals(v,f)[ix]);put(pa,d);put(na,N)
+ g['asset']['extras']['stage01Working']='Unapproved: three-dimensional canthus transition reconstruction, fixed contact and outer boundaries; reference appearance incomplete.'
+ j=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();j+=b' '*((-len(j))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4);Path(dst).write_bytes(struct.pack('<4sII',b'glTF',2,len(j)+len(bb)+28)+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(bb),0x004e4942)+bb)
+ return hashlib.sha256(Path(dst).read_bytes()).hexdigest()
+reconstruct_canthi_stage01(dst,dst)
