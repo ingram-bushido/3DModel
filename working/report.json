@@ -1,95 +1,103 @@
 {
   "stage": "01",
-  "status": "unapproved; constrained side opening depth; eyelash and appearance incomplete",
-  "source_sha256": "00391f261236a4130abd9d2c0b88948a8dc641b7e1dca829087b921152490382",
+  "status": "unapproved; adopted inner-wall UV repair only; outer lash relief trials rejected",
+  "source_sha256": "addb8169725d0f2fd8a40b6737adfcee6a49fe9587f4f5f2344fbfdd7556dfe5",
   "output": {
-    "sha256": "addb8169725d0f2fd8a40b6737adfcee6a49fe9587f4f5f2344fbfdd7556dfe5",
-    "bytes": 117285520,
+    "sha256": "fdab732fd5fe079a560d3c8c83efd65a5edfb7881a6986baee08433dddab1fcd",
+    "bytes": 117285204,
     "binary_uploaded": false
   },
-  "comparison_sha256": "dccae55e37e9c772d69e16618411e7e9bef6a7d550b3b528478c03a02ffb97d3",
-  "local_report_sha256": "c786ae854077c6407e390b2dcfdceb0bd25a8ee6227e504863fc2610bed4edc7",
-  "root_cause": {
-    "side_visible_skin_rings": [
-      5,
-      10
-    ],
-    "side_eye_span_at_y575_minus90_with_without_skin": [
+  "comparison_sha256": "f82299edc48965b4fe590a8bc6f5e6901d9c35644eee1d60843c8708f7f1b957",
+  "local_report_sha256": "5747d981201e9d1aa244ce4ab195674fde21372ff86723d5546c67fe64cb8b2a",
+  "uv": {
+    "inner_wall_rings_0_1_2_identical_before": true,
+    "scale_ring0": 0.88,
+    "scale_ring1": 0.94,
+    "ring2_and_exterior_unchanged": true,
+    "zero_area_triangles_before_after": [
       [
-        612,
-        634
+        640,
+        0
       ],
       [
-        560,
-        634
+        640,
+        0
       ]
     ],
-    "additional_constraint": "line overlap of projectively degenerate inner wall triangles; polygon-only solve missed 2 strict crossings"
+    "all_signed_areas_negative_after": [
+      3550,
+      3552
+    ],
+    "positive_area_overlaps_before_after": 0,
+    "changed_uv_vertices": [
+      320,
+      320
+    ],
+    "wall_uv_texels": [
+      11890,
+      12053
+    ],
+    "changed_derived_texels": [
+      8722,
+      8944
+    ],
+    "changed_outer_texels": 0
+  },
+  "root_cause": {
+    "reference_dark_pixels_on_main_face": {
+      "0": [
+        86,
+        8042
+      ],
+      "90": [
+        660,
+        2301
+      ],
+      "-90": [
+        612,
+        2309
+      ]
+    },
+    "main_face_triangle_ids": {
+      "90": [
+        13815,
+        13816,
+        13823
+      ],
+      "-90": [
+        5085,
+        5089,
+        5090
+      ]
+    },
+    "note": "Registered threshold-mask fractions indicate a patch-only lash design cannot cover all target pixels on current geometry; not exact 3D lash root correspondence.",
+    "ear_background": {
+      "four_connected_count": 4,
+      "eight_connected_count": 0,
+      "region_welded_open_edges": 0,
+      "region_welded_nonmanifold_edges": 0,
+      "region": "abs(y)>.045, .410<z<.435 for edge midpoints, coordinate round 7 decimals; nonmanifold upper region abs(y)>.045,z>.410",
+      "note": "sampled background pixels connect diagonally to external silhouette; not true closed raster holes; not whole mesh watertightness proof"
+    }
   },
   "geometry": {
     "quad_faces": 3551,
-    "new_faces": 0,
-    "variables": 2209,
-    "linear_constraints": 107226,
-    "depth_amplitude": 0.0007,
-    "changed_vertices": {
-      "lid": [
-        697,
-        697
-      ],
-      "sclera": [
-        815,
-        815
-      ]
-    },
-    "max_displacement": 0.0007000007,
-    "max_face_normal_change_deg": {
-      "lid": [
-        34.38490295,
-        30.21336746
-      ],
-      "sclera": [
-        17.74612236,
-        17.00231743
-      ]
-    },
-    "strict_noncoplanar_face_patch_patch_self_lid_eye_iris_sclera_crossings": 0,
-    "degenerate_faces": 0,
-    "mirror_sclera_iris_error": 0,
-    "neutral_iris_unchanged": true,
-    "seam_62_edges_unchanged": true,
-    "individual_morphs_checked": 64,
-    "individual_morphs_changed": 40,
-    "min_neutral_iris_clearance": 0.0000128692202,
-    "min_individual_morph_clearance": 0.0000128685136
-  },
-  "reference": {
-    "method": "approximate crown/chin and side horizontal nose registration; RGB threshold masks, not independent contour acceptance",
-    "white_reference_threshold_pixels": {
-      "90": 611,
-      "-90": 564
-    },
-    "blue_reference_threshold_pixels": {
-      "90": 1052,
-      "-90": 1055
-    },
-    "dark_mask_iou": {
-      "0": [
-        0.5528255528255528,
-        0.5528255528255528
-      ],
-      "90": [
-        0.49095022624434387,
-        0.5094773118897186
-      ],
-      "-90": [
-        0.4906303236797274,
-        0.5147911832946636
-      ]
-    }
+    "seam_edges": 62,
+    "all_position_normal_index_skin_morph_accessors_unchanged": true,
+    "changed_accessors": [
+      1123,
+      1133
+    ],
+    "changed_buffer_views": [
+      1083,
+      1091,
+      1162,
+      1172
+    ],
+    "strict_static_noncoplanar_patch_face_eye_self_crossings": 0
   },
   "render": {
-    "method": "CPU orthographic base color with material culling, first two body morphs applied, saved GLB reloaded",
+    "method": "CPU orthographic base color with nearest sampling and material culling, first two body morphs, saved GLB reloaded; 8-connected background",
     "before_after_pairs": 48,
     "angles_960": "-90 to +90 every 5 degrees",
     "angles_1600": [
@@ -107,105 +115,54 @@
       -70,
       70
     ],
-    "holes_960_before_after": [
-      4,
-      4
-    ],
-    "holes_1600_before_after": [
-      0,
-      0
-    ],
-    "holes_2400_before_after": [
+    "closed_background_before_after": [
       0,
       0
     ],
     "new_internal_total": 0,
-    "new_external_total": 5262,
-    "max_new_external_per_condition": {
-      "resolution": 1600,
-      "angle": 45,
-      "pixels": 720
+    "new_exterior_total": 0,
+    "new_covered_total": 0,
+    "white_and_iris_area_unchanged_all_conditions": true,
+    "reference_dark_iou": {
+      "0": [
+        0.5665362968615855,
+        0.5665362968615855
+      ],
+      "90": [
+        0.5662731871838111,
+        0.5666554168072899
+      ],
+      "-90": [
+        0.5608536178726242,
+        0.5608536178726242
+      ]
     },
-    "side_white_960": [
-      [
-        -90,
-        406,
-        592
-      ],
-      [
-        90,
-        389,
-        573
-      ]
-    ],
-    "side_iris_960": [
-      [
-        -90,
-        824,
-        828
-      ],
-      [
-        90,
-        824,
-        828
-      ]
-    ],
-    "side_white_1600": [
-      [
-        -90,
-        1122,
-        1643
-      ],
-      [
-        90,
-        1073,
-        1594
-      ]
-    ],
-    "side_iris_1600": [
-      [
-        -90,
-        2289,
-        2290
-      ],
-      [
-        90,
-        2290,
-        2291
-      ]
-    ]
+    "note": "Reference registration approximate, RGB mask threshold not independent contour acceptance; thresholds differ from preceding report."
   },
   "preservation": {
-    "all_39_images_byte_identical": true,
-    "unchanged_accessors": 1061,
-    "total_accessors": 1149,
-    "mesh_skin_node_animation_material_texture_image_definitions_equal": true,
-    "body_seam_unchanged": true,
-    "initial_original_glb_unavailable": true
+    "changed_derived_images": [
+      37,
+      38
+    ],
+    "unchanged_images": 37,
+    "total_images": 39,
+    "original_named_4k_sha256": "82dcb1d90e44718d3ad76c898004eab825d399a05393f76e69992da6a6a8113e",
+    "initial_original_glb_unavailable": true,
+    "mesh_skin_node_animation_material_texture_image_scene_definitions_equal": true
   },
   "rejected": [
-    "short integrated quad lash tips: no appearance improvement; hidden by surrounding skin",
-    "long tips and common root: intersections; alternative roots with 0 crossing still no visible improvement",
-    "ring-only color: dark area far below reference",
-    "3D surface stroke: improved side but front detached appearance and lower front IoU",
-    "unconstrained depth warp .002: 121 lid-sclera crossings and 3 self crossings",
-    "polygon-only constrained depth solve: 2 residual line-projection crossings",
-    "constrained depth .002: excessive side white exposure; calibrate .0007 against reference"
+    "connected ring-width fit and extended surface spline: side regressions despite front improvement",
+    "outer-lower relief and provisional guide color: oblique stripes and side regression",
+    "outer-lower relief after UV repair: side regression remained; no geometry change adopted"
   ],
   "reproduction": {
-    "local_standalone_replay_sha256_identical": true,
-    "remote_full_pipeline_verified": false,
-    "numpy": "2.3.5",
-    "scipy": "1.17.0",
-    "shapely": "2.1.2",
-    "numba": "0.65.1",
-    "OPENBLAS_NUM_THREADS": "1"
+    "local_two_runs_sha256_identical": true,
+    "remote_integrated_pipeline_verified": false
   },
   "limitations": [
-    "stage01 unapproved: actual lash tip and eyeliner appearance, seam curvature, oblique silhouette changes and existing ear gaps",
-    "RGB masks and approximate registration not whole contour fit",
-    "strict noncoplanar crossings only; tangent/coplanar and dynamic collisions unverified",
-    "initial original GLB unavailable; UE5 not tested",
-    "GitHub binary upload failed DNS"
+    "stage01 not approved; actual upper lash and outer-corner taper, skin transition curvature and overall reference appearance remain incomplete",
+    "UV repair preserves geometry; does not complete appearance",
+    "no tangent/coplanar/dynamic collision or UE5 validation",
+    "initial original GLB unavailable; git DNS failure, binaries not uploaded"
   ]
 }
