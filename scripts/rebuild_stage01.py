@@ -670,3 +670,130 @@ def rebuild_socket_stage01(src,dst):
  g.g['asset']['extras']['stage01Working']='Unapproved: all-quad 160/80/face socket transition; exact UV-split seam attributes; local outer-corner fold reconstructed; reference and deformation incomplete.'
  g.save(dst)
 rebuild_socket_stage01(dst,dst)
+
+# Fixed-seam constrained gradient continuity. Local replay used OPENBLAS_NUM_THREADS=1.
+import numpy as np,json,struct,hashlib,sys
+from pathlib import Path
+from scipy.sparse import coo_matrix,eye,vstack
+from scipy.sparse.linalg import lsqr,factorized
+from collections import defaultdict
+from numba import njit
+class GL:
+ def __init__(self,p):
+  raw=Path(p).read_bytes();n=struct.unpack_from('<I',raw,12)[0];self.g=json.loads(raw[20:20+n]);self.b=bytearray(raw[28+n:]);self.sha=hashlib.sha256(raw).hexdigest()
+ def a(self,i):
+  a=self.g['accessors'][i];v=self.g['bufferViews'][a['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[a['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']];return np.ndarray((a['count'],nc),dtype=dt,buffer=self.b,offset=v.get('byteOffset',0)+a.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+ def w(self,i,x):
+  a=self.g['accessors'][i];v=self.g['bufferViews'][a['bufferView']];x=np.ascontiguousarray(x,dtype=self.a(i).dtype);o=v.get('byteOffset',0)+a.get('byteOffset',0);assert x.shape==self.a(i).shape;self.b[o:o+x.nbytes]=x.tobytes()
+  if 'min' in a:a['min']=x.min(0).tolist()
+  if 'max' in a:a['max']=x.max(0).tolist()
+ def save(self,p):
+  j=json.dumps(self.g,ensure_ascii=False,separators=(',',':')).encode();j+=b' '*((-len(j))%4);b=bytes(self.b);b+=b'\0'*((-len(b))%4);Path(p).write_bytes(struct.pack('<4sII',b'glTF',2,len(j)+len(b)+28)+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(b),0x004e4942)+b)
+ def prim(self):
+  for m in range(3):
+   for p in self.g['meshes'][m]['primitives']:
+    v=self.a(p['attributes']['POSITION']);f=self.a(p['indices']).reshape(-1,3)
+    if m==0:
+     for t in p.get('targets',[])[:2]:v+=self.a(t['POSITION'])
+    yield m,p,v,f
+
+def cross(v,f):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+def norm(v):return v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-30)
+def normals(v,f):
+ n=np.zeros_like(v);c=cross(v,f)
+ for j in range(3):np.add.at(n,f[:,j],c)
+ return norm(n)
+def edges(f):
+ d=defaultdict(list)
+ for i,t in enumerate(f):
+  for a,b in zip(t,np.roll(t,-1)):d[tuple(sorted((int(a),int(b))))].append(i)
+ return d
+
+def solve(g,pa,strength=1.):
+ prim=list(g.prim());_,bp,bv,bf=prim[0];prs=[(p,v,f) for m,p,v,f in prim if p['attributes']['POSITION']==pa];p,v,_=prs[0];f=np.concatenate([i[2] for i in prs]);v=v.astype(float);meta=next(x for x in g.g['meshes'][0]['extras']['workingQuadTopology']['patches'] if x['position_accessor']==pa);s=np.array(meta['patch_boundary_vertex_indices']);bs=np.array(meta['face_boundary_vertex_indices']);pmap=dict(zip(s,bs));# gradients in yz, x depth, units mm
+ v*=1000;bv=bv.astype(float)*1000
+ def grad(q):
+  M=np.concatenate([q[:,1:]-q[:,1:].mean(0),np.ones((3,1))],1)
+  return np.linalg.pinv(M)[:2]
+ G=np.array([grad(v[t]) for t in f]);old= v[:,0];free=np.arange(1440,1840);lookup=np.full(len(v),-1);lookup[free]=np.arange(len(free));ed=edges(f);# body edges by rounded static coordinates, UV splits included
+ bkeys=np.round(bv,4);bm=defaultdict(list)
+ for i,t in enumerate(bf):
+  for a,b in zip(t,np.roll(t,-1)):bm[tuple(sorted((tuple(bkeys[a]),tuple(bkeys[b]))))].append(i)
+ rows=[];cols=[];vals=[];rhs=[];seams=[]
+ def add(ids,coef,target,w):
+  coef=np.array(coef)*w;ids=np.array(ids);fixed=lookup[ids]<0;rhs.append(target*w-coef[fixed]@old[ids[fixed]]);n=len(rhs)-1;rows.extend([n]*sum(~fixed));cols.extend(lookup[ids[~fixed]]);vals.extend(coef[~fixed])
+ for (a,b),ix in ed.items():
+  if len(ix)==2:
+   i,j=ix
+   if not np.any(lookup[np.r_[f[i],f[j]]]>=0):continue
+   for c in range(2):add(np.r_[f[i],f[j]],np.r_[G[i,c],-G[j,c]],0,.08*min(np.linalg.norm(v[a]-v[b]),2.)**.5)
+  elif len(ix)==1 and a in pmap and b in pmap:
+   i=ix[0];key=tuple(sorted((tuple(bkeys[pmap[a]]),tuple(bkeys[pmap[b]]))));js=bm[key];assert len(js)==1;bt=bf[js[0]];goal=grad(bv[bt])@bv[bt,0];seams.append((i,js[0]));
+   for c in range(2):add(f[i],G[i,c],goal[c],strength)
+ for i in free:add([i],[1],old[i],.08)
+ A=coo_matrix((vals,(rows,cols)),shape=(len(rhs),len(free))).tocsr()
+ # Bound the change of each actual face area vector in units of its original magnitude.
+ row=[];col=[];data=[];nrow=0
+ for t in f[np.any(lookup[f]>=0,axis=1)]:
+  P=v[t];N0=np.cross(P[1]-P[0],P[2]-P[0]);L=np.linalg.norm(N0)
+  coeff=[]
+  for j in range(3):
+   Q=P.copy();Q[j,0]+=1;coeff.append((np.cross(Q[1]-Q[0],Q[2]-Q[0])-N0)/L)
+  coeff=np.array(coeff)
+  for c in [1,2]:
+   for j in range(3):
+    if lookup[t[j]]>=0:row.append(nrow);col.append(lookup[t[j]]);data.append(coeff[j,c])
+   nrow+=1
+ C=vstack([coo_matrix((data,(row,col)),shape=(nrow,len(free))),eye(len(free))]).tocsr();bound=np.r_[np.full(nrow,.38),np.full(len(free),1.2)];H=A.T@A;rhs0=A.T@(np.array(rhs)-A@old[free]);rho=1.;fact=factorized((H+rho*(C.T@C)).tocsc());x=np.zeros(len(free));z=C@x;u=np.zeros(len(z))
+ for it in range(4000):
+  x=fact(rhs0+rho*(C.T@(z-u)));cx=C@x;prev=z;z=np.clip(cx+u,-bound,bound);u+=cx-z
+  if np.max(abs(cx-z))<1e-7 and np.max(abs(z-prev))<1e-7:break
+ assert np.max(abs(cx)-bound)<1e-4
+ d=v.copy();d[free,0]+=x;d/=1000;v/=1000;bn=norm(cross(bv,bf));
+ def angles(q):
+  pn=norm(cross(q,f));return np.degrees(np.arccos(np.clip([pn[i]@bn[j] for i,j in seams],-1,1)))
+ return v,d,f,angles,prs[0][0]
+@njit
+def seg(p,q,a,b,c):
+ d=q-p;e1=b-a;e2=c-a;h=np.cross(d,e2);det=np.dot(e1,h)
+ if abs(det)<1e-15:return False
+ s=p-a;u=np.dot(s,h)/det
+ if u<1e-7 or u>1-1e-7:return False
+ j=np.cross(s,e1);v=np.dot(d,j)/det
+ if v<1e-7 or u+v>1-1e-7:return False
+ t=np.dot(e2,j)/det
+ return t>1e-7 and t<1-1e-7
+@njit
+def hits(A,B,amin,amax,bmin,bmax,selftest=False):
+ n=0
+ for i in range(len(A)):
+  for j in range(i+1 if selftest else 0,len(B)):
+   if amax[i,0]<bmin[j,0] or amin[i,0]>bmax[j,0] or amax[i,1]<bmin[j,1] or amin[i,1]>bmax[j,1] or amax[i,2]<bmin[j,2] or amin[i,2]>bmax[j,2]:continue
+   for k in range(3):
+    if seg(A[i,k],A[i,(k+1)%3],B[j,0],B[j,1],B[j,2]) or seg(B[j,k],B[j,(k+1)%3],A[i,0],A[i,1],A[i,2]):n+=1;break
+ return n
+def check(g,pa,v,f):
+ A=v[f].astype(float);out=[]
+ for m,p,w,k in g.prim():
+  if p['attributes']['POSITION']==pa or (m==0 and p['attributes']['POSITION']!=303):continue
+  B=w[k].astype(float);mask=np.all(B.max(1)>=A.min((0,1)),1)&np.all(B.min(1)<=A.max((0,1)),1);B=B[mask]
+  if len(B):out.append((m,int(hits(A,B,A.min(1),A.max(1),B.min(1),B.max(1)))))
+ out.append(('self',int(hits(A,A,A.min(1),A.max(1),A.min(1),A.max(1),True))))
+ return out
+
+def smooth_socket_stage01(src,dst):
+ g=GL(src);assert g.sha=='6adffd84b0a7a2cefcf155dc569c3b6e1b5a85b4d2913ab54afcc255a0f6b7c0';report=[]
+ for pa in [1121,1131]:
+  v,d,f,angles,p=solve(g,pa);a=cross(v,f);b=angles(v);print(pa,'before',np.percentile(b,[50,95,100]),flush=True)
+  for t in [1.,.5,.25,.125]:
+   w=np.full(len(v),t)
+   for it in range(40):
+    q=(v+w[:,None]*(d-v)).astype(np.float32);c=cross(q,f);bad=((a*c).sum(1)<=0)|(np.linalg.norm(c,axis=1)<=1e-12)
+    if not bad.any():break
+    w[np.unique(f[bad])]*=.4
+   c=cross(q,f);good=np.all((a*c).sum(1)>0) and np.all(np.linalg.norm(c,axis=1)>1e-12);h=check(g,pa,q,f) if good else [('orientation',1)];ang=angles(q);print(t,np.percentile(ang,[50,95,100]),h,flush=True)
+   if good and not any(n for _,n in h) and np.max(ang)<np.max(b):break
+  else:raise RuntimeError('no valid solution')
+  old=g.a(pa);base=old.copy();base[1440:1840]=q[1440:1840];na=p['attributes']['NORMAL'];N=g.a(na);affected=np.unique(f[np.any(np.any(base!=old,axis=1)[f],axis=1)]);affected=affected[affected<1840];N[affected]=norm(N[affected]+normals(q,f)[affected]-normals(v.astype(np.float32),f)[affected]);g.w(pa,base);g.w(na,N);report.append(dict(pa=pa,blend=t,angles_before=np.percentile(b,[50,95,100]).tolist(),angles_after=np.percentile(ang,[50,95,100]).tolist(),changed=int(np.any(base!=old,1).sum()),max_displacement=float(np.max(np.linalg.norm(base-old,axis=1))),crossings=h))
+ g.g['asset']['extras']['stage01Working']='Unapproved: fixed-boundary gradient-continuity solve on socket transition; static strict crossings checked; reference appearance incomplete.';g.save(dst);print(json.dumps(report),flush=True);return report
+smooth_socket_stage01(dst,dst)
