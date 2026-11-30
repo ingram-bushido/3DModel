@@ -1,6 +1,6 @@
 {
   "stage": "01",
-  "status": "unapproved; retained nasal-corrected common core; upper lash trials rejected",
+  "status": "unapproved; reconstructed common outer transition retained in design prototype; all lash trials rejected; production GLB unchanged",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "reference_hashes": {
     "ph3_00078_(1).png": "b22eb02ebc75db88a83992a51529faac848564eea58fb7fe167c69ef6958b4f2",
@@ -682,8 +682,8 @@
     "projected_overlap_threshold": 1e-14,
     "scope": "saved/reloaded prototype; intended shared contact exclusions"
   },
-  "comparison_sha256": "bada57addaa7976d11c22f637cbdfba24e8f2dab3aefc8b2d4e8a0021898d254",
-  "local_report_sha256": "d4302ae89182bad38496c8f604af8ed34baf24dc48888a201b882e70dd74c4c8",
+  "comparison_sha256": "c6d1b5ca7652799c9bef795636450b4111557e69f4b8d2af2db2d29655c5b651",
+  "local_report_sha256": "bbf94684f15a6e3ebbacbbd03af42898d9da8212e401b401b0ef44f80b4187cd",
   "reproduction": {
     "script": "scripts/design_stage01.py",
     "local_sha256": "9620b35a767d5cfd33068989914e749a26cf365f84bc0da3beb05043890d8c3d",
@@ -692,10 +692,9 @@
     "corrected_prototype_full_second_replay": false
   },
   "limitations": [
-    "No new adopted geometry; retained core is not a rigged production GLB.",
-    "Side lash appearance and side contour target unmet; corrected front holdout within target but approximate and not full appearance acceptance.",
-    "Rejected trial source code temporary; retained generator reproduces the nasal-corrected core and revised holdout.",
-    "No UV, skin, morph or lash integration, dynamic validation, UE5 or binary upload."
+    "No approved production GLB; adopted static design intermediate only. Upper lash and side contour target unmet; side white area differs by 2 pixels after reconstruction.",
+    "Static contact excludes intended shared contacts; no dynamic or engine tests. Reference registration and hidden tip design approximate.",
+    "Production GLB hash unchanged; initial original comparison, UV/skin/morph integration and binary transfer incomplete. Git DNS failed this turn."
   ],
   "front_remeasured_holdout": {
     "right": [
@@ -829,5 +828,166 @@
       1.3932200475297534
     ],
     "side_target_px": 0.7395541625919897
+  },
+  "transition_reconstruction": {
+    "previous_prototype_sha256": "bc1da270c649fcfc255ae596159e5f29c42e53eb120d4eb9bedef4ca5fc7e98c",
+    "prototype_sha256": "247fc10ffcf4660b59e5a47a730b07107d824bc0c07890589811bd6ba51b56b1",
+    "common_free_depth_vertices": 320,
+    "method": "shared-depth sparse least squares on actual adjacent triangle unit normals and fixed body seam normals; projected partition fixed; covered sclera shifted with lid and iris clipped coordinates re-evaluated",
+    "bounds_model_units": 0.0024,
+    "seam_weight": 1.2,
+    "regularization": 0.1,
+    "max_nfev": 100,
+    "internal_over60_before_after": [
+      [
+        17,
+        0
+      ],
+      [
+        21,
+        0
+      ]
+    ],
+    "internal_over90_before_after": [
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "internal_max_degrees_before_after": [
+      [
+        116.34817774227994,
+        47.30330040937484
+      ],
+      [
+        116.35380865270835,
+        52.482733918745566
+      ]
+    ],
+    "seam_max_degrees_before_after": [
+      [
+        111.77256827491182,
+        69.38306559117437
+      ],
+      [
+        110.90261376836422,
+        69.52718739135717
+      ]
+    ],
+    "max_face_normal_change_degrees": [
+      77.85303481552059,
+      77.63474996305914
+    ],
+    "quad_faces": 1071,
+    "seam_vertices": 62,
+    "source_GLb_unchanged": true
+  },
+  "rejected_lash_trials_current": {
+    "bent_closed_tip": {
+      "strict_self_crossings_per_eye": 5,
+      "max_intermediate_depth_shift": 0.004254045684060973,
+      "reason": "fold and self-intersection"
+    },
+    "straight_tip_fixed_depth": {
+      "root_candidates": [
+        30,
+        36
+      ],
+      "feasible": [
+        0,
+        36
+      ],
+      "prototype_sha256": "a54b24afbb258c5d56fc01de2bb47b67ebe5928e831f226e0161f98fab09b0ed",
+      "reason": "temporal infeasible; anterior tip visually disconnected from band"
+    },
+    "view_bounded_tip_on_reconstructed_transition": {
+      "root_candidates": [
+        36,
+        56
+      ],
+      "feasible": [
+        31,
+        33
+      ],
+      "root_quad_ids": [
+        276,
+        258
+      ],
+      "tip_raw_side_front_height": [
+        [
+          842.9508134991404,
+          845,
+          256
+        ],
+        [
+          853.4154107949101,
+          811,
+          253.2
+        ]
+      ],
+      "prototype_sha256": "142d68388852f4a878214e06ba7c075ba94921db5b3105dbaba345673c9e3e86",
+      "added_quads_net_per_eye": 8,
+      "root_edges_per_eye": 8,
+      "new_open_edges": 0,
+      "static_contact_counts_zero": true,
+      "closed_background": 0,
+      "reason": "jagged and visually disconnected dark fragments and upper lash silhouette mismatch",
+      "note": "Different root sets and depth constraints; not a direct controlled comparison of feasibility rates. Tip positions inferred. Diagnostic material only."
+    }
+  },
+  "latest_render": {
+    "conditions": 48,
+    "closed_background": 0,
+    "far_eye_pixels_true_side": 0,
+    "side_white_before_after": [
+      [
+        958,
+        958
+      ],
+      [
+        958,
+        956
+      ]
+    ],
+    "side_iris_before_after": [
+      [
+        1030,
+        1027
+      ],
+      [
+        1030,
+        1027
+      ]
+    ],
+    "nasal_white_each": 377,
+    "temporal_white_each": 1879,
+    "front_holdout_mean_px": [
+      1.702976314529857,
+      1.4261357780683934
+    ],
+    "front_target_px": 2.722324374368761,
+    "side_holdout_mean_px": [
+      1.426505744257091,
+      1.3932200475297534
+    ],
+    "side_target_px": 0.7395541625919897,
+    "static_pairs": 18,
+    "strict_noncoplanar": 0,
+    "nonshared_boundary": 0,
+    "near_coplanar_positive_overlap": 0,
+    "near_coplanar_nonshared": 0,
+    "method": "saved/reloaded static prototypes, CPU orthographic material IDs and flat directional shading"
+  },
+  "latest_replay": {
+    "script": "scripts/design_stage01.py",
+    "script_sha256": "8fd42d72ff81495f354c47a46f09dbe99abc091de7a2c804e910d8abc50c9c5f",
+    "remote_blob": "504eaa16fee5f91eb21727a05ef5a15c13da0b8b",
+    "two_runs_same_prototype_and_comparison_and_generator_report": true,
+    "generator_report_sha256": "60de5cd9f3e0f9789c644fa46d9af6c6d84604e0cc131593bed1fffb851a3487",
+    "OPENBLAS_NUM_THREADS": 1
   }
 }
