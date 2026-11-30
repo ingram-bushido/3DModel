@@ -1,680 +1,2039 @@
 {
-  "status": "rejected lash candidate; production unchanged; stage01 not approved",
+  "status": "unapproved independent upper lash and nasal taper; surface liner diagnostic; production source unchanged",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "reference_hashes": [
-    "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
-    "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
-    "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9"
-  ],
-  "baseline_diagnostic_sha256": "85816e4ece194001c4c8557d758ce25a3b0fcfc8965df318979ca6e308baffe0",
-  "diagnostic_sha256": "1097e421b6a6bfc2843b02ab6cf52702593012654252d07ed05d7e38d2942409",
+  "baseline_sha256": "85816e4ece194001c4c8557d758ce25a3b0fcfc8965df318979ca6e308baffe0",
+  "diagnostic_sha256": "a1bcc33b0a98471ee1e85349335a5b8436725f3f2d7d96cff9b4313d85a0ff6f",
+  "baseline_all_seven_parts_exact": true,
   "original_buffer_prefix_exact": true,
-  "measurement": {
-    "native_size": [
-      2496,
-      3360
-    ],
-    "front_box": [
-      1270,
-      400,
-      1400,
-      470
-    ],
-    "side_box": [
-      1348,
-      400,
-      1432,
-      470
-    ],
-    "mask_threshold": "R<135 G,B<70 R>1.18B; largest 8-connected component; mirrored reference",
-    "registration": {
-      "scale": 3.187733459448194,
-      "ty": -260.7883875466915,
-      "tx": -2087.645979287237
-    },
-    "manual_tip_targets": {
-      "T1": [
-        1389,
-        423.5
-      ],
-      "N1": [
-        1285,
-        437.5
-      ],
-      "N2": [
-        1284,
-        446
-      ]
-    },
-    "feasibility": [
-      {
-        "sign": 1,
-        "front_pixels": 969,
-        "front_lid_pixels": 925,
-        "both_visible_feasible_front": 872,
-        "both_visible_feasible_side": 379,
-        "side_pixels": 719,
-        "note": "Two-sided depth-buffer test without material culling, simultaneous visibility only; occluded projections may still be valid. 0.25 native pixel clearance. Not proof of global impossibility."
-      },
-      {
-        "sign": -1,
-        "front_pixels": 1085,
-        "front_lid_pixels": 840,
-        "both_visible_feasible_front": 1034,
-        "both_visible_feasible_side": 503,
-        "side_pixels": 719,
-        "note": "Two-sided depth-buffer test without material culling, simultaneous visibility only; occluded projections may still be valid. 0.25 native pixel clearance. Not proof of global impossibility."
-      }
-    ]
-  },
-  "root_quad_ids": [
-    0,
-    80,
-    160,
-    1,
-    81,
-    161,
-    2,
-    82,
-    162,
-    242,
-    322,
-    3,
-    83,
-    163,
-    243,
-    4,
-    84,
-    164,
-    244,
-    324,
-    5,
-    85,
-    165,
-    245,
-    325,
-    6,
-    86,
-    166,
-    246,
-    326,
-    7,
-    87,
-    167,
-    247,
-    327,
-    8,
-    88,
-    168,
-    248,
-    9,
-    89,
-    169,
-    249,
-    10,
-    90,
-    170,
-    250,
-    11,
-    91,
-    171,
-    251,
-    12,
-    92,
-    172,
-    252,
-    13,
-    93,
-    173,
-    253,
-    94,
-    174,
-    254,
-    95,
-    175,
-    255,
-    16,
-    96,
-    176,
-    256,
-    17,
-    97,
-    177,
-    257,
-    18,
-    98,
-    178,
-    258,
-    19,
-    99,
-    179,
-    259,
-    20,
-    100,
-    180,
-    260,
-    21,
-    101,
-    181,
-    261,
-    22,
-    102,
-    182,
-    262,
-    23,
-    103,
-    183,
-    263,
-    24,
-    104,
-    184,
-    264,
-    25,
-    105,
-    185,
-    265,
-    345,
-    26,
-    106,
-    186,
-    266,
-    346,
-    27,
-    107,
-    187,
-    267,
-    347,
-    28,
-    108,
-    188,
-    268,
-    348,
-    29,
-    109,
-    189,
-    269,
-    349,
-    30,
-    110,
-    190,
-    270,
-    350,
-    31,
-    111,
-    191,
-    271,
-    351,
-    32,
-    112,
-    192,
-    272,
-    352,
-    432,
-    33,
-    113,
-    193,
-    273,
-    353,
-    433,
-    34,
-    114,
-    194,
-    274,
-    354,
-    434,
-    35,
-    115,
-    195,
-    275,
-    355,
-    435
-  ],
-  "tip_results": [
-    {
-      "name": "T1",
-      "status": "constructed",
-      "root_edge": [
-        513,
-        512
-      ],
-      "target_native_front": [
-        1389,
-        423.5
-      ],
-      "constraints": 324,
-      "max_extra_clearance_px": 3.146333247067787,
-      "tip_native_depth": 1372.0157285652845,
-      "projected_tip_width_px": 0.15187053316101437
-    },
-    {
-      "name": "N1",
-      "status": "constructed",
-      "root_edge": [
-        402,
-        322
-      ],
-      "target_native_front": [
-        1285,
-        437.5
-      ],
-      "constraints": 480,
-      "max_extra_clearance_px": 0,
-      "tip_native_depth": 1409.2578147161746,
-      "projected_tip_width_px": 0.1623649622613703
-    },
-    {
-      "name": "N2",
-      "status": "constructed",
-      "root_edge": [
-        240,
-        160
-      ],
-      "target_native_front": [
-        1284,
-        446
-      ],
-      "constraints": 827,
-      "max_extra_clearance_px": 0,
-      "tip_native_depth": 1411.2904196026388,
-      "projected_tip_width_px": 0.04936712783041058
-    }
-  ],
   "topology": [
     {
+      "max_clearance_px": 2.2353140200948474,
+      "min_clearance_px": 0.14000000000010004,
+      "constraints": 13110,
+      "quads": 105,
+      "vertices": 144,
+      "intentional_boundary_edges": 76,
+      "kind": "upper_band",
       "side": -1,
-      "root_quads_removed": 160,
-      "lash_quads": 286,
-      "shared_root_edges": 90,
-      "open_edges_before": 110,
-      "open_edges_after": 110,
-      "nonmanifold": 0,
-      "degenerate": 0,
-      "inconsistent_oriented_edges": 0,
-      "thickness_model_units": [
-        0.00010000000000817485,
-        0.00027988862336919166
+      "trace": [
+        [
+          1284,
+          436.4,
+          437.1
+        ],
+        [
+          1290,
+          431,
+          434.4
+        ],
+        [
+          1298,
+          425.5,
+          431.2
+        ],
+        [
+          1308,
+          420.9,
+          427.3
+        ],
+        [
+          1320,
+          417.2,
+          425.1
+        ],
+        [
+          1333,
+          414.7,
+          423.6
+        ],
+        [
+          1347,
+          413.7,
+          424.8
+        ],
+        [
+          1358,
+          413.2,
+          426
+        ],
+        [
+          1365,
+          416,
+          426.5
+        ],
+        [
+          1374,
+          418.7,
+          426
+        ],
+        [
+          1381,
+          420.6,
+          424.1
+        ],
+        [
+          1388,
+          422.5,
+          423
+        ]
       ],
-      "tip_quads_by_plan": 39
+      "quad_indices": [
+        [
+          0,
+          4,
+          5,
+          1
+        ],
+        [
+          1,
+          5,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          7,
+          3
+        ],
+        [
+          4,
+          8,
+          9,
+          5
+        ],
+        [
+          5,
+          9,
+          10,
+          6
+        ],
+        [
+          6,
+          10,
+          11,
+          7
+        ],
+        [
+          8,
+          12,
+          13,
+          9
+        ],
+        [
+          9,
+          13,
+          14,
+          10
+        ],
+        [
+          10,
+          14,
+          15,
+          11
+        ],
+        [
+          12,
+          16,
+          17,
+          13
+        ],
+        [
+          13,
+          17,
+          18,
+          14
+        ],
+        [
+          14,
+          18,
+          19,
+          15
+        ],
+        [
+          16,
+          20,
+          21,
+          17
+        ],
+        [
+          17,
+          21,
+          22,
+          18
+        ],
+        [
+          18,
+          22,
+          23,
+          19
+        ],
+        [
+          20,
+          24,
+          25,
+          21
+        ],
+        [
+          21,
+          25,
+          26,
+          22
+        ],
+        [
+          22,
+          26,
+          27,
+          23
+        ],
+        [
+          24,
+          28,
+          29,
+          25
+        ],
+        [
+          25,
+          29,
+          30,
+          26
+        ],
+        [
+          26,
+          30,
+          31,
+          27
+        ],
+        [
+          28,
+          32,
+          33,
+          29
+        ],
+        [
+          29,
+          33,
+          34,
+          30
+        ],
+        [
+          30,
+          34,
+          35,
+          31
+        ],
+        [
+          32,
+          36,
+          37,
+          33
+        ],
+        [
+          33,
+          37,
+          38,
+          34
+        ],
+        [
+          34,
+          38,
+          39,
+          35
+        ],
+        [
+          36,
+          40,
+          41,
+          37
+        ],
+        [
+          37,
+          41,
+          42,
+          38
+        ],
+        [
+          38,
+          42,
+          43,
+          39
+        ],
+        [
+          40,
+          44,
+          45,
+          41
+        ],
+        [
+          41,
+          45,
+          46,
+          42
+        ],
+        [
+          42,
+          46,
+          47,
+          43
+        ],
+        [
+          44,
+          48,
+          49,
+          45
+        ],
+        [
+          45,
+          49,
+          50,
+          46
+        ],
+        [
+          46,
+          50,
+          51,
+          47
+        ],
+        [
+          48,
+          52,
+          53,
+          49
+        ],
+        [
+          49,
+          53,
+          54,
+          50
+        ],
+        [
+          50,
+          54,
+          55,
+          51
+        ],
+        [
+          52,
+          56,
+          57,
+          53
+        ],
+        [
+          53,
+          57,
+          58,
+          54
+        ],
+        [
+          54,
+          58,
+          59,
+          55
+        ],
+        [
+          56,
+          60,
+          61,
+          57
+        ],
+        [
+          57,
+          61,
+          62,
+          58
+        ],
+        [
+          58,
+          62,
+          63,
+          59
+        ],
+        [
+          60,
+          64,
+          65,
+          61
+        ],
+        [
+          61,
+          65,
+          66,
+          62
+        ],
+        [
+          62,
+          66,
+          67,
+          63
+        ],
+        [
+          64,
+          68,
+          69,
+          65
+        ],
+        [
+          65,
+          69,
+          70,
+          66
+        ],
+        [
+          66,
+          70,
+          71,
+          67
+        ],
+        [
+          68,
+          72,
+          73,
+          69
+        ],
+        [
+          69,
+          73,
+          74,
+          70
+        ],
+        [
+          70,
+          74,
+          75,
+          71
+        ],
+        [
+          72,
+          76,
+          77,
+          73
+        ],
+        [
+          73,
+          77,
+          78,
+          74
+        ],
+        [
+          74,
+          78,
+          79,
+          75
+        ],
+        [
+          76,
+          80,
+          81,
+          77
+        ],
+        [
+          77,
+          81,
+          82,
+          78
+        ],
+        [
+          78,
+          82,
+          83,
+          79
+        ],
+        [
+          80,
+          84,
+          85,
+          81
+        ],
+        [
+          81,
+          85,
+          86,
+          82
+        ],
+        [
+          82,
+          86,
+          87,
+          83
+        ],
+        [
+          84,
+          88,
+          89,
+          85
+        ],
+        [
+          85,
+          89,
+          90,
+          86
+        ],
+        [
+          86,
+          90,
+          91,
+          87
+        ],
+        [
+          88,
+          92,
+          93,
+          89
+        ],
+        [
+          89,
+          93,
+          94,
+          90
+        ],
+        [
+          90,
+          94,
+          95,
+          91
+        ],
+        [
+          92,
+          96,
+          97,
+          93
+        ],
+        [
+          93,
+          97,
+          98,
+          94
+        ],
+        [
+          94,
+          98,
+          99,
+          95
+        ],
+        [
+          96,
+          100,
+          101,
+          97
+        ],
+        [
+          97,
+          101,
+          102,
+          98
+        ],
+        [
+          98,
+          102,
+          103,
+          99
+        ],
+        [
+          100,
+          104,
+          105,
+          101
+        ],
+        [
+          101,
+          105,
+          106,
+          102
+        ],
+        [
+          102,
+          106,
+          107,
+          103
+        ],
+        [
+          104,
+          108,
+          109,
+          105
+        ],
+        [
+          105,
+          109,
+          110,
+          106
+        ],
+        [
+          106,
+          110,
+          111,
+          107
+        ],
+        [
+          108,
+          112,
+          113,
+          109
+        ],
+        [
+          109,
+          113,
+          114,
+          110
+        ],
+        [
+          110,
+          114,
+          115,
+          111
+        ],
+        [
+          112,
+          116,
+          117,
+          113
+        ],
+        [
+          113,
+          117,
+          118,
+          114
+        ],
+        [
+          114,
+          118,
+          119,
+          115
+        ],
+        [
+          116,
+          120,
+          121,
+          117
+        ],
+        [
+          117,
+          121,
+          122,
+          118
+        ],
+        [
+          118,
+          122,
+          123,
+          119
+        ],
+        [
+          120,
+          124,
+          125,
+          121
+        ],
+        [
+          121,
+          125,
+          126,
+          122
+        ],
+        [
+          122,
+          126,
+          127,
+          123
+        ],
+        [
+          124,
+          128,
+          129,
+          125
+        ],
+        [
+          125,
+          129,
+          130,
+          126
+        ],
+        [
+          126,
+          130,
+          131,
+          127
+        ],
+        [
+          128,
+          132,
+          133,
+          129
+        ],
+        [
+          129,
+          133,
+          134,
+          130
+        ],
+        [
+          130,
+          134,
+          135,
+          131
+        ],
+        [
+          132,
+          136,
+          137,
+          133
+        ],
+        [
+          133,
+          137,
+          138,
+          134
+        ],
+        [
+          134,
+          138,
+          139,
+          135
+        ],
+        [
+          136,
+          140,
+          141,
+          137
+        ],
+        [
+          137,
+          141,
+          142,
+          138
+        ],
+        [
+          138,
+          142,
+          143,
+          139
+        ]
+      ]
     },
     {
-      "side": 1,
-      "root_quads_removed": 160,
-      "lash_quads": 286,
-      "shared_root_edges": 90,
-      "open_edges_before": 112,
-      "open_edges_after": 112,
-      "nonmanifold": 0,
-      "degenerate": 0,
-      "inconsistent_oriented_edges": 0,
-      "thickness_model_units": [
-        0.00010000000000817485,
-        0.00027988862336919166
+      "max_clearance_px": 0.650000000000091,
+      "min_clearance_px": 0.14000000000010004,
+      "constraints": 3355,
+      "quads": 27,
+      "vertices": 40,
+      "intentional_boundary_edges": 24,
+      "kind": "nasal_lower",
+      "side": -1,
+      "trace": [
+        [
+          1284,
+          444.8,
+          445.4
+        ],
+        [
+          1290,
+          439.3,
+          441.5
+        ],
+        [
+          1297,
+          434.2,
+          437
+        ],
+        [
+          1305,
+          429.4,
+          432.2
+        ],
+        [
+          1311,
+          426.9,
+          429.6
+        ]
       ],
-      "tip_quads_by_plan": 39
+      "quad_indices": [
+        [
+          0,
+          4,
+          5,
+          1
+        ],
+        [
+          1,
+          5,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          7,
+          3
+        ],
+        [
+          4,
+          8,
+          9,
+          5
+        ],
+        [
+          5,
+          9,
+          10,
+          6
+        ],
+        [
+          6,
+          10,
+          11,
+          7
+        ],
+        [
+          8,
+          12,
+          13,
+          9
+        ],
+        [
+          9,
+          13,
+          14,
+          10
+        ],
+        [
+          10,
+          14,
+          15,
+          11
+        ],
+        [
+          12,
+          16,
+          17,
+          13
+        ],
+        [
+          13,
+          17,
+          18,
+          14
+        ],
+        [
+          14,
+          18,
+          19,
+          15
+        ],
+        [
+          16,
+          20,
+          21,
+          17
+        ],
+        [
+          17,
+          21,
+          22,
+          18
+        ],
+        [
+          18,
+          22,
+          23,
+          19
+        ],
+        [
+          20,
+          24,
+          25,
+          21
+        ],
+        [
+          21,
+          25,
+          26,
+          22
+        ],
+        [
+          22,
+          26,
+          27,
+          23
+        ],
+        [
+          24,
+          28,
+          29,
+          25
+        ],
+        [
+          25,
+          29,
+          30,
+          26
+        ],
+        [
+          26,
+          30,
+          31,
+          27
+        ],
+        [
+          28,
+          32,
+          33,
+          29
+        ],
+        [
+          29,
+          33,
+          34,
+          30
+        ],
+        [
+          30,
+          34,
+          35,
+          31
+        ],
+        [
+          32,
+          36,
+          37,
+          33
+        ],
+        [
+          33,
+          37,
+          38,
+          34
+        ],
+        [
+          34,
+          38,
+          39,
+          35
+        ]
+      ]
+    },
+    {
+      "max_clearance_px": 2.3569560749899665,
+      "min_clearance_px": 0.14000000000010004,
+      "constraints": 13098,
+      "quads": 105,
+      "vertices": 144,
+      "intentional_boundary_edges": 76,
+      "kind": "upper_band",
+      "side": 1,
+      "trace": [
+        [
+          1284,
+          436.4,
+          437.1
+        ],
+        [
+          1290,
+          431,
+          434.4
+        ],
+        [
+          1298,
+          425.5,
+          431.2
+        ],
+        [
+          1308,
+          420.9,
+          427.3
+        ],
+        [
+          1320,
+          417.2,
+          425.1
+        ],
+        [
+          1333,
+          414.7,
+          423.6
+        ],
+        [
+          1347,
+          413.7,
+          424.8
+        ],
+        [
+          1358,
+          413.2,
+          426
+        ],
+        [
+          1365,
+          416,
+          426.5
+        ],
+        [
+          1374,
+          418.7,
+          426
+        ],
+        [
+          1381,
+          420.6,
+          424.1
+        ],
+        [
+          1388,
+          422.5,
+          423
+        ]
+      ],
+      "quad_indices": [
+        [
+          0,
+          1,
+          5,
+          4
+        ],
+        [
+          1,
+          2,
+          6,
+          5
+        ],
+        [
+          2,
+          3,
+          7,
+          6
+        ],
+        [
+          4,
+          5,
+          9,
+          8
+        ],
+        [
+          5,
+          6,
+          10,
+          9
+        ],
+        [
+          6,
+          7,
+          11,
+          10
+        ],
+        [
+          8,
+          9,
+          13,
+          12
+        ],
+        [
+          9,
+          10,
+          14,
+          13
+        ],
+        [
+          10,
+          11,
+          15,
+          14
+        ],
+        [
+          12,
+          13,
+          17,
+          16
+        ],
+        [
+          13,
+          14,
+          18,
+          17
+        ],
+        [
+          14,
+          15,
+          19,
+          18
+        ],
+        [
+          16,
+          17,
+          21,
+          20
+        ],
+        [
+          17,
+          18,
+          22,
+          21
+        ],
+        [
+          18,
+          19,
+          23,
+          22
+        ],
+        [
+          20,
+          21,
+          25,
+          24
+        ],
+        [
+          21,
+          22,
+          26,
+          25
+        ],
+        [
+          22,
+          23,
+          27,
+          26
+        ],
+        [
+          24,
+          25,
+          29,
+          28
+        ],
+        [
+          25,
+          26,
+          30,
+          29
+        ],
+        [
+          26,
+          27,
+          31,
+          30
+        ],
+        [
+          28,
+          29,
+          33,
+          32
+        ],
+        [
+          29,
+          30,
+          34,
+          33
+        ],
+        [
+          30,
+          31,
+          35,
+          34
+        ],
+        [
+          32,
+          33,
+          37,
+          36
+        ],
+        [
+          33,
+          34,
+          38,
+          37
+        ],
+        [
+          34,
+          35,
+          39,
+          38
+        ],
+        [
+          36,
+          37,
+          41,
+          40
+        ],
+        [
+          37,
+          38,
+          42,
+          41
+        ],
+        [
+          38,
+          39,
+          43,
+          42
+        ],
+        [
+          40,
+          41,
+          45,
+          44
+        ],
+        [
+          41,
+          42,
+          46,
+          45
+        ],
+        [
+          42,
+          43,
+          47,
+          46
+        ],
+        [
+          44,
+          45,
+          49,
+          48
+        ],
+        [
+          45,
+          46,
+          50,
+          49
+        ],
+        [
+          46,
+          47,
+          51,
+          50
+        ],
+        [
+          48,
+          49,
+          53,
+          52
+        ],
+        [
+          49,
+          50,
+          54,
+          53
+        ],
+        [
+          50,
+          51,
+          55,
+          54
+        ],
+        [
+          52,
+          53,
+          57,
+          56
+        ],
+        [
+          53,
+          54,
+          58,
+          57
+        ],
+        [
+          54,
+          55,
+          59,
+          58
+        ],
+        [
+          56,
+          57,
+          61,
+          60
+        ],
+        [
+          57,
+          58,
+          62,
+          61
+        ],
+        [
+          58,
+          59,
+          63,
+          62
+        ],
+        [
+          60,
+          61,
+          65,
+          64
+        ],
+        [
+          61,
+          62,
+          66,
+          65
+        ],
+        [
+          62,
+          63,
+          67,
+          66
+        ],
+        [
+          64,
+          65,
+          69,
+          68
+        ],
+        [
+          65,
+          66,
+          70,
+          69
+        ],
+        [
+          66,
+          67,
+          71,
+          70
+        ],
+        [
+          68,
+          69,
+          73,
+          72
+        ],
+        [
+          69,
+          70,
+          74,
+          73
+        ],
+        [
+          70,
+          71,
+          75,
+          74
+        ],
+        [
+          72,
+          73,
+          77,
+          76
+        ],
+        [
+          73,
+          74,
+          78,
+          77
+        ],
+        [
+          74,
+          75,
+          79,
+          78
+        ],
+        [
+          76,
+          77,
+          81,
+          80
+        ],
+        [
+          77,
+          78,
+          82,
+          81
+        ],
+        [
+          78,
+          79,
+          83,
+          82
+        ],
+        [
+          80,
+          81,
+          85,
+          84
+        ],
+        [
+          81,
+          82,
+          86,
+          85
+        ],
+        [
+          82,
+          83,
+          87,
+          86
+        ],
+        [
+          84,
+          85,
+          89,
+          88
+        ],
+        [
+          85,
+          86,
+          90,
+          89
+        ],
+        [
+          86,
+          87,
+          91,
+          90
+        ],
+        [
+          88,
+          89,
+          93,
+          92
+        ],
+        [
+          89,
+          90,
+          94,
+          93
+        ],
+        [
+          90,
+          91,
+          95,
+          94
+        ],
+        [
+          92,
+          93,
+          97,
+          96
+        ],
+        [
+          93,
+          94,
+          98,
+          97
+        ],
+        [
+          94,
+          95,
+          99,
+          98
+        ],
+        [
+          96,
+          97,
+          101,
+          100
+        ],
+        [
+          97,
+          98,
+          102,
+          101
+        ],
+        [
+          98,
+          99,
+          103,
+          102
+        ],
+        [
+          100,
+          101,
+          105,
+          104
+        ],
+        [
+          101,
+          102,
+          106,
+          105
+        ],
+        [
+          102,
+          103,
+          107,
+          106
+        ],
+        [
+          104,
+          105,
+          109,
+          108
+        ],
+        [
+          105,
+          106,
+          110,
+          109
+        ],
+        [
+          106,
+          107,
+          111,
+          110
+        ],
+        [
+          108,
+          109,
+          113,
+          112
+        ],
+        [
+          109,
+          110,
+          114,
+          113
+        ],
+        [
+          110,
+          111,
+          115,
+          114
+        ],
+        [
+          112,
+          113,
+          117,
+          116
+        ],
+        [
+          113,
+          114,
+          118,
+          117
+        ],
+        [
+          114,
+          115,
+          119,
+          118
+        ],
+        [
+          116,
+          117,
+          121,
+          120
+        ],
+        [
+          117,
+          118,
+          122,
+          121
+        ],
+        [
+          118,
+          119,
+          123,
+          122
+        ],
+        [
+          120,
+          121,
+          125,
+          124
+        ],
+        [
+          121,
+          122,
+          126,
+          125
+        ],
+        [
+          122,
+          123,
+          127,
+          126
+        ],
+        [
+          124,
+          125,
+          129,
+          128
+        ],
+        [
+          125,
+          126,
+          130,
+          129
+        ],
+        [
+          126,
+          127,
+          131,
+          130
+        ],
+        [
+          128,
+          129,
+          133,
+          132
+        ],
+        [
+          129,
+          130,
+          134,
+          133
+        ],
+        [
+          130,
+          131,
+          135,
+          134
+        ],
+        [
+          132,
+          133,
+          137,
+          136
+        ],
+        [
+          133,
+          134,
+          138,
+          137
+        ],
+        [
+          134,
+          135,
+          139,
+          138
+        ],
+        [
+          136,
+          137,
+          141,
+          140
+        ],
+        [
+          137,
+          138,
+          142,
+          141
+        ],
+        [
+          138,
+          139,
+          143,
+          142
+        ]
+      ]
+    },
+    {
+      "max_clearance_px": 0.650000000000091,
+      "min_clearance_px": 0.14000000000010004,
+      "constraints": 3343,
+      "quads": 27,
+      "vertices": 40,
+      "intentional_boundary_edges": 24,
+      "kind": "nasal_lower",
+      "side": 1,
+      "trace": [
+        [
+          1284,
+          444.8,
+          445.4
+        ],
+        [
+          1290,
+          439.3,
+          441.5
+        ],
+        [
+          1297,
+          434.2,
+          437
+        ],
+        [
+          1305,
+          429.4,
+          432.2
+        ],
+        [
+          1311,
+          426.9,
+          429.6
+        ]
+      ],
+      "quad_indices": [
+        [
+          0,
+          1,
+          5,
+          4
+        ],
+        [
+          1,
+          2,
+          6,
+          5
+        ],
+        [
+          2,
+          3,
+          7,
+          6
+        ],
+        [
+          4,
+          5,
+          9,
+          8
+        ],
+        [
+          5,
+          6,
+          10,
+          9
+        ],
+        [
+          6,
+          7,
+          11,
+          10
+        ],
+        [
+          8,
+          9,
+          13,
+          12
+        ],
+        [
+          9,
+          10,
+          14,
+          13
+        ],
+        [
+          10,
+          11,
+          15,
+          14
+        ],
+        [
+          12,
+          13,
+          17,
+          16
+        ],
+        [
+          13,
+          14,
+          18,
+          17
+        ],
+        [
+          14,
+          15,
+          19,
+          18
+        ],
+        [
+          16,
+          17,
+          21,
+          20
+        ],
+        [
+          17,
+          18,
+          22,
+          21
+        ],
+        [
+          18,
+          19,
+          23,
+          22
+        ],
+        [
+          20,
+          21,
+          25,
+          24
+        ],
+        [
+          21,
+          22,
+          26,
+          25
+        ],
+        [
+          22,
+          23,
+          27,
+          26
+        ],
+        [
+          24,
+          25,
+          29,
+          28
+        ],
+        [
+          25,
+          26,
+          30,
+          29
+        ],
+        [
+          26,
+          27,
+          31,
+          30
+        ],
+        [
+          28,
+          29,
+          33,
+          32
+        ],
+        [
+          29,
+          30,
+          34,
+          33
+        ],
+        [
+          30,
+          31,
+          35,
+          34
+        ],
+        [
+          32,
+          33,
+          37,
+          36
+        ],
+        [
+          33,
+          34,
+          38,
+          37
+        ],
+        [
+          34,
+          35,
+          39,
+          38
+        ]
+      ]
     }
   ],
-  "static_contact": [
+  "pigment": [
     {
-      "face_lid_lash": {
-        "strict": 0,
-        "nonshared_boundary": 0,
-        "near_coplanar_overlap": 0,
-        "near_coplanar_nonshared": 0
-      },
-      "lid_lash_self": {
-        "strict": 0,
-        "nonshared_boundary": 0,
-        "near_coplanar_overlap": 0,
-        "near_coplanar_nonshared": 0
-      },
-      "lid_lash_white": {
-        "strict": 0,
-        "nonshared_boundary": 0,
-        "near_coplanar_overlap": 0,
-        "near_coplanar_nonshared": 0
-      },
-      "lid_lash_iris": {
-        "strict": 0,
-        "nonshared_boundary": 0,
-        "near_coplanar_overlap": 0,
-        "near_coplanar_nonshared": 0
-      }
+      "material": 20,
+      "allowed_texels": 130121,
+      "uv_conflict_texels": 0,
+      "old_dark_cleaned": 1350,
+      "changed_texels": 1666,
+      "nonlocal_changes": 0
     },
     {
-      "face_lid_lash": {
+      "material": 31,
+      "allowed_texels": 145728,
+      "uv_conflict_texels": 0,
+      "old_dark_cleaned": 24320,
+      "changed_texels": 42132,
+      "nonlocal_changes": 0
+    },
+    {
+      "material": 32,
+      "allowed_texels": 143494,
+      "uv_conflict_texels": 0,
+      "old_dark_cleaned": 23312,
+      "changed_texels": 43120,
+      "nonlocal_changes": 0
+    }
+  ],
+  "rejected_strips": [],
+  "static_contact": [
+    {
+      "index": 7,
+      "base": {
         "strict": 0,
         "nonshared_boundary": 0,
         "near_coplanar_overlap": 0,
         "near_coplanar_nonshared": 0
       },
-      "lid_lash_self": {
+      "self": {
         "strict": 0,
         "nonshared_boundary": 0,
         "near_coplanar_overlap": 0,
         "near_coplanar_nonshared": 0
       },
-      "lid_lash_white": {
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "open_edges": 76
+    },
+    {
+      "index": 8,
+      "base": {
         "strict": 0,
         "nonshared_boundary": 0,
         "near_coplanar_overlap": 0,
         "near_coplanar_nonshared": 0
       },
-      "lid_lash_iris": {
+      "self": {
         "strict": 0,
         "nonshared_boundary": 0,
         "near_coplanar_overlap": 0,
         "near_coplanar_nonshared": 0
-      }
+      },
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "open_edges": 24
+    },
+    {
+      "index": 9,
+      "base": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "self": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "open_edges": 76
+    },
+    {
+      "index": 10,
+      "base": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "self": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "open_edges": 24
+    }
+  ],
+  "mutual_contact": [
+    {
+      "i": 7,
+      "j": 8,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "i": 9,
+      "j": 10,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
     }
   ],
   "mask_fit": [
     {
       "sign": 1,
       "view": "front",
-      "target_dark_pixels": 969,
-      "lash_pixels": 790,
-      "intersection": 675,
-      "union": 1084,
-      "iou": 0.6226937269372693
+      "target": 969,
+      "pred": 859,
+      "intersection": 685,
+      "iou": 0.5993000874890638
     },
     {
       "sign": 1,
       "view": "side",
-      "target_dark_pixels": 719,
-      "lash_pixels": 273,
-      "intersection": 189,
-      "union": 803,
-      "iou": 0.23536737235367372
+      "target": 719,
+      "pred": 342,
+      "intersection": 240,
+      "iou": 0.292326431181486
     },
     {
       "sign": -1,
       "view": "front",
-      "target_dark_pixels": 1085,
-      "lash_pixels": 790,
-      "intersection": 616,
-      "union": 1259,
-      "iou": 0.4892772041302621
+      "target": 1085,
+      "pred": 859,
+      "intersection": 586,
+      "iou": 0.43151693667157587
     },
     {
       "sign": -1,
       "view": "side",
-      "target_dark_pixels": 719,
-      "lash_pixels": 276,
-      "intersection": 190,
-      "union": 805,
-      "iou": 0.2360248447204969
+      "target": 719,
+      "pred": 343,
+      "intersection": 239,
+      "iou": 0.29040097205346294
     }
   ],
-  "tip_visible_distance": [
+  "color_fit": [
     {
       "sign": 1,
       "view": "front",
-      "name": "T1",
-      "reference": [
-        1388,
-        422
-      ],
-      "nearest_visible_lash": [
-        1386.5,
-        422.5
-      ],
-      "distance_native_px": 1.5811388300841898,
-      "note": "nearest visible lash ID, not anatomical correspondence"
+      "mesh": "before",
+      "target": 969,
+      "pred": 1040,
+      "iou": 0.4717948717948718
     },
     {
       "sign": 1,
       "view": "front",
-      "name": "T2",
-      "reference": [
-        1361,
-        413
-      ],
-      "nearest_visible_lash": [
-        1360.5,
-        414.5
-      ],
-      "distance_native_px": 1.5811388300841898,
-      "note": "nearest visible lash ID, not anatomical correspondence"
-    },
-    {
-      "sign": 1,
-      "view": "front",
-      "name": "T3",
-      "reference": [
-        1338,
-        463
-      ],
-      "nearest_visible_lash": [
-        1329.5,
-        424.5
-      ],
-      "distance_native_px": 39.42714800743264,
-      "note": "T3 is surface liner, not required to be solid"
-    },
-    {
-      "sign": 1,
-      "view": "front",
-      "name": "N1",
-      "reference": [
-        1283,
-        438
-      ],
-      "nearest_visible_lash": [
-        1286.5,
-        436.5
-      ],
-      "distance_native_px": 3.8078865529319543,
-      "note": "nearest visible lash ID, not anatomical correspondence"
-    },
-    {
-      "sign": 1,
-      "view": "front",
-      "name": "N2",
-      "reference": [
-        1281,
-        447
-      ],
-      "nearest_visible_lash": [
-        1289.5,
-        441.5
-      ],
-      "distance_native_px": 10.124228365658293,
-      "note": "nearest visible lash ID, not anatomical correspondence"
+      "mesh": "after",
+      "target": 969,
+      "pred": 1148,
+      "iou": 0.6908945686900958
     },
     {
       "sign": 1,
       "view": "side",
-      "name": "T1",
-      "reference": [
-        1360,
-        418
-      ],
-      "nearest_visible_lash": [
-        1372.5,
-        423.5
-      ],
-      "distance_native_px": 13.656500283747663,
-      "note": "nearest visible lash ID, not anatomical correspondence"
+      "mesh": "before",
+      "target": 719,
+      "pred": 417,
+      "iou": 0.42177722152690866
     },
     {
       "sign": 1,
       "view": "side",
-      "name": "T3",
-      "reference": [
-        1383,
-        455
-      ],
-      "nearest_visible_lash": [
-        1381.5,
-        431.5
-      ],
-      "distance_native_px": 23.547823678633232,
-      "note": "T3 is surface liner, not required to be solid"
-    },
-    {
-      "sign": 1,
-      "view": "side",
-      "name": "N1",
-      "reference": [
-        1420,
-        425
-      ],
-      "nearest_visible_lash": [
-        1410.5,
-        424.5
-      ],
-      "distance_native_px": 9.513148795220223,
-      "note": "nearest visible lash ID, not anatomical correspondence"
-    },
-    {
-      "sign": 1,
-      "view": "side",
-      "name": "N2",
-      "reference": [
-        1414,
-        438
-      ],
-      "nearest_visible_lash": [
-        1407.5,
-        436.5
-      ],
-      "distance_native_px": 6.670832032063167,
-      "note": "nearest visible lash ID, not anatomical correspondence"
+      "mesh": "after",
+      "target": 719,
+      "pred": 559,
+      "iou": 0.5053003533568905
     },
     {
       "sign": -1,
       "view": "front",
-      "name": "T1",
-      "reference": [
-        1390,
-        425
-      ],
-      "nearest_visible_lash": [
-        1386.5,
-        422.5
-      ],
-      "distance_native_px": 4.301162633521313,
-      "note": "nearest visible lash ID, not anatomical correspondence"
+      "mesh": "before",
+      "target": 1085,
+      "pred": 1088,
+      "iou": 0.4286653517422748
     },
     {
       "sign": -1,
       "view": "front",
-      "name": "T2",
-      "reference": [
-        1367,
-        411
-      ],
-      "nearest_visible_lash": [
-        1364.5,
-        414.5
-      ],
-      "distance_native_px": 4.301162633521313,
-      "note": "nearest visible lash ID, not anatomical correspondence"
-    },
-    {
-      "sign": -1,
-      "view": "front",
-      "name": "T3",
-      "reference": [
-        1344,
-        463
-      ],
-      "nearest_visible_lash": [
-        1365.5,
-        431.5
-      ],
-      "distance_native_px": 38.137907651049765,
-      "note": "T3 is surface liner, not required to be solid"
-    },
-    {
-      "sign": -1,
-      "view": "front",
-      "name": "N1",
-      "reference": [
-        1287,
-        437
-      ],
-      "nearest_visible_lash": [
-        1286.5,
-        436.5
-      ],
-      "distance_native_px": 0.7071067811865476,
-      "note": "nearest visible lash ID, not anatomical correspondence"
-    },
-    {
-      "sign": -1,
-      "view": "front",
-      "name": "N2",
-      "reference": [
-        1287,
-        445
-      ],
-      "nearest_visible_lash": [
-        1289.5,
-        441.5
-      ],
-      "distance_native_px": 4.301162633521313,
-      "note": "nearest visible lash ID, not anatomical correspondence"
+      "mesh": "after",
+      "target": 1085,
+      "pred": 1211,
+      "iou": 0.5576662143826323
     },
     {
       "sign": -1,
       "view": "side",
-      "name": "T1",
-      "reference": [
-        1360,
-        418
-      ],
-      "nearest_visible_lash": [
-        1372.5,
-        423.5
-      ],
-      "distance_native_px": 13.656500283747663,
-      "note": "nearest visible lash ID, not anatomical correspondence"
+      "mesh": "before",
+      "target": 719,
+      "pred": 436,
+      "iou": 0.4383561643835616
     },
     {
       "sign": -1,
       "view": "side",
-      "name": "T3",
-      "reference": [
-        1382,
-        455
-      ],
-      "nearest_visible_lash": [
-        1381.5,
-        431.5
-      ],
-      "distance_native_px": 23.50531854708632,
-      "note": "T3 is surface liner, not required to be solid"
-    },
-    {
-      "sign": -1,
-      "view": "side",
-      "name": "N1",
-      "reference": [
-        1421,
-        425
-      ],
-      "nearest_visible_lash": [
-        1410.5,
-        424.5
-      ],
-      "distance_native_px": 10.51189802081432,
-      "note": "nearest visible lash ID, not anatomical correspondence"
-    },
-    {
-      "sign": -1,
-      "view": "side",
-      "name": "N2",
-      "reference": [
-        1414,
-        438
-      ],
-      "nearest_visible_lash": [
-        1407.5,
-        436.5
-      ],
-      "distance_native_px": 6.670832032063167,
-      "note": "nearest visible lash ID, not anatomical correspondence"
+      "mesh": "after",
+      "target": 719,
+      "pred": 622,
+      "iou": 0.6002386634844868
     }
   ],
   "render_metrics": [
@@ -687,11 +2046,11 @@
         0
       ],
       "after": [
-        940,
-        1027,
+        906,
+        1010,
         0
       ],
-      "lash_pixels": 1059
+      "lash_pixels": 1293
     },
     {
       "size": 960,
@@ -702,11 +2061,11 @@
         0
       ],
       "after": [
-        1136,
-        1459,
+        1092,
+        1440,
         0
       ],
-      "lash_pixels": 1348
+      "lash_pixels": 1588
     },
     {
       "size": 960,
@@ -717,11 +2076,11 @@
         0
       ],
       "after": [
-        1324,
-        1875,
+        1272,
+        1854,
         0
       ],
-      "lash_pixels": 1612
+      "lash_pixels": 1871
     },
     {
       "size": 960,
@@ -732,11 +2091,11 @@
         0
       ],
       "after": [
-        1484,
-        2294,
+        1427,
+        2271,
         0
       ],
-      "lash_pixels": 1862
+      "lash_pixels": 2112
     },
     {
       "size": 960,
@@ -747,11 +2106,11 @@
         0
       ],
       "after": [
-        1650,
-        2685,
+        1589,
+        2661,
         0
       ],
-      "lash_pixels": 2093
+      "lash_pixels": 2347
     },
     {
       "size": 960,
@@ -762,11 +2121,11 @@
         0
       ],
       "after": [
-        1801,
-        3056,
+        1732,
+        3030,
         0
       ],
-      "lash_pixels": 2368
+      "lash_pixels": 2643
     },
     {
       "size": 960,
@@ -777,11 +2136,11 @@
         0
       ],
       "after": [
-        2069,
-        4088,
+        1993,
+        4065,
         0
       ],
-      "lash_pixels": 2891
+      "lash_pixels": 3219
     },
     {
       "size": 960,
@@ -792,11 +2151,11 @@
         0
       ],
       "after": [
-        2356,
-        5419,
+        2275,
+        5405,
         0
       ],
-      "lash_pixels": 3489
+      "lash_pixels": 3719
     },
     {
       "size": 960,
@@ -807,11 +2166,11 @@
         0
       ],
       "after": [
-        2690,
-        6399,
+        2604,
+        6387,
         0
       ],
-      "lash_pixels": 3974
+      "lash_pixels": 4198
     },
     {
       "size": 960,
@@ -822,11 +2181,11 @@
         0
       ],
       "after": [
-        3113,
-        7073,
+        3017,
+        7058,
         0
       ],
-      "lash_pixels": 4386
+      "lash_pixels": 4609
     },
     {
       "size": 960,
@@ -837,11 +2196,11 @@
         0
       ],
       "after": [
-        3426,
-        7678,
+        3308,
+        7658,
         0
       ],
-      "lash_pixels": 4753
+      "lash_pixels": 4989
     },
     {
       "size": 960,
@@ -852,11 +2211,11 @@
         0
       ],
       "after": [
-        3676,
-        8203,
+        3546,
+        8177,
         0
       ],
-      "lash_pixels": 5073
+      "lash_pixels": 5320
     },
     {
       "size": 960,
@@ -867,11 +2226,11 @@
         0
       ],
       "after": [
-        3883,
-        8675,
+        3742,
+        8647,
         0
       ],
-      "lash_pixels": 5337
+      "lash_pixels": 5616
     },
     {
       "size": 960,
@@ -882,11 +2241,11 @@
         0
       ],
       "after": [
-        4072,
-        9078,
+        3926,
+        9049,
         0
       ],
-      "lash_pixels": 5573
+      "lash_pixels": 5877
     },
     {
       "size": 960,
@@ -897,11 +2256,11 @@
         0
       ],
       "after": [
-        4219,
-        9410,
+        4063,
+        9374,
         0
       ],
-      "lash_pixels": 5744
+      "lash_pixels": 6090
     },
     {
       "size": 960,
@@ -912,11 +2271,11 @@
         0
       ],
       "after": [
-        4343,
-        9682,
+        4181,
+        9642,
         0
       ],
-      "lash_pixels": 5882
+      "lash_pixels": 6269
     },
     {
       "size": 960,
@@ -927,11 +2286,11 @@
         0
       ],
       "after": [
-        4433,
-        9869,
+        4266,
+        9825,
         0
       ],
-      "lash_pixels": 5972
+      "lash_pixels": 6380
     },
     {
       "size": 960,
@@ -942,11 +2301,11 @@
         0
       ],
       "after": [
-        4480,
-        9992,
+        4312,
+        9946,
         0
       ],
-      "lash_pixels": 6023
+      "lash_pixels": 6443
     },
     {
       "size": 960,
@@ -957,11 +2316,11 @@
         0
       ],
       "after": [
-        4512,
-        10016,
+        4340,
+        9968,
         0
       ],
-      "lash_pixels": 6030
+      "lash_pixels": 6482
     },
     {
       "size": 960,
@@ -972,11 +2331,11 @@
         0
       ],
       "after": [
-        4480,
-        9992,
+        4312,
+        9946,
         0
       ],
-      "lash_pixels": 6023
+      "lash_pixels": 6444
     },
     {
       "size": 960,
@@ -987,11 +2346,11 @@
         0
       ],
       "after": [
-        4433,
-        9869,
+        4266,
+        9825,
         0
       ],
-      "lash_pixels": 5972
+      "lash_pixels": 6378
     },
     {
       "size": 960,
@@ -1002,11 +2361,11 @@
         0
       ],
       "after": [
-        4343,
-        9682,
+        4181,
+        9642,
         0
       ],
-      "lash_pixels": 5882
+      "lash_pixels": 6267
     },
     {
       "size": 960,
@@ -1017,11 +2376,11 @@
         0
       ],
       "after": [
-        4219,
-        9410,
+        4063,
+        9374,
         0
       ],
-      "lash_pixels": 5744
+      "lash_pixels": 6082
     },
     {
       "size": 960,
@@ -1032,11 +2391,11 @@
         0
       ],
       "after": [
-        4072,
-        9078,
+        3926,
+        9049,
         0
       ],
-      "lash_pixels": 5573
+      "lash_pixels": 5871
     },
     {
       "size": 960,
@@ -1047,11 +2406,11 @@
         0
       ],
       "after": [
-        3883,
-        8675,
+        3742,
+        8647,
         0
       ],
-      "lash_pixels": 5337
+      "lash_pixels": 5605
     },
     {
       "size": 960,
@@ -1062,11 +2421,11 @@
         0
       ],
       "after": [
-        3676,
-        8203,
+        3546,
+        8177,
         0
       ],
-      "lash_pixels": 5074
+      "lash_pixels": 5309
     },
     {
       "size": 960,
@@ -1077,11 +2436,11 @@
         0
       ],
       "after": [
-        3426,
-        7678,
+        3308,
+        7658,
         0
       ],
-      "lash_pixels": 4750
+      "lash_pixels": 4972
     },
     {
       "size": 960,
@@ -1092,11 +2451,11 @@
         0
       ],
       "after": [
-        3115,
-        7073,
+        3019,
+        7058,
         0
       ],
-      "lash_pixels": 4385
+      "lash_pixels": 4589
     },
     {
       "size": 960,
@@ -1107,11 +2466,11 @@
         0
       ],
       "after": [
-        2686,
-        6404,
+        2600,
+        6392,
         0
       ],
-      "lash_pixels": 3981
+      "lash_pixels": 4180
     },
     {
       "size": 960,
@@ -1122,11 +2481,11 @@
         0
       ],
       "after": [
-        2356,
-        5406,
+        2275,
+        5392,
         0
       ],
-      "lash_pixels": 3490
+      "lash_pixels": 3711
     },
     {
       "size": 960,
@@ -1137,11 +2496,11 @@
         0
       ],
       "after": [
-        2069,
-        4096,
+        1993,
+        4073,
         0
       ],
-      "lash_pixels": 2885
+      "lash_pixels": 3203
     },
     {
       "size": 960,
@@ -1152,11 +2511,11 @@
         0
       ],
       "after": [
-        1801,
-        3056,
+        1732,
+        3030,
         0
       ],
-      "lash_pixels": 2361
+      "lash_pixels": 2630
     },
     {
       "size": 960,
@@ -1167,11 +2526,11 @@
         0
       ],
       "after": [
-        1650,
-        2685,
+        1589,
+        2661,
         0
       ],
-      "lash_pixels": 2084
+      "lash_pixels": 2344
     },
     {
       "size": 960,
@@ -1182,11 +2541,11 @@
         0
       ],
       "after": [
-        1484,
-        2294,
+        1427,
+        2271,
         0
       ],
-      "lash_pixels": 1852
+      "lash_pixels": 2106
     },
     {
       "size": 960,
@@ -1197,11 +2556,11 @@
         0
       ],
       "after": [
-        1324,
-        1875,
+        1272,
+        1854,
         0
       ],
-      "lash_pixels": 1601
+      "lash_pixels": 1865
     },
     {
       "size": 960,
@@ -1212,11 +2571,11 @@
         0
       ],
       "after": [
-        1136,
-        1459,
+        1092,
+        1440,
         0
       ],
-      "lash_pixels": 1336
+      "lash_pixels": 1580
     },
     {
       "size": 960,
@@ -1227,11 +2586,11 @@
         0
       ],
       "after": [
-        939,
-        1027,
+        906,
+        1010,
         0
       ],
-      "lash_pixels": 1049
+      "lash_pixels": 1286
     },
     {
       "size": 1600,
@@ -1242,11 +2601,11 @@
         0
       ],
       "after": [
-        12524,
-        27852,
+        12046,
+        27720,
         0
       ],
-      "lash_pixels": 16742
+      "lash_pixels": 17970
     },
     {
       "size": 1600,
@@ -1257,11 +2616,11 @@
         0
       ],
       "after": [
-        8651,
-        19630,
+        8380,
+        19593,
         0
       ],
-      "lash_pixels": 12213
+      "lash_pixels": 12758
     },
     {
       "size": 1600,
@@ -1272,11 +2631,11 @@
         0
       ],
       "after": [
-        8659,
-        19630,
+        8388,
+        19593,
         0
       ],
-      "lash_pixels": 12210
+      "lash_pixels": 12717
     },
     {
       "size": 1600,
@@ -1287,11 +2646,11 @@
         0
       ],
       "after": [
-        4588,
-        7444,
+        4415,
+        7378,
         0
       ],
-      "lash_pixels": 5824
+      "lash_pixels": 6527
     },
     {
       "size": 1600,
@@ -1302,11 +2661,11 @@
         0
       ],
       "after": [
-        4588,
-        7444,
+        4415,
+        7378,
         0
       ],
-      "lash_pixels": 5798
+      "lash_pixels": 6513
     },
     {
       "size": 1600,
@@ -1317,11 +2676,11 @@
         0
       ],
       "after": [
-        3137,
-        4057,
+        3016,
+        4004,
         0
       ],
-      "lash_pixels": 3740
+      "lash_pixels": 4411
     },
     {
       "size": 1600,
@@ -1332,11 +2691,11 @@
         0
       ],
       "after": [
-        3137,
-        4057,
+        3016,
+        4004,
         0
       ],
-      "lash_pixels": 3713
+      "lash_pixels": 4393
     },
     {
       "size": 1600,
@@ -1347,11 +2706,11 @@
         0
       ],
       "after": [
-        2622,
-        2836,
+        2526,
+        2788,
         0
       ],
-      "lash_pixels": 2956
+      "lash_pixels": 3608
     },
     {
       "size": 1600,
@@ -1362,11 +2721,11 @@
         0
       ],
       "after": [
-        2619,
-        2836,
+        2526,
+        2788,
         0
       ],
-      "lash_pixels": 2926
+      "lash_pixels": 3588
     },
     {
       "size": 2400,
@@ -1377,11 +2736,11 @@
         0
       ],
       "after": [
-        10317,
-        16767,
+        9926,
+        16610,
         0
       ],
-      "lash_pixels": 13097
+      "lash_pixels": 14672
     },
     {
       "size": 2400,
@@ -1392,153 +2751,83 @@
         0
       ],
       "after": [
-        10317,
-        16767,
+        9926,
+        16610,
         0
       ],
-      "lash_pixels": 13040
+      "lash_pixels": 14639
     }
   ],
   "derived_texture_hashes": {
-    "31": "f09944d1d296d2677e6d8244475e2578659a278dbb624b6a8b835172821609c5",
-    "32": "c63f2c7f7edc8e323898bf9b3705de5ac08fc4b160de93499f917274f6f648fa"
+    "20": "f09e8e7915eab5d0810cfbd0fb76d437300d344a6cf8a11e638966212329e6b2",
+    "31": "64519132f59f1527e776a7e54b70aa423986492cf7f965c87b1506c3001ba5af",
+    "32": "56117c74323f2e3ff65a6a6c992b88ddebdbaa07c88a85110d0328bfd9b6c199"
   },
-  "comparison_sha256": "85b25a8f8253c54a60b834e9caac8c36f1d244999503aa6f7d815a956d5d204c",
+  "comparison_sha256": "5f0db2492f7dfa938816275de47d885566ae9f9975a7793dc91d35d79ef6d16a",
   "limitations": [
-    "Mask contains surface liner as well as lash; IoU is geometry coverage against combined visible pigment, not a final acceptance metric.",
-    "Root cap projected area is limited to existing quads. Only selected root edges can support tapered tips. Root relief thickness is a design assumption.",
-    "Simultaneous-visibility feasibility excludes occluded points; not a proof of global impossibility. Registration remains approximate.",
-    "Original body and eyes unchanged; cleanup on derived patch atlases is diagnostic only, no new final liner texture. Old pigment on the body atlas remains, so solid/material-ID views are necessary to distinguish new geometry.",
-    "No rig/morph, no dynamic or UE5 tests, no production GLB replacement."
+    "Static diagnostic, no rig or UE5; all baseline geometry unchanged.",
+    "Intentional open ribbon boundaries and root clearance are design assumptions; no dynamic attachment.",
+    "Native masks include liner; derived local surface pigment uses approximate multi-view registration and is not final texture.",
+    "CPU base-color preview, not actual toon shader.",
+    "Visible eye area regresses: white 4512 to 4340 front and 958/955 to 906/906 at 960 pixels. Existing skin geometry is unchanged, so loss is from lash occlusion. Side liner color visibly uneven; outer and nasal contour not approved. No final adoption.",
+    "No replay verification for this independent script; first trial code superseded by current code, summarized here."
   ],
-  "previous_reference_lash_tip_audit": {
-    "status": "Preliminary manual native-pixel readings, not a completed design or acceptance test; no GLB changed",
-    "image_size": [
-      2496,
-      3360
-    ],
-    "coordinate_system": "origin top left, x right, y down; image-left/right not anatomical sides",
-    "points_description": {
-      "T1": "temporal outward tip",
-      "T2": "temporal upper accent tip",
-      "T3": "lower continuation of temporal dark contour; not necessarily a separate lash",
-      "N1": "nasal upper visible tip",
-      "N2": "nasal lower visible tip"
-    },
-    "views": [
+  "previous_independent_trial": {
+    "status": "rejected: front and side independent accents collide and over-occlude eye",
+    "diagnostic_sha256": "72aa25090c3e4ea6d2af47ab44be574244a6c1879deb5a4c197eae4c51bd2db3",
+    "comparison_sha256": "3345679341e22fb1e598c453b42fad13c5960e0be29d23a218373bfbca96bc60",
+    "quad_count": 426,
+    "rejected_strips": [
       {
-        "file": "ph3_00078_.png",
-        "sha256": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
-        "view": "front image-left",
-        "points": {
-          "T1": [
-            1106,
-            425
-          ],
-          "T2": [
-            1129,
-            411
-          ],
-          "T3": [
-            1152,
-            463
-          ],
-          "N1": [
-            1209,
-            437
-          ],
-          "N2": [
-            1209,
-            445
-          ]
-        }
+        "kind": "temporal_side",
+        "side": -1,
+        "reason": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
       },
       {
-        "file": "ph3_00078_.png",
-        "sha256": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
-        "view": "front image-right",
-        "points": {
-          "T1": [
-            1388,
-            422
-          ],
-          "T2": [
-            1361,
-            413
-          ],
-          "T3": [
-            1338,
-            463
-          ],
-          "N1": [
-            1283,
-            438
-          ],
-          "N2": [
-            1281,
-            447
-          ]
-        }
-      },
-      {
-        "file": "ph3_00084_.png",
-        "sha256": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
-        "view": "left-facing profile",
-        "points": {
-          "T1": [
-            1136,
-            418
-          ],
-          "T3": [
-            1113,
-            455
-          ],
-          "N1": [
-            1076,
-            425
-          ],
-          "N2": [
-            1082,
-            438
-          ]
-        }
-      },
-      {
-        "file": "ph3_00084_1.png",
-        "sha256": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
-        "view": "right-facing profile",
-        "points": {
-          "T1": [
-            1360,
-            418
-          ],
-          "T3": [
-            1382,
-            455
-          ],
-          "N1": [
-            1421,
-            425
-          ],
-          "N2": [
-            1414,
-            438
-          ]
-        }
+        "kind": "temporal_side",
+        "side": 1,
+        "reason": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
       }
     ],
-    "limitations": [
-      "Approximate manual visible tip landmarks, not subpixel segmentation. Not full contour, root or cross-section measurements.",
-      "Matching labels across views are semantic regions, not proven corresponding 3D points.",
-      "Hidden roots, thickness and depth cannot be uniquely determined from these images.",
-      "Latest retopology and texture scripts transfer old pigment and do not construct independently measured 3D lash bundles. No shape changes or new acceptance tests in this audit."
+    "strict_crossing_pairs_sum": 134,
+    "mask_fit": [
+      {
+        "sign": 1,
+        "view": "front",
+        "target": 969,
+        "pred": 1139,
+        "intersection": 727,
+        "iou": 0.5264301230992035
+      },
+      {
+        "sign": 1,
+        "view": "side",
+        "target": 719,
+        "pred": 510,
+        "intersection": 307,
+        "iou": 0.3329718004338395
+      },
+      {
+        "sign": -1,
+        "view": "front",
+        "target": 1085,
+        "pred": 1133,
+        "intersection": 610,
+        "iou": 0.3793532338308458
+      },
+      {
+        "sign": -1,
+        "view": "side",
+        "target": 719,
+        "pred": 511,
+        "intersection": 306,
+        "iou": 0.33116883116883117
+      }
+    ],
+    "side_white_960": [
+      767,
+      767
     ]
   },
-  "replay": {
-    "diagnostic_glb_and_comparison_match": true,
-    "latest_report_sha256": "8833c0fd5596e5e3add9cf3e640fa2fe0c867742bbdf35fb9d1439bec185fee3",
-    "script_sha256": "b524c7b5ce397d9de424b327afa3f7584d46ba46675e827f60693983515d9fdb",
-    "script_git_blob": "57da0ee76d4d0f12b90f135c8d96fcc0b1749cd0",
-    "note": "Second successful run added tip error reporting but GLB and comparison image remained identical. Exact local generated report retained in conversation; remote adds prior measurements and replay metadata."
-  }
+  "script_sha256": "4b98ac7f74d2b0ab17ac9e195cadb9550a46dee552be22c0f907d55141f6eb67"
 }
