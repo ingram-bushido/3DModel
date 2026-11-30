@@ -1,6 +1,6 @@
 {
   "stage": "01",
-  "status": "unapproved retained-core textured diagnostic; production unchanged",
+  "status": "stage01 not approved; both curvature trials rejected; retained static core and production unchanged",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "reference_hashes": {
     "ph3_00078_(1).png": "b22eb02ebc75db88a83992a51529faac848564eea58fb7fe167c69ef6958b4f2",
@@ -1104,5 +1104,184 @@
       54.25287714318479
     ],
     "reproduction_script_remote_pending": true
+  },
+  "latest_curvature_trials": {
+    "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+    "baseline_sha256": "247fc10ffcf4660b59e5a47a730b07107d824bc0c07890589811bd6ba51b56b1",
+    "method": "Shared bounded sparse linear least squares on projected affine depth-gradient jumps and body seam tangents. Fixed projected topology, rim, 62 seam vertices. Covered sclera moved with the lid, iris interpolated from the same white triangle. Depth change limit 0.0012 model units. Edge length weighting sqrt(max(length_mm,0.05)), seam weight 1.8, displacement regularization 0.18.",
+    "baseline": {
+      "internal_max": [
+        47.30330040937484,
+        52.482733918745566
+      ],
+      "internal_p95": [
+        21.45507157719751,
+        21.824628331912276
+      ],
+      "internal_over30": [
+        27,
+        29
+      ],
+      "seam_max": [
+        69.38306559117437,
+        69.52718739135717
+      ],
+      "seam_p95": [
+        53.7688716912246,
+        52.68485590447819
+      ],
+      "side_white_960": [
+        958,
+        956
+      ],
+      "side_iris_960": [
+        1027,
+        1027
+      ]
+    },
+    "first": {
+      "diagnostic_sha256": "650d7c756f554c1a3a1241a8c26b8ee14e117c4a6e329ff7fef65a10df95b671",
+      "internal_max": [
+        44.276798320147336,
+        48.03830257863134
+      ],
+      "internal_p95": [
+        14.560946961773134,
+        14.672151222214683
+      ],
+      "internal_over30": [
+        12,
+        12
+      ],
+      "seam_max": [
+        55.65633166159512,
+        55.65716308620194
+      ],
+      "side_white_960": [
+        933,
+        929
+      ],
+      "side_iris_960": [
+        1025,
+        1025
+      ],
+      "closed_background": 4,
+      "fit_cost": 4425.194618840928,
+      "rejected_reason": "Side aperture loss; 1600 pixel +/-45 views two closed-background pixels per direction. Exact projected triangle 765 of lid parts 1/2, corresponding vertices 285/365/366, backface culled. No other covering triangles; two-sided diagnostic removes gaps, but does not repair geometry.",
+      "gap_points": [
+        [
+          -45,
+          1187,
+          1024
+        ],
+        [
+          -45,
+          1187,
+          1025
+        ],
+        [
+          45,
+          412,
+          1024
+        ],
+        [
+          45,
+          412,
+          1025
+        ]
+      ]
+    },
+    "second": {
+      "diagnostic_sha256": "903a10c3afbbb450221c66cf24e094bc7c08d2ac3fc08320e208b84027b5c77d",
+      "protected_vertices": 180,
+      "protected_selection": "Both sides at 1600; actual foremost triangles at inner and outer two-pixel band of side eye envelope in baseline and trial 1, mapped through shared sclera and clipped iris provenance. Plus baseline covering triangles at trial 1 gaps and lid face 765 vertices.",
+      "internal_max": [
+        49.60038031389739,
+        49.60038031389739
+      ],
+      "internal_p95": [
+        20.421409206817568,
+        20.725363191528995
+      ],
+      "internal_over30": [
+        26,
+        28
+      ],
+      "seam_max": [
+        55.656331661564785,
+        55.6571630861716
+      ],
+      "seam_p95": [
+        44.500069520526026,
+        45.45930723167923
+      ],
+      "side_white_960": [
+        958,
+        956
+      ],
+      "side_iris_960": [
+        1027,
+        1027
+      ],
+      "side_id_difference_960": [
+        0,
+        0
+      ],
+      "side_white_1600": [
+        2671,
+        2665
+      ],
+      "side_iris_1600_before_after": [
+        [
+          2837,
+          2836
+        ],
+        [
+          2837,
+          2836
+        ]
+      ],
+      "closed_background": 0,
+      "fit_cost": 4590.297935400908,
+      "rejected_reason": "One internal maximum increases; 56 to 54 edges over 30 degrees is insufficient, visible residual folds. Side geometry retained at 960 but one iris pixel lost each side at 1600."
+    },
+    "both": {
+      "render_conditions": 48,
+      "static_pairs": 18,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0,
+      "static_tolerance": 1e-8,
+      "coplanar_area_threshold": 1e-14,
+      "uv_lid_overlap_pairs": [
+        0,
+        0
+      ],
+      "uv_area_threshold": 1e-12,
+      "uv_reversal": 0,
+      "uv_degenerate": 0,
+      "nasal_white_each": 377,
+      "temporal_white_each": 1879,
+      "far_eye_at_960_1600": 0,
+      "quads": [
+        535,
+        536
+      ],
+      "white_quads_per_eye": 880,
+      "body_seam_position_error": 0,
+      "original_buffer_prefix_exact": true
+    },
+    "comparison_sha256": "e865567a31ffaa85276d82767a8b8f429bce353d88aefc08a02f26e73750d319",
+    "local_report_sha256": "cb405cd5470e08221987a1a5e7799bd990d20f3a50030caac822d9bc41dc9016",
+    "local_script_sha256": "ff22d49106fa65454872dfcc2c18c631a306f0a94cfa99ac85c8067d975d1549",
+    "remote_script": "scripts/curvature_stage01.py",
+    "remote_script_blob": "5e58d6ea423db4afef6b105a0eda42860b8b4265",
+    "remote_composition_execution_verified": false,
+    "next": "Do not repeat fixed projected radial depth fitting. Reconstruct projected ring sampling and inner/outer tangent-continuous cross-section with explicit side envelope and front/back visibility constraints. Separate common eye core from asymmetric face seam transition. Preserve original materials/UV/rig; no candidate promoted.",
+    "limitations": [
+      "Static diagnostic only; no production skin/weights/morph transfer or UE5. UV overlap only within each lid atlas; no full UV distortion/color continuity certification.",
+      "Remote script uses previously committed composition rather than local standalone dependency; unverified end-to-end. Binary output persistence remains unresolved."
+    ]
   }
 }
