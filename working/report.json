@@ -1,107 +1,112 @@
 {
   "stage": "01",
-  "status": "unapproved working candidate; side section fitted; appearance incomplete",
-  "input_sha256": "2bdbc736429adacbe15b550898f4ba0860e57702bcb666efdd1d29094182c2b6",
+  "status": "unapproved; retained prior GLB, both new appearance candidates rejected",
   "output": {
     "sha256": "caf848243a381350e714354a3f87a3dc85da8634e23c79bb9753271d1f0cd071",
     "bytes": 117285112,
     "binary_uploaded": false
   },
-  "comparison_sha256": "858a440d06b650fefc37dfe475b4a8c50d0ccd00a6beda5df9a2f1c3a84d8f11",
-  "local_report_sha256": "8fb34b8559ce041e3565756ed9447a041e7382934043195e19c529dc1422ca7a",
-  "model_changed": true,
-  "fit": {
-    "method": "height-dependent bilateral side depth mapping; manual front/back endpoints at 13 heights; PCHIP, 0.6 target blend, LP with contact and sharp-edge protection",
-    "variables": 9137,
-    "inequalities": 604329,
-    "nonzero": 2048660,
-    "retained_target_displacement_ratio": 0.7632108250775496,
-    "manual_contour_error_px": {
-      "90": [
-        4.076923076923077,
-        2.4615384615384617
-      ],
-      "-90": [
-        2.8076923076923075,
-        2
-      ]
+  "model_changed": false,
+  "comparison_sha256": "a4c1ff37c5359013c04a9e4293f60a089afc5cf1fea46bfe930334aa5e6dba54",
+  "local_report_sha256": "e111a4e810ebe4650797f27a7efb2858994e40c1c5aa52b084eaa49e0ab3b43a",
+  "surface_correspondence": {
+    "method": "barycentric local-world position on actually visible triangle with material culling; registered reference dark outer run (R<150 G<90 B<90), rows 565..605 every 5 pixels; not anatomical correspondence proof",
+    "samples_per_side": 9,
+    "all_on_existing_eye_patches": true,
+    "distance_model_units": {
+      "minus90": {
+        "min": 0.0001243466103915125,
+        "max": 0.0023757789749652147,
+        "mean": 0.0013811158165076955
+      },
+      "plus90": {
+        "min": 0.0030981486197561026,
+        "max": 0.004918629769235849,
+        "mean": 0.003660387204339107
+      }
+    }
+  },
+  "rejected_geometry": {
+    "method": "single paired projected 3D center, local 2D section x/y reconstruction with fixed contact and outer boundary",
+    "changed_vertices": [
+      299,
+      301
+    ],
+    "face_patch_strict_crossings": [
+      21,
+      14
+    ],
+    "new_closed_background_pixels": {
+      "0": 156,
+      "45": 43,
+      "90": 32,
+      "-45": 71,
+      "-90": 45
     },
     "dark_iou": {
       "0": [
         0.554137323943662,
-        0.554137323943662
+        0.554732292493605
       ],
       "90": [
-        0.5156695156695157,
-        0.552964881980426
+        0.552964881980426,
+        0.5484429065743944
       ],
       "-90": [
-        0.4915919282511211,
-        0.4868965517241379
+        0.4868965517241379,
+        0.4732192159028161
       ]
     }
   },
-  "geometry": {
-    "static_strict_noncoplanar_crossings": 0,
-    "new_degenerate": 0,
-    "orientation_ge90": 0,
-    "new_over90_dihedral": 0,
-    "mirror_error": 0,
-    "quad_faces": 3551,
-    "seam_edges": 62
-  },
-  "render": {
-    "conditions": 48,
-    "sizes": [
-      960,
-      1600,
-      2400
-    ],
-    "new_internal": 0,
-    "external": 1378,
-    "covered": 763,
-    "front_white": [
-      4674,
-      4674
-    ],
-    "front_iris": [
-      8828,
-      8828
-    ],
-    "method": "CPU orthographic base color, material culling, first two static morphs, eight-connected background"
-  },
-  "preservation": {
-    "changed_accessors": 140,
-    "all_other_accessors_equal": true,
-    "images_byte_identical": 39,
-    "joints": 67,
-    "mesh_skin_node_material_texture_image_animation_bufferView_definitions_equal": true,
-    "reload_positions_exact": true
-  },
-  "morphs": {
-    "count": 64,
-    "neutral_clearance_min": 0.000007583891072499016,
-    "individual_vertex_clearance_min": 0.000007582357299917852,
-    "individual_max_face_normal_angle": 45.79251480102539
-  },
-  "replay": {
-    "local_script": "stage01/scripts/rebuild_side_sections.py",
-    "sha256": "27d78d430ffdf7286baafcd11e1de9923afb436efc61ca851de0e415e4e01f14",
-    "output_sha256_match": true,
-    "versions": {
-      "numpy": "2.3.5",
-      "scipy": "1.17.0",
-      "shapely": "2.1.2",
-      "matplotlib": "3.10.8",
-      "numba": "0.65.1"
+  "rejected_section_band": {
+    "method": "continuous radial interval on actual visible skin, each height, provisional skin color only",
+    "dark_iou": {
+      "0": [
+        0.554137323943662,
+        0.5934678031901426
+      ],
+      "90": [
+        0.552964881980426,
+        0.5282064928153273
+      ],
+      "-90": [
+        0.4868965517241379,
+        0.5070988481114386
+      ]
     },
-    "OPENBLAS_NUM_THREADS": 1,
-    "integrated_pipeline_verified": false
+    "decision": "reject +90 regression"
+  },
+  "new_static_contact_audit": {
+    "pairs_per_side": [
+      "face-patch",
+      "patch-self",
+      "lid-sclera",
+      "lid-iris",
+      "iris-sclera"
+    ],
+    "strict_crossings": 0,
+    "nonshared_boundary_contacts": 0,
+    "near_coplanar_positive_area_overlaps": 0,
+    "near_coplanar_nonshared_contacts": 0,
+    "tolerance_model_units": 1e-8,
+    "projected_positive_overlap_threshold": 1e-14,
+    "expected_shared_vertex_pairs_excluded_from_boundary_contact_only": true,
+    "conditions": 48,
+    "closed_background_pixels": 0,
+    "validator_local_sha256": "05cf4b48988f532a8d3c09b410d9283f3f3f4e11246db2b79e87f4b2f786ce28",
+    "local_replay_report_identical": true,
+    "remote_validator_blob_sha": "368cbc97a6eabc78ecb383c7e08b5d8a0b3cc1fa"
+  },
+  "reproduction": {
+    "previous_side_sections_integrated_into": "scripts/rebuild_stage01.py",
+    "remote_blob_sha": "846efbcd6e75a9b877f029453dc10ac4b64cf276",
+    "remote_full_pipeline_replay": false,
+    "validator": "scripts/validate_stage01.py"
   },
   "limitations": [
-    "manual contour endpoints were also used in fitting; not independent acceptance test",
-    "side -90 dark IoU decreases slightly; silhouette changes and lash/liner appearance remain",
-    "strict static noncoplanar intersections only; dynamic/coplanar/tangent and UE5 unverified",
-    "initial original GLB unavailable; GitHub binary transfer DNS failure"
+    "no new adopted geometry, upper lash, natural outer rim and reference appearance unresolved",
+    "approximate registration; 2D dark-mask IoU not full contour acceptance",
+    "inclusive static test excludes shared-vertex contact except strict crossing and positive-area overlaps; no minimum distance or dynamic contact guarantee",
+    "initial original GLB not recovered, UE5 not tested, binary GitHub transfer DNS failure"
   ]
 }
