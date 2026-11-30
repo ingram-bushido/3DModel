@@ -5,7 +5,7 @@
   "diagnostic_sha256": "85816e4ece194001c4c8557d758ce25a3b0fcfc8965df318979ca6e308baffe0",
   "baseline_textured_sha256": "5def0731eee88014a88f325229f86d68d478d0f1b3c661b9814607fef6b77d1e",
   "inner_ring_fractions": [
-    0.0,
+    0,
     0.018,
     0.045,
     0.1,
@@ -19,13 +19,13 @@
       "side": 0,
       "width_model_units": 0.000343,
       "vertices": 30,
-      "min_projected_area": 1.3802074879647405e-08
+      "min_projected_area": 1.3802074879647405e-8
     },
     {
       "side": 1,
       "width_model_units": 0.00049,
       "vertices": 32,
-      "min_projected_area": 3.531300703511012e-08
+      "min_projected_area": 3.531300703511012e-8
     }
   ],
   "connectivity": [
@@ -99,11 +99,11 @@
       "max_uv_displacement": 0.0024872815931929943,
       "uv_degenerate": 0,
       "uv_opposite_winding": 0,
-      "seam_uv_error": 0.0,
-      "seam_normal_error": 0.0,
+      "seam_uv_error": 0,
+      "seam_normal_error": 0,
       "reloaded_uv_opposite": 0,
       "reloaded_uv_degenerate": 0,
-      "reloaded_min_signed_double_area": 1.0018998963801096e-08
+      "reloaded_min_signed_double_area": 1.0018998963801096e-8
     },
     {
       "material": 32,
@@ -113,11 +113,11 @@
       "max_uv_displacement": 0.0010011158933342932,
       "uv_degenerate": 0,
       "uv_opposite_winding": 0,
-      "seam_uv_error": 0.0,
-      "seam_normal_error": 0.0,
+      "seam_uv_error": 0,
+      "seam_normal_error": 0,
       "reloaded_uv_opposite": 0,
       "reloaded_uv_degenerate": 0,
-      "reloaded_min_signed_double_area": 9.39300548452593e-09
+      "reloaded_min_signed_double_area": 9.39300548452593e-9
     }
   ],
   "metrics": [
@@ -960,15 +960,15 @@
     {
       "material": 31,
       "pairs": 0,
-      "max_area": 0.0,
-      "total_area": 0.0,
+      "max_area": 0,
+      "total_area": 0,
       "threshold": 1e-12
     },
     {
       "material": 32,
       "pairs": 0,
-      "max_area": 0.0,
-      "total_area": 0.0,
+      "max_area": 0,
+      "total_area": 0,
       "threshold": 1e-12
     }
   ],
@@ -980,7 +980,7 @@
       "negative_front": 0,
       "nonmanifold": 0,
       "boundary_edges": 110,
-      "seam_position_error": 0.0
+      "seam_position_error": 0
     },
     {
       "material": 32,
@@ -989,7 +989,7 @@
       "negative_front": 0,
       "nonmanifold": 0,
       "boundary_edges": 112,
-      "seam_position_error": 0.0
+      "seam_position_error": 0
     }
   ],
   "visibility": [
@@ -1119,7 +1119,7 @@
           "negative_front": 0,
           "nonmanifold": 0,
           "boundary_edges": 110,
-          "seam_position_error": 0.0
+          "seam_position_error": 0
         },
         {
           "material": 32,
@@ -1128,7 +1128,7 @@
           "negative_front": 0,
           "nonmanifold": 0,
           "boundary_edges": 112,
-          "seam_position_error": 0.0
+          "seam_position_error": 0
         }
       ],
       "reason": "new 80-to-seam strip has 135 degree fold"
@@ -1178,7 +1178,7 @@
           "negative_front": 4,
           "nonmanifold": 0,
           "boundary_edges": 110,
-          "seam_position_error": 0.0
+          "seam_position_error": 0
         },
         {
           "material": 32,
@@ -1187,7 +1187,7 @@
           "negative_front": 6,
           "nonmanifold": 0,
           "boundary_edges": 112,
-          "seam_position_error": 0.0
+          "seam_position_error": 0
         }
       ],
       "reason": "seam-matched radial ring reverses projection and has folds"
@@ -1237,7 +1237,7 @@
           "negative_front": 0,
           "nonmanifold": 0,
           "boundary_edges": 110,
-          "seam_position_error": 0.0
+          "seam_position_error": 0
         },
         {
           "material": 32,
@@ -1246,7 +1246,7 @@
           "negative_front": 0,
           "nonmanifold": 0,
           "boundary_edges": 112,
-          "seam_position_error": 0.0
+          "seam_position_error": 0
         }
       ],
       "reason": "tangent collar introduces internal fold despite seam improvement"
@@ -1296,7 +1296,7 @@
           "negative_front": 0,
           "nonmanifold": 0,
           "boundary_edges": 110,
-          "seam_position_error": 0.0
+          "seam_position_error": 0
         },
         {
           "material": 32,
@@ -1305,7 +1305,7 @@
           "negative_front": 0,
           "nonmanifold": 0,
           "boundary_edges": 112,
-          "seam_position_error": 0.0
+          "seam_position_error": 0
         }
       ],
       "reason": "normal-aware connectivity alone cannot fix collar internal fold"
@@ -1325,5 +1325,128 @@
       26.471233480429746
     ],
     "note": "Original face normals vary smoothly but nose-side tangent plane nearly vertical in front projection; not evidence that original seam is defective."
+  },
+  "reference_lash_tip_audit": {
+    "status": "Preliminary manual native-pixel readings, not a completed design or acceptance test; no GLB changed",
+    "image_size": [
+      2496,
+      3360
+    ],
+    "coordinate_system": "origin top left, x right, y down; image-left/right not anatomical sides",
+    "points_description": {
+      "T1": "temporal outward tip",
+      "T2": "temporal upper accent tip",
+      "T3": "lower continuation of temporal dark contour; not necessarily a separate lash",
+      "N1": "nasal upper visible tip",
+      "N2": "nasal lower visible tip"
+    },
+    "views": [
+      {
+        "file": "ph3_00078_.png",
+        "sha256": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+        "view": "front image-left",
+        "points": {
+          "T1": [
+            1106,
+            425
+          ],
+          "T2": [
+            1129,
+            411
+          ],
+          "T3": [
+            1152,
+            463
+          ],
+          "N1": [
+            1209,
+            437
+          ],
+          "N2": [
+            1209,
+            445
+          ]
+        }
+      },
+      {
+        "file": "ph3_00078_.png",
+        "sha256": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+        "view": "front image-right",
+        "points": {
+          "T1": [
+            1388,
+            422
+          ],
+          "T2": [
+            1361,
+            413
+          ],
+          "T3": [
+            1338,
+            463
+          ],
+          "N1": [
+            1283,
+            438
+          ],
+          "N2": [
+            1281,
+            447
+          ]
+        }
+      },
+      {
+        "file": "ph3_00084_.png",
+        "sha256": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
+        "view": "left-facing profile",
+        "points": {
+          "T1": [
+            1136,
+            418
+          ],
+          "T3": [
+            1113,
+            455
+          ],
+          "N1": [
+            1076,
+            425
+          ],
+          "N2": [
+            1082,
+            438
+          ]
+        }
+      },
+      {
+        "file": "ph3_00084_1.png",
+        "sha256": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+        "view": "right-facing profile",
+        "points": {
+          "T1": [
+            1360,
+            418
+          ],
+          "T3": [
+            1382,
+            455
+          ],
+          "N1": [
+            1421,
+            425
+          ],
+          "N2": [
+            1414,
+            438
+          ]
+        }
+      }
+    ],
+    "limitations": [
+      "Approximate manual visible tip landmarks, not subpixel segmentation. Not full contour, root or cross-section measurements.",
+      "Matching labels across views are semantic regions, not proven corresponding 3D points.",
+      "Hidden roots, thickness and depth cannot be uniquely determined from these images.",
+      "Latest retopology and texture scripts transfer old pigment and do not construct independently measured 3D lash bundles. No shape changes or new acceptance tests in this audit."
+    ]
   }
 }
