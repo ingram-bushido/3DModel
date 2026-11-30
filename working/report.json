@@ -2829,5 +2829,135 @@
       767
     ]
   },
-  "script_sha256": "4b98ac7f74d2b0ab17ac9e195cadb9550a46dee552be22c0f907d55141f6eb67"
+  "script_sha256": "4b98ac7f74d2b0ab17ac9e195cadb9550a46dee552be22c0f907d55141f6eb67",
+  "latest_refinement": {
+    "status": "rejected; previous independent diagnostic retained",
+    "input_sha256": "a1bcc33b0a98471ee1e85349335a5b8436725f3f2d7d96cff9b4313d85a0ff6f",
+    "candidate_sha256": "065ea83f02c48db44d9def28416a4b042fd944a6c224a81a747424bd42dd1242",
+    "base_geometry_exact": true,
+    "input_buffer_prefix_exact": true,
+    "reference_aperture_method": "Approximate manually enclosing native-pixel front/side polygons and neutral/blue color predicate, not full segmentation; previous approximate registration",
+    "trim_minimum": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "lash_max_axis_displacement": [
+      0.0002103019505739212,
+      0.00006470829248428345,
+      0.0002103019505739212,
+      0.00006470829248428345
+    ],
+    "native_metrics": [
+      {
+        "sign": -1,
+        "view": "front",
+        "ref_eye": 1702,
+        "eye_overlap_before_after": [
+          1615,
+          1615
+        ],
+        "lash_over_eye_before_after": [
+          0,
+          0
+        ],
+        "dark_iou": [
+          0.5576662143826323,
+          0.5662650602409639
+        ]
+      },
+      {
+        "sign": -1,
+        "view": "side",
+        "ref_eye": 515,
+        "eye_overlap_before_after": [
+          460,
+          460
+        ],
+        "lash_over_eye_before_after": [
+          19,
+          19
+        ],
+        "dark_iou": [
+          0.6002386634844868,
+          0.6298932384341637
+        ]
+      },
+      {
+        "sign": 1,
+        "view": "front",
+        "ref_eye": 1900,
+        "eye_overlap_before_after": [
+          1806,
+          1806
+        ],
+        "lash_over_eye_before_after": [
+          7,
+          7
+        ],
+        "dark_iou": [
+          0.6908945686900958,
+          0.7158385093167702
+        ]
+      },
+      {
+        "sign": 1,
+        "view": "side",
+        "ref_eye": 515,
+        "eye_overlap_before_after": [
+          460,
+          460
+        ],
+        "lash_over_eye_before_after": [
+          17,
+          17
+        ],
+        "dark_iou": [
+          0.5053003533568905,
+          0.5299435028248588
+        ]
+      }
+    ],
+    "texture": {
+      "patch_original": [
+        659,
+        565
+      ],
+      "patch_derived": [
+        1977,
+        1695
+      ],
+      "allowed_texels": [
+        130121,
+        1311359,
+        1291302
+      ],
+      "changed_texels": [
+        1536,
+        252057,
+        267536
+      ],
+      "nonlocal_changes": [
+        0,
+        0,
+        0
+      ],
+      "uv_conflicts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "contact_all_four_base_self_and_six_mutual_zero": true,
+    "comparison_sha256": "adf80fc178495d4abb78dea0cbfcfd5c2ec102b1886675ec7557a7d01a004487",
+    "local_report_sha256": "1eac8674e86768b6727f44def87673fd6a7e2d4feb48ff41fe6ffcc57ac69e4d",
+    "local_script_sha256": "b1ad2cebf2812dc47bfa04525e2a169cfd33e801f7f6bb2626fb19403f75319f",
+    "local_render_script_sha256": "0e2788e3889713499064af2ab8962fd02549cb4a999992efbd8f13747a90ae16",
+    "limitations": [
+      "Full 48-condition render timed out; native four-view raster and saved triangle audit completed; five cropped comparisons completed separately.",
+      "No rig/morph or UE5, unlit base-color only.",
+      "Sharper pigment causes jagged edges; mask score improvement insufficient. No candidate promotion."
+    ]
+  }
 }
