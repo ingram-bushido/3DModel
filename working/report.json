@@ -1,112 +1,205 @@
 {
   "stage": "01",
-  "status": "unapproved; retained prior GLB, both new appearance candidates rejected",
+  "status": "unapproved; retained current GLB; corrected mirror-reference registration; no new geometry adopted",
+  "model_changed": false,
   "output": {
     "sha256": "caf848243a381350e714354a3f87a3dc85da8634e23c79bb9753271d1f0cd071",
     "bytes": 117285112,
     "binary_uploaded": false
   },
-  "model_changed": false,
-  "comparison_sha256": "a4c1ff37c5359013c04a9e4293f60a089afc5cf1fea46bfe930334aa5e6dba54",
-  "local_report_sha256": "e111a4e810ebe4650797f27a7efb2858994e40c1c5aa52b084eaa49e0ab3b43a",
-  "surface_correspondence": {
-    "method": "barycentric local-world position on actually visible triangle with material culling; registered reference dark outer run (R<150 G<90 B<90), rows 565..605 every 5 pixels; not anatomical correspondence proof",
-    "samples_per_side": 9,
-    "all_on_existing_eye_patches": true,
-    "distance_model_units": {
-      "minus90": {
-        "min": 0.0001243466103915125,
-        "max": 0.0023757789749652147,
-        "mean": 0.0013811158165076955
-      },
-      "plus90": {
-        "min": 0.0030981486197561026,
-        "max": 0.004918629769235849,
-        "mean": 0.003660387204339107
-      }
-    }
+  "comparison_sha256": "8ed366dc35aef90b1c7ca24a3f89cae7b3343091b293c48c615c45d07f6acc22",
+  "local_report_sha256": "9243faab93524f316f045ae6ad3a1c2e59a3cc3f448098331d580ecabe1ce162",
+  "registration": {
+    "canonical": "right-facing; both raw side files independently mirrored/registered",
+    "raw_crown_nose_chin_y": [
+      92,
+      300,
+      369
+    ],
+    "model_crown_nose_chin_y": [
+      30,
+      705.5,
+      908
+    ],
+    "raw_nose_x": 893,
+    "model_nose_x": 759,
+    "scale": 3.187733459448194,
+    "tx": -2087.645979287237,
+    "ty": -260.7883875466915,
+    "raw_mirror_head_rgb_mae": 1.2894444444444444,
+    "registered_pair_eye_rgb_mae": 6.2674916387959865,
+    "approximate": true
   },
-  "rejected_geometry": {
-    "method": "single paired projected 3D center, local 2D section x/y reconstruction with fixed contact and outer boundary",
-    "changed_vertices": [
-      299,
-      301
+  "symmetry_trial": {
+    "max_paired_patch_distance_model_units": 0.0026102712,
+    "decision": "rejected; averaging introduces sharp edges, constrained average regresses unilateral eye-mask fit"
+  },
+  "profile_fit": {
+    "rows": [
+      570,
+      575,
+      580,
+      585,
+      590,
+      595,
+      600,
+      605,
+      610,
+      615,
+      620
     ],
-    "face_patch_strict_crossings": [
-      21,
-      14
+    "target_iris_lo": [
+      617,
+      615,
+      613,
+      612,
+      612,
+      611,
+      611,
+      610,
+      610,
+      611,
+      611
     ],
-    "new_closed_background_pixels": {
-      "0": 156,
-      "45": 43,
-      "90": 32,
-      "-45": 71,
-      "-90": 45
+    "target_iris_hi": [
+      633,
+      633,
+      632,
+      630,
+      629,
+      628,
+      626,
+      625,
+      624,
+      623,
+      621
+    ],
+    "target_white_rear": [
+      596,
+      596,
+      594,
+      593,
+      594,
+      595,
+      596,
+      597,
+      599,
+      601,
+      605
+    ],
+    "note": "manual profile samples used to construct the shape; not independent acceptance test"
+  },
+  "baseline": {
+    "iris_profile_mae_px": [
+      4.318181818181818,
+      4.318181818181818
+    ],
+    "white_side": [
+      652,
+      716
+    ],
+    "dark_iou_side": [
+      0.5859004739336493,
+      0.5908686629113549
+    ],
+    "eye_mask_iou_side": [
+      0.565587044534413,
+      0.59375
+    ],
+    "blue_iou_side": [
+      0.4724809483488569,
+      0.40098199672667756
+    ]
+  },
+  "rejected": {
+    "joint": {
+      "iris_profile_mae_px": [
+        0.9545454545454546,
+        0.9545454545454546
+      ],
+      "white_side": [
+        593,
+        701
+      ],
+      "dark_iou_side": [
+        0.5494890510948905,
+        0.560233918128655
+      ],
+      "eye_mask_iou_side": [
+        0.5410821643286573,
+        0.588093322606597
+      ],
+      "new_over90_dihedrals": 2,
+      "closed_bg": 0
     },
-    "dark_iou": {
-      "0": [
-        0.554137323943662,
-        0.554732292493605
+    "fixed_lid": {
+      "iris_profile_mae_px": [
+        1.5909090909090908,
+        1.5909090909090908
       ],
-      "90": [
-        0.552964881980426,
-        0.5484429065743944
+      "white_side": [
+        460,
+        524
       ],
-      "-90": [
-        0.4868965517241379,
-        0.4732192159028161
+      "dark_iou_side": [
+        0.581764705882353,
+        0.5848279917671273
+      ],
+      "eye_mask_iou_side": [
+        0.5149797570850202,
+        0.5474155474155474
+      ],
+      "new_over90_dihedrals": 0,
+      "closed_bg": 0
+    },
+    "three_boundaries": {
+      "iris_profile_mae_px": [
+        1.2272727272727273,
+        1.2727272727272727
+      ],
+      "white_side": [
+        620,
+        779
+      ],
+      "dark_iou_side": [
+        0.5784806384865504,
+        0.58451536643026
+      ],
+      "eye_mask_iou_side": [
+        0.5535070140280561,
+        0.6179775280898876
+      ],
+      "new_over90_dihedrals": 1,
+      "closed_bg": 2,
+      "closed_bg_conditions": [
+        [
+          1600,
+          -90,
+          1
+        ],
+        [
+          1600,
+          90,
+          1
+        ]
       ]
     }
   },
-  "rejected_section_band": {
-    "method": "continuous radial interval on actual visible skin, each height, provisional skin color only",
-    "dark_iou": {
-      "0": [
-        0.554137323943662,
-        0.5934678031901426
-      ],
-      "90": [
-        0.552964881980426,
-        0.5282064928153273
-      ],
-      "-90": [
-        0.4868965517241379,
-        0.5070988481114386
-      ]
-    },
-    "decision": "reject +90 regression"
-  },
-  "new_static_contact_audit": {
-    "pairs_per_side": [
-      "face-patch",
-      "patch-self",
-      "lid-sclera",
-      "lid-iris",
-      "iris-sclera"
+  "candidate_audits": {
+    "each_render_conditions": 48,
+    "strict_crossing_nonshared_boundary_contact_near_coplanar_overlap_and_nonshared_contact_all_zero": true,
+    "all_39_image_payloads_identical": true,
+    "front_white_iris_pixels_unchanged": [
+      4674,
+      8828
     ],
-    "strict_crossings": 0,
-    "nonshared_boundary_contacts": 0,
-    "near_coplanar_positive_area_overlaps": 0,
-    "near_coplanar_nonshared_contacts": 0,
-    "tolerance_model_units": 1e-8,
-    "projected_positive_overlap_threshold": 1e-14,
-    "expected_shared_vertex_pairs_excluded_from_boundary_contact_only": true,
-    "conditions": 48,
-    "closed_background_pixels": 0,
-    "validator_local_sha256": "05cf4b48988f532a8d3c09b410d9283f3f3f4e11246db2b79e87f4b2f786ce28",
-    "local_replay_report_identical": true,
-    "remote_validator_blob_sha": "368cbc97a6eabc78ecb383c7e08b5d8a0b3cc1fa"
-  },
-  "reproduction": {
-    "previous_side_sections_integrated_into": "scripts/rebuild_stage01.py",
-    "remote_blob_sha": "846efbcd6e75a9b877f029453dc10ac4b64cf276",
-    "remote_full_pipeline_replay": false,
-    "validator": "scripts/validate_stage01.py"
+    "mirror_eye_positions_exact": true
   },
   "limitations": [
-    "no new adopted geometry, upper lash, natural outer rim and reference appearance unresolved",
-    "approximate registration; 2D dark-mask IoU not full contour acceptance",
-    "inclusive static test excludes shared-vertex contact except strict crossing and positive-area overlaps; no minimum distance or dynamic contact guarantee",
-    "initial original GLB not recovered, UE5 not tested, binary GitHub transfer DNS failure"
+    "No new model adopted; upper lash, lower rim, reference appearance unresolved",
+    "Corrected registration is approximate; fit landmarks not independent acceptance; RGB masks threshold dependent",
+    "Candidate static contact tests limited to inspected eye-region pairs, exclude intended shared vertex contacts",
+    "No new retained-model contact run this turn; unchanged SHA and previous verified results",
+    "Initial original GLB unavailable; integrated full replay, dynamic collision, UE5 and binary transfer not completed"
   ]
 }
