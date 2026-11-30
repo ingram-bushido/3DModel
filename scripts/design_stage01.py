@@ -11,13 +11,19 @@ from numba import njit
 # Neutral-shape design prototype. No production GLB replacement or animation claims.
 root=Path(sys.argv[1]) if len(sys.argv)>1 else Path('/mnt/data')
 out=Path(sys.argv[2]) if len(sys.argv)>2 else root/'stage01/working';out.mkdir(parents=True,exist_ok=True)
-source=root/'stage01/working/model.glb'; raw=source.read_bytes(); sha=hashlib.sha256(raw).hexdigest();assert sha=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
+source=root/'model.glb' if (root/'model.glb').is_file() else root/'stage01/working/model.glb'; raw=source.read_bytes(); sha=hashlib.sha256(raw).hexdigest();assert sha=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
 n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);binbuf=raw[28+n:]
 def acc(i):
  a=g['accessors'][i];v=g['bufferViews'][a['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[a['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']];return np.ndarray((a['count'],nc),dtype=dt,buffer=binbuf,offset=v.get('byteOffset',0)+a.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
 def sha_file(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 refs=[root/'ph3_00078_(1).png',root/'ph3_00084_(1).png',root/'ph3_00084_1(1).png']
 refhash=['b22eb02ebc75db88a83992a51529faac848564eea58fb7fe167c69ef6958b4f2','d855be51560635e160916a9b8cada4345f090dd24458ac46ab611c9e61ed2600','e6a8b6e320847e3d8238ecd7da22b47b74bd0d9e53e73a2b77ac06bd4d388930']
+# Original trace coordinates are in the normalized 1520-wide frame.
+# Project-shared high-resolution references are pinned separately; no hash bypass.
+if not all(p.is_file() for p in refs):
+ refs=[root/'ph3_00078_.png',root/'ph3_00084_.png',root/'ph3_00084_1.png']
+ refhash=['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9']
+ assert all(Image.open(p).size==(2496,3360) for p in refs)
 assert [sha_file(p) for p in refs]==refhash
 # Manually traced visible boundaries (raw pixels), canonical positive lateral half.
 # These trace the visible pigment/eye edge, not the hidden anatomical rim.
@@ -411,6 +417,7 @@ draw.text((24,20),'STAGE 01 | Common skin transition reconstruction',font=titlef
 draw.text((24,57),'Same aperture, iris dimensions and face seam. Static neutral-shape prototypes; no lash or texture integration.',font=small,fill='#34485a')
 for j,t in enumerate(['Original reference','Before | nasal-corrected core','After | reconstructed transition']):draw.text((24+j*470,100),t,font=head,fill='#14283b')
 raws=[Image.open(p).convert('RGB') for p in refs]
+raws=[im if im.width==1520 else im.resize((1520,round(im.height*1520/im.width)),Image.Resampling.LANCZOS) for im in raws]
 rows=[(0,(545,520,775,655),'FRONT | one eye'),(-90,(550,515,690,655),'SIDE | -90 deg'),(90,(270,515,410,655),'SIDE | +90 deg'),(-45,(205,520,780,665),'OBLIQUE | -45 deg'),(45,(180,520,755,665),'OBLIQUE | +45 deg')]
 for k,(ang,crop,label) in enumerate(rows):
  y=135+k*210;draw.text((24,y),label,font=head,fill='#34485a');z=1600/960
