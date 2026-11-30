@@ -1,132 +1,156 @@
 {
   "stage": "01",
-  "status": "unapproved; all crest/contact trials rejected; retained current GLB",
-  "model_changed": false,
+  "status": "unapproved provisional structural repair; appearance incomplete",
+  "input_sha256": "caf848243a381350e714354a3f87a3dc85da8634e23c79bb9753271d1f0cd071",
   "output": {
-    "sha256": "caf848243a381350e714354a3f87a3dc85da8634e23c79bb9753271d1f0cd071",
-    "bytes": 117285112,
+    "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+    "bytes": 117284996,
     "binary_uploaded": false
   },
-  "comparison_sha256": "239d299c80edb47ffcc443030b37b934209b2764b3c6f84eebc055ab5b9e0503",
-  "local_report_sha256": "462b9e0c4a4bfa1c7eebcd6bdfac3a06f8c0d3368448f9363b56427e1fba257d",
-  "registration": {
-    "canonical": "right-facing; both raw side files independently mirrored/registered",
-    "raw_crown_nose_chin_y": [
-      92,
-      300,
-      369
+  "comparison_sha256": "ae553cdd13b4187c9881f369c74d046df2bef8268bd75f8913074fcc2dcfd20a",
+  "local_report_sha256": "ab1c5bec824f538ec9f4cdb31c2e4700450b4bc0f1e3dfba3e2e3b84a8cc4991",
+  "geometry": {
+    "quad_faces": 3551,
+    "seam_edges": 62,
+    "changed_vertices": [
+      224,
+      224
     ],
-    "model_crown_nose_chin_y": [
-      30,
-      705.5,
-      908
+    "changed_accessors": [
+      1121,
+      1122,
+      1131,
+      1132
     ],
-    "raw_nose_x": 893,
-    "model_nose_x": 759,
-    "scale": 3.187733459448194,
-    "tx": -2087.645979287237,
-    "ty": -260.7883875466915,
-    "raw_mirror_head_rgb_mae": 1.2894444444444444,
-    "registered_pair_eye_rgb_mae": 6.2674916387959865,
-    "approximate": true
+    "max_displacement": [
+      0.00044689656351692975,
+      0.00038408409454859793
+    ],
+    "max_face_angle_change": [
+      32.38725662231445,
+      30.735193252563477
+    ],
+    "edges_over60_before_after": [
+      [
+        33,
+        17
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "edges_over90_before_after": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "max_dihedral_before_after": [
+      [
+        89.71229553222656,
+        89.71229553222656
+      ],
+      [
+        79.1595687866211,
+        70.32707977294922
+      ]
+    ],
+    "new_degenerate_or_orientation_ge90": 0,
+    "all_39_image_payloads_equal": true,
+    "contact_and_outer_boundary_equal": true,
+    "mesh_node_skin_animation_material_texture_image_bufferView_definitions_equal": true,
+    "connectivity_unchanged": true
   },
-  "baseline": {
-    "side_white_pixels": [
-      652,
-      716
+  "static_contact": {
+    "strict_crossings": 0,
+    "nonshared_boundary_contacts": 0,
+    "near_coplanar_positive_area_overlap": 0,
+    "near_coplanar_nonshared_contacts": 0,
+    "scope": "five eye-region pairs per side, static first two body morphs; tolerance 1e-8 model units; excludes intended shared boundary contacts"
+  },
+  "render": {
+    "conditions": 48,
+    "closed_background_before_after": [
+      0,
+      0
     ],
-    "segmented_eye_iou": [
-      0.5967472894078398,
-      0.6269907795473596
+    "side_white_before_after": [
+      [
+        652,
+        715
+      ],
+      [
+        716,
+        773
+      ]
     ],
-    "segmented_contour_mean_px": [
-      4.8804436401005535,
-      4.683049486020569
+    "side_iris_before_after": [
+      [
+        942,
+        942
+      ],
+      [
+        943,
+        943
+      ]
+    ],
+    "front_white_before_after": [
+      4674,
+      4674
+    ],
+    "front_iris_before_after": [
+      8828,
+      8828
     ]
   },
-  "trials": {
-    "crest": {
-      "side_white_pixels": [
-        692,
-        810
+  "reference": {
+    "method": "approximate side affine registration with previous non-eye anchors; threshold segmentation and symmetric contour distance; crop 580,552,645,635; front comparison illustrative, not registered",
+    "eye_iou_before_after": [
+      [
+        0.5767326732673267,
+        0.6027227722772277
       ],
-      "decision": "rejected"
-    },
-    "independent": {
-      "side_white_pixels": [
-        499,
-        617
-      ],
-      "decision": "rejected"
-    },
-    "contact_cap": {
-      "side_white_pixels": [
-        764,
-        924
-      ],
-      "decision": "rejected"
-    },
-    "shared_crest": {
-      "side_white_pixels": [
-        775,
-        850
-      ],
-      "segmented_eye_iou": [
-        0.6459808413161183,
-        0.6768267223382046
-      ],
-      "segmented_contour_mean_px": [
-        4.196903224816662,
-        3.9932665522994735
-      ],
-      "decision": "rejected; left/right white area difference 64 to 75 px, unresolved upper crest and dark-region mismatch"
-    }
-  },
-  "all_trials": {
-    "render_conditions_per_trial": 48,
-    "closed_background": 0,
-    "strict_intersections": 0,
-    "unchanged_embedded_images": 39
-  },
-  "blocker": {
-    "method": "Actual horizontal mesh triangle sections; 60 degree sharp-edge freeze rule",
-    "fully_locked_crest_rows": {
-      "accessor1121": [
-        575,
-        580,
-        585
-      ],
-      "accessor1131": [
-        580
+      [
+        0.6058847907169499,
+        0.6281573498964803
       ]
-    },
-    "upper_crest_vertex_ids": {
-      "accessor1121": [
-        [
-          1267,
-          1266
-        ],
-        [
-          1104,
-          1265
-        ],
-        [
-          943,
-          1104
-        ]
+    ],
+    "mean_contour_px_before_after": [
+      [
+        5.1133180520162265,
+        4.845223017153091
       ],
-      "accessor1131": [
-        [
-          1265,
-          1264
-        ]
+      [
+        4.872559265653566,
+        4.603082071034243
       ]
-    },
-    "note": "Local constraint lock, not a proof of global infeasibility"
+    ],
+    "dark_iou_crop_before_after": [
+      [
+        0.4745762711864407,
+        0.47302452316076293
+      ],
+      [
+        0.4713896457765668,
+        0.4713896457765668
+      ]
+    ]
+  },
+  "replay": {
+    "local_script_sha256": "0d7d76c036c673500ef5f358cabf773523b8346068e9c72244d2d731a417bba6",
+    "exact_output_match": true,
+    "integrated_remote_script_blob": "db8affcea8d04288d51c3579eba882764748d464",
+    "remote_full_pipeline_verified": false
   },
   "limitations": [
-    "Approximate registered reference and threshold mask; no appearance acceptance.",
-    "Retained GLB hash unchanged; inherited baseline audit not independently rerun this turn.",
-    "No animation, UE5 or binary transfer certification."
+    "Provisional structural repair only. Slight -90 dark mask regression; iris side profile and upper lash remain incomplete.",
+    "No topology connectivity change; not full original-reference acceptance.",
+    "No dynamic collision, UE5 or initial original GLB comparison.",
+    "Binary transfer DNS failure."
   ]
 }
