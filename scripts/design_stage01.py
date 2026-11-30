@@ -21,8 +21,8 @@ refhash=['b22eb02ebc75db88a83992a51529faac848564eea58fb7fe167c69ef6958b4f2','d85
 assert [sha_file(p) for p in refs]==refhash
 # Manually traced visible boundaries (raw pixels), canonical positive lateral half.
 # These trace the visible pigment/eye edge, not the hidden anatomical rim.
-frontR=np.array([[793,267],[796,263.5],[802,260.5],[809,258.8],[817,257.6],[824,258.4],[829,260],[830.5,262.5],[828.3,269],[824,275],[819,278.8],[813,280.7],[806,281],[800,279.8],[796,276],[793.4,271]])
-frontL=np.array([[726.5,267],[723,263.7],[717,260.8],[710,258.5],[702,257.8],[695,258.6],[690,260],[688.5,262.5],[691,269],[695,275],[700,279],[706,280.7],[713,281],[719,279.8],[723,276],[726,271]])
+frontR=np.array([[788.3,267],[792,264.5],[802,260.5],[809,258.8],[817,257.6],[824,258.4],[829,260],[830.5,262.5],[828.3,269],[824,275],[819,278.8],[813,280.7],[806,281],[800,279.8],[795,276],[790.3,271]])
+frontL=np.array([[731.7,267],[728,264.5],[717,260.8],[710,258.5],[702,257.8],[695,258.6],[690,260],[688.5,262.5],[691,269],[695,275],[700,279],[706,280.7],[713,281],[719,279.8],[725,276],[729.7,271]])
 # mirror about 760.0, retain both traces before computing shared design
 frontLcanon=frontL.copy();frontLcanon[:,0]=1520-frontLcanon[:,0];front=(frontR+frontLcanon)/2
 # independently traced right-facing and mirrored left-facing side profiles.
@@ -253,6 +253,21 @@ from scipy.ndimage import binary_fill_holes
 views=[0,-45,45,-90,90];renders={};stats=[]
 for angle in views:
  old,oi=render(base,angle);im,ids=render(cand,angle);renders[angle]=(old,im,oi,ids);stats.append(dict(angle=angle,old_white=int(np.isin(oi,[26,28]).sum()),new_white=int(np.isin(ids,[26,28]).sum()),old_iris=int((oi==30).sum()),new_iris=int(np.isin(ids,[30,33]).sum()),closed_background=int((binary_fill_holes(ids>=0,structure=np.ones((3,3)))&(ids<0)).sum())))
+def nasal_metrics(ids):
+ result=[]
+ for sign,white,blue in [(-1,26,30),(1,28,33)]:
+  n=o=rows=0;by=[]
+  for r in range(ids.shape[0]):
+   ir=np.where(ids[r]==blue)[0];wh=np.where(ids[r]==white)[0]
+   # legacy iris uses material 30 on both sides; separate by screen half at front
+   if blue==33 and not len(ir):ir=np.where((ids[r]==30)&(np.arange(ids.shape[1])>=ids.shape[1]//2))[0]
+   if sign<0:ir=ir[ir<ids.shape[1]//2]
+   else:ir=ir[ir>=ids.shape[1]//2]
+   if not len(ir):continue
+   a=int((wh>ir.max()).sum() if sign<0 else (wh<ir.min()).sum());b=int((wh<ir.min()).sum() if sign<0 else (wh>ir.max()).sum());n+=a;o+=b;rows+=a>0;by.append([r,a,b])
+  result.append(dict(side=sign,nasal_white=n,temporal_white=o,nasal_visible_rows=rows,rows=by))
+ return result
+print('NASAL',[(q['side'],q['nasal_white'],q['temporal_white'],q['nasal_visible_rows']) for q in nasal_metrics(renders[0][3])],flush=True)
 # Extended static audit of saved/reloaded prototype: strict crossing and near-coplanar/contact classes.
 @njit
 def seg(p,q,a,b,c):
@@ -356,4 +371,4 @@ canvas.save(out/'comparison.png')
 # Measure trace vs independent raw pixel color threshold on alternate rows, not a final acceptance test.
 # Fit and evaluation are independent samples of the same illustration, not independent photographs.
 report=dict(stage='01',status='design prototype; production GLB unchanged; no stage acceptance',source_sha256=sha,reference_hashes=dict(zip([p.name for p in refs],refhash)),registration=dict(scale=scale,ty=ty,side_tx=tx,front_center_x=760,method='inherited approximate non-eye anchor transform; front center fixed; not calibrated'),trace_raw_pixels=dict(front_right=frontR.tolist(),front_left=frontL.tolist(),front_shared=front.tolist(),side_right=sideR.tolist(),side_left=sideL.tolist(),side_shared=side.tolist(),lash_front_right=lash_front_R,lash_front_left=lash_front_L,lash_side_right=lash_side_R,lash_side_left=lash_side_L,notes='manual traces of visible boundaries; hidden iris and lash root not directly observable'),design=dict(rim_arc_samples=N,radial_fractions=fractions.tolist(),iris_center_yz=[cy,cz],iris_radii_yz=[ry,rz],iris_nominal_gap=.000025,iris_display_triangles=len(IRF),iris_display_vertices=len(IR),iris_tessellation="static conforming triangles, not final morph topology",contact_gap=.000055,white_quad_faces=len(WQ),white_vertices=len(W),white_covered_rings=rings-1,common_core_vertices=len(V),common_core_quads=len(Q),rim_width_model_units=float(np.ptp(rimYZ[:,0])),rim_height_model_units=float(np.ptp(rimYZ[:,1])),minimum_projected_socket_margin=float(gap.min()),prototype_glb_sha256=proto_hash,prototype_reloaded=True,prototype_saved_only_in_temporary_directory=True,white_and_iris_mirror_exact=True,topology=topology),render=stats,extended_render=all_views,static_contact=dict(method='strict noncoplanar segment-triangle, inclusive nonshared boundary, near-coplanar projected positive area >1e-14, tolerance 1e-8; intended shared contacts excluded',pairs=static),holdout=dict(side_right=holdR,side_left=holdL,results=held,front_right=hold_front_R,front_left=hold_front_L,front_results=front_held,side_target_px=float(.02*np.max(side[:,3]-side[:,1])*scale),front_target_px=float(.02*np.ptp(front[:,0])*scale),target='2% of original visible eye width in each view; approximate manual points on same source, no final acceptance'),limitations=['New static core not integrated with skin, morphs, UVs, lashes or production GLB.','Prototype rendering uses material ID diffuse approximation; no final texture.','White and lid share covered triangle partition; iris static display clipped to white triangles. Static contact audit limited to prototype pairs, no dynamic collision certification.','Iris ellipse and depth extrapolation are design assumptions, not uniquely observable from drawings.','Hold-out scanlines on the same drawings are separate from the fitted points but not independent camera views or final contour acceptance. No dynamic collision, UE5, initial original GLB verification or binary GitHub transfer.'])
-report['comparison_sha256']=sha_file(out/'comparison.png');(out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:report[k] for k in ['status','render']},indent=2));print({k:v for k,v in report['design'].items() if k!='topology'});print([{k:v for k,v in m.items() if k!='quad_indices'} for m in topology])
+report['nasal_white_front']=nasal_metrics(renders[0][3]);report['comparison_sha256']=sha_file(out/'comparison.png');(out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:report[k] for k in ['status','render']},indent=2));print({k:v for k,v in report['design'].items() if k!='topology'});print([{k:v for k,v in m.items() if k!='quad_indices'} for m in topology])
