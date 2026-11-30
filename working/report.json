@@ -1,6 +1,6 @@
 {
   "stage": "01",
-  "status": "unapproved; reconstructed common outer transition retained in design prototype; all lash trials rejected; production GLB unchanged",
+  "status": "unapproved retained-core textured diagnostic; production unchanged",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "reference_hashes": {
     "ph3_00078_(1).png": "b22eb02ebc75db88a83992a51529faac848564eea58fb7fe167c69ef6958b4f2",
@@ -989,5 +989,120 @@
     "two_runs_same_prototype_and_comparison_and_generator_report": true,
     "generator_report_sha256": "60de5cd9f3e0f9789c644fa46d9af6c6d84604e0cc131593bed1fffb851a3487",
     "OPENBLAS_NUM_THREADS": 1
+  },
+  "latest_texture_diagnostic": {
+    "stage": "01",
+    "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+    "retained_geometry_sha256": "247fc10ffcf4660b59e5a47a730b07107d824bc0c07890589811bd6ba51b56b1",
+    "diagnostic_sha256": "5def0731eee88014a88f325229f86d68d478d0f1b3c661b9814607fef6b77d1e",
+    "original_buffer_prefix_exact": true,
+    "image_count": 39,
+    "material_count": 33,
+    "uv": [
+      {
+        "material": 31,
+        "vertices": 590,
+        "fallback_vertices": 0,
+        "uv_opposite_before": 3,
+        "max_uv_displacement": 0.0018037333970552093,
+        "uv_degenerate": 0,
+        "uv_opposite_winding": 0,
+        "seam_uv_error": 0,
+        "seam_normal_error": 0,
+        "reloaded_uv_opposite": 0,
+        "reloaded_uv_degenerate": 0,
+        "reloaded_min_signed_double_area": 1.0050202448042e-8
+      },
+      {
+        "material": 32,
+        "vertices": 592,
+        "fallback_vertices": 0,
+        "uv_opposite_before": 4,
+        "max_uv_displacement": 0.0006021670423844712,
+        "uv_degenerate": 0,
+        "uv_opposite_winding": 0,
+        "seam_uv_error": 0,
+        "seam_normal_error": 0,
+        "reloaded_uv_opposite": 0,
+        "reloaded_uv_degenerate": 0,
+        "reloaded_min_signed_double_area": 9.666252687168253e-9
+      }
+    ],
+    "views": [
+      {
+        "angle": 0,
+        "white_pixels": 12524,
+        "iris_pixels": 27852,
+        "base_white": 12954,
+        "base_iris": 24534
+      },
+      {
+        "angle": -90,
+        "white_pixels": 2671,
+        "iris_pixels": 2837,
+        "base_white": 1989,
+        "base_iris": 2614
+      },
+      {
+        "angle": 90,
+        "white_pixels": 2665,
+        "iris_pixels": 2837,
+        "base_white": 2148,
+        "base_iris": 2614
+      },
+      {
+        "angle": -45,
+        "white_pixels": 8689,
+        "iris_pixels": 19684,
+        "base_white": 7866,
+        "base_iris": 17294
+      },
+      {
+        "angle": 45,
+        "white_pixels": 8700,
+        "iris_pixels": 19684,
+        "base_white": 7947,
+        "base_iris": 17295
+      }
+    ],
+    "diagnostic_reloaded": true,
+    "comparison_sha256": "13cf440915e8a83afd7a0589866c91cde81e0328aa949f703ed0801eb09992cf",
+    "local_report_sha256": "99cc7e114a1410649438b09f13d904ee6949ed098d398863362c0316e74a10e7",
+    "local_standalone_script_sha256": "1573e2a3306b4f094c78e11b9e529ba3172a5be37b597c422656446ef4bc7909",
+    "remote_script": "scripts/texture_stage01.py",
+    "remote_script_blob": "344706b886fecfddec8a2ac8bb3657a8a1c7838c",
+    "remote_wrapper_execution_verified": false,
+    "limitations": [
+      "No change to geometry; exact previously retained core, not unapproved later side-depth candidate.",
+      "Seam UV equality is against old patch atlas coordinates, not numeric equality between distinct body and patch texture atlases. Smooth seam normals copied from body.",
+      "UV signed orientation checks only; tiny positive areas remain; global UV overlap and texture continuity not certified.",
+      "Old liner distorted, lash root and side contour unresolved. CPU base-color and normal interpolation; not engine or physical shading.",
+      "Diagnostic temporary GLB has no production rig or morphs; production input unchanged. Binary persistence not established."
+    ]
+  },
+  "latest_side_depth_candidate_summary": {
+    "status": "unapproved, not used in current texture test",
+    "candidate_sha256": "df504e211c9d89283448f3eca609d2b9011cb932f4b581758bd024cdb923e81a",
+    "side_holdout_new_reference_mean_before": [
+      1.639632463362845,
+      1.565252015975788
+    ],
+    "side_holdout_new_reference_mean_after": [
+      0.43610351838541245,
+      0.4105613179996287
+    ],
+    "side_white_difference_before_after": [
+      2,
+      7
+    ],
+    "internal_max_before": [
+      47.30327046487257,
+      52.48252838414492
+    ],
+    "internal_max_after": [
+      54.25287714318479,
+      54.25287714318479
+    ],
+    "reproduction_script_remote_pending": true
   }
 }
