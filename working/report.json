@@ -1,6 +1,6 @@
 {
   "stage": "01",
-  "status": "unapproved static prototype; nasal sclera corrected; production GLB unchanged",
+  "status": "unapproved; retained nasal-corrected common core; upper lash trials rejected",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "reference_hashes": {
     "ph3_00078_(1).png": "b22eb02ebc75db88a83992a51529faac848564eea58fb7fe167c69ef6958b4f2",
@@ -682,8 +682,8 @@
     "projected_overlap_threshold": 1e-14,
     "scope": "saved/reloaded prototype; intended shared contact exclusions"
   },
-  "comparison_sha256": "61fbeea3873770dd556c2f685468dc1c4ec44ab61dc18bdd021a93f0c67d58ba",
-  "local_report_sha256": "0c75e163bbe50fc94988ea0118aa312ade10d4df921a49c2e2557c5dcf43d8e2",
+  "comparison_sha256": "bada57addaa7976d11c22f637cbdfba24e8f2dab3aefc8b2d4e8a0021898d254",
+  "local_report_sha256": "d4302ae89182bad38496c8f604af8ed34baf24dc48888a201b882e70dd74c4c8",
   "reproduction": {
     "script": "scripts/design_stage01.py",
     "local_sha256": "9620b35a767d5cfd33068989914e749a26cf365f84bc0da3beb05043890d8c3d",
@@ -692,9 +692,142 @@
     "corrected_prototype_full_second_replay": false
   },
   "limitations": [
-    "Nasal boundary is low contrast; traced coordinates approximate. User-reported absent nasal sclera corrected in static rendering, not final appearance acceptance.",
-    "No UV, skin, morph, lash integration or full production GLB replacement.",
-    "Old front holdout invalid for corrected nasal edge; side 2% target unmet; no dynamic or UE5 tests.",
-    "Binary transfer incomplete; local detailed report and presentation comparison not uploaded."
-  ]
+    "No new adopted geometry; retained core is not a rigged production GLB.",
+    "Side lash appearance and side contour target unmet; corrected front holdout within target but approximate and not full appearance acceptance.",
+    "Rejected trial source code temporary; retained generator reproduces the nasal-corrected core and revised holdout.",
+    "No UV, skin, morph or lash integration, dynamic validation, UE5 or binary upload."
+  ],
+  "front_remeasured_holdout": {
+    "right": [
+      [
+        264,
+        791.5,
+        830
+      ],
+      [
+        266,
+        789,
+        829.8
+      ],
+      [
+        269,
+        788.8,
+        828.4
+      ],
+      [
+        272,
+        790,
+        826.8
+      ],
+      [
+        275,
+        792.5,
+        824
+      ],
+      [
+        278,
+        796.8,
+        820.7
+      ],
+      [
+        280,
+        801.5,
+        816
+      ]
+    ],
+    "left": [
+      [
+        264,
+        690,
+        728
+      ],
+      [
+        266,
+        690.6,
+        731
+      ],
+      [
+        269,
+        692,
+        731
+      ],
+      [
+        272,
+        693.5,
+        729.6
+      ],
+      [
+        275,
+        696.1,
+        727.2
+      ],
+      [
+        278,
+        699.3,
+        723
+      ],
+      [
+        280,
+        704,
+        718.3
+      ]
+    ],
+    "mean_error_px": [
+      1.702976314529857,
+      1.4261357780683934
+    ],
+    "samples_per_eye": 14,
+    "target_px": 2.722324374368761,
+    "method": "Distinct manually reread rows on enlarged original reference; nasal edge low contrast; not full appearance acceptance"
+  },
+  "rejected_lash_trials": {
+    "surface_band": {
+      "prototype_sha256": "9700cb5a03d748e20b8e56f2901012ae9e9e69f1408c231ac6b40ed1a3f3c5fb",
+      "reason": "side visible band discontinuity"
+    },
+    "raised_skin_band": {
+      "prototype_sha256": "67e6744e3a368a320589ae358d837b76ba92997a4650012395482aa7364a7816",
+      "max_crest_displacement": 0.0035,
+      "dark_iou_front_minus90_plus90": [
+        0.40089467263115086,
+        0.3375106807177442,
+        0.31404494382022474
+      ],
+      "reason": "bulky side silhouette"
+    },
+    "shared_root_blade": {
+      "prototype_sha256": "96d3b6c25c5f14f331393577ee5dd51ca44e56a739d736e13f539435aa3233ac",
+      "shared_root_edges_per_eye": 48,
+      "added_quads_per_eye": 144,
+      "added_vertices_per_eye": 147,
+      "inequalities": 7696,
+      "max_tip_depth_deviation_from_side_target": 0.005328539346844911,
+      "dark_iou_front_minus90_plus90": [
+        0.42980950044967703,
+        0.30473135525260625,
+        0.2680573663624511
+      ],
+      "reason": "forward-depth clearance from skin requires deviation from target; oversized side profile, single sheet thickness not resolved",
+      "intentional_free_edges": true
+    },
+    "all_three": {
+      "tested_static_contact_classes_zero": true,
+      "render_conditions_each": 48,
+      "closed_background_pixels": 0,
+      "nasal_white_per_eye": 377,
+      "temporal_white_per_eye": 1879,
+      "iris_center_and_radii_unchanged": true
+    }
+  },
+  "retained_replay": {
+    "prototype_sha256": "bc1da270c649fcfc255ae596159e5f29c42e53eb120d4eb9bedef4ca5fc7e98c",
+    "repeated_hash_match": true,
+    "script_sha256": "a29a8aaaaab22a1397c5dd038307ea3c0c425aefaa158b665a7895bea93b2920",
+    "remote_blob": "2e52284f6999ae9fa0c5d2c7d84c4f320b049409",
+    "side_holdout_mean_px": [
+      1.426505744257091,
+      1.3932200475297534
+    ],
+    "side_target_px": 0.7395541625919897
+  }
 }
