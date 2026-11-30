@@ -2959,5 +2959,706 @@
       "No rig/morph or UE5, unlit base-color only.",
       "Sharper pigment causes jagged edges; mask score improvement insufficient. No candidate promotion."
     ]
+  },
+  "latest_joint_profile_trial": {
+    "status": "partial improvement; not approved; original and prior diagnostic unchanged",
+    "input_sha256": "a1bcc33b0a98471ee1e85349335a5b8436725f3f2d7d96cff9b4313d85a0ff6f",
+    "production_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+    "output_sha256": "762ed184ce267ef7fc2ebeaa9eed07c4c46416120ecc94b064f169a34a5558fa",
+    "base_geometry_exact": true,
+    "input_buffer_prefix_exact": true,
+    "fit": [
+      {
+        "part": 7,
+        "active_pixels": 18,
+        "changed": true,
+        "method": "joint local linear constraints",
+        "max_vertical_px": 2.210072878494202,
+        "max_depth_px": 0.9040438612578328,
+        "exact_constraints": 11936
+      },
+      {
+        "part": 8,
+        "active_pixels": 1,
+        "changed": true,
+        "method": "joint local linear constraints",
+        "max_vertical_px": 0,
+        "max_depth_px": 0.6483658200895661,
+        "exact_constraints": 3355
+      },
+      {
+        "part": 9,
+        "active_pixels": 16,
+        "changed": true,
+        "method": "mirrored common upper band after independent solver failed",
+        "max_vertical_px": 2.2100728784940884,
+        "max_depth_px": 0.9040438612578328,
+        "exact_constraints": 11948
+      },
+      {
+        "part": 10,
+        "active_pixels": 1,
+        "changed": true,
+        "method": "joint local linear constraints",
+        "max_vertical_px": 0,
+        "max_depth_px": 0.6483658199820184,
+        "exact_constraints": 3343
+      }
+    ],
+    "native_metrics": [
+      {
+        "sign": -1,
+        "side": false,
+        "mesh": "previous",
+        "eye_pixels": 1702,
+        "eye_overlap": 1615,
+        "lash_over_eye": 0,
+        "white": 581,
+        "iris": 1315,
+        "dark_iou": 0.5576662143826323
+      },
+      {
+        "sign": -1,
+        "side": false,
+        "mesh": "new",
+        "eye_pixels": 1702,
+        "eye_overlap": 1615,
+        "lash_over_eye": 0,
+        "white": 600,
+        "iris": 1323,
+        "dark_iou": 0.5389830508474577
+      },
+      {
+        "sign": -1,
+        "side": true,
+        "mesh": "previous",
+        "eye_pixels": 515,
+        "eye_overlap": 460,
+        "lash_over_eye": 19,
+        "white": 246,
+        "iris": 266,
+        "dark_iou": 0.6002386634844868
+      },
+      {
+        "sign": -1,
+        "side": true,
+        "mesh": "new",
+        "eye_pixels": 515,
+        "eye_overlap": 473,
+        "lash_over_eye": 0,
+        "white": 261,
+        "iris": 272,
+        "dark_iou": 0.6117216117216118
+      },
+      {
+        "sign": 1,
+        "side": false,
+        "mesh": "previous",
+        "eye_pixels": 1900,
+        "eye_overlap": 1806,
+        "lash_over_eye": 7,
+        "white": 581,
+        "iris": 1315,
+        "dark_iou": 0.6908945686900958
+      },
+      {
+        "sign": 1,
+        "side": false,
+        "mesh": "new",
+        "eye_pixels": 1900,
+        "eye_overlap": 1813,
+        "lash_over_eye": 0,
+        "white": 600,
+        "iris": 1323,
+        "dark_iou": 0.6931174089068826
+      },
+      {
+        "sign": 1,
+        "side": true,
+        "mesh": "previous",
+        "eye_pixels": 515,
+        "eye_overlap": 460,
+        "lash_over_eye": 17,
+        "white": 246,
+        "iris": 266,
+        "dark_iou": 0.5053003533568905
+      },
+      {
+        "sign": 1,
+        "side": true,
+        "mesh": "new",
+        "eye_pixels": 515,
+        "eye_overlap": 472,
+        "lash_over_eye": 0,
+        "white": 259,
+        "iris": 272,
+        "dark_iou": 0.5132211538461539
+      }
+    ],
+    "contacts": [
+      {
+        "i": 7,
+        "base": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        },
+        "self": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        }
+      },
+      {
+        "i": 8,
+        "base": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        },
+        "self": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        }
+      },
+      {
+        "i": 8,
+        "j": 7,
+        "mutual": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        }
+      },
+      {
+        "i": 9,
+        "base": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        },
+        "self": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        }
+      },
+      {
+        "i": 9,
+        "j": 7,
+        "mutual": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        }
+      },
+      {
+        "i": 9,
+        "j": 8,
+        "mutual": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        }
+      },
+      {
+        "i": 10,
+        "base": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        },
+        "self": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        }
+      },
+      {
+        "i": 10,
+        "j": 7,
+        "mutual": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        }
+      },
+      {
+        "i": 10,
+        "j": 8,
+        "mutual": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        }
+      },
+      {
+        "i": 10,
+        "j": 9,
+        "mutual": {
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
+        }
+      }
+    ],
+    "render_metrics": [
+      {
+        "size": 960,
+        "angle": -90,
+        "white_before": 906,
+        "white_after": 957,
+        "iris_before": 1010,
+        "iris_after": 1027,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -85,
+        "white_before": 1092,
+        "white_after": 1148,
+        "iris_before": 1440,
+        "iris_after": 1459,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -80,
+        "white_before": 1272,
+        "white_after": 1336,
+        "iris_before": 1854,
+        "iris_after": 1875,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -75,
+        "white_before": 1427,
+        "white_after": 1496,
+        "iris_before": 2271,
+        "iris_after": 2294,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -70,
+        "white_before": 1589,
+        "white_after": 1662,
+        "iris_before": 2661,
+        "iris_after": 2685,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -65,
+        "white_before": 1732,
+        "white_after": 1807,
+        "iris_before": 3030,
+        "iris_after": 3056,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -60,
+        "white_before": 1993,
+        "white_after": 2070,
+        "iris_before": 4065,
+        "iris_after": 4092,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -55,
+        "white_before": 2275,
+        "white_after": 2357,
+        "iris_before": 5405,
+        "iris_after": 5432,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -50,
+        "white_before": 2604,
+        "white_after": 2690,
+        "iris_before": 6387,
+        "iris_after": 6417,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -45,
+        "white_before": 3017,
+        "white_after": 3110,
+        "iris_before": 7058,
+        "iris_after": 7093,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -40,
+        "white_before": 3308,
+        "white_after": 3409,
+        "iris_before": 7658,
+        "iris_after": 7693,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -35,
+        "white_before": 3546,
+        "white_after": 3655,
+        "iris_before": 8177,
+        "iris_after": 8216,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -30,
+        "white_before": 3742,
+        "white_after": 3861,
+        "iris_before": 8647,
+        "iris_after": 8688,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -25,
+        "white_before": 3926,
+        "white_after": 4047,
+        "iris_before": 9049,
+        "iris_after": 9091,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -20,
+        "white_before": 4063,
+        "white_after": 4189,
+        "iris_before": 9374,
+        "iris_after": 9418,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -15,
+        "white_before": 4181,
+        "white_after": 4310,
+        "iris_before": 9642,
+        "iris_after": 9687,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -10,
+        "white_before": 4266,
+        "white_after": 4399,
+        "iris_before": 9825,
+        "iris_after": 9871,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": -5,
+        "white_before": 4312,
+        "white_after": 4445,
+        "iris_before": 9946,
+        "iris_after": 9992,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 0,
+        "white_before": 4340,
+        "white_after": 4474,
+        "iris_before": 9968,
+        "iris_after": 10014,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 5,
+        "white_before": 4312,
+        "white_after": 4445,
+        "iris_before": 9946,
+        "iris_after": 9992,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 10,
+        "white_before": 4266,
+        "white_after": 4399,
+        "iris_before": 9825,
+        "iris_after": 9871,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 15,
+        "white_before": 4181,
+        "white_after": 4310,
+        "iris_before": 9642,
+        "iris_after": 9687,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 20,
+        "white_before": 4063,
+        "white_after": 4189,
+        "iris_before": 9374,
+        "iris_after": 9418,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 25,
+        "white_before": 3926,
+        "white_after": 4047,
+        "iris_before": 9049,
+        "iris_after": 9091,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 30,
+        "white_before": 3742,
+        "white_after": 3861,
+        "iris_before": 8647,
+        "iris_after": 8688,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 35,
+        "white_before": 3546,
+        "white_after": 3655,
+        "iris_before": 8177,
+        "iris_after": 8216,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 40,
+        "white_before": 3308,
+        "white_after": 3409,
+        "iris_before": 7658,
+        "iris_after": 7693,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 45,
+        "white_before": 3019,
+        "white_after": 3112,
+        "iris_before": 7058,
+        "iris_after": 7093,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 50,
+        "white_before": 2600,
+        "white_after": 2686,
+        "iris_before": 6392,
+        "iris_after": 6422,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 55,
+        "white_before": 2275,
+        "white_after": 2357,
+        "iris_before": 5392,
+        "iris_after": 5419,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 60,
+        "white_before": 1993,
+        "white_after": 2070,
+        "iris_before": 4073,
+        "iris_after": 4100,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 65,
+        "white_before": 1732,
+        "white_after": 1807,
+        "iris_before": 3030,
+        "iris_after": 3056,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 70,
+        "white_before": 1589,
+        "white_after": 1662,
+        "iris_before": 2661,
+        "iris_after": 2685,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 75,
+        "white_before": 1427,
+        "white_after": 1496,
+        "iris_before": 2271,
+        "iris_after": 2294,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 80,
+        "white_before": 1272,
+        "white_after": 1336,
+        "iris_before": 1854,
+        "iris_after": 1875,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 85,
+        "white_before": 1092,
+        "white_after": 1148,
+        "iris_before": 1440,
+        "iris_after": 1459,
+        "closed_background": 0
+      },
+      {
+        "size": 960,
+        "angle": 90,
+        "white_before": 906,
+        "white_after": 955,
+        "iris_before": 1010,
+        "iris_after": 1027,
+        "closed_background": 0
+      },
+      {
+        "size": 1600,
+        "angle": 0,
+        "white_before": 12046,
+        "white_after": 12416,
+        "iris_before": 27720,
+        "iris_after": 27850,
+        "closed_background": 0
+      },
+      {
+        "size": 1600,
+        "angle": -45,
+        "white_before": 8380,
+        "white_after": 8642,
+        "iris_before": 19593,
+        "iris_after": 19683,
+        "closed_background": 0
+      },
+      {
+        "size": 1600,
+        "angle": 45,
+        "white_before": 8388,
+        "white_after": 8650,
+        "iris_before": 19593,
+        "iris_after": 19683,
+        "closed_background": 0
+      },
+      {
+        "size": 1600,
+        "angle": -70,
+        "white_before": 4415,
+        "white_after": 4614,
+        "iris_before": 7378,
+        "iris_after": 7446,
+        "closed_background": 0
+      },
+      {
+        "size": 1600,
+        "angle": 70,
+        "white_before": 4415,
+        "white_after": 4614,
+        "iris_before": 7378,
+        "iris_after": 7446,
+        "closed_background": 0
+      },
+      {
+        "size": 1600,
+        "angle": -85,
+        "white_before": 3016,
+        "white_after": 3173,
+        "iris_before": 4004,
+        "iris_after": 4060,
+        "closed_background": 0
+      },
+      {
+        "size": 1600,
+        "angle": 85,
+        "white_before": 3016,
+        "white_after": 3173,
+        "iris_before": 4004,
+        "iris_after": 4060,
+        "closed_background": 0
+      },
+      {
+        "size": 1600,
+        "angle": -90,
+        "white_before": 2526,
+        "white_after": 2670,
+        "iris_before": 2788,
+        "iris_after": 2837,
+        "closed_background": 0
+      },
+      {
+        "size": 1600,
+        "angle": 90,
+        "white_before": 2526,
+        "white_after": 2659,
+        "iris_before": 2788,
+        "iris_after": 2837,
+        "closed_background": 0
+      },
+      {
+        "size": 2400,
+        "angle": -70,
+        "white_before": 9926,
+        "white_after": 10377,
+        "iris_before": 16610,
+        "iris_after": 16767,
+        "closed_background": 0
+      },
+      {
+        "size": 2400,
+        "angle": 70,
+        "white_before": 9926,
+        "white_after": 10377,
+        "iris_before": 16610,
+        "iris_after": 16767,
+        "closed_background": 0
+      }
+    ],
+    "comparison_sha256": "1697148c1b7661a83617ad39cc7f145b4ae9014b439055f350f140a6a9b4b07c",
+    "limitations": [
+      "Manual high-confidence eye mask and approximate registration, not complete segmentation.",
+      "Side top envelope local linearization and exact front clearance; not global optimum.",
+      "All 48 render tests cropped to eye region; no whole-frame guarantee.",
+      "No change to existing pigment. No skin/morph/UE5 integration."
+    ],
+    "local_report_sha256": "fc9544d6eceadd8c56cd8f0b9129ae2f27d5e2e6703fa9e2a09fdf9b317e9e7b",
+    "script_git_blob": "f6a98814cf4f7e6b6a5f27c5f069ca33e13c2ae7"
   }
 }
