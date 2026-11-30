@@ -1503,3 +1503,78 @@ def rebuild_side_sections_stage01(src,dst):
  g['asset']['extras']['stage01Working']='Unapproved: bilateral height-dependent side section fit; projection-overlap and inner contact constraints, sharp-edge protection; static strict crossings and multi-view background checked; appearance incomplete.'
  j=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();j+=b' '*((-len(j))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4);out=struct.pack('<4sII',b'glTF',2,28+len(j)+len(bb))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(bb),0x004e4942)+bb;dest=Path(dst);dest.write_bytes(out);check=dest.read_bytes();assert check==out;report['output_sha256']=hashlib.sha256(check).hexdigest();report['bytes']=len(check);print(json.dumps(report,indent=2),flush=True)
 rebuild_side_sections_stage01(dst,dst)
+
+# Radial strip reconstruction: local exact replay verified on pinned source.
+def rebuild_radial_section_stage01(src,dst):
+ import sys,tempfile
+ from pathlib import Path
+ with tempfile.TemporaryDirectory() as td:
+  intermediate=Path(td)/"opt.glb"
+  import numpy as np,json,struct
+  from pathlib import Path
+  from collections import defaultdict
+  raw=Path(src).read_bytes();n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);b=bytearray(raw[28+n:])
+  def a(i):
+   x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[x['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[x['type']];return np.ndarray((x['count'],nc),dtype=dt,buffer=b,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+  def faces(pa):return np.concatenate([a(p['indices']).reshape(-1,3) for m in g['meshes'][:3] for p in m['primitives'] if p['attributes']['POSITION']==pa]).astype(int)
+  def normals(v,f):
+   n=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);return n/np.maximum(np.linalg.norm(n,axis=1)[:,None],1e-30)
+  from scipy.interpolate import PchipInterpolator
+  from scipy.ndimage import gaussian_filter1d
+  from matplotlib.tri import Triangulation,LinearTriInterpolator
+  import hashlib,sys
+  assert hashlib.sha256(raw).hexdigest()=='caf848243a381350e714354a3f87a3dc85da8634e23c79bb9753271d1f0cd071'
+
+  def write(i,z):
+   x=g['accessors'][i];w=g['bufferViews'][x['bufferView']];z=np.ascontiguousarray(z,dtype=a(i).dtype);o=w.get('byteOffset',0)+x.get('byteOffset',0);assert z.shape==a(i).shape;b[o:o+z.nbytes]=z.tobytes()
+   if 'min' in x:x['min']=z.min(0).tolist()
+   if 'max' in x:x['max']=z.max(0).tolist()
+  def unit(q):return q/np.maximum(np.linalg.norm(q,axis=-1,keepdims=True),1e-30)
+  def geom(v,f):
+   n=np.zeros_like(v);c=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+   for i in range(3):np.add.at(n,f[:,i],c)
+   return unit(n)
+  def save(path):
+   j=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();j+=b' '*((-len(j))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4);Path(path).write_bytes(struct.pack('<4sII',b'glTF',2,len(j)+len(bb)+28)+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(bb),0x004e4942)+bb)
+  def dihedral(v,f):
+   n=normals(v,f);ed=defaultdict(list)
+   for i,t in enumerate(f):
+    for x,y in zip(t,np.roll(t,-1)):ed[tuple(sorted([x,y]))].append(i)
+   pairs=np.array([i for i in ed.values() if len(i)==2]);ang=np.degrees(np.arccos(np.clip((n[pairs[:,0]]*n[pairs[:,1]]).sum(1),-1,1)));return [int((ang>60).sum()),int((ang>90).sum()),float(ang.max())]
+  from scipy.optimize import least_squares
+  from scipy.sparse import lil_matrix
+  for pa in [1121,1131]:
+   old=a(pa);v=old.astype(float)*1000;f=faces(pa);j=np.arange(160);dist=np.minimum(abs(j-148),160-abs(j-148));free=np.array([r*160+k for r in range(3,10) for k in range(160) if dist[k]<=18]);L=np.full(len(v),-1);L[free]=np.arange(len(free));ed=defaultdict(list)
+   for i,t in enumerate(f):
+    for x,y in zip(t,np.roll(t,-1)):ed[tuple(sorted([x,y]))].append(i)
+   pairs=np.array([i for i in ed.values() if len(i)==2]);pp=pairs[np.any(L[f[pairs]]>=0,axis=(1,2))];ff=f[np.any(L[f]>=0,axis=1)];n0=normals(v,ff);area0=np.linalg.norm(np.cross(v[ff[:,1]]-v[ff[:,0]],v[ff[:,2]]-v[ff[:,0]]),axis=1);x0=v[free].ravel()
+   triples=np.array([[(r-1)*160+k,r*160+k,(r+1)*160+k] for r in range(3,10) for k in range(160) if dist[k]<=18]);weight=np.clip((19-dist[free%160])/9,0,1);weight=weight**2*(3-2*weight);rad=np.sin((free//160-2)/8*np.pi);target=v[free].copy();target[:,0]-=.55*weight*rad
+   def res(x):
+    d=v.copy();d[free]=x.reshape(-1,3);n=normals(d,f);c=np.cross(d[ff[:,1]]-d[ff[:,0]],d[ff[:,2]]-d[ff[:,0]]);l=np.linalg.norm(c,axis=1);dot=(unit(c)*n0).sum(1);t=d[triples];return np.r_[(n[pp[:,0]]-n[pp[:,1]]).ravel(),3*np.minimum(dot-.25,0),2*np.minimum(l/area0-.35,0),.42*(t[:,0]-2*t[:,1]+t[:,2]).ravel(),.75*(d[free]-target).ravel(),.2*(x-x0)]
+   sp=lil_matrix((3*len(pp)+2*len(ff)+3*len(triples)+2*len(x0),len(x0)),dtype=np.int8)
+   for i,p in enumerate(pp):
+    ids=np.unique(L[f[p]]);ids=ids[ids>=0];sp[3*i:3*i+3,(ids[:,None]*3+np.arange(3)).ravel()]=1
+   o=3*len(pp)
+   for i,t in enumerate(ff):
+    ids=L[t];ids=ids[ids>=0];ix=(ids[:,None]*3+np.arange(3)).ravel();sp[o+i,ix]=1;sp[o+len(ff)+i,ix]=1
+   o+=2*len(ff)
+   for i,t in enumerate(triples):
+    ids=L[t];ids=ids[ids>=0];sp[o+3*i:o+3*i+3,(ids[:,None]*3+np.arange(3)).ravel()]=1
+   o+=3*len(triples)
+   for i in range(len(x0)):sp[o+i,i]=1;sp[o+len(x0)+i,i]=1
+   sol=least_squares(res,x0,jac_sparsity=sp.tocsr(),bounds=(x0-.65,x0+.65),max_nfev=55,ftol=1e-5,gtol=1e-5);d=v.copy();d[free]=sol.x.reshape(-1,3);d=(d/1000).astype(np.float32);change=np.any(old!=d,axis=1);ix=np.unique(f[np.any(change[f],axis=1)]);N=a(pa+1);N[ix]=unit(N[ix]+geom(d,f)[ix]-geom(old,f)[ix]);print(pa,dihedral(old,f),dihedral(d,f),'flip',int(((normals(old,f)*normals(d,f)).sum(1)<=0).sum()),'changed',change.sum(),'disp',float(np.linalg.norm(d-old,axis=1).max()),flush=True);write(pa,d);write(pa+1,N)
+  g['asset']['extras']['stage01Working']='Unapproved: 3D radial-strip reconstruction using adjacent unit-normal continuity and radial-spacing regularity; provisional.';save(intermediate)
+  import numpy as np,json,struct
+  from pathlib import Path
+  from collections import defaultdict
+  raw=Path(src).read_bytes();n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);b=bytearray(raw[28+n:])
+  def a(i):
+   x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[x['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[x['type']];return np.ndarray((x['count'],nc),dtype=dt,buffer=b,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+  def faces(pa):return np.concatenate([a(p['indices']).reshape(-1,3) for m in g['meshes'][:3] for p in m['primitives'] if p['attributes']['POSITION']==pa]).astype(int)
+  def normals(v,f):
+   n=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);return n/np.maximum(np.linalg.norm(n,axis=1)[:,None],1e-30)
+  raw2=Path(intermediate).read_bytes();n2=struct.unpack_from('<I',raw2,12)[0];b2=raw2[28+n2:];ratio=.65;
+  for pa in [1121,1131]:
+   v=a(pa);f=faces(pa);x=g['accessors'][pa];view=g['bufferViews'][x['bufferView']];q=np.frombuffer(b2,dtype='<f4',offset=view.get('byteOffset',0)+x.get('byteOffset',0),count=v.size).reshape(v.shape);j=np.arange(len(v))%160;ang=np.minimum(j,160-j);w=np.clip((ang-2)/6,0,1);w=w*w*(3-2*w);d=(v+ratio*w[:,None]*(q-v)).astype(np.float32);N=a(pa+1);ix=np.unique(f[np.any(np.any(d!=v,1)[f],axis=1)]);N[ix]=unit(N[ix]+geom(d,f)[ix]-geom(v,f)[ix]);print(pa,dihedral(v,f),dihedral(d,f));write(pa,d);write(pa+1,N)
+  g['asset']['extras']['stage01Working']='Unapproved: 3D radial-strip reconstruction with damped area and normal regularity, provisional.';save(dst)
+rebuild_radial_section_stage01(dst,dst)
