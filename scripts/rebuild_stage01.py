@@ -1311,3 +1311,195 @@ def reconstruct_canthi_stage01(src,dst):
  j=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();j+=b' '*((-len(j))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4);Path(dst).write_bytes(struct.pack('<4sII',b'glTF',2,len(j)+len(bb)+28)+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(bb),0x004e4942)+bb)
  return hashlib.sha256(Path(dst).read_bytes()).hexdigest()
 reconstruct_canthi_stage01(dst,dst)
+
+# Stage 01: constrained height-dependent side sections.
+# Input: exact prior canthus candidate.
+def rebuild_side_sections_stage01(src,dst):
+ import hashlib
+ import numpy as np,struct,json
+ from pathlib import Path
+ from collections import defaultdict
+ raw=Path(src).read_bytes(); n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);b=bytearray(raw[28+n:])
+ def a(i):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[x['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[x['type']];return np.ndarray((x['count'],nc),dtype=dt,buffer=b,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+ def cross(v,f):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+ def unit(v):return v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-30)
+
+ from numba import njit
+ from PIL import Image
+ import io
+ pr=[]
+ for mi in range(3):
+  for p in g["meshes"][mi]["primitives"]:
+   v=a(p["attributes"]["POSITION"]); f=a(p["indices"]).reshape(-1,3).astype(np.int32); uv=a(p["attributes"]["TEXCOORD_0"])
+   if mi==0:
+    for t in p.get("targets",[])[:2]:v+=a(t["POSITION"])
+   pr.append((mi,p,v,f,uv))
+ @njit
+ def raster(v,uv,f,tex,mat,depth,im,ids):
+  H,W=depth.shape;th,tw=tex.shape[:2]
+  for i in range(len(f)):
+   a,b,c=f[i];x0,y0,z0=v[a];x1,y1,z1=v[b];x2,y2,z2=v[c];d=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+   if abs(d)<1e-10 or (mat not in (26,28,30) and d>=0):continue
+   for y in range(max(0,int(np.floor(min(y0,y1,y2)))),min(H-1,int(np.ceil(max(y0,y1,y2))))+1):
+    for x in range(max(0,int(np.floor(min(x0,x1,x2)))),min(W-1,int(np.ceil(max(x0,x1,x2))))+1):
+     u=((y1-y2)*(x+.5-x2)+(x2-x1)*(y+.5-y2))/d;w=((y2-y0)*(x+.5-x2)+(x0-x2)*(y+.5-y2))/d;t=1-u-w
+     if min(u,w,t)<-1e-6:continue
+     z=u*z0+w*z1+t*z2
+     if z<=depth[y,x]:continue
+     depth[y,x]=z;ids[y,x]=mat;tx=int((u*uv[a,0]+w*uv[b,0]+t*uv[c,0])*tw)%tw;ty=int((u*uv[a,1]+w*uv[b,1]+t*uv[c,1])*th)%th;im[y,x]=tex[ty,tx]
+ tex={}
+ for mi,p,v,f,uv in pr:
+  m=p['material'];pbr=g['materials'][m]['pbrMetallicRoughness'];t=pbr.get('baseColorTexture');factor=np.array(pbr.get('baseColorFactor',[1,1,1,1])[:3]);
+  if t:
+   i=g['textures'][t['index']]['source'];view=g['bufferViews'][g['images'][i]['bufferView']];o=view.get('byteOffset',0);tex[m]=np.ascontiguousarray(np.asarray(Image.open(io.BytesIO(bytes(b[o:o+view['byteLength']]))).convert('RGB')))
+  else:tex[m]=np.uint8((factor*255).reshape(1,1,3))
+ def render(angle,size=960):
+  t=np.deg2rad(angle);c,s=np.cos(t),np.sin(t);depth=np.full((size,size),-1e9,np.float32);im=np.full((size,size,3),240,np.uint8);ids=np.full((size,size),-1,np.int16);sc=6000*size/960
+  for mi,p,v,f,uv in pr:
+   q=np.empty_like(v);q[:,0]=(v[:,1]*c-v[:,0]*s)*sc+size/2;q[:,1]=(.425-v[:,2])*sc+size/2;q[:,2]=v[:,0]*c+v[:,1]*s;raster(q,uv,f,tex[p['material']],p['material'],depth,im,ids)
+  return im,ids
+
+
+ from scipy.interpolate import PchipInterpolator
+ from scipy.ndimage import binary_fill_holes
+ from shapely.geometry import Polygon
+ from shapely import points,distance,contains_xy
+ # independent manual outline landmarks in registered side views, screen coordinates
+ Y=np.array([565,570,575,580,585,590,595,600,605,610,615,620,625],float)
+ # left-facing side converted into right-facing coordinate system
+ reflo=np.array([[603,601,600,601,601,603,604,606,608,611,614,618,621],[599,597,596,596,597,599,600,602,604,607,611,616,621]],float)
+ refhi=np.array([[639,639,638,638,637,635,634,632,630,628,626,624,623],[638,637,636,635,634,632,631,629,628,626,625,623,622]],float)
+ oldlo=[];oldhi=[]
+ for ang in [-90,90]:
+  im,ids=render(ang);l=[];h=[]
+  for y in Y.astype(int):
+   x=np.where(np.isin(ids[y],[26,28,30]))[0];x=x if ang==-90 else 959-x;l.append(x.min());h.append(x.max())
+  oldlo.append(l);oldhi.append(h)
+ oldlo=np.array(oldlo);oldhi=np.array(oldhi);ol=oldlo.mean(0);oh=oldhi.mean(0);rl=reflo.mean(0);rh=refhi.mean(0)
+ # cross section target: monotone map of depth, shared across both eyes; whole section not local Gaussian displacement.
+ ys=np.r_[525,550,Y,635,655];aa=np.r_[1,1,(rh-rl)/(oh-ol),1,1];bb=np.r_[0,0,(rh+rl)/2-(oh+ol)/2,0,0];cc=np.r_[np.repeat((oh[0]+ol[0])/2,2),(oh+ol)/2,np.repeat((oh[-1]+ol[-1])/2,2)]
+ scale=PchipInterpolator(ys,aa);shift=PchipInterpolator(ys,bb);center=PchipInterpolator(ys,cc)
+ pol=[]
+ for m in g['meshes'][0]['extras']['workingQuadTopology']['patches']:
+  q=a(m['position_accessor'])[m['patch_boundary_vertex_indices']];q[:,1]=abs(q[:,1]);pol.append(Polygon(q[:,1:]))
+ def smooth(t):t=np.clip(t,0,1);return t*t*(3-2*t)
+ def transform(v,blend):
+  d=v.copy();q=v[:,1:].copy();q[:,0]=abs(q[:,0]);p=points(q);dist=np.min([np.where(contains_xy(s,q[:,0],q[:,1]),distance(p,s.boundary),0) for s in pol],axis=0);weight=smooth(dist/.0015);y=np.clip(480+(.425-v[:,2])*6000,525,655);x=480+v[:,0]*6000;dx=(scale(y)-1)*(x-center(y))+shift(y);d[:,0]+=blend*weight*dx/6000;return d
+
+ goal={}
+ for mi,p,v,faces,uv in pr:
+  pa=p["attributes"]["POSITION"]
+  if pa not in [1121,1131,828,960,894,1026]:continue
+  d=transform(v,.6)
+  if pa in [1121,1131]:d[1840:]=v[1840:]
+  goal[str(pa)]=d
+
+ from scipy.spatial import cKDTree
+ from scipy.sparse import coo_matrix
+ from scipy.optimize import linprog
+ from shapely import polygons
+ from shapely.geometry import LineString,Point
+ from shapely.strtree import STRtree
+ from scipy.ndimage import binary_fill_holes
+ V={};F={};L={};target=[];ids=[1121,1131,960,828,1026,894]
+ for pa in ids:
+  v=next(v for m,p,v,f,u in pr if p['attributes']['POSITION']==pa);V[pa]=v.astype(float)*1000;F[pa]=np.concatenate([f for m,p,v,f,u in pr if p['attributes']['POSITION']==pa]);t=(goal[str(pa)][:,0]-v[:,0])*1000;ix=np.where(abs(t)>1e-7)[0];l=np.full(len(v),-1,int)
+  if pa in [828,894]:
+   q=v.copy();q[:,1]*=-1;other=960 if pa==828 else 1026;dist,near=cKDTree(V[other]/1000).query(q);assert dist.max()<1e-7;l=L[other][near]
+  else:l[ix]=np.arange(len(target),len(target)+len(ix));target.extend(t[ix])
+  L[pa]=l
+ T=np.array(target);rows=[];cols=[];vals=[];rhs=[]
+ def add(ids,co,lim):
+  m=(ids>=0)&(abs(co)>1e-12);ids=ids[m];co=co[m]
+  if not len(ids):return
+  rows.extend([len(rhs)]*len(ids));cols.extend(ids);vals.extend(co);rhs.append(max(0,float(lim)))
+ def prep(pa):
+  t=V[pa][F[pa]];p=polygons(t[:,:,1:]);M=np.concatenate([t[:,:,1:].transpose(0,2,1),np.ones((len(t),1,3))],1);ok=abs(np.linalg.det(M))>1e-10;inv=np.zeros_like(M);inv[ok]=np.linalg.inv(M[ok]);return t,p,inv,ok
+ D={pa:prep(pa) for pa in ids}
+ def constraints(a,b,selftest=False):
+  A,AP,AI,AO=D[a];B,BP,BI,BO=D[b];tree=STRtree(BP);f=F[a];k=F[b];l=L[a][f];m=L[b][k];ca=np.any(l>=0,1);cb=np.any(m>=0,1);start=len(rhs)
+  for i in np.where(AO)[0]:
+   for j in tree.query(AP[i],predicate='intersects'):
+    if (selftest and (j<=i or np.intersect1d(f[i],k[j]).size)) or not BO[j] or not (ca[i] or cb[j]):continue
+    inter=AP[i].intersection(BP[j]);
+    if inter.is_empty or inter.geom_type!='Polygon' or inter.area<1e-10:continue
+    pts=np.array(inter.exterior.coords)[:-1];H=np.c_[pts,np.ones(len(pts))];u=H@AI[i].T;w=H@BI[j].T;gap=u@A[i,:,0]-w@B[j,:,0];sg=1 if gap.mean()>=0 else -1
+    for x,y,z in zip(u,w,sg*gap):
+     add(np.r_[l[i],m[j]],-sg*np.r_[x,-y],z-min(z,0.00002))
+     if a in [1121,1131] and b in [828,960,894,1026] and np.min(f[i])<160 and z<.25:
+      add(np.r_[l[i],m[j]],sg*np.r_[x,-y],.002)
+  for i in np.where(~AO)[0]:
+   for e0,e1 in [(0,1),(1,2),(2,0)]:
+    p0=A[i,e0,1:];p1=A[i,e1,1:];vec=p1-p0;ln=vec@vec;line=LineString([p0,p1]) if ln>1e-18 else Point(p0)
+    for j in tree.query(line,predicate='intersects'):
+     if not BO[j] or not (ca[i] or cb[j]) or (selftest and np.intersect1d(f[i],k[j]).size):continue
+     inter=line.intersection(BP[j]);
+     if inter.is_empty or inter.geom_type not in ['Point','LineString']:continue
+     pts=np.array(inter.coords);q=np.c_[pts,np.ones(len(pts))]@BI[j].T
+     if ln>1e-18:
+      t=np.clip((pts-p0)@vec/ln,0,1);u=np.zeros((len(t),3));u[:,e0]=1-t;u[:,e1]=t
+     else:
+      u=np.zeros((2,3));u[0,e0]=1;u[1,e1]=1;q=np.repeat(q[:1],2,0)
+     gap=u@A[i,:,0]-q@B[j,:,0];sg=1 if gap.mean()>=0 else -1
+     for x,y,z in zip(u,q,sg*gap):add(np.r_[l[i],m[j]],-sg*np.r_[x,-y],z-min(z,0.00002))
+  print(a,b,len(rhs)-start,flush=True)
+ for pa0,pb0,pc0 in [(1121,828,894),(1131,960,1026)]:
+  constraints(pa0,pb0);constraints(pa0,pc0);constraints(pb0,pc0);constraints(pa0,pa0,True)
+ for pa in ids:
+  v=V[pa];f=F[pa];l=L[pa]
+  for t in f[np.any(l[f]>=0,axis=1)]:
+   P=v[t];n=np.cross(P[1]-P[0],P[2]-P[0]);length=np.linalg.norm(n);co=[]
+   for j in range(3):
+    q=P.copy();q[j,0]+=1;co.append((np.cross(q[1]-q[0],q[2]-q[0])-n)/length)
+   co=np.array(co);add(l[t],-(co@n)/length,.4)
+   for j in [1,2]:add(l[t],co[:,j],.38);add(l[t],-co[:,j],.38)
+  e=np.unique(np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),1),axis=0)
+  for i,j in e:
+   if l[i]<0 and l[j]<0:continue
+   lim=max(.005,np.linalg.norm(v[i,1:]-v[j,1:])*.6);add(l[[i,j]],np.array([1.,-1.]),lim);add(l[[i,j]],np.array([-1.,1.]),lim)
+ for pa in [1121,1131]:
+  f=F[pa];v=V[pa];n=unit(cross(v,f));ed=defaultdict(list)
+  for k,t in enumerate(f):
+   for i,j in zip(t,np.roll(t,-1)):ed[tuple(sorted((int(i),int(j))))].append(k)
+  for p in ed.values():
+   if len(p)==2 and n[p[0]]@n[p[1]]<np.cos(np.deg2rad(75)):
+    for idx in np.unique(L[pa][f[p]]):
+     if idx>=0:add(np.array([idx]),np.array([1.]),0);add(np.array([idx]),np.array([-1.]),0)
+ A=coo_matrix((vals,(rows,cols)),shape=(len(rhs),len(T))).tocsr();print(A.shape,A.nnz,flush=True)
+ res=linprog(-np.sign(T),A_ub=A,b_ub=rhs,bounds=[(min(x,0.),max(x,0.)) for x in T],method='highs');assert res.success,res.message;print('retained',np.abs(res.x).sum()/np.abs(T).sum(),flush=True)
+ ov={}
+ for pa in ids:
+  v=(V[pa]/1000).astype(np.float32);l=L[pa];v[l>=0,0]+=res.x[l[l>=0]]/1000;ov[pa]=v
+
+ from matplotlib.tri import Triangulation,LinearTriInterpolator
+ from scipy.spatial import cKDTree
+ assert hashlib.sha256(raw).hexdigest()=='2bdbc736429adacbe15b550898f4ba0860e57702bcb666efdd1d29094182c2b6'
+ def write(i,z):
+  x=g['accessors'][i];v=g['bufferViews'][x['bufferView']];z=np.ascontiguousarray(z,dtype=a(i).dtype);assert z.shape==a(i).shape;o=v.get('byteOffset',0)+x.get('byteOffset',0);b[o:o+z.nbytes]=z.tobytes()
+  if 'min' in x:x['min']=z.reshape(len(z),-1).min(0).tolist()
+  if 'max' in x:x['max']=z.reshape(len(z),-1).max(0).tolist()
+ def normals(v,f):
+  n=np.zeros_like(v);c=cross(v,f)
+  for j in range(3):np.add.at(n,f[:,j],c)
+  return unit(n)
+ # Piecewise actual surfaces, evaluate both mirrored sides to avoid differing triangulation.
+ ips=[];olds=[]
+ for pa in [828,960]:
+  v=a(pa);f=np.concatenate([f for m,p,v,f,u in pr if p['attributes']['POSITION']==pa]);tr=Triangulation(v[:,1],v[:,2],f);olds.append(LinearTriInterpolator(tr,v[:,0]));ips.append(LinearTriInterpolator(tr,ov[pa][:,0]))
+ def dep(ips,q,side):return np.maximum(np.asarray(ips[side](q[:,1],q[:,2]).filled(np.nan)),np.asarray(ips[1-side](-q[:,1],q[:,2]).filled(np.nan)))
+ report={'morphs':[],'mirror':[],'changed_accessors':[]}
+ for pa,d in ov.items():
+  m,p,v,f,u=next((m,p,v,f,u) for m,p,v,f,u in pr if p['attributes']['POSITION']==pa);f=np.concatenate([f for m,p,v,f,u in pr if p['attributes']['POSITION']==pa]);base=a(pa);z=base.copy();changed=np.any(v!=d,1);z[changed]=base[changed]+(d[changed]-v[changed]);na=p['attributes']['NORMAL'];N=a(na);ix=np.unique(f[np.any(changed[f],axis=1)]);ix=ix[ix<1840] if m==0 else ix;newN=N.copy();newN[ix]=unit(N[ix]+normals(d,f)[ix]-normals(v,f)[ix]);n=cross(d,f);assert np.all(np.linalg.norm(n,axis=1)>1e-12) and np.all((n*cross(v,f)).sum(1)>0)
+  if m in [1,2] and pa in [894,1026]:
+   oldoff=v[:,0]-dep(olds,v,m-1);newOff=d[:,0]-dep(ips,d,m-1);assert np.isfinite(newOff).all() and newOff.min()>0,(pa,newOff.min());mn=[];angles=[]
+   for t in p['targets']:
+    D=a(t['POSITION']);T=v+D;off=T[:,0]-dep(olds,T,m-1);assert np.isfinite(off).all();U=T.copy();U[:,0]=dep(ips,T,m-1)+np.maximum(off+newOff-oldoff,.000002);assert np.isfinite(U).all();nn=cross(U,f);assert np.all(np.linalg.norm(nn,axis=1)>1e-12) and np.all((nn*n).sum(1)>0),(pa,t['POSITION']);mn.append(float(np.min(U[:,0]-dep(ips,U,m-1))));angles.append(float(np.max(np.degrees(np.arccos(np.clip((unit(nn)*unit(n)).sum(1),-1,1))))));TN=unit(newN+a(t['NORMAL'])+normals(U,f)-normals(T,f));write(t['POSITION'],U-z);write(t['NORMAL'],TN-newN);report['changed_accessors']+=[t['POSITION'],t['NORMAL']]
+   report['morphs'].append({'pa':pa,'count':len(mn),'neutral_clearance_min':float(newOff.min()),'individual_morph_clearance_min':min(mn),'individual_morph_max_normal_angle':max(angles)})
+  write(pa,z);write(na,newN);report['changed_accessors']+=[pa,na]
+ for l,r in [(828,960),(894,1026)]:
+  q=a(l);q[:,1]*=-1;err=cKDTree(a(r)).query(q)[0].max();report['mirror'].append({'positions':[l,r],'max_error':float(err)});assert err<1e-8
+ # Preserve original buffer sizes and metadata (except accessor bounds and stage note).
+ g['asset']['extras']['stage01Working']='Unapproved: bilateral height-dependent side section fit; projection-overlap and inner contact constraints, sharp-edge protection; static strict crossings and multi-view background checked; appearance incomplete.'
+ j=json.dumps(g,ensure_ascii=False,separators=(',',':')).encode();j+=b' '*((-len(j))%4);bb=bytes(b);bb+=b'\0'*((-len(bb))%4);out=struct.pack('<4sII',b'glTF',2,28+len(j)+len(bb))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(bb),0x004e4942)+bb;dest=Path(dst);dest.write_bytes(out);check=dest.read_bytes();assert check==out;report['output_sha256']=hashlib.sha256(check).hexdigest();report['bytes']=len(check);print(json.dumps(report,indent=2),flush=True)
+rebuild_side_sections_stage01(dst,dst)
