@@ -1,1510 +1,614 @@
 {
-  "status": "stage01 unapproved; new directional CEL material proof of concept; production and retained diagnostic unchanged",
-  "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "input_sha256": "efd41e7d82c5b578ee9cf9ed69e377545651b4edabdc60167cc4ff468f62cbed",
-  "output_sha256": "05ade2a1b3ef84bd9510f23b93cfded7e71ff602a83987dbe33572592f75e729",
-  "preserved_base_geometry": true,
-  "original_buffer_prefix_exact": true,
-  "core": {
-    "quads_per_eye": 252,
-    "vertices_per_eye": 340,
-    "constraints": 33987,
-    "min_clearance_constraint": -9.5042196335271e-11,
-    "max_vertex_front_ray_relief_px": 0.6283525348162584,
-    "control_points": [
-      [
-        1300.0,
-        430.45,
-        430.65
+  "original_39_image_hashes_match": true,
+  "tip_audit": [
+    {
+      "sign": -1,
+      "side_requested": [
+        [
+          1360.0,
+          418.0
+        ],
+        [
+          1364.0,
+          419.0
+        ],
+        [
+          1368.0,
+          420.0
+        ],
+        [
+          1372.0,
+          421.0
+        ],
+        [
+          1376.0,
+          422.0
+        ],
+        [
+          1380.0,
+          423.0
+        ]
       ],
-      [
-        1306.0,
-        427.1,
-        428.55
+      "surface_points_front_height_side": [
+        [
+          1394.9449636489778,
+          418.12499999999994,
+          1360.1250000000002
+        ],
+        [
+          1391.6539729031779,
+          419.125,
+          1364.125
+        ],
+        [
+          1388.3923345325923,
+          420.12500000000006,
+          1368.125
+        ],
+        [
+          1385.5647717291968,
+          421.125,
+          1372.125
+        ],
+        [
+          1381.561415542641,
+          422.125,
+          1376.125
+        ],
+        [
+          1373.812473579328,
+          423.125,
+          1380.125
+        ]
       ],
-      [
-        1312.0,
-        424.1,
-        426.9
+      "skin_part_ids": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
       ],
-      [
-        1318.0,
-        421.65,
-        426.25
-      ],
-      [
-        1324.0,
-        419.7,
-        423.4
-      ],
-      [
-        1330.0,
-        418.7,
-        422.4
-      ],
-      [
-        1336.0,
-        417.65,
-        422.2
-      ],
-      [
-        1342.0,
-        416.65,
-        421.8
-      ],
-      [
-        1348.0,
-        415.75,
-        422.85
-      ],
-      [
-        1354.0,
-        415.2,
-        423.3
-      ],
-      [
-        1360.0,
-        414.8,
-        425.2
-      ],
-      [
-        1366.0,
-        418.65,
-        427.25
-      ],
-      [
-        1372.0,
-        420.6,
-        429.9
-      ],
-      [
-        1378.0,
-        421.95,
-        426.85
-      ],
-      [
-        1384.0,
-        423.4,
-        423.65
+      "front_mask_at_projection": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
       ]
-    ]
-  },
-  "texture": [
+    },
     {
-      "part": 0,
-      "front_texture": 45,
-      "clean_texture": 46,
-      "front_distance": 47,
-      "profile_distance": 48,
-      "changed_outside_allowed": [
-        0,
-        0
+      "sign": 1,
+      "side_requested": [
+        [
+          1360.0,
+          418.0
+        ],
+        [
+          1364.0,
+          419.0
+        ],
+        [
+          1368.0,
+          420.0
+        ],
+        [
+          1372.0,
+          421.0
+        ],
+        [
+          1376.0,
+          422.0
+        ],
+        [
+          1380.0,
+          423.0
+        ]
       ],
-      "uv_conflicts": 0,
-      "active_texels": 87075,
-      "unoccupied_padding_texels": 5356
-    },
-    {
-      "part": 1,
-      "front_texture": 49,
-      "clean_texture": 50,
-      "front_distance": 51,
-      "profile_distance": 52,
-      "changed_outside_allowed": [
-        0,
-        0
+      "surface_points_front_height_side": [
+        [
+          1394.70382224149,
+          418.125,
+          1360.125
+        ],
+        [
+          1391.6435250469974,
+          419.125,
+          1364.125
+        ],
+        [
+          1388.6177160763232,
+          420.125,
+          1368.125
+        ],
+        [
+          1385.8287834132175,
+          421.125,
+          1372.125
+        ],
+        [
+          1382.1057449394982,
+          422.12499999999994,
+          1376.125
+        ],
+        [
+          1376.3840988248032,
+          423.125,
+          1380.125
+        ]
       ],
-      "uv_conflicts": 0,
-      "active_texels": 1054180,
-      "unoccupied_padding_texels": 18421
-    },
-    {
-      "part": 2,
-      "front_texture": 53,
-      "clean_texture": 54,
-      "front_distance": 55,
-      "profile_distance": 56,
-      "changed_outside_allowed": [
+      "skin_part_ids": [
         0,
-        0
+        0,
+        0,
+        0,
+        2,
+        2
       ],
-      "uv_conflicts": 0,
-      "active_texels": 1050502,
-      "unoccupied_padding_texels": 18909
-    }
-  ],
-  "reference_field": [
-    {
-      "sign": -1,
-      "profile": false,
-      "area_native_equivalent": 1168.703125
-    },
-    {
-      "sign": -1,
-      "profile": true,
-      "area_native_equivalent": 765.25
-    },
-    {
-      "sign": 1,
-      "profile": false,
-      "area_native_equivalent": 1066.125
-    },
-    {
-      "sign": 1,
-      "profile": true,
-      "area_native_equivalent": 765.25
-    }
-  ],
-  "root_ink": {
-    "method": "nearest distance in registered 3D to smooth upper-rim samples",
-    "control_points": 38,
-    "width_px": "0.45+3.3*sin(pi*t)^0.65",
-    "common_to_both_layers": true
-  },
-  "metrics": [
-    {
-      "sign": -1,
-      "profile": false,
-      "model": "before",
-      "dark_iou": 0.5711282410651717,
-      "dark_extra": 342,
-      "dark_missing": 270,
-      "white": 620,
-      "iris": 1376
-    },
-    {
-      "sign": -1,
-      "profile": false,
-      "model": "fallback",
-      "dark_iou": 0.7852760736196319,
-      "dark_extra": 56,
-      "dark_missing": 189,
-      "white": 620,
-      "iris": 1376
-    },
-    {
-      "sign": -1,
-      "profile": false,
-      "model": "directional",
-      "dark_iou": 0.7852760736196319,
-      "dark_extra": 56,
-      "dark_missing": 189,
-      "white": 620,
-      "iris": 1376
-    },
-    {
-      "sign": 1,
-      "profile": false,
-      "model": "before",
-      "dark_iou": 0.7318663406682967,
-      "dark_extra": 258,
-      "dark_missing": 71,
-      "white": 620,
-      "iris": 1376
-    },
-    {
-      "sign": 1,
-      "profile": false,
-      "model": "fallback",
-      "dark_iou": 0.8815911193339501,
-      "dark_extra": 112,
-      "dark_missing": 16,
-      "white": 620,
-      "iris": 1376
-    },
-    {
-      "sign": 1,
-      "profile": false,
-      "model": "directional",
-      "dark_iou": 0.8815911193339501,
-      "dark_extra": 112,
-      "dark_missing": 16,
-      "white": 620,
-      "iris": 1376
-    },
-    {
-      "sign": -1,
-      "profile": true,
-      "model": "before",
-      "dark_iou": 0.5426065162907269,
-      "dark_extra": 79,
-      "dark_missing": 286,
-      "white": 263,
-      "iris": 286
-    },
-    {
-      "sign": -1,
-      "profile": true,
-      "model": "fallback",
-      "dark_iou": 0.3411111111111111,
-      "dark_extra": 181,
-      "dark_missing": 412,
-      "white": 263,
-      "iris": 286
-    },
-    {
-      "sign": -1,
-      "profile": true,
-      "model": "directional",
-      "dark_iou": 0.910828025477707,
-      "dark_extra": 66,
-      "dark_missing": 4,
-      "white": 263,
-      "iris": 286
-    },
-    {
-      "sign": 1,
-      "profile": true,
-      "model": "before",
-      "dark_iou": 0.5166461159062885,
-      "dark_extra": 92,
-      "dark_missing": 300,
-      "white": 263,
-      "iris": 286
-    },
-    {
-      "sign": 1,
-      "profile": true,
-      "model": "fallback",
-      "dark_iou": 0.3650057937427578,
-      "dark_extra": 144,
-      "dark_missing": 404,
-      "white": 263,
-      "iris": 286
-    },
-    {
-      "sign": 1,
-      "profile": true,
-      "model": "directional",
-      "dark_iou": 0.9019108280254777,
-      "dark_extra": 66,
-      "dark_missing": 11,
-      "white": 263,
-      "iris": 286
+      "front_mask_at_projection": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
     }
   ],
   "angle_sweep": [
     {
       "sign": -1,
       "angle": 0,
-      "profile_weight": 0.0,
-      "dark_pixels": 8525,
-      "white_pixels": 5553,
-      "iris_pixels": 12386
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 747
     },
     {
       "sign": 1,
       "angle": 0,
-      "profile_weight": 0.0,
-      "dark_pixels": 9583,
-      "white_pixels": 5553,
-      "iris_pixels": 12386
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 747
     },
     {
       "sign": -1,
       "angle": 15,
-      "profile_weight": 0.000547257252372956,
-      "dark_pixels": 9373,
-      "white_pixels": 5971,
-      "iris_pixels": 12619
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 796
     },
     {
       "sign": 1,
       "angle": 15,
-      "profile_weight": 0.000547257252372956,
-      "dark_pixels": 10324,
-      "white_pixels": 5971,
-      "iris_pixels": 12619
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 789
     },
     {
       "sign": -1,
       "angle": 30,
-      "profile_weight": 0.3299954483386434,
-      "dark_pixels": 10112,
-      "white_pixels": 5983,
-      "iris_pixels": 11993
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 793
     },
     {
       "sign": 1,
       "angle": 30,
-      "profile_weight": 0.3299954483386434,
-      "dark_pixels": 11637,
-      "white_pixels": 5983,
-      "iris_pixels": 11993
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 785
     },
     {
       "sign": -1,
       "angle": 45,
-      "profile_weight": 0.7880712397327747,
-      "dark_pixels": 13928,
-      "white_pixels": 5583,
-      "iris_pixels": 10557
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 734
     },
     {
       "sign": 1,
       "angle": 45,
-      "profile_weight": 0.7880712397327747,
-      "dark_pixels": 14251,
-      "white_pixels": 5583,
-      "iris_pixels": 10557
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 726
     },
     {
       "sign": -1,
       "angle": 60,
-      "profile_weight": 0.9920895738346831,
-      "dark_pixels": 13603,
-      "white_pixels": 4817,
-      "iris_pixels": 8394
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 625
     },
     {
       "sign": 1,
       "angle": 60,
-      "profile_weight": 0.9920895738346831,
-      "dark_pixels": 13580,
-      "white_pixels": 4817,
-      "iris_pixels": 8394
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 616
     },
     {
       "sign": -1,
       "angle": 75,
-      "profile_weight": 1.0,
-      "dark_pixels": 10706,
-      "white_pixels": 3710,
-      "iris_pixels": 5662
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 476
     },
     {
       "sign": 1,
       "angle": 75,
-      "profile_weight": 1.0,
-      "dark_pixels": 10669,
-      "white_pixels": 3710,
-      "iris_pixels": 5662
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 457
     },
     {
       "sign": -1,
       "angle": 90,
-      "profile_weight": 1.0,
-      "dark_pixels": 7001,
-      "white_pixels": 2370,
-      "iris_pixels": 2534
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 295
     },
     {
       "sign": 1,
       "angle": 90,
-      "profile_weight": 1.0,
-      "dark_pixels": 6953,
-      "white_pixels": 2370,
-      "iris_pixels": 2534
+      "eye_id_mask_difference": 0,
+      "crease_visible_pixels": 281
     }
   ],
-  "contacts": [
-    {
-      "part": 7,
-      "open_edges": 174,
-      "nonmanifold": 0,
-      "degenerate": 0,
-      "base": [
-        {
-          "part": 0,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 1,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 2,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 3,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 4,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 5,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 6,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        }
-      ],
-      "self": {
-        "strict": 0,
-        "nonshared_boundary": 0,
-        "near_coplanar_overlap": 0,
-        "near_coplanar_nonshared": 0
-      }
-    },
-    {
-      "part": 8,
-      "open_edges": 174,
-      "nonmanifold": 0,
-      "degenerate": 0,
-      "base": [
-        {
-          "part": 0,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 1,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 2,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 3,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 4,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 5,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 6,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        }
-      ],
-      "self": {
-        "strict": 0,
-        "nonshared_boundary": 0,
-        "near_coplanar_overlap": 0,
-        "near_coplanar_nonshared": 0
-      }
-    }
-  ],
-  "comparison_sha256": "04cb97e89a2d3c613a3d397aa6e8a9c919a5617b4b9a57694219f9c38e01f000",
-  "script_sha256": "f1f8ba115e0849b20bf5602a7de1bae62f4bfe4fa4eb0e4b82382ec65ba429e9",
-  "limitations": [
-    "Directional SDF pigment requires a UE5-specific material; standard GLB uses front fallback. CPU preview is not engine validation; color interpolation is an sRGB approximation.",
-    "Reference masks and camera registration approximate; same reference used for fit and evaluation.",
-    "New geometry is a thin sheet, not closed volume; intentional open edges.",
-    "No rig/morph/UE5/full sweep, no claim of visual approval."
-  ],
+  "status": "unapproved static crease and fixed shadow diagnostic",
+  "input_sha256": "efd41e7d82c5b578ee9cf9ed69e377545651b4edabdc60167cc4ff468f62cbed",
+  "output_sha256": "e3cedf8d6fc01b997da94f6c2a574e541c58b50f10cb2a83d086cf48dc1013f7",
+  "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "reference_hashes": {
     "ph3_00078_.png": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+    "ph3_00084_.png": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
     "ph3_00084_1.png": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
-    "ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842",
-    "ph3_00084_.png": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22"
+    "ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
   },
-  "original_39_images_exact": true,
-  "retained_diagnostic_sha256": "a1bcc33b0a98471ee1e85349335a5b8436725f3f2d7d96cff9b4313d85a0ff6f",
-  "decision": "The closed volume is rejected (rough and nonmanifold). Shared near-surface core with separate directional ink is a new design choice, not approved. Standard GLB fallback profile is worse, CPU material preview improves fitted endpoints; remaining oblique shape, left/right asymmetry, upper crease and eye shadow differ. No UE5 material implementation or dynamic validation. Do not replace production or accepted baseline.",
-  "volumetric_trial": {
-    "status": "unapproved volumetric diagnostic",
-    "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-    "input_sha256": "efd41e7d82c5b578ee9cf9ed69e377545651b4edabdc60167cc4ff468f62cbed",
-    "output_sha256": "41aa46643a71347a661e2fd98c1f35e38de3a1630bc5a76175725e026cdedd41",
-    "preserved_base_geometry": true,
-    "original_buffer_prefix_exact": true,
-    "details": [
-      {
-        "sign": -1,
-        "feasibility": [
-          {
-            "ray_relief_px": 1,
-            "front_coverage": 0.631322505800464,
-            "side_coverage": 0.4553727686384319
-          },
-          {
-            "ray_relief_px": 2,
-            "front_coverage": 0.6654292343387471,
-            "side_coverage": 0.49247462373118656
-          },
-          {
-            "ray_relief_px": 4,
-            "front_coverage": 0.7255220417633411,
-            "side_coverage": 0.5418270913545677
-          },
-          {
-            "ray_relief_px": 8,
-            "front_coverage": 0.7937354988399072,
-            "side_coverage": 0.6534826741337066
-          },
-          {
-            "ray_relief_px": 16,
-            "front_coverage": 0.8225058004640371,
-            "side_coverage": 0.767588379418971
-          },
-          {
-            "ray_relief_px": 100,
-            "front_coverage": 0.959860788863109,
-            "side_coverage": 0.775638781939097
-          }
-        ],
-        "components_before_smoothing": 2,
-        "largest_voxels": 18958,
-        "vertices": 3273,
-        "quads": 3274,
-        "volume": 7.959336040872648e-08,
-        "bounds_projected": [
-          [
-            1303.196854069829,
-            412.8596436828375,
-            1372.0204157978296
-          ],
-          [
-            1385.8434742167592,
-            435.66654454916716,
-            1407.2596003661554
-          ]
-        ]
-      },
-      {
-        "sign": 1,
-        "feasibility": [
-          {
-            "ray_relief_px": 1,
-            "front_coverage": 0.7323759791122716,
-            "side_coverage": 0.41932096604830243
-          },
-          {
-            "ray_relief_px": 2,
-            "front_coverage": 0.7506527415143603,
-            "side_coverage": 0.44697234861743085
-          },
-          {
-            "ray_relief_px": 4,
-            "front_coverage": 0.7919060052219321,
-            "side_coverage": 0.49947497374868743
-          },
-          {
-            "ray_relief_px": 8,
-            "front_coverage": 0.8577023498694517,
-            "side_coverage": 0.583479173958698
-          },
-          {
-            "ray_relief_px": 16,
-            "front_coverage": 0.87911227154047,
-            "side_coverage": 0.632831641582079
-          },
-          {
-            "ray_relief_px": 100,
-            "front_coverage": 0.9203655352480418,
-            "side_coverage": 0.632831641582079
-          }
-        ],
-        "components_before_smoothing": 1,
-        "largest_voxels": 19940,
-        "vertices": 3417,
-        "quads": 3416,
-        "volume": 8.366276258516903e-08,
-        "bounds_projected": [
-          [
-            1291.9995318502188,
-            413.81142088770866,
-            1375.1858472029369
-          ],
-          [
-            1383.312675865367,
-            435.34639409184456,
-            1411.4003676533698
-          ]
-        ]
-      }
+  "preserved_all_prior_geometry": true,
+  "original_buffer_prefix_exact": true,
+  "crease_trace_native": [
+    [
+      1282.5,
+      420.1,
+      0.1
     ],
-    "metrics": [
-      {
-        "sign": -1,
-        "profile": false,
-        "model": "before",
-        "dark_iou": 0.5711282410651717,
-        "dark_extra": 342,
-        "dark_missing": 270,
-        "white": 620,
-        "iris": 1376
-      },
-      {
-        "sign": -1,
-        "profile": false,
-        "model": "after",
-        "dark_iou": 0.7047872340425532,
-        "dark_extra": 43,
-        "dark_missing": 290,
-        "white": 620,
-        "iris": 1374
-      },
-      {
-        "sign": -1,
-        "profile": true,
-        "model": "before",
-        "dark_iou": 0.5426065162907269,
-        "dark_extra": 79,
-        "dark_missing": 286,
-        "white": 263,
-        "iris": 286
-      },
-      {
-        "sign": -1,
-        "profile": true,
-        "model": "after",
-        "dark_iou": 0.5130890052356021,
-        "dark_extra": 45,
-        "dark_missing": 327,
-        "white": 263,
-        "iris": 286
-      },
-      {
-        "sign": 1,
-        "profile": false,
-        "model": "before",
-        "dark_iou": 0.7318663406682967,
-        "dark_extra": 258,
-        "dark_missing": 71,
-        "white": 620,
-        "iris": 1376
-      },
-      {
-        "sign": 1,
-        "profile": false,
-        "model": "after",
-        "dark_iou": 0.8483965014577259,
-        "dark_extra": 60,
-        "dark_missing": 96,
-        "white": 620,
-        "iris": 1376
-      },
-      {
-        "sign": 1,
-        "profile": true,
-        "model": "before",
-        "dark_iou": 0.5166461159062885,
-        "dark_extra": 92,
-        "dark_missing": 300,
-        "white": 263,
-        "iris": 286
-      },
-      {
-        "sign": 1,
-        "profile": true,
-        "model": "after",
-        "dark_iou": 0.5310880829015544,
-        "dark_extra": 53,
-        "dark_missing": 309,
-        "white": 263,
-        "iris": 286
-      }
+    [
+      1287.0,
+      416.8,
+      0.55
     ],
-    "contacts": [
+    [
+      1293.0,
+      413.5,
+      0.95
+    ],
+    [
+      1300.0,
+      410.7,
+      1.05
+    ],
+    [
+      1310.0,
+      408.0,
+      0.85
+    ],
+    [
+      1320.0,
+      406.4,
+      0.7
+    ],
+    [
+      1330.0,
+      405.5,
+      0.48
+    ],
+    [
+      1340.0,
+      405.15,
+      0.28
+    ],
+    [
+      1350.0,
+      405.3,
+      0.08
+    ]
+  ],
+  "profile_trace_holdout_native": [
+    [
+      1405.0,
+      404.4
+    ],
+    [
+      1409.0,
+      405.7
+    ],
+    [
+      1412.0,
+      408.0
+    ],
+    [
+      1414.5,
+      410.9
+    ],
+    [
+      1416.5,
+      414.3
+    ]
+  ],
+  "crease": [
+    {
+      "sign": -1,
+      "quads": 168,
+      "constraints": 2826,
+      "min_clearance_margin": -1.348325895378366e-10,
+      "max_front_relief_px": 0.12663252274796832,
+      "held_out_profile_centerline_distance_px": [
+        0.789660136735702,
+        0.38417336084208287,
+        0.4216821211388476,
+        1.0797742885924286,
+        1.6222289035299504
+      ],
+      "held_out_profile_mean_px": 0.8595037621678022
+    },
+    {
+      "sign": 1,
+      "quads": 168,
+      "constraints": 2848,
+      "min_clearance_margin": -1.823536877054721e-10,
+      "max_front_relief_px": 0.12597665187445273,
+      "held_out_profile_centerline_distance_px": [
+        0.7938810776277039,
+        0.37327989638714437,
+        0.3676247658533233,
+        0.999856026826758,
+        1.2915061199716484
+      ],
+      "held_out_profile_mean_px": 0.7652295773333156
+    }
+  ],
+  "shadow": {
+    "coefficients": [
+      436.7458195676571,
+      -0.40694577414411703,
+      -0.30797102698787565
+    ],
+    "shadow_rgb": [
+      181.0,
+      175.0,
+      181.0
+    ],
+    "white_rgb": [
+      250.0,
+      244.0,
+      243.0
+    ],
+    "train_count": 763,
+    "holdout_count": 252,
+    "train_accuracy": 0.9226736566186108,
+    "holdout_accuracy": 0.9246031746031746,
+    "groups": [
       {
-        "part": 7,
-        "open_edges": 0,
-        "nonmanifold": 3,
-        "degenerate": 0,
-        "base": [
-          {
-            "part": 0,
-            "strict": 21,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 1,
-            "strict": 937,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 2,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 3,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 4,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 5,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 6,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          }
-        ],
-        "self": {
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        }
+        "sign": -1,
+        "profile": false,
+        "heldout_count": 72,
+        "heldout_accuracy": 0.9722222222222222
       },
       {
-        "part": 8,
-        "open_edges": 0,
-        "nonmanifold": 1,
-        "degenerate": 0,
-        "base": [
-          {
-            "part": 0,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 1,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 2,
-            "strict": 1044,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 3,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 4,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 5,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          },
-          {
-            "part": 6,
-            "strict": 0,
-            "nonshared_boundary": 0,
-            "near_coplanar_overlap": 0,
-            "near_coplanar_nonshared": 0
-          }
-        ],
-        "self": {
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        }
+        "sign": -1,
+        "profile": true,
+        "heldout_count": 39,
+        "heldout_accuracy": 0.9230769230769231
+      },
+      {
+        "sign": 1,
+        "profile": false,
+        "heldout_count": 102,
+        "heldout_accuracy": 0.8921568627450981
+      },
+      {
+        "sign": 1,
+        "profile": true,
+        "heldout_count": 39,
+        "heldout_accuracy": 0.9230769230769231
       }
-    ],
-    "comparison_sha256": "df77d420b39bee059dddca2201fc9f3d3b74eaa2d37f7dde4e4a7a085269a90c",
-    "script_sha256": "5073b7f819651bb4132696cfe6066ee5cb48496d4371b93c9fd5f8ec16688e56",
-    "limitations": [
-      "Envelope feasibility is a voxel approximation with approximate original registration and masks; ray clearance is not shortest surface distance.",
-      "Same pigment as prior; only independent lash geometry replaced.",
-      "No proof of root-only contact; no rig/morph/UE5/full sweep."
     ]
   },
-  "intermediate_material_trials": [
+  "contacts": [
     {
-      "output_sha256": "e36951f4c167dad56e2dc7da195e1cee25f2a76f323af5fb13832b10ac33f578",
-      "metrics": [
+      "part": 9,
+      "open_edges": 172,
+      "nonmanifold": 0,
+      "degenerate": 0,
+      "base": [
         {
-          "sign": -1,
-          "profile": false,
-          "model": "before",
-          "dark_iou": 0.5711282410651717,
-          "dark_extra": 342,
-          "dark_missing": 270,
-          "white": 620,
-          "iris": 1376
+          "part": 0,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": -1,
-          "profile": false,
-          "model": "fallback",
-          "dark_iou": 0.8098271155595996,
-          "dark_extra": 14,
-          "dark_missing": 195,
-          "white": 620,
-          "iris": 1376
+          "part": 1,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": -1,
-          "profile": false,
-          "model": "directional",
-          "dark_iou": 0.8098271155595996,
-          "dark_extra": 14,
-          "dark_missing": 195,
-          "white": 620,
-          "iris": 1376
+          "part": 2,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": 1,
-          "profile": false,
-          "model": "before",
-          "dark_iou": 0.7318663406682967,
-          "dark_extra": 258,
-          "dark_missing": 71,
-          "white": 620,
-          "iris": 1376
+          "part": 3,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": 1,
-          "profile": false,
-          "model": "fallback",
-          "dark_iou": 0.9711934156378601,
-          "dark_extra": 3,
-          "dark_missing": 25,
-          "white": 620,
-          "iris": 1376
+          "part": 4,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": 1,
-          "profile": false,
-          "model": "directional",
-          "dark_iou": 0.9711934156378601,
-          "dark_extra": 3,
-          "dark_missing": 25,
-          "white": 620,
-          "iris": 1376
+          "part": 5,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": -1,
-          "profile": true,
-          "model": "before",
-          "dark_iou": 0.5426065162907269,
-          "dark_extra": 79,
-          "dark_missing": 286,
-          "white": 263,
-          "iris": 286
+          "part": 6,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": -1,
-          "profile": true,
-          "model": "fallback",
-          "dark_iou": 0.338691159586682,
-          "dark_extra": 152,
-          "dark_missing": 424,
-          "white": 263,
-          "iris": 286
+          "part": 7,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": -1,
-          "profile": true,
-          "model": "directional",
-          "dark_iou": 0.9752407152682255,
-          "dark_extra": 8,
-          "dark_missing": 10,
-          "white": 263,
-          "iris": 286
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "before",
-          "dark_iou": 0.5166461159062885,
-          "dark_extra": 92,
-          "dark_missing": 300,
-          "white": 263,
-          "iris": 286
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "fallback",
-          "dark_iou": 0.35336538461538464,
-          "dark_extra": 113,
-          "dark_missing": 425,
-          "white": 263,
-          "iris": 286
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "directional",
-          "dark_iou": 0.9697386519944979,
-          "dark_extra": 8,
-          "dark_missing": 14,
-          "white": 263,
-          "iris": 286
+          "part": 8,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         }
       ],
-      "comparison_sha256": "fc1d3302e05819f4f0efc66aa7ad7d2c549cae2f940130ef6014ad740fb0804a",
-      "core": {
-        "quads_per_eye": 126,
-        "vertices_per_eye": 172,
-        "constraints": 21359,
-        "min_clearance_constraint": -4.274625098332763e-11,
-        "control_points": [
-          [
-            1300.0,
-            430.45,
-            430.65
-          ],
-          [
-            1306.0,
-            427.1,
-            428.55
-          ],
-          [
-            1312.0,
-            424.1,
-            426.9
-          ],
-          [
-            1318.0,
-            421.65,
-            426.25
-          ],
-          [
-            1324.0,
-            419.7,
-            423.4
-          ],
-          [
-            1330.0,
-            418.7,
-            422.4
-          ],
-          [
-            1336.0,
-            417.65,
-            422.2
-          ],
-          [
-            1342.0,
-            416.65,
-            421.8
-          ],
-          [
-            1348.0,
-            415.75,
-            422.85
-          ],
-          [
-            1354.0,
-            415.2,
-            423.3
-          ],
-          [
-            1360.0,
-            414.8,
-            425.2
-          ],
-          [
-            1366.0,
-            418.65,
-            427.25
-          ],
-          [
-            1372.0,
-            420.6,
-            429.9
-          ],
-          [
-            1378.0,
-            421.95,
-            426.85
-          ],
-          [
-            1384.0,
-            423.4,
-            423.65
-          ]
-        ]
+      "self": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
       }
     },
     {
-      "output_sha256": "b6ffe7330366af6cb461d2c6bedd691d391b632c9a4f2d18faa89ffe9e17f92e",
-      "metrics": [
+      "part": 10,
+      "open_edges": 172,
+      "nonmanifold": 0,
+      "degenerate": 0,
+      "base": [
         {
-          "sign": -1,
-          "profile": false,
-          "model": "before",
-          "dark_iou": 0.5711282410651717,
-          "dark_extra": 342,
-          "dark_missing": 270,
-          "white": 620,
-          "iris": 1376
+          "part": 0,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": -1,
-          "profile": false,
-          "model": "fallback",
-          "dark_iou": 0.7957371225577264,
-          "dark_extra": 41,
-          "dark_missing": 189,
-          "white": 620,
-          "iris": 1376
+          "part": 1,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": -1,
-          "profile": false,
-          "model": "directional",
-          "dark_iou": 0.7957371225577264,
-          "dark_extra": 41,
-          "dark_missing": 189,
-          "white": 620,
-          "iris": 1376
+          "part": 2,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": 1,
-          "profile": false,
-          "model": "before",
-          "dark_iou": 0.7318663406682967,
-          "dark_extra": 258,
-          "dark_missing": 71,
-          "white": 620,
-          "iris": 1376
+          "part": 3,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": 1,
-          "profile": false,
-          "model": "fallback",
-          "dark_iou": 0.9234496124031008,
-          "dark_extra": 63,
-          "dark_missing": 16,
-          "white": 620,
-          "iris": 1376
+          "part": 4,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": 1,
-          "profile": false,
-          "model": "directional",
-          "dark_iou": 0.9234496124031008,
-          "dark_extra": 63,
-          "dark_missing": 16,
-          "white": 620,
-          "iris": 1376
+          "part": 5,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": -1,
-          "profile": true,
-          "model": "before",
-          "dark_iou": 0.5426065162907269,
-          "dark_extra": 79,
-          "dark_missing": 286,
-          "white": 263,
-          "iris": 286
+          "part": 6,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": -1,
-          "profile": true,
-          "model": "fallback",
-          "dark_iou": 0.34301675977653634,
-          "dark_extra": 176,
-          "dark_missing": 412,
-          "white": 263,
-          "iris": 286
+          "part": 7,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": -1,
-          "profile": true,
-          "model": "directional",
-          "dark_iou": 0.9623149394347241,
-          "dark_extra": 24,
-          "dark_missing": 4,
-          "white": 263,
-          "iris": 286
+          "part": 8,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         },
         {
-          "sign": 1,
-          "profile": true,
-          "model": "before",
-          "dark_iou": 0.5166461159062885,
-          "dark_extra": 92,
-          "dark_missing": 300,
-          "white": 263,
-          "iris": 286
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "fallback",
-          "dark_iou": 0.36705882352941177,
-          "dark_extra": 131,
-          "dark_missing": 407,
-          "white": 263,
-          "iris": 286
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "directional",
-          "dark_iou": 0.9528936742934051,
-          "dark_extra": 24,
-          "dark_missing": 11,
-          "white": 263,
-          "iris": 286
+          "part": 9,
+          "strict": 0,
+          "nonshared_boundary": 0,
+          "near_coplanar_overlap": 0,
+          "near_coplanar_nonshared": 0
         }
       ],
-      "comparison_sha256": "1642d338d4d298669bbbd74b11e32f349e717549e8ade1d38c705a6159319bc4",
-      "core": {
-        "quads_per_eye": 126,
-        "vertices_per_eye": 172,
-        "constraints": 21359,
-        "min_clearance_constraint": -4.274625098332763e-11,
-        "control_points": [
-          [
-            1300.0,
-            430.45,
-            430.65
-          ],
-          [
-            1306.0,
-            427.1,
-            428.55
-          ],
-          [
-            1312.0,
-            424.1,
-            426.9
-          ],
-          [
-            1318.0,
-            421.65,
-            426.25
-          ],
-          [
-            1324.0,
-            419.7,
-            423.4
-          ],
-          [
-            1330.0,
-            418.7,
-            422.4
-          ],
-          [
-            1336.0,
-            417.65,
-            422.2
-          ],
-          [
-            1342.0,
-            416.65,
-            421.8
-          ],
-          [
-            1348.0,
-            415.75,
-            422.85
-          ],
-          [
-            1354.0,
-            415.2,
-            423.3
-          ],
-          [
-            1360.0,
-            414.8,
-            425.2
-          ],
-          [
-            1366.0,
-            418.65,
-            427.25
-          ],
-          [
-            1372.0,
-            420.6,
-            429.9
-          ],
-          [
-            1378.0,
-            421.95,
-            426.85
-          ],
-          [
-            1384.0,
-            423.4,
-            423.65
-          ]
-        ]
-      }
-    },
-    {
-      "output_sha256": "e975dbd408f12fe179d3758751cd56ad831bf01e25badd2ab5cfe28b7b1413de",
-      "metrics": [
-        {
-          "sign": -1,
-          "profile": false,
-          "model": "before",
-          "dark_iou": 0.5711282410651717,
-          "dark_extra": 342,
-          "dark_missing": 270,
-          "white": 620,
-          "iris": 1376
-        },
-        {
-          "sign": -1,
-          "profile": false,
-          "model": "fallback",
-          "dark_iou": 0.7852760736196319,
-          "dark_extra": 56,
-          "dark_missing": 189,
-          "white": 620,
-          "iris": 1376
-        },
-        {
-          "sign": -1,
-          "profile": false,
-          "model": "directional",
-          "dark_iou": 0.7852760736196319,
-          "dark_extra": 56,
-          "dark_missing": 189,
-          "white": 620,
-          "iris": 1376
-        },
-        {
-          "sign": 1,
-          "profile": false,
-          "model": "before",
-          "dark_iou": 0.7318663406682967,
-          "dark_extra": 258,
-          "dark_missing": 71,
-          "white": 620,
-          "iris": 1376
-        },
-        {
-          "sign": 1,
-          "profile": false,
-          "model": "fallback",
-          "dark_iou": 0.8815911193339501,
-          "dark_extra": 112,
-          "dark_missing": 16,
-          "white": 620,
-          "iris": 1376
-        },
-        {
-          "sign": 1,
-          "profile": false,
-          "model": "directional",
-          "dark_iou": 0.8815911193339501,
-          "dark_extra": 112,
-          "dark_missing": 16,
-          "white": 620,
-          "iris": 1376
-        },
-        {
-          "sign": -1,
-          "profile": true,
-          "model": "before",
-          "dark_iou": 0.5426065162907269,
-          "dark_extra": 79,
-          "dark_missing": 286,
-          "white": 263,
-          "iris": 286
-        },
-        {
-          "sign": -1,
-          "profile": true,
-          "model": "fallback",
-          "dark_iou": 0.34035476718403546,
-          "dark_extra": 183,
-          "dark_missing": 412,
-          "white": 263,
-          "iris": 286
-        },
-        {
-          "sign": -1,
-          "profile": true,
-          "model": "directional",
-          "dark_iou": 0.9143222506393862,
-          "dark_extra": 63,
-          "dark_missing": 4,
-          "white": 263,
-          "iris": 286
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "before",
-          "dark_iou": 0.5166461159062885,
-          "dark_extra": 92,
-          "dark_missing": 300,
-          "white": 263,
-          "iris": 286
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "fallback",
-          "dark_iou": 0.3650057937427578,
-          "dark_extra": 144,
-          "dark_missing": 404,
-          "white": 263,
-          "iris": 286
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "directional",
-          "dark_iou": 0.9053708439897699,
-          "dark_extra": 63,
-          "dark_missing": 11,
-          "white": 263,
-          "iris": 286
-        }
-      ],
-      "comparison_sha256": "ae212970e91b8d714d81f82c25f5a53a7f02fbe08ef69d1c1db7f05292b1ee18",
-      "core": {
-        "quads_per_eye": 126,
-        "vertices_per_eye": 172,
-        "constraints": 21359,
-        "min_clearance_constraint": -4.274625098332763e-11,
-        "control_points": [
-          [
-            1300.0,
-            430.45,
-            430.65
-          ],
-          [
-            1306.0,
-            427.1,
-            428.55
-          ],
-          [
-            1312.0,
-            424.1,
-            426.9
-          ],
-          [
-            1318.0,
-            421.65,
-            426.25
-          ],
-          [
-            1324.0,
-            419.7,
-            423.4
-          ],
-          [
-            1330.0,
-            418.7,
-            422.4
-          ],
-          [
-            1336.0,
-            417.65,
-            422.2
-          ],
-          [
-            1342.0,
-            416.65,
-            421.8
-          ],
-          [
-            1348.0,
-            415.75,
-            422.85
-          ],
-          [
-            1354.0,
-            415.2,
-            423.3
-          ],
-          [
-            1360.0,
-            414.8,
-            425.2
-          ],
-          [
-            1366.0,
-            418.65,
-            427.25
-          ],
-          [
-            1372.0,
-            420.6,
-            429.9
-          ],
-          [
-            1378.0,
-            421.95,
-            426.85
-          ],
-          [
-            1384.0,
-            423.4,
-            423.65
-          ]
-        ]
+      "self": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
       }
     }
   ],
-  "replay": {
-    "diagnostic.glb": true,
-    "comparison.png": true,
-    "report.json": true
-  }
+  "metrics": [
+    {
+      "sign": -1,
+      "profile": false,
+      "eye_id_pixels_before_after": [
+        31866,
+        31866
+      ],
+      "crease_visible_pixels_4x": 1345
+    },
+    {
+      "sign": 1,
+      "profile": false,
+      "eye_id_pixels_before_after": [
+        31866,
+        31866
+      ],
+      "crease_visible_pixels_4x": 1345
+    },
+    {
+      "sign": -1,
+      "profile": true,
+      "eye_id_pixels_before_after": [
+        8683,
+        8683
+      ],
+      "crease_visible_pixels_4x": 523
+    },
+    {
+      "sign": 1,
+      "profile": true,
+      "eye_id_pixels_before_after": [
+        8683,
+        8683
+      ],
+      "crease_visible_pixels_4x": 503
+    }
+  ],
+  "comparison_sha256": "4be081753c89fdff71da2ee9c1c488f613ea0d4b9ce746a6d4f5ebe70a9f51b1",
+  "script_sha256": "267e470096bea8ee8ff90e6c60fd47e46c5435fa1be13433a3abb045c3fcc774",
+  "limitations": [
+    "Unapproved main lash and eye outline unchanged; old crease pigment may remain.",
+    "Thin open crease sheet intentionally independent; front trace manual, side trace approximate and not same 3D points.",
+    "Plane fitted on reference tone samples where projected white mesh coincides; checkerboard holdout is not independent source.",
+    "White UV changed only for diagnostic tone texture; original images and source GLB preserved. No rig/morph/UE5."
+  ]
 }
