@@ -1,141 +1,107 @@
 {
   "stage": "01",
-  "status": "unapproved; no new candidate accepted; previous GLB retained",
+  "status": "unapproved working candidate; side section fitted; appearance incomplete",
+  "input_sha256": "2bdbc736429adacbe15b550898f4ba0860e57702bcb666efdd1d29094182c2b6",
   "output": {
-    "sha256": "2bdbc736429adacbe15b550898f4ba0860e57702bcb666efdd1d29094182c2b6",
-    "bytes": 117285160,
+    "sha256": "caf848243a381350e714354a3f87a3dc85da8634e23c79bb9753271d1f0cd071",
+    "bytes": 117285112,
     "binary_uploaded": false
   },
-  "model_changed": false,
-  "comparison_sha256": "f6469d58d71b7f7ca38d12e95065a0ab145d00c32570f7161a33ecbeb205ac54",
-  "local_report_sha256": "e932a1c33ebdffdc499980b8ac929240a34c638192a4aa1a80832ef756e3a686",
-  "registration": {
-    "source_crop": [
-      570,
-      65,
-      950,
-      430
-    ],
-    "resized": [
-      760,
-      730
-    ],
-    "scale": 1.589511754068716,
-    "y_anchors": [
-      57,
-      30
-    ],
-    "front_x_anchors": [
-      380,
-      480
-    ],
-    "side_x_anchors": {
+  "comparison_sha256": "858a440d06b650fefc37dfe475b4a8c50d0ccd00a6beda5df9a2f1c3a84d8f11",
+  "local_report_sha256": "8fb34b8559ce041e3565756ed9447a041e7382934043195e19c529dc1422ca7a",
+  "model_changed": true,
+  "fit": {
+    "method": "height-dependent bilateral side depth mapping; manual front/back endpoints at 13 heights; PCHIP, 0.6 target blend, LP with contact and sharp-edge protection",
+    "variables": 9137,
+    "inequalities": 604329,
+    "nonzero": 2048660,
+    "retained_target_displacement_ratio": 0.7632108250775496,
+    "manual_contour_error_px": {
       "90": [
-        116,
-        200
+        4.076923076923077,
+        2.4615384615384617
       ],
       "-90": [
-        642,
-        760
+        2.8076923076923075,
+        2
       ]
     },
-    "approximate": true
+    "dark_iou": {
+      "0": [
+        0.554137323943662,
+        0.554137323943662
+      ],
+      "90": [
+        0.5156695156695157,
+        0.552964881980426
+      ],
+      "-90": [
+        0.4915919282511211,
+        0.4868965517241379
+      ]
+    }
   },
-  "dark_iou": {
-    "threshold": "R<125 G<80 B<80",
-    "angles": [
-      0,
-      -90,
-      90
-    ],
-    "current": [
-      0.5541,
-      0.4916,
-      0.5157
-    ],
-    "lower_rim_replacement": [
-      0.5948,
-      0.4339,
-      0.4836
-    ],
-    "lower_rim_add_only": [
-      0.5885,
-      0.4672,
-      0.4881
-    ],
-    "joint_depth_color": [
-      0.5947544355875546,
-      0.4313356624563289,
-      0.4811925327389245
-    ]
-  },
-  "visible_outer_skin": {
-    "method": "UV barycentric raster of ring angle and projected distance to corresponding contact-ring vertex; nearest texture sampling, side white adjacent skin, rows 563 to 619 by 4 pixels; not 3D geodesic",
-    "minus90_samples_px": [
-      12,
-      14,
-      15,
-      16,
-      16,
-      16,
-      13,
-      12,
-      11,
-      11,
-      9,
-      9,
-      8,
-      7,
-      10
-    ],
-    "plus90_samples_px": [
-      16,
-      15,
-      12,
-      14,
-      16,
-      14,
-      13,
-      12,
-      11,
-      11,
-      9,
-      8,
-      8,
-      7,
-      10
-    ]
+  "geometry": {
+    "static_strict_noncoplanar_crossings": 0,
+    "new_degenerate": 0,
+    "orientation_ge90": 0,
+    "new_over90_dihedral": 0,
+    "mirror_error": 0,
+    "quad_faces": 3551,
+    "seam_edges": 62
   },
   "render": {
-    "method": "CPU orthographic base color, material culling, first two static body morphs applied, eight-connected background",
     "conditions": 48,
-    "angles_960": "-90 to +90 every 5 degrees",
-    "angles_1600": [
-      0,
-      -45,
-      45,
-      -70,
-      70,
-      -85,
-      85,
-      -90,
-      90
+    "sizes": [
+      960,
+      1600,
+      2400
     ],
-    "angles_2400": [
-      -70,
-      70
+    "new_internal": 0,
+    "external": 1378,
+    "covered": 763,
+    "front_white": [
+      4674,
+      4674
     ],
-    "closed_background_total": 0
+    "front_iris": [
+      8828,
+      8828
+    ],
+    "method": "CPU orthographic base color, material culling, first two static morphs, eight-connected background"
   },
-  "rejected": [
-    "lower rim replacement and add-only: both sides regress",
-    "shared depth warp 0.0008: side white 525/512px; 0.0014: one face direction change >=90 degrees; 0.002: three such changes and one new closed background pixel",
-    "joint depth and surface color: both sides regress"
-  ],
+  "preservation": {
+    "changed_accessors": 140,
+    "all_other_accessors_equal": true,
+    "images_byte_identical": 39,
+    "joints": 67,
+    "mesh_skin_node_material_texture_image_animation_bufferView_definitions_equal": true,
+    "reload_positions_exact": true
+  },
+  "morphs": {
+    "count": 64,
+    "neutral_clearance_min": 0.000007583891072499016,
+    "individual_vertex_clearance_min": 0.000007582357299917852,
+    "individual_max_face_normal_angle": 45.79251480102539
+  },
+  "replay": {
+    "local_script": "stage01/scripts/rebuild_side_sections.py",
+    "sha256": "27d78d430ffdf7286baafcd11e1de9923afb436efc61ca851de0e415e4e01f14",
+    "output_sha256_match": true,
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "shapely": "2.1.2",
+      "matplotlib": "3.10.8",
+      "numba": "0.65.1"
+    },
+    "OPENBLAS_NUM_THREADS": 1,
+    "integrated_pipeline_verified": false
+  },
   "limitations": [
-    "No new accepted GLB or geometry improvement",
-    "No new 3D intersection tests; previous tests remain historical",
-    "Approximate registration and threshold masks are not full contour acceptance",
-    "Initial original GLB unavailable; UE5 not tested; binary git transfer DNS failure"
+    "manual contour endpoints were also used in fitting; not independent acceptance test",
+    "side -90 dark IoU decreases slightly; silhouette changes and lash/liner appearance remain",
+    "strict static noncoplanar intersections only; dynamic/coplanar/tangent and UE5 unverified",
+    "initial original GLB unavailable; GitHub binary transfer DNS failure"
   ]
 }
