@@ -1,1287 +1,1329 @@
 {
-  "stage": "01",
-  "status": "stage01 not approved; both curvature trials rejected; retained static core and production unchanged",
+  "status": "unapproved static outer-connection candidate; production unchanged",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "reference_hashes": {
-    "ph3_00078_(1).png": "b22eb02ebc75db88a83992a51529faac848564eea58fb7fe167c69ef6958b4f2",
-    "ph3_00084_(1).png": "d855be51560635e160916a9b8cada4345f090dd24458ac46ab611c9e61ed2600",
-    "ph3_00084_1(1).png": "e6a8b6e320847e3d8238ecd7da22b47b74bd0d9e53e73a2b77ac06bd4d388930"
-  },
-  "registration": {
-    "scale": 3.187733459448194,
-    "ty": -260.7883875466915,
-    "side_tx": -2087.645979287237,
-    "front_center_x": 760,
-    "method": "inherited approximate non-eye anchor transform; front center fixed; not calibrated"
-  },
-  "trace_raw_pixels": {
-    "front_right": [
-      [
-        788.3,
-        267
-      ],
-      [
-        792,
-        264.5
-      ],
-      [
-        802,
-        260.5
-      ],
-      [
-        809,
-        258.8
-      ],
-      [
-        817,
-        257.6
-      ],
-      [
-        824,
-        258.4
-      ],
-      [
-        829,
-        260
-      ],
-      [
-        830.5,
-        262.5
-      ],
-      [
-        828.3,
-        269
-      ],
-      [
-        824,
-        275
-      ],
-      [
-        819,
-        278.8
-      ],
-      [
-        813,
-        280.7
-      ],
-      [
-        806,
-        281
-      ],
-      [
-        800,
-        279.8
-      ],
-      [
-        795,
-        276
-      ],
-      [
-        790.3,
-        271
-      ]
-    ],
-    "front_left": [
-      [
-        731.7,
-        267
-      ],
-      [
-        728,
-        264.5
-      ],
-      [
-        717,
-        260.8
-      ],
-      [
-        710,
-        258.5
-      ],
-      [
-        702,
-        257.8
-      ],
-      [
-        695,
-        258.6
-      ],
-      [
-        690,
-        260
-      ],
-      [
-        688.5,
-        262.5
-      ],
-      [
-        691,
-        269
-      ],
-      [
-        695,
-        275
-      ],
-      [
-        700,
-        279
-      ],
-      [
-        706,
-        280.7
-      ],
-      [
-        713,
-        281
-      ],
-      [
-        719,
-        279.8
-      ],
-      [
-        725,
-        276
-      ],
-      [
-        729.7,
-        271
-      ]
-    ],
-    "front_shared": [
-      [
-        788.3000000000001,
-        267
-      ],
-      [
-        792,
-        264.5
-      ],
-      [
-        802.5,
-        260.65
-      ],
-      [
-        809.5,
-        258.65
-      ],
-      [
-        817.5,
-        257.70000000000005
-      ],
-      [
-        824.5,
-        258.5
-      ],
-      [
-        829.5,
-        260
-      ],
-      [
-        831,
-        262.5
-      ],
-      [
-        828.6500000000001,
-        269
-      ],
-      [
-        824.5,
-        275
-      ],
-      [
-        819.5,
-        278.9
-      ],
-      [
-        813.5,
-        280.7
-      ],
-      [
-        806.5,
-        281
-      ],
-      [
-        800.5,
-        279.8
-      ],
-      [
-        795,
-        276
-      ],
-      [
-        790.3000000000001,
-        271
-      ]
-    ],
-    "side_right": [
-      [
-        259,
-        841.8,
-        849,
-        853
-      ],
-      [
-        262,
-        841.6,
-        848.1,
-        853.1
-      ],
-      [
-        265,
-        841.7,
-        847.5,
-        853.2
-      ],
-      [
-        268,
-        842,
-        847,
-        853
-      ],
-      [
-        271,
-        842.7,
-        846.9,
-        852.1
-      ],
-      [
-        274,
-        843.5,
-        847.1,
-        851.4
-      ],
-      [
-        277,
-        845.3,
-        847.4,
-        850.4
-      ],
-      [
-        279,
-        847.4,
-        848.2,
-        849.7
-      ],
-      [
-        280,
-        848.4,
-        848.5,
-        849.2
-      ]
-    ],
-    "side_left": [
-      [
-        259,
-        678.4,
-        671,
-        667.1
-      ],
-      [
-        262,
-        678.5,
-        671.8,
-        666.8
-      ],
-      [
-        265,
-        678.3,
-        672.5,
-        666.9
-      ],
-      [
-        268,
-        677.8,
-        673,
-        667.1
-      ],
-      [
-        271,
-        677.2,
-        673.1,
-        667.8
-      ],
-      [
-        274,
-        676.5,
-        672.8,
-        668.6
-      ],
-      [
-        277,
-        674.5,
-        672.4,
-        669.7
-      ],
-      [
-        279,
-        672.6,
-        671.8,
-        670.3
-      ],
-      [
-        280,
-        671.8,
-        671.5,
-        670.8
-      ]
-    ],
-    "side_shared": [
-      [
-        259,
-        841.7,
-        849,
-        852.95
-      ],
-      [
-        262,
-        841.55,
-        848.1500000000001,
-        853.1500000000001
-      ],
-      [
-        265,
-        841.7,
-        847.5,
-        853.1500000000001
-      ],
-      [
-        268,
-        842.1,
-        847,
-        852.95
-      ],
-      [
-        271,
-        842.75,
-        846.9,
-        852.1500000000001
-      ],
-      [
-        274,
-        843.5,
-        847.1500000000001,
-        851.4
-      ],
-      [
-        277,
-        845.4,
-        847.5,
-        850.3499999999999
-      ],
-      [
-        279,
-        847.4,
-        848.2,
-        849.7
-      ],
-      [
-        280,
-        848.3,
-        848.5,
-        849.2
-      ]
-    ],
-    "lash_front_right": [
-      [
-        782,
-        268
-      ],
-      [
-        790,
-        260
-      ],
-      [
-        801,
-        254
-      ],
-      [
-        817,
-        252
-      ],
-      [
-        829,
-        252
-      ],
-      [
-        839,
-        256
-      ],
-      [
-        846,
-        256
-      ],
-      [
-        835,
-        260
-      ],
-      [
-        831,
-        266
-      ],
-      [
-        828,
-        273
-      ],
-      [
-        823,
-        277
-      ]
-    ],
-    "lash_front_left": [
-      [
-        738,
-        268
-      ],
-      [
-        730,
-        260
-      ],
-      [
-        719,
-        254
-      ],
-      [
-        703,
-        252
-      ],
-      [
-        691,
-        252
-      ],
-      [
-        681,
-        256
-      ],
-      [
-        674,
-        256
-      ],
-      [
-        685,
-        260
-      ],
-      [
-        689,
-        266
-      ],
-      [
-        692,
-        273
-      ],
-      [
-        697,
-        277
-      ]
-    ],
-    "lash_side_right": [
-      [
-        831,
-        254
-      ],
-      [
-        840,
-        253
-      ],
-      [
-        846,
-        250
-      ],
-      [
-        854,
-        250
-      ],
-      [
-        862,
-        253
-      ],
-      [
-        866,
-        260
-      ],
-      [
-        864,
-        267
-      ],
-      [
-        859,
-        263
-      ],
-      [
-        854,
-        258
-      ],
-      [
-        850,
-        257
-      ],
-      [
-        842,
-        259
-      ],
-      [
-        842,
-        269
-      ],
-      [
-        844,
-        276
-      ]
-    ],
-    "lash_side_left": [
-      [
-        689,
-        254
-      ],
-      [
-        680,
-        253
-      ],
-      [
-        674,
-        250
-      ],
-      [
-        666,
-        250
-      ],
-      [
-        658,
-        253
-      ],
-      [
-        654,
-        260
-      ],
-      [
-        656,
-        267
-      ],
-      [
-        661,
-        263
-      ],
-      [
-        666,
-        258
-      ],
-      [
-        670,
-        257
-      ],
-      [
-        678,
-        259
-      ],
-      [
-        678,
-        269
-      ],
-      [
-        676,
-        276
-      ]
-    ],
-    "notes": "manual traces of visible boundaries; hidden iris and lash root not directly observable"
-  },
-  "nasal_correction": {
-    "cause": "previous aperture nasal boundary nearly coincided with inner iris edge",
-    "before_after_per_eye": {
-      "nasal_white_px": [
-        12,
-        377
-      ],
-      "temporal_white_px": [
-        1880,
-        1879
-      ],
-      "nasal_visible_rows": [
-        8,
-        52
-      ]
-    },
-    "method": "front material ID scanlines, white pixels medial or lateral to visible iris span, 960 square",
-    "previous_prototype_sha256": "6d1d743fa90913805641bc6b4643d62e0c33b3995ea40e6743aa81b0dcd4cccd",
-    "prototype_sha256": "bc1da270c649fcfc255ae596159e5f29c42e53eb120d4eb9bedef4ca5fc7e98c",
-    "iris_center_yz": [
-      0.024758063201714316,
-      0.4071418812222453
-    ],
-    "iris_radii_yz": [
-      0.007438044738712453,
-      0.007969333648620484
-    ],
-    "iris_dimensions_and_center_unchanged": true
-  },
-  "geometry": {
-    "common_lid_quads_per_eye": 480,
-    "lid_quads_total": 1071,
-    "white_quads_per_eye": 880,
-    "iris_display_triangles_per_eye": 1022,
-    "iris_display_vertices_per_eye": 661,
-    "seam_vertices": 62,
-    "seam_position_error": 0,
-    "lid_degenerate": 0,
-    "lid_nonmanifold": 0,
-    "lid_reverse_front_projection": 0,
-    "static_prototype_saved_reloaded": true
-  },
-  "render": {
-    "conditions": 48,
-    "closed_background": 0,
-    "far_eye_pixels_at_true_side": 0,
-    "side_white_before_after": [
-      [
-        965,
-        958
-      ],
-      [
-        964,
-        958
-      ]
-    ],
-    "side_iris_before_after": [
-      [
-        1032,
-        1030
-      ],
-      [
-        1032,
-        1030
-      ]
-    ],
-    "side_holdout_mean_px_before_after": [
-      [
-        1.4346535887388459,
-        1.426505744257091
-      ],
-      [
-        1.3710085257310398,
-        1.3932200475297534
-      ]
-    ],
-    "side_target_px": 0.7395541625919897,
-    "old_front_holdout_mean_px_before_after": [
-      [
-        3.1523764482787766,
-        5.780524357650157
-      ],
-      [
-        3.152376448278793,
-        5.871602456491571
-      ]
-    ],
-    "old_front_holdout_warning": "old medial endpoints follow erroneous narrow aperture; not valid independent assessment of corrected nasal contour; new full front contour validation incomplete"
-  },
-  "static_contact": {
-    "pairs": 18,
-    "strict": 0,
-    "nonshared_boundary": 0,
-    "near_coplanar_overlap": 0,
-    "near_coplanar_nonshared": 0,
-    "tolerance": 1e-8,
-    "projected_overlap_threshold": 1e-14,
-    "scope": "saved/reloaded prototype; intended shared contact exclusions"
-  },
-  "comparison_sha256": "c6d1b5ca7652799c9bef795636450b4111557e69f4b8d2af2db2d29655c5b651",
-  "local_report_sha256": "bbf94684f15a6e3ebbacbbd03af42898d9da8212e401b401b0ef44f80b4187cd",
-  "reproduction": {
-    "script": "scripts/design_stage01.py",
-    "local_sha256": "9620b35a767d5cfd33068989914e749a26cf365f84bc0da3beb05043890d8c3d",
-    "remote_blob": "1da8ee336f01b5b27a2677fa5bc8541328f36eeb",
-    "previous_prototype_replay_hash_matched": true,
-    "corrected_prototype_full_second_replay": false
-  },
-  "limitations": [
-    "No approved production GLB; adopted static design intermediate only. Upper lash and side contour target unmet; side white area differs by 2 pixels after reconstruction.",
-    "Static contact excludes intended shared contacts; no dynamic or engine tests. Reference registration and hidden tip design approximate.",
-    "Production GLB hash unchanged; initial original comparison, UV/skin/morph integration and binary transfer incomplete. Git DNS failed this turn."
+  "baseline_sha256": "247fc10ffcf4660b59e5a47a730b07107d824bc0c07890589811bd6ba51b56b1",
+  "diagnostic_sha256": "85816e4ece194001c4c8557d758ce25a3b0fcfc8965df318979ca6e308baffe0",
+  "baseline_textured_sha256": "5def0731eee88014a88f325229f86d68d478d0f1b3c661b9814607fef6b77d1e",
+  "inner_ring_fractions": [
+    0.0,
+    0.018,
+    0.045,
+    0.1,
+    0.2,
+    0.36,
+    0.58
   ],
-  "front_remeasured_holdout": {
-    "right": [
-      [
-        264,
-        791.5,
-        830
-      ],
-      [
-        266,
-        789,
-        829.8
-      ],
-      [
-        269,
-        788.8,
-        828.4
-      ],
-      [
-        272,
-        790,
-        826.8
-      ],
-      [
-        275,
-        792.5,
-        824
-      ],
-      [
-        278,
-        796.8,
-        820.7
-      ],
-      [
-        280,
-        801.5,
-        816
-      ]
-    ],
-    "left": [
-      [
-        264,
-        690,
-        728
-      ],
-      [
-        266,
-        690.6,
-        731
-      ],
-      [
-        269,
-        692,
-        731
-      ],
-      [
-        272,
-        693.5,
-        729.6
-      ],
-      [
-        275,
-        696.1,
-        727.2
-      ],
-      [
-        278,
-        699.3,
-        723
-      ],
-      [
-        280,
-        704,
-        718.3
-      ]
-    ],
-    "mean_error_px": [
-      1.702976314529857,
-      1.4261357780683934
-    ],
-    "samples_per_eye": 14,
-    "target_px": 2.722324374368761,
-    "method": "Distinct manually reread rows on enlarged original reference; nasal edge low contrast; not full appearance acceptance"
-  },
-  "rejected_lash_trials": {
-    "surface_band": {
-      "prototype_sha256": "9700cb5a03d748e20b8e56f2901012ae9e9e69f1408c231ac6b40ed1a3f3c5fb",
-      "reason": "side visible band discontinuity"
+  "outer_design": "3D tangent collar from adjacent original body triangles",
+  "collar": [
+    {
+      "side": 0,
+      "width_model_units": 0.000343,
+      "vertices": 30,
+      "min_projected_area": 1.3802074879647405e-08
     },
-    "raised_skin_band": {
-      "prototype_sha256": "67e6744e3a368a320589ae358d837b76ba92997a4650012395482aa7364a7816",
-      "max_crest_displacement": 0.0035,
-      "dark_iou_front_minus90_plus90": [
-        0.40089467263115086,
-        0.3375106807177442,
-        0.31404494382022474
-      ],
-      "reason": "bulky side silhouette"
-    },
-    "shared_root_blade": {
-      "prototype_sha256": "96d3b6c25c5f14f331393577ee5dd51ca44e56a739d736e13f539435aa3233ac",
-      "shared_root_edges_per_eye": 48,
-      "added_quads_per_eye": 144,
-      "added_vertices_per_eye": 147,
-      "inequalities": 7696,
-      "max_tip_depth_deviation_from_side_target": 0.005328539346844911,
-      "dark_iou_front_minus90_plus90": [
-        0.42980950044967703,
-        0.30473135525260625,
-        0.2680573663624511
-      ],
-      "reason": "forward-depth clearance from skin requires deviation from target; oversized side profile, single sheet thickness not resolved",
-      "intentional_free_edges": true
-    },
-    "all_three": {
-      "tested_static_contact_classes_zero": true,
-      "render_conditions_each": 48,
-      "closed_background_pixels": 0,
-      "nasal_white_per_eye": 377,
-      "temporal_white_per_eye": 1879,
-      "iris_center_and_radii_unchanged": true
+    {
+      "side": 1,
+      "width_model_units": 0.00049,
+      "vertices": 32,
+      "min_projected_area": 3.531300703511012e-08
     }
-  },
-  "retained_replay": {
-    "prototype_sha256": "bc1da270c649fcfc255ae596159e5f29c42e53eb120d4eb9bedef4ca5fc7e98c",
-    "repeated_hash_match": true,
-    "script_sha256": "a29a8aaaaab22a1397c5dd038307ea3c0c425aefaa158b665a7895bea93b2920",
-    "remote_blob": "2e52284f6999ae9fa0c5d2c7d84c4f320b049409",
-    "side_holdout_mean_px": [
-      1.426505744257091,
-      1.3932200475297534
-    ],
-    "side_target_px": 0.7395541625919897
-  },
-  "transition_reconstruction": {
-    "previous_prototype_sha256": "bc1da270c649fcfc255ae596159e5f29c42e53eb120d4eb9bedef4ca5fc7e98c",
-    "prototype_sha256": "247fc10ffcf4660b59e5a47a730b07107d824bc0c07890589811bd6ba51b56b1",
-    "common_free_depth_vertices": 320,
-    "method": "shared-depth sparse least squares on actual adjacent triangle unit normals and fixed body seam normals; projected partition fixed; covered sclera shifted with lid and iris clipped coordinates re-evaluated",
-    "bounds_model_units": 0.0024,
-    "seam_weight": 1.2,
-    "regularization": 0.1,
-    "max_nfev": 100,
-    "internal_over60_before_after": [
-      [
-        17,
-        0
-      ],
-      [
-        21,
-        0
-      ]
-    ],
-    "internal_over90_before_after": [
-      [
-        5,
-        0
-      ],
-      [
-        5,
-        0
-      ]
-    ],
-    "internal_max_degrees_before_after": [
-      [
-        116.34817774227994,
-        47.30330040937484
-      ],
-      [
-        116.35380865270835,
-        52.482733918745566
-      ]
-    ],
-    "seam_max_degrees_before_after": [
-      [
-        111.77256827491182,
-        69.38306559117437
-      ],
-      [
-        110.90261376836422,
-        69.52718739135717
-      ]
-    ],
-    "max_face_normal_change_degrees": [
-      77.85303481552059,
-      77.63474996305914
-    ],
-    "quad_faces": 1071,
-    "seam_vertices": 62,
-    "source_GLb_unchanged": true
-  },
-  "rejected_lash_trials_current": {
-    "bent_closed_tip": {
-      "strict_self_crossings_per_eye": 5,
-      "max_intermediate_depth_shift": 0.004254045684060973,
-      "reason": "fold and self-intersection"
+  ],
+  "connectivity": [
+    {
+      "side": 0,
+      "bottleneck_degrees": 79.10707094489754,
+      "secondary_cost": 78404.4882612707,
+      "transition_quads": 55
     },
-    "straight_tip_fixed_depth": {
-      "root_candidates": [
-        30,
-        36
-      ],
-      "feasible": [
-        0,
-        36
-      ],
-      "prototype_sha256": "a54b24afbb258c5d56fc01de2bb47b67ebe5928e831f226e0161f98fab09b0ed",
-      "reason": "temporal infeasible; anterior tip visually disconnected from band"
-    },
-    "view_bounded_tip_on_reconstructed_transition": {
-      "root_candidates": [
-        36,
-        56
-      ],
-      "feasible": [
-        31,
-        33
-      ],
-      "root_quad_ids": [
-        276,
-        258
-      ],
-      "tip_raw_side_front_height": [
-        [
-          842.9508134991404,
-          845,
-          256
-        ],
-        [
-          853.4154107949101,
-          811,
-          253.2
-        ]
-      ],
-      "prototype_sha256": "142d68388852f4a878214e06ba7c075ba94921db5b3105dbaba345673c9e3e86",
-      "added_quads_net_per_eye": 8,
-      "root_edges_per_eye": 8,
-      "new_open_edges": 0,
-      "static_contact_counts_zero": true,
-      "closed_background": 0,
-      "reason": "jagged and visually disconnected dark fragments and upper lash silhouette mismatch",
-      "note": "Different root sets and depth constraints; not a direct controlled comparison of feasibility rates. Tip positions inferred. Diagnostic material only."
+    {
+      "side": 1,
+      "bottleneck_degrees": 78.64157460792738,
+      "secondary_cost": 89307.77121298193,
+      "transition_quads": 56
     }
-  },
-  "latest_render": {
-    "conditions": 48,
-    "closed_background": 0,
-    "far_eye_pixels_true_side": 0,
-    "side_white_before_after": [
-      [
-        958,
-        958
-      ],
-      [
-        958,
-        956
-      ]
-    ],
-    "side_iris_before_after": [
-      [
-        1030,
-        1027
-      ],
-      [
-        1030,
-        1027
-      ]
-    ],
-    "nasal_white_each": 377,
-    "temporal_white_each": 1879,
-    "front_holdout_mean_px": [
-      1.702976314529857,
-      1.4261357780683934
-    ],
-    "front_target_px": 2.722324374368761,
-    "side_holdout_mean_px": [
-      1.426505744257091,
-      1.3932200475297534
-    ],
-    "side_target_px": 0.7395541625919897,
-    "static_pairs": 18,
-    "strict_noncoplanar": 0,
-    "nonshared_boundary": 0,
-    "near_coplanar_positive_overlap": 0,
-    "near_coplanar_nonshared": 0,
-    "method": "saved/reloaded static prototypes, CPU orthographic material IDs and flat directional shading"
-  },
-  "latest_replay": {
-    "script": "scripts/design_stage01.py",
-    "script_sha256": "8fd42d72ff81495f354c47a46f09dbe99abc091de7a2c804e910d8abc50c9c5f",
-    "remote_blob": "504eaa16fee5f91eb21727a05ef5a15c13da0b8b",
-    "two_runs_same_prototype_and_comparison_and_generator_report": true,
-    "generator_report_sha256": "60de5cd9f3e0f9789c644fa46d9af6c6d84604e0cc131593bed1fffb851a3487",
-    "OPENBLAS_NUM_THREADS": 1
-  },
-  "latest_texture_diagnostic": {
-    "stage": "01",
-    "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-    "retained_geometry_sha256": "247fc10ffcf4660b59e5a47a730b07107d824bc0c07890589811bd6ba51b56b1",
-    "diagnostic_sha256": "5def0731eee88014a88f325229f86d68d478d0f1b3c661b9814607fef6b77d1e",
-    "original_buffer_prefix_exact": true,
-    "image_count": 39,
-    "material_count": 33,
-    "uv": [
-      {
-        "material": 31,
-        "vertices": 590,
-        "fallback_vertices": 0,
-        "uv_opposite_before": 3,
-        "max_uv_displacement": 0.0018037333970552093,
-        "uv_degenerate": 0,
-        "uv_opposite_winding": 0,
-        "seam_uv_error": 0,
-        "seam_normal_error": 0,
-        "reloaded_uv_opposite": 0,
-        "reloaded_uv_degenerate": 0,
-        "reloaded_min_signed_double_area": 1.0050202448042e-8
+  ],
+  "joint_3d_fit": [
+    {
+      "side": 0,
+      "cost": 17.633739439222353,
+      "evaluations": 81,
+      "max_displacement": 0.0013432982832510033
+    },
+    {
+      "side": 1,
+      "cost": 19.417278114801903,
+      "evaluations": 49,
+      "max_displacement": 0.001638580277463197
+    }
+  ],
+  "curvature": [
+    {
+      "before": {
+        "max": 47.30330040937484,
+        "p95": 21.45507157719751,
+        "over30": 27,
+        "seam_max": 69.38306559117437,
+        "seam_p95": 53.7688716912246
       },
-      {
-        "material": 32,
-        "vertices": 592,
-        "fallback_vertices": 0,
-        "uv_opposite_before": 4,
-        "max_uv_displacement": 0.0006021670423844712,
-        "uv_degenerate": 0,
-        "uv_opposite_winding": 0,
-        "seam_uv_error": 0,
-        "seam_normal_error": 0,
-        "reloaded_uv_opposite": 0,
-        "reloaded_uv_degenerate": 0,
-        "reloaded_min_signed_double_area": 9.666252687168253e-9
+      "after": {
+        "max": 47.25906498797345,
+        "p95": 22.22824736811427,
+        "over30": 26,
+        "seam_max": 20.0209752447667,
+        "seam_p95": 15.956910954832049
       }
-    ],
-    "views": [
-      {
-        "angle": 0,
-        "white_pixels": 12524,
-        "iris_pixels": 27852,
-        "base_white": 12954,
-        "base_iris": 24534
+    },
+    {
+      "before": {
+        "max": 52.482733918745566,
+        "p95": 21.824628331912276,
+        "over30": 29,
+        "seam_max": 69.52718739135717,
+        "seam_p95": 52.68485590447819
       },
-      {
-        "angle": -90,
-        "white_pixels": 2671,
-        "iris_pixels": 2837,
-        "base_white": 1989,
-        "base_iris": 2614
-      },
-      {
-        "angle": 90,
-        "white_pixels": 2665,
-        "iris_pixels": 2837,
-        "base_white": 2148,
-        "base_iris": 2614
-      },
-      {
-        "angle": -45,
-        "white_pixels": 8689,
-        "iris_pixels": 19684,
-        "base_white": 7866,
-        "base_iris": 17294
-      },
-      {
-        "angle": 45,
-        "white_pixels": 8700,
-        "iris_pixels": 19684,
-        "base_white": 7947,
-        "base_iris": 17295
+      "after": {
+        "max": 47.25906498797345,
+        "p95": 22.329440857883455,
+        "over30": 28,
+        "seam_max": 17.987709915130363,
+        "seam_p95": 15.751750572271073
       }
-    ],
-    "diagnostic_reloaded": true,
-    "comparison_sha256": "13cf440915e8a83afd7a0589866c91cde81e0328aa949f703ed0801eb09992cf",
-    "local_report_sha256": "99cc7e114a1410649438b09f13d904ee6949ed098d398863362c0316e74a10e7",
-    "local_standalone_script_sha256": "1573e2a3306b4f094c78e11b9e529ba3172a5be37b597c422656446ef4bc7909",
-    "remote_script": "scripts/texture_stage01.py",
-    "remote_script_blob": "344706b886fecfddec8a2ac8bb3657a8a1c7838c",
-    "remote_wrapper_execution_verified": false,
-    "limitations": [
-      "No change to geometry; exact previously retained core, not unapproved later side-depth candidate.",
-      "Seam UV equality is against old patch atlas coordinates, not numeric equality between distinct body and patch texture atlases. Smooth seam normals copied from body.",
-      "UV signed orientation checks only; tiny positive areas remain; global UV overlap and texture continuity not certified.",
-      "Old liner distorted, lash root and side contour unresolved. CPU base-color and normal interpolation; not engine or physical shading.",
-      "Diagnostic temporary GLB has no production rig or morphs; production input unchanged. Binary persistence not established."
-    ]
-  },
-  "latest_side_depth_candidate_summary": {
-    "status": "unapproved, not used in current texture test",
-    "candidate_sha256": "df504e211c9d89283448f3eca609d2b9011cb932f4b581758bd024cdb923e81a",
-    "side_holdout_new_reference_mean_before": [
-      1.639632463362845,
-      1.565252015975788
-    ],
-    "side_holdout_new_reference_mean_after": [
-      0.43610351838541245,
-      0.4105613179996287
-    ],
-    "side_white_difference_before_after": [
-      2,
-      7
-    ],
-    "internal_max_before": [
-      47.30327046487257,
-      52.48252838414492
-    ],
-    "internal_max_after": [
-      54.25287714318479,
-      54.25287714318479
-    ],
-    "reproduction_script_remote_pending": true
-  },
-  "latest_curvature_trials": {
-    "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-    "baseline_sha256": "247fc10ffcf4660b59e5a47a730b07107d824bc0c07890589811bd6ba51b56b1",
-    "method": "Shared bounded sparse linear least squares on projected affine depth-gradient jumps and body seam tangents. Fixed projected topology, rim, 62 seam vertices. Covered sclera moved with the lid, iris interpolated from the same white triangle. Depth change limit 0.0012 model units. Edge length weighting sqrt(max(length_mm,0.05)), seam weight 1.8, displacement regularization 0.18.",
-    "baseline": {
-      "internal_max": [
-        47.30330040937484,
-        52.482733918745566
-      ],
-      "internal_p95": [
-        21.45507157719751,
-        21.824628331912276
-      ],
-      "internal_over30": [
-        27,
-        29
-      ],
-      "seam_max": [
-        69.38306559117437,
-        69.52718739135717
-      ],
-      "seam_p95": [
-        53.7688716912246,
-        52.68485590447819
-      ],
-      "side_white_960": [
-        958,
-        956
-      ],
-      "side_iris_960": [
-        1027,
-        1027
-      ]
-    },
-    "first": {
-      "diagnostic_sha256": "650d7c756f554c1a3a1241a8c26b8ee14e117c4a6e329ff7fef65a10df95b671",
-      "internal_max": [
-        44.276798320147336,
-        48.03830257863134
-      ],
-      "internal_p95": [
-        14.560946961773134,
-        14.672151222214683
-      ],
-      "internal_over30": [
-        12,
-        12
-      ],
-      "seam_max": [
-        55.65633166159512,
-        55.65716308620194
-      ],
-      "side_white_960": [
-        933,
-        929
-      ],
-      "side_iris_960": [
-        1025,
-        1025
-      ],
-      "closed_background": 4,
-      "fit_cost": 4425.194618840928,
-      "rejected_reason": "Side aperture loss; 1600 pixel +/-45 views two closed-background pixels per direction. Exact projected triangle 765 of lid parts 1/2, corresponding vertices 285/365/366, backface culled. No other covering triangles; two-sided diagnostic removes gaps, but does not repair geometry.",
-      "gap_points": [
-        [
-          -45,
-          1187,
-          1024
-        ],
-        [
-          -45,
-          1187,
-          1025
-        ],
-        [
-          45,
-          412,
-          1024
-        ],
-        [
-          45,
-          412,
-          1025
-        ]
-      ]
-    },
-    "second": {
-      "diagnostic_sha256": "903a10c3afbbb450221c66cf24e094bc7c08d2ac3fc08320e208b84027b5c77d",
-      "protected_vertices": 180,
-      "protected_selection": "Both sides at 1600; actual foremost triangles at inner and outer two-pixel band of side eye envelope in baseline and trial 1, mapped through shared sclera and clipped iris provenance. Plus baseline covering triangles at trial 1 gaps and lid face 765 vertices.",
-      "internal_max": [
-        49.60038031389739,
-        49.60038031389739
-      ],
-      "internal_p95": [
-        20.421409206817568,
-        20.725363191528995
-      ],
-      "internal_over30": [
-        26,
-        28
-      ],
-      "seam_max": [
-        55.656331661564785,
-        55.6571630861716
-      ],
-      "seam_p95": [
-        44.500069520526026,
-        45.45930723167923
-      ],
-      "side_white_960": [
-        958,
-        956
-      ],
-      "side_iris_960": [
-        1027,
-        1027
-      ],
-      "side_id_difference_960": [
-        0,
-        0
-      ],
-      "side_white_1600": [
-        2671,
-        2665
-      ],
-      "side_iris_1600_before_after": [
-        [
-          2837,
-          2836
-        ],
-        [
-          2837,
-          2836
-        ]
-      ],
-      "closed_background": 0,
-      "fit_cost": 4590.297935400908,
-      "rejected_reason": "One internal maximum increases; 56 to 54 edges over 30 degrees is insufficient, visible residual folds. Side geometry retained at 960 but one iris pixel lost each side at 1600."
-    },
-    "both": {
-      "render_conditions": 48,
-      "static_pairs": 18,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0,
-      "static_tolerance": 1e-8,
-      "coplanar_area_threshold": 1e-14,
-      "uv_lid_overlap_pairs": [
-        0,
-        0
-      ],
-      "uv_area_threshold": 1e-12,
-      "uv_reversal": 0,
+    }
+  ],
+  "uv": [
+    {
+      "material": 31,
+      "vertices": 620,
+      "fallback_vertices": 0,
+      "uv_opposite_before": 5,
+      "max_uv_displacement": 0.0024872815931929943,
       "uv_degenerate": 0,
-      "nasal_white_each": 377,
-      "temporal_white_each": 1879,
-      "far_eye_at_960_1600": 0,
-      "quads": [
-        535,
-        536
-      ],
-      "white_quads_per_eye": 880,
-      "body_seam_position_error": 0,
-      "original_buffer_prefix_exact": true
+      "uv_opposite_winding": 0,
+      "seam_uv_error": 0.0,
+      "seam_normal_error": 0.0,
+      "reloaded_uv_opposite": 0,
+      "reloaded_uv_degenerate": 0,
+      "reloaded_min_signed_double_area": 1.0018998963801096e-08
     },
-    "comparison_sha256": "e865567a31ffaa85276d82767a8b8f429bce353d88aefc08a02f26e73750d319",
-    "local_report_sha256": "cb405cd5470e08221987a1a5e7799bd990d20f3a50030caac822d9bc41dc9016",
-    "local_script_sha256": "ff22d49106fa65454872dfcc2c18c631a306f0a94cfa99ac85c8067d975d1549",
-    "remote_script": "scripts/curvature_stage01.py",
-    "remote_script_blob": "5e58d6ea423db4afef6b105a0eda42860b8b4265",
-    "remote_composition_execution_verified": false,
-    "next": "Do not repeat fixed projected radial depth fitting. Reconstruct projected ring sampling and inner/outer tangent-continuous cross-section with explicit side envelope and front/back visibility constraints. Separate common eye core from asymmetric face seam transition. Preserve original materials/UV/rig; no candidate promoted.",
-    "limitations": [
-      "Static diagnostic only; no production skin/weights/morph transfer or UE5. UV overlap only within each lid atlas; no full UV distortion/color continuity certification.",
-      "Remote script uses previously committed composition rather than local standalone dependency; unverified end-to-end. Binary output persistence remains unresolved."
-    ]
+    {
+      "material": 32,
+      "vertices": 624,
+      "fallback_vertices": 0,
+      "uv_opposite_before": 8,
+      "max_uv_displacement": 0.0010011158933342932,
+      "uv_degenerate": 0,
+      "uv_opposite_winding": 0,
+      "seam_uv_error": 0.0,
+      "seam_normal_error": 0.0,
+      "reloaded_uv_opposite": 0,
+      "reloaded_uv_degenerate": 0,
+      "reloaded_min_signed_double_area": 9.39300548452593e-09
+    }
+  ],
+  "metrics": [
+    {
+      "size": 960,
+      "angle": -90,
+      "before": [
+        958,
+        1027,
+        0
+      ],
+      "after": [
+        958,
+        1027,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": -85,
+      "before": [
+        1152,
+        1459,
+        0
+      ],
+      "after": [
+        1152,
+        1459,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": -80,
+      "before": [
+        1339,
+        1875,
+        0
+      ],
+      "after": [
+        1339,
+        1875,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": -75,
+      "before": [
+        1500,
+        2294,
+        0
+      ],
+      "after": [
+        1500,
+        2294,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": -70,
+      "before": [
+        1668,
+        2685,
+        0
+      ],
+      "after": [
+        1668,
+        2685,
+        0
+      ],
+      "id_difference": 2
+    },
+    {
+      "size": 960,
+      "angle": -65,
+      "before": [
+        1817,
+        3056,
+        0
+      ],
+      "after": [
+        1817,
+        3056,
+        0
+      ],
+      "id_difference": 32
+    },
+    {
+      "size": 960,
+      "angle": -60,
+      "before": [
+        2080,
+        4092,
+        0
+      ],
+      "after": [
+        2080,
+        4092,
+        0
+      ],
+      "id_difference": 33
+    },
+    {
+      "size": 960,
+      "angle": -55,
+      "before": [
+        2368,
+        5435,
+        0
+      ],
+      "after": [
+        2368,
+        5432,
+        0
+      ],
+      "id_difference": 34
+    },
+    {
+      "size": 960,
+      "angle": -50,
+      "before": [
+        2705,
+        6417,
+        0
+      ],
+      "after": [
+        2703,
+        6417,
+        0
+      ],
+      "id_difference": 30
+    },
+    {
+      "size": 960,
+      "angle": -45,
+      "before": [
+        3125,
+        7094,
+        0
+      ],
+      "after": [
+        3125,
+        7094,
+        0
+      ],
+      "id_difference": 25
+    },
+    {
+      "size": 960,
+      "angle": -40,
+      "before": [
+        3442,
+        7693,
+        0
+      ],
+      "after": [
+        3442,
+        7693,
+        0
+      ],
+      "id_difference": 21
+    },
+    {
+      "size": 960,
+      "angle": -35,
+      "before": [
+        3689,
+        8217,
+        0
+      ],
+      "after": [
+        3689,
+        8217,
+        0
+      ],
+      "id_difference": 23
+    },
+    {
+      "size": 960,
+      "angle": -30,
+      "before": [
+        3893,
+        8690,
+        0
+      ],
+      "after": [
+        3893,
+        8690,
+        0
+      ],
+      "id_difference": 24
+    },
+    {
+      "size": 960,
+      "angle": -25,
+      "before": [
+        4081,
+        9092,
+        0
+      ],
+      "after": [
+        4081,
+        9092,
+        0
+      ],
+      "id_difference": 22
+    },
+    {
+      "size": 960,
+      "angle": -20,
+      "before": [
+        4226,
+        9418,
+        0
+      ],
+      "after": [
+        4226,
+        9418,
+        0
+      ],
+      "id_difference": 17
+    },
+    {
+      "size": 960,
+      "angle": -15,
+      "before": [
+        4347,
+        9689,
+        0
+      ],
+      "after": [
+        4347,
+        9689,
+        0
+      ],
+      "id_difference": 7
+    },
+    {
+      "size": 960,
+      "angle": -10,
+      "before": [
+        4437,
+        9873,
+        0
+      ],
+      "after": [
+        4437,
+        9873,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": -5,
+      "before": [
+        4483,
+        9993,
+        0
+      ],
+      "after": [
+        4483,
+        9993,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": 0,
+      "before": [
+        4512,
+        10016,
+        0
+      ],
+      "after": [
+        4512,
+        10016,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": 5,
+      "before": [
+        4483,
+        9993,
+        0
+      ],
+      "after": [
+        4483,
+        9993,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": 10,
+      "before": [
+        4437,
+        9873,
+        0
+      ],
+      "after": [
+        4437,
+        9873,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": 15,
+      "before": [
+        4347,
+        9689,
+        0
+      ],
+      "after": [
+        4347,
+        9689,
+        0
+      ],
+      "id_difference": 5
+    },
+    {
+      "size": 960,
+      "angle": 20,
+      "before": [
+        4226,
+        9418,
+        0
+      ],
+      "after": [
+        4226,
+        9418,
+        0
+      ],
+      "id_difference": 16
+    },
+    {
+      "size": 960,
+      "angle": 25,
+      "before": [
+        4081,
+        9092,
+        0
+      ],
+      "after": [
+        4081,
+        9092,
+        0
+      ],
+      "id_difference": 16
+    },
+    {
+      "size": 960,
+      "angle": 30,
+      "before": [
+        3893,
+        8690,
+        0
+      ],
+      "after": [
+        3893,
+        8690,
+        0
+      ],
+      "id_difference": 16
+    },
+    {
+      "size": 960,
+      "angle": 35,
+      "before": [
+        3689,
+        8217,
+        0
+      ],
+      "after": [
+        3689,
+        8217,
+        0
+      ],
+      "id_difference": 22
+    },
+    {
+      "size": 960,
+      "angle": 40,
+      "before": [
+        3442,
+        7693,
+        0
+      ],
+      "after": [
+        3442,
+        7693,
+        0
+      ],
+      "id_difference": 23
+    },
+    {
+      "size": 960,
+      "angle": 45,
+      "before": [
+        3127,
+        7094,
+        0
+      ],
+      "after": [
+        3127,
+        7094,
+        0
+      ],
+      "id_difference": 21
+    },
+    {
+      "size": 960,
+      "angle": 50,
+      "before": [
+        2702,
+        6423,
+        0
+      ],
+      "after": [
+        2699,
+        6422,
+        0
+      ],
+      "id_difference": 22
+    },
+    {
+      "size": 960,
+      "angle": 55,
+      "before": [
+        2368,
+        5420,
+        0
+      ],
+      "after": [
+        2368,
+        5419,
+        0
+      ],
+      "id_difference": 28
+    },
+    {
+      "size": 960,
+      "angle": 60,
+      "before": [
+        2080,
+        4100,
+        0
+      ],
+      "after": [
+        2080,
+        4100,
+        0
+      ],
+      "id_difference": 27
+    },
+    {
+      "size": 960,
+      "angle": 65,
+      "before": [
+        1817,
+        3056,
+        0
+      ],
+      "after": [
+        1817,
+        3056,
+        0
+      ],
+      "id_difference": 15
+    },
+    {
+      "size": 960,
+      "angle": 70,
+      "before": [
+        1668,
+        2685,
+        0
+      ],
+      "after": [
+        1668,
+        2685,
+        0
+      ],
+      "id_difference": 1
+    },
+    {
+      "size": 960,
+      "angle": 75,
+      "before": [
+        1500,
+        2294,
+        0
+      ],
+      "after": [
+        1500,
+        2294,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": 80,
+      "before": [
+        1339,
+        1875,
+        0
+      ],
+      "after": [
+        1339,
+        1875,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": 85,
+      "before": [
+        1152,
+        1459,
+        0
+      ],
+      "after": [
+        1152,
+        1459,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 960,
+      "angle": 90,
+      "before": [
+        956,
+        1027,
+        0
+      ],
+      "after": [
+        955,
+        1027,
+        0
+      ],
+      "id_difference": 1
+    },
+    {
+      "size": 1600,
+      "angle": 0,
+      "before": [
+        12524,
+        27852,
+        0
+      ],
+      "after": [
+        12524,
+        27852,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 1600,
+      "angle": -45,
+      "before": [
+        8689,
+        19684,
+        0
+      ],
+      "after": [
+        8689,
+        19684,
+        0
+      ],
+      "id_difference": 62
+    },
+    {
+      "size": 1600,
+      "angle": 45,
+      "before": [
+        8700,
+        19684,
+        0
+      ],
+      "after": [
+        8697,
+        19684,
+        0
+      ],
+      "id_difference": 63
+    },
+    {
+      "size": 1600,
+      "angle": -70,
+      "before": [
+        4631,
+        7446,
+        0
+      ],
+      "after": [
+        4631,
+        7446,
+        0
+      ],
+      "id_difference": 4
+    },
+    {
+      "size": 1600,
+      "angle": 70,
+      "before": [
+        4631,
+        7446,
+        0
+      ],
+      "after": [
+        4631,
+        7446,
+        0
+      ],
+      "id_difference": 3
+    },
+    {
+      "size": 1600,
+      "angle": -85,
+      "before": [
+        3179,
+        4060,
+        0
+      ],
+      "after": [
+        3179,
+        4060,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 1600,
+      "angle": 85,
+      "before": [
+        3179,
+        4060,
+        0
+      ],
+      "after": [
+        3179,
+        4060,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 1600,
+      "angle": -90,
+      "before": [
+        2671,
+        2837,
+        0
+      ],
+      "after": [
+        2671,
+        2837,
+        0
+      ],
+      "id_difference": 0
+    },
+    {
+      "size": 1600,
+      "angle": 90,
+      "before": [
+        2665,
+        2837,
+        0
+      ],
+      "after": [
+        2661,
+        2837,
+        0
+      ],
+      "id_difference": 4
+    },
+    {
+      "size": 2400,
+      "angle": -70,
+      "before": [
+        10416,
+        16767,
+        0
+      ],
+      "after": [
+        10416,
+        16767,
+        0
+      ],
+      "id_difference": 11
+    },
+    {
+      "size": 2400,
+      "angle": 70,
+      "before": [
+        10416,
+        16767,
+        0
+      ],
+      "after": [
+        10416,
+        16767,
+        0
+      ],
+      "id_difference": 7
+    }
+  ],
+  "static_contact": [
+    {
+      "face_lid": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "lid_self": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "lid_white": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "lid_iris": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "white_iris": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "face_white": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "face_iris": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "white_self": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "iris_self": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      }
+    },
+    {
+      "face_lid": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "lid_self": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "lid_white": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "lid_iris": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "white_iris": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "face_white": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "face_iris": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "white_self": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      },
+      "iris_self": {
+        "strict": 0,
+        "nonshared_boundary": 0,
+        "near_coplanar_overlap": 0,
+        "near_coplanar_nonshared": 0
+      }
+    }
+  ],
+  "uv_overlap": [
+    {
+      "material": 31,
+      "pairs": 0,
+      "max_area": 0.0,
+      "total_area": 0.0,
+      "threshold": 1e-12
+    },
+    {
+      "material": 32,
+      "pairs": 0,
+      "max_area": 0.0,
+      "total_area": 0.0,
+      "threshold": 1e-12
+    }
+  ],
+  "shape": [
+    {
+      "material": 31,
+      "quads": 565,
+      "degenerate": 0,
+      "negative_front": 0,
+      "nonmanifold": 0,
+      "boundary_edges": 110,
+      "seam_position_error": 0.0
+    },
+    {
+      "material": 32,
+      "quads": 568,
+      "degenerate": 0,
+      "negative_front": 0,
+      "nonmanifold": 0,
+      "boundary_edges": 112,
+      "seam_position_error": 0.0
+    }
+  ],
+  "visibility": [
+    {
+      "label": "before",
+      "nasal_temporal": [
+        [
+          377,
+          1879
+        ],
+        [
+          377,
+          1879
+        ]
+      ],
+      "far": [
+        {
+          "size": 960,
+          "angle": -90,
+          "pixels": 0
+        },
+        {
+          "size": 960,
+          "angle": 90,
+          "pixels": 0
+        },
+        {
+          "size": 1600,
+          "angle": -90,
+          "pixels": 0
+        },
+        {
+          "size": 1600,
+          "angle": 90,
+          "pixels": 0
+        }
+      ]
+    },
+    {
+      "label": "after",
+      "nasal_temporal": [
+        [
+          377,
+          1879
+        ],
+        [
+          377,
+          1879
+        ]
+      ],
+      "far": [
+        {
+          "size": 960,
+          "angle": -90,
+          "pixels": 0
+        },
+        {
+          "size": 960,
+          "angle": 90,
+          "pixels": 0
+        },
+        {
+          "size": 1600,
+          "angle": -90,
+          "pixels": 0
+        },
+        {
+          "size": 1600,
+          "angle": 90,
+          "pixels": 0
+        }
+      ]
+    }
+  ],
+  "comparison_sha256": "6e864028bb0857d9ce5544b00b4b02bd1cea9564a1db2bc52f5e8c470de72e8d",
+  "limitations": [
+    "Static diagnostic only. Only the independent collar vertices are modified; the common core is fixed. No rig or morph transfer.",
+    "Original image bytes preserved; old pigment remains. No final lash design.",
+    "Side white 956->955 at 960 and 2665->2661 at 1600 on +90; side white difference 2->3 at 960. No full geometry adoption; internal angle p95 slightly increases.",
+    "Geometry, normal and texture audit limited to static CPU model; original liner shape remains unsuitable."
+  ],
+  "local_script_sha256": "125403032e1ab208b6104790d1a2495fd435f3abf0f0ad070a72e0cf13e1fe85",
+  "replay_exact": true,
+  "previous_trials": [
+    {
+      "trial": 1,
+      "diagnostic_sha256": "3f769a7b5f4d6540a24e623c0b1e1a8482fc320b8a825c4b41e94ac80350b896",
+      "curvature": [
+        {
+          "before": {
+            "max": 47.30330040937484,
+            "p95": 21.45507157719751,
+            "over30": 27,
+            "seam_max": 69.38306559117437,
+            "seam_p95": 53.7688716912246
+          },
+          "after": {
+            "max": 135.33389457943244,
+            "p95": 19.592493447904502,
+            "over30": 42,
+            "seam_max": 56.68763583560783,
+            "seam_p95": 46.58576630532774
+          }
+        },
+        {
+          "before": {
+            "max": 52.482733918745566,
+            "p95": 21.824628331912276,
+            "over30": 29,
+            "seam_max": 69.52718739135717,
+            "seam_p95": 52.68485590447819
+          },
+          "after": {
+            "max": 135.2000690797005,
+            "p95": 20.63317156078516,
+            "over30": 47,
+            "seam_max": 56.68891796442782,
+            "seam_p95": 45.568184288693544
+          }
+        }
+      ],
+      "shape": [
+        {
+          "material": 31,
+          "quads": 615,
+          "degenerate": 0,
+          "negative_front": 0,
+          "nonmanifold": 0,
+          "boundary_edges": 110,
+          "seam_position_error": 0.0
+        },
+        {
+          "material": 32,
+          "quads": 616,
+          "degenerate": 0,
+          "negative_front": 0,
+          "nonmanifold": 0,
+          "boundary_edges": 112,
+          "seam_position_error": 0.0
+        }
+      ],
+      "reason": "new 80-to-seam strip has 135 degree fold"
+    },
+    {
+      "trial": 2,
+      "diagnostic_sha256": "63ce42404bdad3d2aa39d8393c7c022688d3ea1321aa1fe4ae58817c9939e448",
+      "curvature": [
+        {
+          "before": {
+            "max": 47.30330040937484,
+            "p95": 21.45507157719751,
+            "over30": 27,
+            "seam_max": 69.38306559117437,
+            "seam_p95": 53.7688716912246
+          },
+          "after": {
+            "max": 91.5665650942334,
+            "p95": 16.353153294681086,
+            "over30": 14,
+            "seam_max": 73.14355100956347,
+            "seam_p95": 68.21274539810798
+          }
+        },
+        {
+          "before": {
+            "max": 52.482733918745566,
+            "p95": 21.824628331912276,
+            "over30": 29,
+            "seam_max": 69.52718739135717,
+            "seam_p95": 52.68485590447819
+          },
+          "after": {
+            "max": 110.5884928419019,
+            "p95": 17.25551309147081,
+            "over30": 18,
+            "seam_max": 99.94615649644302,
+            "seam_p95": 73.51620792932303
+          }
+        }
+      ],
+      "shape": [
+        {
+          "material": 31,
+          "quads": 565,
+          "degenerate": 0,
+          "negative_front": 4,
+          "nonmanifold": 0,
+          "boundary_edges": 110,
+          "seam_position_error": 0.0
+        },
+        {
+          "material": 32,
+          "quads": 568,
+          "degenerate": 0,
+          "negative_front": 6,
+          "nonmanifold": 0,
+          "boundary_edges": 112,
+          "seam_position_error": 0.0
+        }
+      ],
+      "reason": "seam-matched radial ring reverses projection and has folds"
+    },
+    {
+      "trial": 3,
+      "diagnostic_sha256": "42b6ee72ba71958825395a97bb4f3c0db2c379a5317d82590afd135342c57e81",
+      "curvature": [
+        {
+          "before": {
+            "max": 47.30330040937484,
+            "p95": 21.45507157719751,
+            "over30": 27,
+            "seam_max": 69.38306559117437,
+            "seam_p95": 53.7688716912246
+          },
+          "after": {
+            "max": 91.85771302192919,
+            "p95": 18.923091694767944,
+            "over30": 31,
+            "seam_max": 40.640962620800515,
+            "seam_p95": 15.247113976113573
+          }
+        },
+        {
+          "before": {
+            "max": 52.482733918745566,
+            "p95": 21.824628331912276,
+            "over30": 29,
+            "seam_max": 69.52718739135717,
+            "seam_p95": 52.68485590447819
+          },
+          "after": {
+            "max": 90.59260570836145,
+            "p95": 20.01007911432585,
+            "over30": 36,
+            "seam_max": 39.42827920622173,
+            "seam_p95": 19.63116123888955
+          }
+        }
+      ],
+      "shape": [
+        {
+          "material": 31,
+          "quads": 565,
+          "degenerate": 0,
+          "negative_front": 0,
+          "nonmanifold": 0,
+          "boundary_edges": 110,
+          "seam_position_error": 0.0
+        },
+        {
+          "material": 32,
+          "quads": 568,
+          "degenerate": 0,
+          "negative_front": 0,
+          "nonmanifold": 0,
+          "boundary_edges": 112,
+          "seam_position_error": 0.0
+        }
+      ],
+      "reason": "tangent collar introduces internal fold despite seam improvement"
+    },
+    {
+      "trial": 4,
+      "diagnostic_sha256": "2abab4cb5314a513f842031885cb5a7b64eecdc897fb8fa191519094d26faa21",
+      "curvature": [
+        {
+          "before": {
+            "max": 47.30330040937484,
+            "p95": 21.45507157719751,
+            "over30": 27,
+            "seam_max": 69.38306559117437,
+            "seam_p95": 53.7688716912246
+          },
+          "after": {
+            "max": 91.85771302192919,
+            "p95": 18.990218499409647,
+            "over30": 35,
+            "seam_max": 40.640962620800515,
+            "seam_p95": 15.247113976113573
+          }
+        },
+        {
+          "before": {
+            "max": 52.482733918745566,
+            "p95": 21.824628331912276,
+            "over30": 29,
+            "seam_max": 69.52718739135717,
+            "seam_p95": 52.68485590447819
+          },
+          "after": {
+            "max": 90.59260570836145,
+            "p95": 19.48354233652688,
+            "over30": 35,
+            "seam_max": 39.42827920622173,
+            "seam_p95": 19.63116123888955
+          }
+        }
+      ],
+      "shape": [
+        {
+          "material": 31,
+          "quads": 565,
+          "degenerate": 0,
+          "negative_front": 0,
+          "nonmanifold": 0,
+          "boundary_edges": 110,
+          "seam_position_error": 0.0
+        },
+        {
+          "material": 32,
+          "quads": 568,
+          "degenerate": 0,
+          "negative_front": 0,
+          "nonmanifold": 0,
+          "boundary_edges": 112,
+          "seam_position_error": 0.0
+        }
+      ],
+      "reason": "normal-aware connectivity alone cannot fix collar internal fold"
+    }
+  ],
+  "seam_source_audit": {
+    "min_normal_x": [
+      0.0771111477924317,
+      0.07685608005486153
+    ],
+    "normal_x_below_point15": [
+      3,
+      3
+    ],
+    "max_successive_normal_degrees": [
+      27.795886155587255,
+      26.471233480429746
+    ],
+    "note": "Original face normals vary smoothly but nose-side tangent plane nearly vertical in front projection; not evidence that original seam is defective."
   }
 }
