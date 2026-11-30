@@ -329,9 +329,10 @@ for angle,data in [(-90,holdR),(90,holdL)]:
    E.extend(abs(est-t).tolist())
   held.append(dict(angle=angle,mesh=label,mean_absolute_error_px=float(np.mean(E)),sample_count=len(E)))
 # Front hold-out readings at distinct horizontal scanlines, using both original eyes.
-# These are manually read visible eye endpoints, not hidden anatomical boundaries.
-hold_front_R=[[264,795.0,828.0],[266,793.8,828.8],[269,793.2,827.0],[272,794.0,825.8],[275,795.0,824.2],[278,797.5,820.2],[280,799.5,814.0]]
-hold_front_L=[[264,692.0,724.8],[266,691.2,726.0],[269,693.0,726.8],[272,694.2,726.0],[275,695.8,725.0],[278,699.8,722.5],[280,706.0,720.5]]
+# Re-measured after the nasal opening correction, on enlarged raw images.
+# The nasal edge is low contrast; these manual visible endpoints are approximate.
+hold_front_R=[[264,791.5,830.0],[266,789.0,829.8],[269,788.8,828.4],[272,790.0,826.8],[275,792.5,824.0],[278,796.8,820.7],[280,801.5,816.0]]
+hold_front_L=[[264,690.0,728.0],[266,690.6,731.0],[269,692.0,731.0],[272,693.5,729.6],[275,696.1,727.2],[278,699.3,723.0],[280,704.0,718.3]]
 front_held=[]
 for label,ids in [('current',renders[0][2]),('prototype',renders[0][3])]:
  for name,data,half in [('right_image',hold_front_R,1),('left_image',hold_front_L,-1)]:
