@@ -12,9 +12,9 @@ from numba import njit
 root=Path(sys.argv[1]) if len(sys.argv)>1 else Path('/mnt/data')
 out=Path(sys.argv[2]) if len(sys.argv)>2 else root/'stage01/working';out.mkdir(parents=True,exist_ok=True)
 source=root/'stage01/working/model.glb'; raw=source.read_bytes(); sha=hashlib.sha256(raw).hexdigest();assert sha=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
-n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);b=raw[28+n:]
+n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n]);binbuf=raw[28+n:]
 def acc(i):
- a=g['accessors'][i];v=g['bufferViews'][a['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[a['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']];return np.ndarray((a['count'],nc),dtype=dt,buffer=b,offset=v.get('byteOffset',0)+a.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+ a=g['accessors'][i];v=g['bufferViews'][a['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[a['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']];return np.ndarray((a['count'],nc),dtype=dt,buffer=binbuf,offset=v.get('byteOffset',0)+a.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
 def sha_file(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 refs=[root/'ph3_00078_(1).png',root/'ph3_00084_(1).png',root/'ph3_00084_1(1).png']
 refhash=['b22eb02ebc75db88a83992a51529faac848564eea58fb7fe167c69ef6958b4f2','d855be51560635e160916a9b8cada4345f090dd24458ac46ab611c9e61ed2600','e6a8b6e320847e3d8238ecd7da22b47b74bd0d9e53e73a2b77ac06bd4d388930']
@@ -141,15 +141,15 @@ nx=np.cross(W[WF[:,1]]-W[WF[:,0]],W[WF[:,2]]-W[WF[:,0]])[:,0];print("white proje
 from shapely.geometry import MultiPoint
 _,_,oldI,oldIF=eye(1);iris_poly=MultiPoint(oldI[:,1:]).convex_hull
 assert Polygon(V[-N:,1:]).covers(iris_poly), 'iris outline not covered by common white'
-vv=[];ff=[];lookup={}
+vv=[];ff=[];lookup={};iris_sources=[]
 for t in WF:
  A=W[t];p=Polygon(A[:,1:]).intersection(iris_poly)
  if p.is_empty or p.geom_type!='Polygon' or p.area<1e-17:continue
  yz=np.array(p.exterior.coords)[:-1];mat=np.vstack([A[:,1:].T,np.ones(3)]);weights=np.c_[yz,np.ones(len(yz))]@np.linalg.inv(mat).T;x=weights@A[:,0]+.000025
  ix=[]
- for row in np.c_[x,yz]:
+ for row,weight in zip(np.c_[x,yz],weights):
   key=tuple(np.round(row,11))
-  if key not in lookup:lookup[key]=len(vv);vv.append(row)
+  if key not in lookup:lookup[key]=len(vv);vv.append(row);iris_sources.append((t.copy(),weight.copy()))
   ix.append(lookup[key])
  for j in range(1,len(ix)-1):
   ids=[ix[0],ix[j],ix[j+1]]
@@ -208,6 +208,63 @@ for sign,p in zip([-1,1],common):
  # Shared core is mirrored, exterior seam is matched to the actual body boundary.
  if sign<0:v[:,1]*=-1;ff=ff[:,[0,2,1]];qq=qq[:,[0,3,2,1]]
  new.append((v,ff,31 if sign<0 else 32));e=np.sort(np.concatenate([qq[:,[0,1]],qq[:,[1,2]],qq[:,[2,3]],qq[:,[3,0]]]),axis=1);_,c=np.unique(e,axis=0,return_counts=True);area=np.linalg.norm(np.cross(v[ff[:,1]]-v[ff[:,0]],v[ff[:,2]]-v[ff[:,0]]),axis=1);nn=np.cross(v[ff[:,1]]-v[ff[:,0]],v[ff[:,2]]-v[ff[:,0]]);topology.append(dict(vertices=len(v),quad_faces=len(qq),triangles=len(ff),boundary_edges=int((c==1).sum()),nonmanifold=int((c>2).sum()),degenerate=int((area<1e-12).sum()),front_negative=int((nn[:,0]<-1e-12).sum()),seam_max_error=float(np.max(abs(v[-len(p):]-seams[len(topology)])))))
+# Snapshot the previous nasal-corrected prototype for the before/after comparison.
+previous_core=[(body.copy(),bf.copy(),20)]+[(v.copy(),f.copy(),m) for v,f,m in new]
+for sign in [-1,1]:
+ w,f,i,k=eye_new(sign);previous_core.extend([(w,f,26 if sign<0 else 28),(i,k,30 if sign<0 else 33)])
+# Common outer transition reconstruction. The two sides share every free depth
+# variable; the aperture and both existing face seam loops are fixed. Optimize
+# actual triangle normals, rather than smoothing the texture or a single view.
+from scipy.optimize import least_squares
+from scipy.sparse import lil_matrix
+from collections import defaultdict
+
+def _unit(x):return x/np.maximum(np.linalg.norm(x,axis=-1,keepdims=True),1e-30)
+def _norm(v,f):return _unit(np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]))
+def _edges(f):
+ d=defaultdict(list)
+ for i,t in enumerate(f):
+  for u,v in zip(t,np.roll(t,-1)):d[tuple(sorted([int(u),int(v)]))].append(i)
+ return d
+free=np.arange(3*N,len(V));freeidx={int(v):i for i,v in enumerate(free)};x0=V[free,0].copy()*1000
+# Body seam matching includes exact coordinate-welded neighboring face triangles.
+bkeys=np.round(body,7);bed=defaultdict(list);bn=_norm(body,bf)
+for k,t in enumerate(bf):
+ for u,v in zip(t,np.roll(t,-1)):bed[tuple(sorted([tuple(bkeys[u]),tuple(bkeys[v])]))].append(k)
+info=[]
+for v,f,m in new:
+ ed=_edges(f);pairs=np.array([a for e,a in ed.items() if len(a)==2 and any(x in freeidx for x in f[a].ravel())],int);allpairs=np.array([a for a in ed.values() if len(a)==2]);seam=[];bt=[]
+ for (u,w),ks in ed.items():
+  if len(ks)==1 and min(u,w)>=len(V):
+   key=tuple(sorted([tuple(np.round(v[u],7)),tuple(np.round(v[w],7))]));ix=bed[key];assert len(ix)==1;seam.append(ks[0]);bt.append(ix[0])
+ info.append((v.copy()*1000,f,pairs,allpairs,np.array(seam),np.array(bt)))
+
+def residual(x):
+ out=[]
+ for v,f,pairs,allpairs,seam,bt in info:
+  z=v.copy();z[free,0]=x;n=_norm(z,f);out.append((n[pairs[:,0]]-n[pairs[:,1]]).ravel());out.append(1.2*(n[seam]-bn[bt]).ravel())
+ return np.r_[*out,.10*(x-x0)]
+sp=lil_matrix((len(residual(x0)),len(x0)),dtype=np.int8);o=0
+for v,f,pairs,allpairs,seam,bt in info:
+ for a,b in pairs:
+  ids=[freeidx[i] for i in np.unique(np.r_[f[a],f[b]]) if i in freeidx];sp[o:o+3,ids]=1;o+=3
+ for a in seam:
+  ids=[freeidx[i] for i in f[a] if i in freeidx];sp[o:o+3,ids]=1;o+=3
+for i in range(len(x0)):sp[o+i,i]=1
+fit=least_squares(residual,x0,jac_sparsity=sp.tocsr(),bounds=(x0-2.4,x0+2.4),max_nfev=100,ftol=1e-6,gtol=1e-6)
+change=np.zeros(len(V));change[free]=(fit.x-x0)/1000
+# Preserve the exact shared projected triangle partition of the white and lid.
+V[:,0]+=change;W[len(P):,0]+=change[N:];
+for j,(t,w) in enumerate(iris_sources):
+ # All clipped iris vertices preserve the exact offset to the new white triangle.
+ IR[j,0]=w@W[t,0]+.000025
+transition_stats=[]
+for i,(v0,f,pairs,allpairs,seam,bt) in enumerate(info):
+ old=v0/1000;v=old.copy();v[:len(V),0]=V[:,0];a=_norm(old,f);b=_norm(v,f);angles=lambda n:np.degrees(np.arccos(np.clip((n[allpairs[:,0]]*n[allpairs[:,1]]).sum(1),-1,1)))
+ aa=angles(a);bb=angles(b);sa=np.degrees(np.arccos(np.clip((a[seam]*bn[bt]).sum(1),-1,1)));sb=np.degrees(np.arccos(np.clip((b[seam]*bn[bt]).sum(1),-1,1)))
+ transition_stats.append(dict(internal_over60_before_after=[int((aa>60).sum()),int((bb>60).sum())],internal_over90_before_after=[int((aa>90).sum()),int((bb>90).sum())],internal_max_before_after=[float(aa.max()),float(bb.max())],seam_max_before_after=[float(sa.max()),float(sb.max())],max_face_normal_change=float(np.max(np.degrees(np.arccos(np.clip((a*b).sum(1),-1,1))))),max_depth_displacement=float(abs(change).max())))
+ new[i]=(v,f,new[i][2])
+print('TRANSITION',transition_stats,flush=True)
 # Render actual arrays using depth-buffer rasterization. No skinning of candidate; static body morphs included.
 base=[]
 for m in range(3):
@@ -248,6 +305,10 @@ with tempfile.TemporaryDirectory() as tmp:
  for k,(v,f,m) in enumerate(cand):
   a=loaded.geometry[f'p{k}_{m}'];assert np.array_equal(a.faces,f) and np.max(abs(a.vertices-v))<4e-8;reloaded.append((np.asarray(a.vertices),np.asarray(a.faces),m))
  cand=reloaded;proto_hash=sha_file(p)
+ previous_scene=trimesh.Scene()
+ for k,(v,f,m) in enumerate(previous_core):previous_scene.add_geometry(trimesh.Trimesh(vertices=v,faces=f,process=False),geom_name=f'p{k}_{m}',node_name=f'p{k}_{m}')
+ pp=Path(tmp)/'previous.glb';pp.write_bytes(previous_scene.export(file_type='glb'));previous_hash=sha_file(pp);assert previous_hash=='bc1da270c649fcfc255ae596159e5f29c42e53eb120d4eb9bedef4ca5fc7e98c',previous_hash
+ previous_loaded=trimesh.load(pp,force='scene',process=False);previous_core=[(np.asarray(previous_loaded.geometry[f'p{k}_{m}'].vertices),np.asarray(previous_loaded.geometry[f'p{k}_{m}'].faces),m) for k,(v,f,m) in enumerate(previous_core)]
 # Rendering metrics: each view, material id and eight-connected closed background.
 from scipy.ndimage import binary_fill_holes
 views=[0,-45,45,-90,90];renders={};stats=[]
@@ -329,8 +390,7 @@ for angle,data in [(-90,holdR),(90,holdL)]:
    E.extend(abs(est-t).tolist())
   held.append(dict(angle=angle,mesh=label,mean_absolute_error_px=float(np.mean(E)),sample_count=len(E)))
 # Front hold-out readings at distinct horizontal scanlines, using both original eyes.
-# Re-measured after the nasal opening correction, on enlarged raw images.
-# The nasal edge is low contrast; these manual visible endpoints are approximate.
+# These are manually read visible eye endpoints, not hidden anatomical boundaries.
 hold_front_R=[[264,791.5,830.0],[266,789.0,829.8],[269,788.8,828.4],[272,790.0,826.8],[275,792.5,824.0],[278,796.8,820.7],[280,801.5,816.0]]
 hold_front_L=[[264,690.0,728.0],[266,690.6,731.0],[269,692.0,731.0],[272,693.5,729.6],[275,696.1,727.2],[278,699.3,723.0],[280,704.0,718.3]]
 front_held=[]
@@ -343,33 +403,29 @@ for label,ids in [('current',renders[0][2]),('prototype',renders[0][3])]:
    E.extend(abs(np.array([x.min()+.5,x.max()+.5])-((np.array([lo,hi])-760)*scale+480)).tolist())
   front_held.append(dict(mesh=label,eye=name,mean_absolute_error_px=float(np.mean(E)),sample_count=len(E)))
 print('heldout',held,front_held,'render holes',sum(x['closed_background'] for x in all_views),'far',[(x['size'],x['angle'],x['far_eye_pixels']) for x in all_views if x['far_eye_pixels'] is not None],flush=True)
-# Produce actual source-curve overlays and mesh renders, in shared registered pixel coordinates.
-font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';titlefont=ImageFont.truetype(font,24);small=ImageFont.truetype(font,16)
-canvas=Image.new('RGB',(1200,1090),(242,244,247));draw=ImageDraw.Draw(canvas);draw.text((20,12),'STAGE 01 | Fixed reference traces and new common eye core',font=titlefont,fill='#14283b');draw.text((20,47),'Prototype: actual triangles, static geometry only / no lashes, UV or rig integration yet',font=small,fill='#34485a')
-for j,t in enumerate(['Reference traces','Current mesh (material IDs)','New core + fixed face seam']):draw.text((20+j*400,84),t,font=small,fill='#14283b')
-# register raw images using shared transform, draw trace overlays before transform.
+# Same-scale original and before/after renders of the actual saved/reloaded meshes.
+font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';boldfont='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+titlefont=ImageFont.truetype(boldfont,28);small=ImageFont.truetype(font,17);head=ImageFont.truetype(boldfont,19)
+canvas=Image.new('RGB',(1440,1260),(241,244,246));draw=ImageDraw.Draw(canvas)
+draw.text((24,20),'STAGE 01 | Common skin transition reconstruction',font=titlefont,fill='#14283b')
+draw.text((24,57),'Same aperture, iris dimensions and face seam. Static neutral-shape prototypes; no lash or texture integration.',font=small,fill='#34485a')
+for j,t in enumerate(['Original reference','Before | nasal-corrected core','After | reconstructed transition']):draw.text((24+j*470,100),t,font=head,fill='#14283b')
 raws=[Image.open(p).convert('RGB') for p in refs]
-for k,ang in enumerate([0,-90,90]):
- if ang==0:
-  im=raws[0].copy();d=ImageDraw.Draw(im);d.line([tuple(x) for x in np.vstack([frontR,frontR[0]])],fill='#00b7bd',width=1);d.line([tuple(x) for x in np.vstack([frontL,frontL[0]])],fill='#00b7bd',width=1);d.line(lash_front_R,fill='#efb400',width=1);d.line(lash_front_L,fill='#efb400',width=1);ref=im.transform((960,960),Image.Transform.AFFINE,(1/scale,0,760-480/scale,0,1/scale,-ty/scale),Image.Resampling.BICUBIC);crop=(175,520,785,660)
- else:
-  idx=2 if ang==-90 else 1;im=raws[idx].copy();d=ImageDraw.Draw(im);p=sideR if ang==-90 else sideL
-  for col,cl in zip([1,2,3],['#00b7bd','#ffa900','#0a78e0']):d.line([(float(x[col]),float(x[0])) for x in p],fill=cl,width=1)
-  d.line(lash_side_R if ang==-90 else lash_side_L,fill='#efb400',width=1)
-  if ang==-90:ref=im.transform((960,960),Image.Transform.AFFINE,(1/scale,0,-tx/scale,0,1/scale,-ty/scale),Image.Resampling.BICUBIC);crop=(555,520,680,655)
-  else:ref=im.transform((960,960),Image.Transform.AFFINE,(1/scale,0,1520-(960-tx)/scale,0,1/scale,-ty/scale),Image.Resampling.BICUBIC);crop=(280,520,405,655)
- y=110+k*230;draw.text((20,y),f'{ang:+d} deg',font=small,fill='#14283b')
- for j,im in enumerate([ref,Image.fromarray(renders[ang][0]),Image.fromarray(renders[ang][1])]):
-  q=im.crop(crop);q.thumbnail((380,195));canvas.paste(q,(20+j*400+(380-q.width)//2,y+24))
-# new quad layout and oblique actual render.
-for j,ang in enumerate([-45,45]):
- q=Image.fromarray(renders[ang][1]).crop((200,520,780,660));q.thumbnail((380,130));canvas.paste(q,(20+j*400,835));draw.text((20+j*400,810),f'Prototype {ang:+d} deg',font=small,fill='#14283b')
-# wireframe projected new shared core, not illustrative diagram.
-xy=np.c_[V[:,1]*6000+480,(.425-V[:,2])*6000+480];lo=xy.min(0);hi=xy.max(0);sc=min(340/(hi-lo)[0],165/(hi-lo)[1]);xy=(xy-lo)*sc+np.array([820,840]);
-for q in Q:draw.line([tuple(xy[i]) for i in np.r_[q,q[0]]],fill='#377c85',width=1)
-draw.text((820,810),'New common quad core',font=small,fill='#14283b');draw.text((20,1050),'Prototype is not an approved model. Static prototype only; final reference fit, lashes and full rigged GLB integration remain incomplete.',font=small,fill='#763b2d')
+rows=[(0,(545,520,775,655),'FRONT | one eye'),(-90,(550,515,690,655),'SIDE | -90 deg'),(90,(270,515,410,655),'SIDE | +90 deg'),(-45,(205,520,780,665),'OBLIQUE | -45 deg'),(45,(180,520,755,665),'OBLIQUE | +45 deg')]
+for k,(ang,crop,label) in enumerate(rows):
+ y=135+k*210;draw.text((24,y),label,font=head,fill='#34485a');z=1600/960
+ if ang==0:ref=raws[0].transform((1600,1600),Image.Transform.AFFINE,(1/(scale*z),0,760-480/scale,0,1/(scale*z),-ty/scale),Image.Resampling.BICUBIC)
+ elif ang==-90:ref=raws[2].transform((1600,1600),Image.Transform.AFFINE,(1/(scale*z),0,-tx/scale,0,1/(scale*z),-ty/scale),Image.Resampling.BICUBIC)
+ elif ang==90:ref=raws[1].transform((1600,1600),Image.Transform.AFFINE,(1/(scale*z),0,1520-(960-tx)/scale,0,1/(scale*z),-ty/scale),Image.Resampling.BICUBIC)
+ else:ref=None
+ ims=[ref,Image.fromarray(render(previous_core,ang,1600)[0]),Image.fromarray(render(cand,ang,1600)[0])]
+ for j,im in enumerate(ims):
+  if im is None:draw.text((30,y+89),'No oblique reference',font=small,fill='#77838c');continue
+  q=im.crop(tuple(int(round(x*z)) for x in crop));factor=min(438/q.width,176/q.height);q=q.resize((round(q.width*factor),round(q.height*factor)),Image.Resampling.LANCZOS);canvas.paste(q,(24+j*470+(438-q.width)//2,y+28))
+draw.text((24,1195),'Actual mesh triangles, material IDs and flat directional shading. Both prototypes were saved and reloaded.',font=small,fill='#34485a')
+draw.text((24,1220),'NOT APPROVED: side contour target and upper lash appearance remain incomplete. Rigged production GLB is unchanged.',font=small,fill='#763b2d')
 canvas.save(out/'comparison.png')
 # Measure trace vs independent raw pixel color threshold on alternate rows, not a final acceptance test.
 # Fit and evaluation are independent samples of the same illustration, not independent photographs.
-report=dict(stage='01',status='design prototype; production GLB unchanged; no stage acceptance',source_sha256=sha,reference_hashes=dict(zip([p.name for p in refs],refhash)),registration=dict(scale=scale,ty=ty,side_tx=tx,front_center_x=760,method='inherited approximate non-eye anchor transform; front center fixed; not calibrated'),trace_raw_pixels=dict(front_right=frontR.tolist(),front_left=frontL.tolist(),front_shared=front.tolist(),side_right=sideR.tolist(),side_left=sideL.tolist(),side_shared=side.tolist(),lash_front_right=lash_front_R,lash_front_left=lash_front_L,lash_side_right=lash_side_R,lash_side_left=lash_side_L,notes='manual traces of visible boundaries; hidden iris and lash root not directly observable'),design=dict(rim_arc_samples=N,radial_fractions=fractions.tolist(),iris_center_yz=[cy,cz],iris_radii_yz=[ry,rz],iris_nominal_gap=.000025,iris_display_triangles=len(IRF),iris_display_vertices=len(IR),iris_tessellation="static conforming triangles, not final morph topology",contact_gap=.000055,white_quad_faces=len(WQ),white_vertices=len(W),white_covered_rings=rings-1,common_core_vertices=len(V),common_core_quads=len(Q),rim_width_model_units=float(np.ptp(rimYZ[:,0])),rim_height_model_units=float(np.ptp(rimYZ[:,1])),minimum_projected_socket_margin=float(gap.min()),prototype_glb_sha256=proto_hash,prototype_reloaded=True,prototype_saved_only_in_temporary_directory=True,white_and_iris_mirror_exact=True,topology=topology),render=stats,extended_render=all_views,static_contact=dict(method='strict noncoplanar segment-triangle, inclusive nonshared boundary, near-coplanar projected positive area >1e-14, tolerance 1e-8; intended shared contacts excluded',pairs=static),holdout=dict(side_right=holdR,side_left=holdL,results=held,front_right=hold_front_R,front_left=hold_front_L,front_results=front_held,side_target_px=float(.02*np.max(side[:,3]-side[:,1])*scale),front_target_px=float(.02*np.ptp(front[:,0])*scale),target='2% of original visible eye width in each view; approximate manual points on same source, no final acceptance'),limitations=['New static core not integrated with skin, morphs, UVs, lashes or production GLB.','Prototype rendering uses material ID diffuse approximation; no final texture.','White and lid share covered triangle partition; iris static display clipped to white triangles. Static contact audit limited to prototype pairs, no dynamic collision certification.','Iris ellipse and depth extrapolation are design assumptions, not uniquely observable from drawings.','Hold-out scanlines on the same drawings are separate from the fitted points but not independent camera views or final contour acceptance. No dynamic collision, UE5, initial original GLB verification or binary GitHub transfer.'])
-report['nasal_white_front']=nasal_metrics(renders[0][3]);report['comparison_sha256']=sha_file(out/'comparison.png');(out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:report[k] for k in ['status','render']},indent=2));print({k:v for k,v in report['design'].items() if k!='topology'});print([{k:v for k,v in m.items() if k!='quad_indices'} for m in topology])
+report=dict(stage='01',status='unapproved transition-reconstructed static design; production GLB unchanged',source_sha256=sha,reference_hashes=dict(zip([p.name for p in refs],refhash)),registration=dict(scale=scale,ty=ty,side_tx=tx,front_center_x=760,method='inherited approximate non-eye anchor transform; front center fixed; not calibrated'),trace_raw_pixels=dict(front_right=frontR.tolist(),front_left=frontL.tolist(),front_shared=front.tolist(),side_right=sideR.tolist(),side_left=sideL.tolist(),side_shared=side.tolist(),lash_front_right=lash_front_R,lash_front_left=lash_front_L,lash_side_right=lash_side_R,lash_side_left=lash_side_L,notes='manual traces of visible boundaries; hidden iris and lash root not directly observable'),design=dict(rim_arc_samples=N,radial_fractions=fractions.tolist(),iris_center_yz=[cy,cz],iris_radii_yz=[ry,rz],iris_nominal_gap=.000025,iris_display_triangles=len(IRF),iris_display_vertices=len(IR),iris_tessellation="static conforming triangles, not final morph topology",contact_gap=.000055,white_quad_faces=len(WQ),white_vertices=len(W),white_covered_rings=rings-1,common_core_vertices=len(V),common_core_quads=len(Q),rim_width_model_units=float(np.ptp(rimYZ[:,0])),rim_height_model_units=float(np.ptp(rimYZ[:,1])),minimum_projected_socket_margin=float(gap.min()),prototype_glb_sha256=proto_hash,prototype_reloaded=True,prototype_saved_only_in_temporary_directory=True,white_and_iris_mirror_exact=True,topology=topology),render=stats,extended_render=all_views,static_contact=dict(method='strict noncoplanar segment-triangle, inclusive nonshared boundary, near-coplanar projected positive area >1e-14, tolerance 1e-8; intended shared contacts excluded',pairs=static),holdout=dict(side_right=holdR,side_left=holdL,results=held,front_right=hold_front_R,front_left=hold_front_L,front_results=front_held,side_target_px=float(.02*np.max(side[:,3]-side[:,1])*scale),front_target_px=float(.02*np.ptp(front[:,0])*scale),target='2% of original visible eye width in each view; approximate manual points on same source, no final acceptance'),limitations=['Transition-reconstructed static core not integrated with skin, morphs, UVs, lashes or production GLB.','Prototype rendering uses material ID diffuse approximation; no final texture.','White and lid share covered triangle partition; iris static display clipped to white triangles. Static contact audit limited to prototype pairs, no dynamic collision certification.','Iris ellipse and depth extrapolation are design assumptions, not uniquely observable from drawings.','Hold-out scanlines on the same drawings are separate from the fitted points but not independent camera views or final contour acceptance. No dynamic collision, UE5, initial original GLB verification or binary GitHub transfer.'])
+report['transition_reconstruction']=dict(previous_prototype_sha256=previous_hash,stats=transition_stats,free_vertices=len(free),optimization_cost=float(fit.cost),max_nfev=100,regularization=.10,seam_weight=1.2,bounds_mm=2.4);report['nasal_white_front']=nasal_metrics(renders[0][3]);report['comparison_sha256']=sha_file(out/'comparison.png');(out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:report[k] for k in ['status','render']},indent=2));print({k:v for k,v in report['design'].items() if k!='topology'});print([{k:v for k,v in m.items() if k!='quad_indices'} for m in topology])
