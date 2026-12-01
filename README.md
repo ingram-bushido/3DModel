@@ -1,6 +1,6 @@
 # 3DModel — 作業引き継ぎ
 更新日：2026-12-01（JST）
-状態：工程00維持、工程01未合格。上まつ毛主帯全体の多視点制約設計を暫定採用。最新識別値は末尾参照。
+状態：工程00維持、工程01未合格。上まつ毛全体改善の基準を維持し、問題一覧と設計計画を再整理。最新識別値は末尾参照。
 
 ## 現行基準・再現
 - 原本GLB SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da、4K原本 82dcb1d90e44718d3ad76c898004eab825d399a05393f76e69992da6a6a8113e。原画4件と登録情報はworking/design.json。原本5実体は会話環境にあり、mainにはない（9dec95c5…の先行マージで除外、旧コミット017ed1cf…にはLFSポインタのみ）。.gitattributesは空。無断復元・原本変更なし。
@@ -117,3 +117,10 @@
 - 左右まつ毛268/267頂点のPOSITION/NORMALのみ、根元・耳側107頂点ずつ位置法線固定。新規貫通/近接接触・縮退・面反転・非多様体・重複面0。38方向で開口/虹彩マスク差・新規背景・真横奥側眼球露出0。正面/側面4/8/16倍の可視成分数悪化なし。85度の離散描画で1サンプルの囲まれた皮膚IDを検出した箇所は、連続投影多角形から遮蔽を差し引いた局所ROIに閉じた穴0（全方向連続証明ではない）。全非対象bufferView/JSON（対象accessor bounds除く）、原本BIN接頭部、67ジョイント・6アニメーション維持。
 - ローカル完全版 `OPENBLAS_NUM_THREADS=1 python scripts/source_design_stage01.py INPUT_ROOT OUTPUT_DIR --global-lash-stage01 PREDECESSOR_GLB` を2回実行、GLB/PNG/生成時JSON完全一致。検証済み深度配列からの復元 `--replay-global-lash-depth` も同一GLB SHAを確認。リモートに同等の復元分岐を追加、統合ラッパー未実行。完全版スクリプトSHA 305ba0ec7d2a364d7ec6581d5a9ebfafd8d01b6bbce839a3b1760b0b74271a98、詳細report SHA 69f292f0bf4f02c9eb6c011dceccf4acf490780a723251e0e30202188a8a690d。直接gitはDNS制限で失敗、GLB/PNG実体未転送。詳細はworking/report.json latest_global_lash_refinement。
 - 工程01未合格。上まつ毛側面の高さ、耳側先端、細毛束、虹彩下端、眉/二重線が残る。CPU静止近似、共有頂点自己面対除外、動的/UE5未検証。次は主帯全体の改善を保護して上縁・毛束先端・根元構造を独立した輪郭と多視点条件で設計する。
+
+
+## 最新：問題一覧・構造設計計画の再整理と横方向試験（2026-12-02 JST）
+- 現行GLB a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56（130485244 bytes）および原本/正面/左右原画を実SHA照合。今回はGLB変更なし。優先度0の原画登録/評価条件、主帯・自由毛束/付着、鼻側開口/白目、虹彩下端、下アイライン/眉/二重線、後工程材質/動作を問題一覧と依存順で整理。working/design.json latest_structure_problem_plan、working/report.json latest_structure_problem_audit 参照。
+- 側面投影を固定した横方向の実三角形深度順序LPを試験。−1側全体1倍は主帯最大誤差悪化、0.5倍は16倍2・32倍3孤立サンプル。＋1側全体2案と中央/耳側の分離案は主帯退行。先端x<22固定・x32まで減衰した−1側案は上側暗色IoU74.56→76.51%、主帯77.48→78.71%、平均誤差改善、最大7.945px不変。96指標7改善/89不変/悪化0、交差/反転/縮退0、4/8/16/32倍成分数維持、38方向で開口/虹彩/背景差0。85度に1離散画素、局所連続投影ROI閉穴0。改善が小さく原画との差を解消できないため全試験不採用。試験GLB保存再読込後削除、現行GLB保持。
+- 細毛束代表点11点ずつの前方深度+0.125..8px（0.125刻み）を側面手トレースまたは遮蔽で検査、適合点0/11、1/11。点サンプル・暫定輪郭であり全形状不可能の証明ではない。次は正側面登録の不確実性と付着/自由毛束の対応を確定して構造を再設計。横方向行包絡変形の反復は終了。
+- ローカル完全版 `OPENBLAS_NUM_THREADS=1 python scripts/source_design_stage01.py INPUT_ROOT OUTPUT_DIR --audit-global-lash-structure CURRENT_GLB` 実行、試験GLB/比較PNG SHA再現。局所連続投影は別実行。ローカルコードSHA 3920de87bbffdbe020db743081beef4b5ca9f65e6d4d2710a1a6619018636ce9、詳細report SHA 95535e706de15f5cf30d93c83ce1e77b01cbedd61a333ff4f0acbc9746e3b7aa、不採用診断PNG SHA 32d0c0837b96985f3f1821b6ef712252d33f5a2444290e427139e568bbcf11dd。リモート追加の読取専用 `--audit-current-strand-corridor` は点サンプル検査のみ（統合ラッパー未実行）。GLB/PNG実体未転送。工程01未合格。動的/UE5未検証。

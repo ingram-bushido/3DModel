@@ -3900,5 +3900,220 @@
       "Require 96 existing metrics non-regressive, visible side improvements, 38 sampled camera checks, actual 3D contact comparison and saved GLB replay."
     ],
     "next": "Retain substantial profile improvement; separate upper height and fine strand tip/root structural residuals, and front excess, avoid local scalar optimization as completion."
+  },
+  "latest_structure_problem_plan": {
+    "status": "Stage01 incomplete; all new trials rejected, baseline unchanged",
+    "baseline_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
+    "baseline_bytes": 130485244,
+    "diagnostic_comparison_sha256": "32d0c0837b96985f3f1821b6ef712252d33f5a2444290e427139e568bbcf11dd",
+    "local_report_sha256": "95535e706de15f5cf30d93c83ce1e77b01cbedd61a333ff4f0acbc9746e3b7aa",
+    "local_script_sha256": "3920de87bbffdbe020db743081beef4b5ca9f65e6d4d2710a1a6619018636ce9",
+    "problems": [
+      {
+        "id": "P0",
+        "priority": 0,
+        "problem": "Registration/independent source contours; fixed prior fit approximate, prior alternate profile y differs ~3px, no oblique reference, brow extraction unreliable",
+        "action": "Separate source-only annotated landmarks and uncertainty from target-fit evaluation; retain legacy metrics for regression."
+      },
+      {
+        "id": "P1",
+        "priority": 1,
+        "problem": "Upper ribbon and free strands; front overwidth and absent fine tips, profile belt IoU49.93/52.41%, maximum upper pigment error8.13/7.62px",
+        "action": "Define main belt attachment and separate free tips, 3D feasibility corridor and independent quads; preserve opening and non-target body."
+      },
+      {
+        "id": "P2",
+        "priority": 2,
+        "problem": "Medial sclera and opening; profile white IoU69.11/73.49%, nasal width2.165/1.870px; angular boundary",
+        "action": "Independent nasal trace and coupled rim/support/skin surface design."
+      },
+      {
+        "id": "P3",
+        "priority": 2,
+        "problem": "Iris lower boundary; front maximum error7.49/6.95px",
+        "action": "Identify occlusion vs actual iris shape, retain common dimensions and actual support gap."
+      },
+      {
+        "id": "P4",
+        "priority": 3,
+        "problem": "Lower liner, crease and brow; source and model evaluation masks incomplete",
+        "action": "Separate surface pigment from geometry; trace crease and brow independently."
+      },
+      {
+        "id": "P5",
+        "priority": 4,
+        "problem": "Static CPU-only rendering; material/motion/UE5 unverified",
+        "action": "Complete static shape before later stages; verify protected data and engine/motion separately."
+      }
+    ],
+    "plan": [
+      "Lock original and current hash, compare all visible contours and annotation uncertainty.",
+      "Define attached belt, free tips, skin and eye interaction as distinct structural requirements, establish compatible 3D corridors.",
+      "Reconstruct only defective independent structures; keep body, skin seams, opening and iris support.",
+      "Compare fixed and sensitivity registrations, all region contours and oblique appearance.",
+      "Require visible improvement AND strict non-regression (96 existing metrics, 38 viewpoints, 4/8/16/32x raster, triangle contacts and protected bytes).",
+      "Save and adopt only after passing; otherwise preserve existing baseline."
+    ],
+    "trials": [
+      {
+        "sign": -1,
+        "mode": "row-envelope lateral 1.0",
+        "upper_iou": 0.7973,
+        "rejected": "manual belt maximum error worsened"
+      },
+      {
+        "sign": -1,
+        "mode": "row-envelope lateral .5",
+        "upper_iou": 0.7848,
+        "rejected": "16x two and 32x three isolated samples at medial tip"
+      },
+      {
+        "sign": 1,
+        "mode": "row-envelope lateral 1.0",
+        "upper_iou": 0.7509,
+        "rejected": "belt and component regression"
+      },
+      {
+        "sign": 1,
+        "mode": "row-envelope lateral .5",
+        "upper_iou": 0.7453,
+        "rejected": "belt and component regression"
+      },
+      {
+        "sign": 1,
+        "mode": "central/ear segment fixed medial x<38",
+        "upper_iou": 0.7342,
+        "rejected": "belt IoU and max error regression"
+      },
+      {
+        "sign": -1,
+        "mode": "fixed medial x<22, taper to x32",
+        "upper_iou": [
+          0.7455956036851463,
+          0.7651439920556107
+        ],
+        "upper_mean": [
+          1.2502167233349253,
+          1.136176440952508
+        ],
+        "upper_max": [
+          7.945124291035352,
+          7.945124291035352
+        ],
+        "belt_iou": [
+          0.7748441510817748,
+          0.7871036504130029
+        ],
+        "rejected": "limited visible improvement; 85 degree sparse raster sample; exact local projection had no enclosed hole"
+      }
+    ],
+    "last_trial": {
+      "sha256": "1b1da24781ab7a21e47077a77c51573606a21504b553bb8665746a58ab5ae19d",
+      "changed_vertices": 275,
+      "changed_bufferViews": [
+        1281,
+        1282
+      ],
+      "new_contacts": 0,
+      "aabb_pairs": 5183,
+      "invalid_projection": 0,
+      "negative_face_dot": 0,
+      "new_degenerate": 0,
+      "min_normal_cos": 0.7147107656937491,
+      "metrics_checked": 96,
+      "improved": 7,
+      "regressions": 0,
+      "views": 38,
+      "new_background": 0,
+      "opening_diff": 0,
+      "iris_diff": 0,
+      "components_nonregressive_at_4_8_16_32": true,
+      "local_85_degree_raster_holes_before_after": [
+        0,
+        1
+      ],
+      "continuous_local_projection_roi": [
+        30,
+        22,
+        40,
+        28
+      ],
+      "continuous_closed_holes_before_after": [
+        0,
+        0
+      ],
+      "original_prefix_exact": true,
+      "non_target_views_exact": true,
+      "non_target_json_exact_except_accessor_bounds": true,
+      "joints": 67,
+      "animations": 6,
+      "deleted": true
+    },
+    "corridor": {
+      "sample_points": [
+        [
+          16,
+          38
+        ],
+        [
+          16,
+          44
+        ],
+        [
+          25,
+          44
+        ],
+        [
+          11,
+          46
+        ],
+        [
+          21,
+          45
+        ],
+        [
+          20,
+          40
+        ],
+        [
+          25,
+          40
+        ],
+        [
+          30,
+          39
+        ],
+        [
+          22,
+          42
+        ],
+        [
+          28,
+          41
+        ],
+        [
+          32,
+          37
+        ]
+      ],
+      "depth_range_px": [
+        0.125,
+        8
+      ],
+      "step_px": 0.125,
+      "compatible_minus": 0,
+      "compatible_plus": 1,
+      "method": "actual non-lash front depth plus offsets, require side manual mask or side occlusion by .05px",
+      "limitation": "discrete points and approximate traces, not proof of all continuous 3D structures"
+    },
+    "replay": {
+      "local_mode": "--audit-global-lash-structure",
+      "trial_glb_and_comparison_hash_reproduced": true,
+      "continuous_roi_test": "separate",
+      "remote_mode": "--audit-current-strand-corridor",
+      "remote_wrapper_executed": false,
+      "binary_transfer": "not completed"
+    },
+    "next": "Treat target geometry as a design problem, not serial scalar displacement. Resolve independent source registration/trace uncertainty and choose consistent main belt and free tip corridor, then construct quads and evaluate. Do not repeat lateral row-envelope trials. Stage01 incomplete."
   }
 }
