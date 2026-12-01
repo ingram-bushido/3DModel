@@ -2068,5 +2068,82 @@
       "iris-fixed field amplitude 4 native px increased visible nasal sclera but produced lash holes"
     ],
     "next": "Separate lash attachment and medial rim/support depth constraints; protect visible iris and independently refine pale wedge boundary; preserve baseline."
+  },
+  "nasal_constraint_adoption": {
+    "status": "Stage01 provisional adoption; not stage qualification",
+    "predecessor": "514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5",
+    "candidate": "7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134",
+    "method": "Exact 2D triangle overlaps -> affine depth gap constraints; skin and white variables only; fixed lash and iris; 0.03 native px clearance capped at existing gap, coupled first ring displacement difference <=.02px, edge variation cap, positive local depth field bounded by 6px Gaussian; maximize summed feasible displacement under constraints.",
+    "solver": [
+      {
+        "sign": -1,
+        "variables": 1351,
+        "maximum_shift": 3.119910433069685,
+        "target_sum": 630.5670054217229,
+        "achieved_sum": 245.68759423549665,
+        "max_violation": 1.9708731591183692e-8,
+        "overlap_constraints": {
+          "1-0": 2598,
+          "1-3": 6829,
+          "1-4": 2120,
+          "1-7": 2594,
+          "3-0": 2439,
+          "3-4": 3643,
+          "3-7": 2590,
+          "1-1": 0,
+          "3-3": 0
+        }
+      },
+      {
+        "sign": 1,
+        "variables": 1353,
+        "maximum_shift": 2.8613406591086186,
+        "target_sum": 572.527526303553,
+        "achieved_sum": 230.6602373024861,
+        "max_violation": 4.396906361225916e-8,
+        "overlap_constraints": {
+          "2-0": 2623,
+          "2-5": 6665,
+          "2-6": 1860,
+          "2-8": 2857,
+          "5-0": 2425,
+          "5-6": 3005,
+          "5-8": 2871,
+          "2-2": 0,
+          "5-5": 0
+        }
+      }
+    ],
+    "protected": {
+      "changed_parts": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "changed_vertices": [
+        152,
+        150,
+        166,
+        161
+      ],
+      "changed_attributes": [
+        "POSITION",
+        "NORMAL"
+      ],
+      "unchanged_face_boundary": [
+        30,
+        32
+      ],
+      "unchanged_non_target_views": true,
+      "unchanged_non_target_json": true,
+      "original_prefix_exact": true,
+      "joints": 67,
+      "animations": 6,
+      "original_images": 39,
+      "iris_and_lash_meshes_exact": true
+    },
+    "next": "Measure side lash and skin silhouette residual by row and root versus tip depth, solve medial upper white and upper lash as coupled constrained geometry without moving front iris/aperture. Continue stage01.",
+    "reference_limit": "Existing nasal trace hypothesis and approximate registration; independent target not verified."
   }
 }

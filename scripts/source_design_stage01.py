@@ -18,7 +18,8 @@ root,out=map(Path,sys.argv[1:3]);out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 source=root/'model.glb';raw=source.read_bytes();assert sha(raw)=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
 names=['ph3_00078_.png','ph3_00084_1.png','ph3_00084_.png','ph3_00087_.png']
-assert [sha((root/p).read_bytes()) for p in names]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22','04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842']
+if not (len(sys.argv)==5 and sys.argv[3]=='--from-nasal-constraint-baseline'):
+ assert [sha((root/p).read_bytes()) for p in names]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22','04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842']
 def unpack(b):
  n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n]),b[28+n:]
 def get(g,buf,i):
@@ -45,6 +46,81 @@ def load(g,buf):
     if w:v+=w*get(g,buf,t['POSITION']);no+=w*get(g,buf,t['NORMAL'])
    jts=get(g,buf,at['JOINTS_0']);w=get(g,buf,at['WEIGHTS_0']);sm=np.einsum('ni,niab->nab',w,mats[jts]);vv=np.einsum('nab,nb->na',sm,np.c_[v,np.ones(len(v))])[:,:3];nn=np.einsum('nab,nb->na',sm[:,:3,:3],no);mat=p['material'];im=g['images'][g['textures'][g['materials'][mat]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']];bv=g['bufferViews'][im['bufferView']];tx[mat]=np.array(Image.open(io.BytesIO(buf[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']])).convert('RGB'));ps.append((vv,get(g,buf,p['indices']).reshape(-1,3).astype(int),mat,get(g,buf,at['TEXCOORD_0']),nn));records.append(dict(mesh=node['mesh'],primitive=j,skin_matrix=sm,local_default=v,local_normal=no,weights=ws))
  return ps,tx,records
+
+# Verified incremental generation core, derived from the separately executed local
+# extract. The wrapper bypasses refitting the camera and does not require the
+# missing original rear view. Writes only a new or identical diagnostic.glb.
+if len(sys.argv)==5 and sys.argv[3]=='--from-nasal-constraint-baseline':
+ from scipy.spatial import cKDTree
+ from scipy.optimize import linprog
+ from scipy.sparse import coo_matrix
+ import shapely
+ from shapely import STRtree
+ orig=raw;raw=Path(sys.argv[4]).read_bytes()
+ assert sha(raw)=='514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5'
+ G,B=unpack(raw);OG,OB=unpack(orig);parts,tex,rec=load(G,B)
+ assert B[:len(OB)]==OB
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703];scale=3.187733459448194;ty=-260.7883875466915;tx=-2087.645979287237;k=2496/1520;rate0=6000*k/scale;rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ def project(v,sg):return np.c_[1248+sg*(v[:,1]*rate+dx),zo-v[:,2]*rate,1248+v[:,0]*rate+so]
+ def near(sg):return 3+2*int(sg>0)
+ def constrain(sg,amp=6):
+  p=1+int(sg>0);w=near(sg);l=7+int(sg>0);js=[p,w];off={p:0,w:len(parts[p][0])};N=sum(len(parts[j][0]) for j in js);target=np.zeros(N)
+  qs=[project(v,sg)-[1270,400,1348] for v,*_ in parts];cx=(qs[w+1][:,0].max()+qs[w+1][:,0].min())/2;cy=(qs[w+1][:,1].max()+qs[w+1][:,1].min())/2;tree=cKDTree(parts[p][0][480:]*rate)
+  for j in js:
+   q=qs[j];x,y=q[:,:2].T;left=cx-22*np.sqrt(np.maximum(0,1-((y-cy)/21.8)**2));a=np.clip((left-x-.4)/6,0,1);a=a*a*(3-2*a);t=np.clip(tree.query(parts[j][0]*rate)[0]/12,0,1);t=t*t*(3-2*t);dz=amp*a*np.exp(-.5*((x-27)/10)**2-.5*((y-43)/11)**2)*t;dz[dz<.005]=0;target[off[j]:off[j]+len(q)]=dz
+  polys={};faces={};xyz={};inv={}
+  for j in [0,p,w,w+1,l]:
+   f=parts[j][1];a=qs[j][f];sel=(a[:,:,0].max(1)>5)&(a[:,:,0].min(1)<65)&(a[:,:,1].max(1)>10)&(a[:,:,1].min(1)<75);f=f[sel];a=a[sel];mat=np.stack([a[:,0,:2]-a[:,2,:2],a[:,1,:2]-a[:,2,:2]],2);ok=abs(np.linalg.det(mat))>1e-9;faces[j]=f[ok];xyz[j]=a[ok];inv[j]=np.linalg.inv(mat[ok]);polys[j]=shapely.polygons(a[ok,:,:2])
+  rr=[];cc=[];dd=[];bb=[];stats={}
+  def add(cols,vals,b):
+   rr.extend([len(bb)]*len(cols));cc.extend(cols);dd.extend(vals);bb.append(b)
+  for ja,jb in [(p,0),(p,w),(p,w+1),(p,l),(w,0),(w,w+1),(w,l),(p,p),(w,w)]:
+   aa=faces[ja];ab=faces[jb];idx=np.flatnonzero((target[off[ja]+aa]>0).any(1));pair=STRtree(polys[jb]).query(polys[ja][idx],predicate='intersects');ia=idx[pair[0]];ib=pair[1]
+   if ja==jb:
+    keep=(ia!=ib)&(~np.any(aa[ia,:,None]==ab[ib,None,:],axis=(1,2)));ia=ia[keep];ib=ib[keep]
+   inter=shapely.intersection(polys[ja][ia],polys[jb][ib]);xy,ii=shapely.get_coordinates(inter,return_index=True);ia=ia[ii];ib=ib[ii];wa=np.einsum('nij,nj->ni',inv[ja][ia],xy-xyz[ja][ia,2,:2]);wa=np.c_[wa,1-wa.sum(1)];wb=np.einsum('nij,nj->ni',inv[jb][ib],xy-xyz[jb][ib,2,:2]);wb=np.c_[wb,1-wb.sum(1)];gap=np.einsum('ij,ij->i',wa,xyz[ja][ia,:,2])-np.einsum('ij,ij->i',wb,xyz[jb][ib,:,2]);start=len(bb)
+   for a,b,wa0,wb0,g in zip(ia,ib,wa,wb,gap):
+    sign=1 if g>=0 else -1;cols=(off[ja]+aa[a]).tolist();vals=(-sign*wa0).tolist()
+    if jb in off:cols+=(off[jb]+ab[b]).tolist();vals+=(sign*wb0).tolist()
+    add(cols,vals,max(0,abs(g)-min(.03,abs(g))))
+   stats[f'{ja}-{jb}']=len(bb)-start
+  for k in range(40):
+   add([k,off[w]+k],[1,-1],.02);add([k,off[w]+k],[-1,1],.02)
+  for j in js:
+   f=parts[j][1];edges=np.unique(np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),1),axis=0)+off[j]
+   for a,b in edges:
+    if target[a]+target[b]<1e-8:continue
+    lim=min(1.,abs(target[a]-target[b])+.12);add([a,b],[1,-1],lim);add([a,b],[-1,1],lim)
+  mat=coo_matrix((dd,(rr,cc)),shape=(len(bb),N)).tocsr();res=linprog(-np.ones(N),A_ub=mat,b_ub=np.array(bb),bounds=list(zip(np.zeros(N),target)),method='highs');assert res.success,res.message
+  result=list(parts)
+  for j in js:
+   v,f,m,uv,no=parts[j];vv=v.copy();vv[:,0]+=res.x[off[j]:off[j]+len(v)]/rate;result[j]=(vv,f,m,uv,no)
+  print(dict(sign=sg,amp=amp,constraints=stats,variables=N,max_shift=float(res.x.max()),target_sum=float(target.sum()),achieved_sum=float(res.x.sum()),max_violation=float((mat@res.x-np.array(bb)).max())),flush=True)
+  return result
+ ps=list(parts)
+ for sg in [-1,1]:
+  q=constrain(sg)
+  for j in [1+int(sg>0),near(sg)]:ps[j]=q[j]
+ cg=copy.deepcopy(G);cb=bytearray(B);changes=[]
+ for j in [1,2,3,5]:
+  v,f,m,uv,n=parts[j];vv=ps[j][0];r=rec[j];mats=r['skin_matrix'][:,:3,:3];delta=np.linalg.solve(mats,(vv-v)[...,None])[...,0];pr=cg['meshes'][r['mesh']]['primitives'][r['primitive']];at=pr['attributes'];p0=get(G,B,at['POSITION']);p1=(p0+delta).astype('<f4');changed=np.any(p0!=p1,axis=1)
+  def fac(v):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+  a,b=fac(p0.astype(float)),fac(p1.astype(float));an=np.linalg.norm(a,axis=1);bn=np.linalg.norm(b,axis=1)
+  n0=get(G,B,at['NORMAL']);dn=np.zeros_like(n0,dtype=float);aa=a/np.maximum(an[:,None],1e-30);bb=b/np.maximum(bn[:,None],1e-30);dd=bb-aa;cnt=np.zeros(len(v))
+  for k in range(3):np.add.at(dn,f[:,k],dd);np.add.at(cnt,f[:,k],1)
+  n1=n0.copy();nn=n0[changed]+dn[changed]/np.maximum(cnt[changed,None],1);n1[changed]=nn/np.maximum(np.linalg.norm(nn,axis=1,keepdims=True),1e-30)
+  if j in [1,2]:assert np.array_equal(p1[480:],p0[480:]) and np.array_equal(n1[480:],n0[480:])
+  for key,x in [('POSITION',p1),('NORMAL',n1)]:
+   ac=cg['accessors'][at[key]];bv=cg['bufferViews'][ac['bufferView']];assert bv.get('byteStride',12)==12;off=bv.get('byteOffset',0)+ac.get('byteOffset',0);cb[off:off+x.nbytes]=x.tobytes();changes.append(ac['bufferView'])
+   if 'min' in ac:ac['min']=x.min(0).tolist();ac['max']=x.max(0).tolist()
+ j=json.dumps(cg,separators=(',',':')).encode();j+=b' '*(-len(j)%4);cb+=b'\0'*(-len(cb)%4);payload=struct.pack('<4sII',b'glTF',2,28+len(j)+len(cb))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(cb),b'BIN\0')+cb
+ assert sha(payload)=='7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134',sha(payload)
+ path=out/'diagnostic.glb'
+ assert not path.exists() or sha(path.read_bytes())==sha(payload),'Refuse to overwrite differing file'
+ path.write_bytes(payload);assert sha(path.read_bytes())==sha(payload)
+ print('verified',sha(payload),len(payload),flush=True)
+ sys.exit(0)
+
 G,B=unpack(raw);parts,tex,rec=load(G,B)
 # Shared orthographic registration refitted on the evaluated original body only.
 scale=3.187733459448194;ty=-260.7883875466915;tx=-2087.645979287237;k=2496/1520;rate0=6000*k/scale

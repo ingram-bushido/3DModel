@@ -1,13 +1,13 @@
 {
-  "status": "provisional full contour fit; Stage01 NOT APPROVED",
+  "status": "Stage01 provisional adopted constrained nasal white improvement; not approved",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "previous_baseline_sha256": "55026d237add16a8feb057837031b77a554152feac7a880e6e3f6095e6da107c",
-  "candidate_sha256": "514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5",
+  "previous_baseline_sha256": "514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5",
+  "candidate_sha256": "7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134",
   "previous_report_commit": "bb4cdd5d440d28581481db2e88dea7dd9b02c785",
   "previous_report_sha256": "83d1764ed313f5a268be3874c406a0ed0a36827c0a190c36f67b7940b65b5311",
   "design_sha256": "bee7b3fa6a72d44b1936b68011087a4f088f87df6bd456a855e088fdcc35f278",
   "script_sha256": "b6e5e86b17ddd6690dd021a4c15600e053b4bb6617e292a12ba9849b86c75fdb",
-  "comparison_sha256": "9088236702806563f03a0a5bfb787dfa8d3f352b14260fe926a2f6134111f52e",
+  "comparison_sha256": "d24a22180e326563877529b443cfd34d60c69a0de289a4c787a8b4d0223931e7",
   "local_report_sha256": "6661c4be94e3dc66c6beb9e5d4c837cdc38951777f198e5586a1a8ed2e03d57b",
   "before_bytes": 130485236,
   "after_bytes": 130485248,
@@ -1365,5 +1365,242 @@
     "local_detailed_report_sha256": "36f5910bf006138806c92b68f250475870bf664e76d5f671174996d0d2d71278",
     "source_hashes": "Original front and side source hashes match. Back reference overwritten by resized upload; SHA c12d8254557b095b68b15e7ef81ea67374d42571cbcfdd39e54f152f46c34d2b, not original. No back evaluation.",
     "limitations": "CPU static two-sided raster; no 3D contact/dynamics/UE5 clearance. Remote diagnostic wrapper not executed; equivalent local implementation executed. No GLB/PNG binary transfer."
+  },
+  "latest_nasal_constrained_adoption": {
+    "status": "Stage01 provisional adoption; not stage qualification",
+    "previous_sha256": "514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5",
+    "candidate_sha256": "7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134",
+    "bytes": 130485248,
+    "metrics": [
+      {
+        "sign": -1,
+        "white_area": [
+          18,
+          58
+        ],
+        "white_width": [
+          0.5333333333333333,
+          1.7185185185185186
+        ],
+        "front_open_iou": [
+          0.990692661898697,
+          0.990692661898697
+        ],
+        "front_open_mae": [
+          0.10691700361906706,
+          0.10691700361906706
+        ],
+        "front_iris_iou": [
+          0.9146751218588803,
+          0.9146751218588803
+        ],
+        "profile_open_hypothesis_iou": [
+          0.7189135535101967,
+          0.750622332859175
+        ],
+        "profile_open_hypothesis_mae": [
+          1.9505495041826195,
+          1.7628448412465751
+        ],
+        "profile_open_max": [
+          5.75,
+          5.75
+        ],
+        "profile_iris_iou": [
+          0.7047287390029325,
+          0.7047287390029325
+        ],
+        "nasal_hypothesis_iou": [
+          0.09411146161934805,
+          0.3170377541142304
+        ],
+        "profile_dark_iou": [
+          0.45565872695464943,
+          0.45565872695464943
+        ],
+        "front_dark_iou": [
+          0.7035737371871825,
+          0.7035737371871825
+        ]
+      },
+      {
+        "sign": 1,
+        "white_area": [
+          16.625,
+          38.875
+        ],
+        "white_width": [
+          0.475,
+          1.1107142857142858
+        ],
+        "front_open_iou": [
+          0.9932075219166164,
+          0.9932075219166164
+        ],
+        "front_open_mae": [
+          0.07877183238097404,
+          0.07877183238097404
+        ],
+        "front_iris_iou": [
+          0.8988821611551001,
+          0.8988821611551001
+        ],
+        "profile_open_hypothesis_iou": [
+          0.745012694958288,
+          0.7772941603191875
+        ],
+        "profile_open_hypothesis_mae": [
+          1.7393028388093001,
+          1.52552724641327
+        ],
+        "profile_open_max": [
+          5.75,
+          5.75
+        ],
+        "profile_iris_iou": [
+          0.7285217072723942,
+          0.7285217072723942
+        ],
+        "nasal_hypothesis_iou": [
+          0.09057203389830508,
+          0.2791313559322034
+        ],
+        "profile_dark_iou": [
+          0.4630497098510802,
+          0.4630497098510802
+        ],
+        "front_dark_iou": [
+          0.7117299162148841,
+          0.7117299162148841
+        ]
+      }
+    ],
+    "solver": [
+      {
+        "sign": -1,
+        "variables": 1351,
+        "maximum_shift": 3.119910433069685,
+        "target_sum": 630.5670054217229,
+        "achieved_sum": 245.68759423549665,
+        "max_violation": 1.9708731591183692e-8,
+        "overlap_constraints": {
+          "1-0": 2598,
+          "1-3": 6829,
+          "1-4": 2120,
+          "1-7": 2594,
+          "3-0": 2439,
+          "3-4": 3643,
+          "3-7": 2590,
+          "1-1": 0,
+          "3-3": 0
+        }
+      },
+      {
+        "sign": 1,
+        "variables": 1353,
+        "maximum_shift": 2.8613406591086186,
+        "target_sum": 572.527526303553,
+        "achieved_sum": 230.6602373024861,
+        "max_violation": 4.396906361225916e-8,
+        "overlap_constraints": {
+          "2-0": 2623,
+          "2-5": 6665,
+          "2-6": 1860,
+          "2-8": 2857,
+          "5-0": 2425,
+          "5-6": 3005,
+          "5-8": 2871,
+          "2-2": 0,
+          "5-5": 0
+        }
+      }
+    ],
+    "comparison_sha256": "d24a22180e326563877529b443cfd34d60c69a0de289a4c787a8b4d0223931e7",
+    "local_report_sha256": "dc1c4418990862d7d064324880b4c6aad2373a962eeb75cd983f82de113fb489",
+    "local_generation_extract_sha256": "bd272d98f9951011c90a1156da1120c309b994489c3518146be2e0c94f734b9c",
+    "replay_sha256": "7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134",
+    "protected": {
+      "changed_parts": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "changed_vertices": [
+        152,
+        150,
+        166,
+        161
+      ],
+      "changed_attributes": [
+        "POSITION",
+        "NORMAL"
+      ],
+      "unchanged_face_boundary": [
+        30,
+        32
+      ],
+      "unchanged_non_target_views": true,
+      "unchanged_non_target_json": true,
+      "original_prefix_exact": true,
+      "joints": 67,
+      "animations": 6,
+      "original_images": 39,
+      "iris_and_lash_meshes_exact": true
+    },
+    "geometry": {
+      "new_degenerate": 0,
+      "normal_dot_reversals": 0,
+      "nonmanifold_edges": 0,
+      "new_open_edges": 0,
+      "duplicate_index_faces": 0,
+      "front_projection_sign_changes": 0,
+      "triangle_pair_screen": 16477,
+      "new_strict_crossings": 0,
+      "new_near_touch_pairs": 0,
+      "existing_skin_body_touch_pairs": [
+        169,
+        172
+      ],
+      "contact_threshold_native_px": 0.00001,
+      "excluded": "shared-vertex self pairs; intentional seam contact preserved"
+    },
+    "angle_sweep": {
+      "signs": [
+        -1,
+        1
+      ],
+      "angles": "0..90 at 5 degree steps; true side camera at 90",
+      "views": 38,
+      "max_new_lash_occlusion": 0,
+      "max_new_background_exposure": 0,
+      "far_eye_at_90": 0
+    },
+    "row_residual_trial_rejected": {
+      "nasal_width": [
+        1.4759259259259259,
+        1.0678571428571428
+      ],
+      "nasal_area": [
+        49.8125,
+        37.375
+      ],
+      "profile_open_iou": [
+        0.7503132271344192,
+        0.7751178817555314
+      ],
+      "profile_open_mae": [
+        1.7543468954749541,
+        1.5384233637199811
+      ],
+      "reason": "No clear overall improvement vs constrained candidate. Upper medial region remains limited, despite reducing some lower overshoot; not adopted."
+    },
+    "limitations": [
+      "Nasal trace hypothesis not exact independent target; the upper nasal white remains too narrow, lower edge and side lash contour remain mismatched. Existing dark region IoU unchanged, no claim of lash shape improvement.",
+      "CPU two-sided static render with approximate registration; independent original-source back image unavailable (resized replacement), no back evaluation. No motion or UE5 verification.",
+      "3D triangle screen tests strict crossings and near touches using best-conditioned coordinate projection, not exhaustive proof of all coplanar topology or adjacent face contacts.",
+      "GLB and PNG binary transfer to GitHub not completed. Local generation extract executed and reproduced exact GLB hash; integrated remote wrapper not run."
+    ],
+    "next": "Measure side lash and skin silhouette residual by row and root versus tip depth, solve medial upper white and upper lash as coupled constrained geometry without moving front iris/aperture. Continue stage01."
   }
 }
