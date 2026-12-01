@@ -99,6 +99,33 @@ def render(ps,sg,side,zoom=2,solid=False,angle=None,return_depth=False):
   q[:,:2]=(q[:,:2]-box[:2])*zoom;a=q[f];keep=(a[:,:,0].max(1)>=0)&(a[:,:,0].min(1)<W)&(a[:,:,1].max(1)>=0)&(a[:,:,1].min(1)<H);t=np.uint8([[[222,174,157] if m in (20,31,32,33,36,39) else [247,245,244] if m in (26,28,34,37) else [75,145,191] if m==30 else [65,23,21]]]) if solid else tex[m];raster(q,f[keep],uv,no,t,True,z,rgb,ids,i,False,np.array([1.,0,0]))
  return (rgb,ids,z) if return_depth else (rgb,ids)
 
+
+# Read-only nasal sclera visibility audit. Hide parts in the renderer only.
+# Compare all diagnostic passes with the full-render iris edge held fixed.
+if len(sys.argv)==5 and sys.argv[3]=='--audit-nasal-white':
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703]
+ rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ ar=Path(sys.argv[4]).read_bytes()
+ assert sha(ar)=='514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5'
+ ag,ab=unpack(ar);ap,at,_=load(ag,ab);tex.update(at)
+ assert ab[:len(B)]==B and len(ap)==9
+ for sg in (-1,1):
+  w=3+2*int(sg>0);i=w+1
+  def visible(skip):
+   # Preserve the original part IDs by using empty face arrays for omitted parts.
+   ps=[(v,f[:0] if n in skip else f,m,uv,no) for n,(v,f,m,uv,no) in enumerate(ap)]
+   return render(ps,sg,1,4)[1]
+  views={k:visible(s) for k,s in [('full',()),('no_lash',(7,8)),('no_skin',(0,1,2)),('no_iris',(i,)),('support_only',tuple(j for j in range(9) if j!=w))]}
+  full=views['full'];tot=dict.fromkeys(views,0);nonzero=dict.fromkeys(views,0);rows=[];nrows=0
+  for y in range(26*4,61*4):
+   a=np.flatnonzero(full[y]==i)
+   if not len(a):continue
+   nrows+=1;end=a.max();counts={k:int(np.sum(ids[y,end+1:]==w)) for k,ids in views.items()}
+   for k,n in counts.items():tot[k]+=n;nonzero[k]+=int(n>0)
+   if y%16==2:rows.append(dict(y=(y+.5)/4,iris_nasal_edge=(end+.5)/4,**{k:n/4 for k,n in counts.items()}))
+  print(json.dumps(dict(sign=sg,rows_with_iris=nrows,nasal_white_area_px={k:n/16 for k,n in tot.items()},mean_nasal_width_px={k:n/4/nrows for k,n in tot.items()},rows_with_nasal_white=nonzero,far_eye_area_px=float(np.isin(full,[3+2*int(sg<0),4+2*int(sg<0)]).sum()/16),sample_rows=rows)),flush=True)
+ sys.exit(0)
+
 # Read-only audit of the available frontal-facing lash depth envelope.
 # This is a necessary-condition screen, not correspondence or collision proof.
 # Reuses the corrected projection and raster; no additional files are written.

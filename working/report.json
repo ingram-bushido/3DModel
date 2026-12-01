@@ -6,7 +6,7 @@
   "previous_report_commit": "bb4cdd5d440d28581481db2e88dea7dd9b02c785",
   "previous_report_sha256": "83d1764ed313f5a268be3874c406a0ed0a36827c0a190c36f67b7940b65b5311",
   "design_sha256": "bee7b3fa6a72d44b1936b68011087a4f088f87df6bd456a855e088fdcc35f278",
-  "script_sha256": "2ef5690bb061da06f4acf2f65febe858bea22846d5f7031cff4dc3fd56da487e",
+  "script_sha256": "b6e5e86b17ddd6690dd021a4c15600e053b4bb6617e292a12ba9849b86c75fdb",
   "comparison_sha256": "9088236702806563f03a0a5bfb787dfa8d3f352b14260fe926a2f6134111f52e",
   "local_report_sha256": "6661c4be94e3dc66c6beb9e5d4c837cdc38951777f198e5586a1a8ed2e03d57b",
   "before_bytes": 130485236,
@@ -1078,5 +1078,89 @@
     "Negative-profile dark boundary mean 2.658→2.741 native px despite increased dark IoU. Several maximum and p95 errors increased (iris, side aperture and dark). Side upper lash shape, lower visible iris end, brows, pigment and iris design remain incomplete.",
     "Only base POSITION/NORMAL updated. Existing morph targets, skin weights and body preserved byte-for-byte, but dynamic gaze/blink and UE5 not qualified.",
     "Remote combined wrapper not executed; exact generation core with equivalent local renderer replayed from earlier uploaded GLB and matched saved SHA-256. GLB/PNG binary transfer remains incomplete."
-  ]
+  ],
+  "latest_nasal_white_handoff": {
+    "status": "handoff / read-only diagnosis; no model edits",
+    "baseline_sha256": "514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5",
+    "reference_and_original_hashes_verified": true,
+    "original_binary_prefix_exact": true,
+    "active_parts": 9,
+    "joints": 67,
+    "animations": 6,
+    "original_images": 39,
+    "embedded_images": 46,
+    "method": "Fixed existing camera registration; skinned rest pose CPU depth raster at 4x, side crop [1348,400,1432,470], nose toward increasing horizontal x. For crop y=26..61 (exclusive), on each row with visible near iris in full render count all visible near sclera samples strictly to right of full-render iris max x. Use exactly same rows and edge for each renderer-only ablation; divide counts by 16 for native-pixel area and by 4 and row count for mean summed width. Not a contiguous-width guarantee or geometric clearance.",
+    "passes": {
+      "full": "all parts",
+      "no_lash": "omit active 7,8",
+      "no_skin": "omit body and both skin patches 0,1,2",
+      "no_iris": "omit near iris only",
+      "support_only": "near sclera only"
+    },
+    "metrics": [
+      {
+        "sign": -1,
+        "rows_with_iris": 135,
+        "nasal_white_area_px": {
+          "full": 18,
+          "no_lash": 18,
+          "no_skin": 251.3125,
+          "no_iris": 18,
+          "support_only": 330.375
+        },
+        "mean_nasal_width_px": {
+          "full": 0.5333333333333333,
+          "no_lash": 0.5333333333333333,
+          "no_skin": 7.446296296296296,
+          "no_iris": 0.5333333333333333,
+          "support_only": 9.78888888888889
+        },
+        "rows_with_nasal_white": {
+          "full": 103,
+          "no_lash": 103,
+          "no_skin": 135,
+          "no_iris": 103,
+          "support_only": 135
+        },
+        "far_eye_area_px": 0
+      },
+      {
+        "sign": 1,
+        "rows_with_iris": 140,
+        "nasal_white_area_px": {
+          "full": 16.625,
+          "no_lash": 16.625,
+          "no_skin": 248.1875,
+          "no_iris": 16.625,
+          "support_only": 331.125
+        },
+        "mean_nasal_width_px": {
+          "full": 0.475,
+          "no_lash": 0.475,
+          "no_skin": 7.0910714285714285,
+          "no_iris": 0.475,
+          "support_only": 9.460714285714285
+        },
+        "rows_with_nasal_white": {
+          "full": 108,
+          "no_lash": 108,
+          "no_skin": 140,
+          "no_iris": 108,
+          "support_only": 140
+        },
+        "far_eye_area_px": 0
+      }
+    ],
+    "interpretation": "No change on removing lash or near iris to the right of the fixed visible iris edge. Substantial underlying sclera becomes visible when body and skin patches are hidden. This establishes an occlusion relationship at the measured baseline; hidden support is not a usable opening and the relative contributions of body vs skin patch or iris relocation remain to be determined.",
+    "reference_limit": "Existing opening and iris trace was not independently annotated for nasal sclera. Pale source region on nasal side grades into skin and cannot be uniquely segmented by color; target width is not yet established. Do not use ablation width as a reference target.",
+    "next_plan": [
+      "Re-trace original nasal-side sclera/iris/skin boundaries jointly on both normalized side references; record uncertainty, row-wise visible widths and area separately from overall opening IoU.",
+      "Separate body and each eyelid patch occlusion in depth, then solve coupled opening rim/support and iris depth, with front x/y and common iris dimensions retained where feasible. Keep actual mesh comparisons in fixed front, side and oblique views; no screenshot overlays or bbox fitting.",
+      "Retain provisional 514af0d6 baseline until a candidate demonstrably improves nasal sclera and whole-eye source fidelity without introducing unacceptable regressions, gaps, collisions, folds, far-eye exposure or altered body/4K data. Keep current static stage01; no later-stage motion work.",
+      "Only replace fixed working GLB/PNG/report on acceptance, re-read and hash, no additional versioned binaries."
+    ],
+    "reproduction": "Read-only equivalent local audit executed. Added --audit-nasal-white to fixed remote script; complete remote wrapper not yet executed. Does not write files.",
+    "binary_status": "Baseline GLB and existing comparison PNG present and hash verified locally; binary remote transfer still incomplete."
+  },
+  "previous_script_sha256": "2ef5690bb061da06f4acf2f65febe858bea22846d5f7031cff4dc3fd56da487e"
 }
