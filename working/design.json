@@ -3781,5 +3781,124 @@
       "Improvement subtle; angular nasal outline and upper lash mismatch remain. Minus side rejected for concavity regression; do not scale same displacement further. Remote wrapper and GLB/PNG transfer incomplete."
     ],
     "next": "Identify visible-boundary owner of minus-side concavity before further shape redesign; maintain exact iris support and non-regression. Independently trace upper lash and medial skin; stage01 not approved."
+  },
+  "latest_global_lash_design": {
+    "status": "Stage01 provisional global lash ribbon correction; NOT qualified",
+    "method": {
+      "method": "Fixed frontal XY, existing root col4, ear-side rows 62..70. Depth-order preservation for actual projected triangle overlap vertices with clearance capped at old gap (.02px), normal dot >= .3 prior squared length, adjacent edge displacement difference <=1.25px. L1 target projection. Entire independent strand and shared 5 attachment vertices translated +4 native px in depth, preserving shape. Both sides accepted.",
+      "controls": {
+        "minus": [
+          [
+            3.5,
+            2.5,
+            3.5
+          ],
+          [
+            3,
+            2.5,
+            5.5
+          ],
+          [
+            -2,
+            -1,
+            6
+          ],
+          [
+            -1.5,
+            -0.5,
+            6
+          ],
+          [
+            1,
+            -2,
+            4.5
+          ],
+          [
+            2.5,
+            -1.5,
+            -4.5
+          ],
+          [
+            2.5,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ]
+        ],
+        "plus": [
+          [
+            1.5,
+            1.5,
+            3
+          ],
+          [
+            0,
+            0.5,
+            2.5
+          ],
+          [
+            -1.5,
+            0,
+            6
+          ],
+          [
+            -3,
+            0,
+            6
+          ],
+          [
+            -0.5,
+            0,
+            6
+          ],
+          [
+            2.5,
+            0,
+            -5
+          ],
+          [
+            0.5,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "solver": [
+        {
+          "sign": -1,
+          "constraints": 41311,
+          "depth_delta": [
+            -2.985003372024677,
+            5
+          ],
+          "max_violation": 7.105427357601002e-15
+        },
+        {
+          "sign": 1,
+          "constraints": 38841,
+          "depth_delta": [
+            -2.985003586966497,
+            5
+          ],
+          "max_violation": 4.440892098500626e-16
+        }
+      ]
+    },
+    "plan": [
+      "Freeze actual predecessor and original reference hashes.",
+      "Fit whole upper ribbon simultaneously to front and profile using actual occlusion raster, not independent local depth bumps.",
+      "Reject initial XYZ shapes for new contacts and split silhouettes, then solve constrained global depth on unchanged frontal XY, anchor ear tip/root, translate entire independent strand and shared root together.",
+      "Require 96 existing metrics non-regressive, visible side improvements, 38 sampled camera checks, actual 3D contact comparison and saved GLB replay."
+    ],
+    "next": "Retain substantial profile improvement; separate upper height and fine strand tip/root structural residuals, and front excess, avoid local scalar optimization as completion."
   }
 }

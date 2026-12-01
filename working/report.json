@@ -1,13 +1,13 @@
 {
-  "status": "Stage01 provisional paired medial rim depth refinement, plus side only; NOT qualified",
+  "status": "Stage01 provisional global lash ribbon correction; NOT qualified",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "previous_baseline_sha256": "afeeca4b8d5f6d6e0c7c091a5e104a86bcee9fa5925ddd5fa83ab8246161671f",
-  "candidate_sha256": "df4a67a3fb5160c72fdf0d28a1707bfa6c9455c7888df1208a93f0817768a953",
+  "previous_baseline_sha256": "df4a67a3fb5160c72fdf0d28a1707bfa6c9455c7888df1208a93f0817768a953",
+  "candidate_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
   "previous_report_commit": "bb4cdd5d440d28581481db2e88dea7dd9b02c785",
   "previous_report_sha256": "83d1764ed313f5a268be3874c406a0ed0a36827c0a190c36f67b7940b65b5311",
   "design_sha256": "bee7b3fa6a72d44b1936b68011087a4f088f87df6bd456a855e088fdcc35f278",
   "script_sha256": "b6e5e86b17ddd6690dd021a4c15600e053b4bb6617e292a12ba9849b86c75fdb",
-  "comparison_sha256": "6cca373835bcf72977e186d35bc49aaf380141104a31d68856c8b952a737f419",
+  "comparison_sha256": "f4e3fea237ba68721cfc3f4de7fa9afc814f2eb656aa1acaa22ca215aacea52f",
   "local_report_sha256": "6661c4be94e3dc66c6beb9e5d4c837cdc38951777f198e5586a1a8ed2e03d57b",
   "before_bytes": 130485236,
   "after_bytes": 130485248,
@@ -4040,5 +4040,320 @@
       "Improvement subtle; angular nasal outline and upper lash mismatch remain. Minus side rejected for concavity regression; do not scale same displacement further. Remote wrapper and GLB/PNG transfer incomplete."
     ],
     "next": "Identify visible-boundary owner of minus-side concavity before further shape redesign; maintain exact iris support and non-regression. Independently trace upper lash and medial skin; stage01 not approved."
+  },
+  "latest_global_lash_refinement": {
+    "status": "Stage01 provisional global lash ribbon correction; NOT qualified",
+    "previous_baseline_sha256": "df4a67a3fb5160c72fdf0d28a1707bfa6c9455c7888df1208a93f0817768a953",
+    "candidate_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
+    "candidate_bytes": 130485244,
+    "comparison_sha256": "f4e3fea237ba68721cfc3f4de7fa9afc814f2eb656aa1acaa22ca215aacea52f",
+    "local_report_sha256": "69f292f0bf4f02c9eb6c011dceccf4acf490780a723251e0e30202188a8a690d",
+    "local_script_sha256": "305ba0ec7d2a364d7ec6581d5a9ebfafd8d01b6bbce839a3b1760b0b74271a98",
+    "plan": [
+      "Freeze actual predecessor and original reference hashes.",
+      "Fit whole upper ribbon simultaneously to front and profile using actual occlusion raster, not independent local depth bumps.",
+      "Reject initial XYZ shapes for new contacts and split silhouettes, then solve constrained global depth on unchanged frontal XY, anchor ear tip/root, translate entire independent strand and shared root together.",
+      "Require 96 existing metrics non-regressive, visible side improvements, 38 sampled camera checks, actual 3D contact comparison and saved GLB replay."
+    ],
+    "global_fit": {
+      "method": "Eight longitudinal Gaussian control locations (sigma 6.5 rows), 3-axis control displacement and front surface-offset transport, root taper; direct multiview visible RGB/ID masks, front opening and iris penalties, joint signed shape objective. Deterministic coordinate pattern search steps 2/1/.5 native px, then reject unrestricted candidates and use target depth in global LP.",
+      "unrestricted_trials": [
+        {
+          "sign": -1,
+          "upper_iou": 0.6389531778529464,
+          "new_contacts": 4,
+          "negative_face_dot": 3,
+          "new_visible_components_front": 1,
+          "adopted": false
+        },
+        {
+          "sign": 1,
+          "upper_iou": 0.6053643354082754,
+          "new_contacts": 17,
+          "negative_face_dot": 0,
+          "new_visible_components_front": 1,
+          "adopted": false
+        }
+      ],
+      "rejected_intermediate_designs": [
+        "Unanchored global depth LP: -1 new isolated raster sample; +1 manual belt maximum error 9.0 -> 9.953 px.",
+        "Fixed ear tip, relative tapered branch depth: -1 extra component at 4x, +1 extra at 16x. Replaced with shape-preserving whole strand translation."
+      ]
+    },
+    "adopted": {
+      "method": "Fixed frontal XY, existing root col4, ear-side rows 62..70. Depth-order preservation for actual projected triangle overlap vertices with clearance capped at old gap (.02px), normal dot >= .3 prior squared length, adjacent edge displacement difference <=1.25px. L1 target projection. Entire independent strand and shared 5 attachment vertices translated +4 native px in depth, preserving shape. Both sides accepted.",
+      "controls": {
+        "minus": [
+          [
+            3.5,
+            2.5,
+            3.5
+          ],
+          [
+            3,
+            2.5,
+            5.5
+          ],
+          [
+            -2,
+            -1,
+            6
+          ],
+          [
+            -1.5,
+            -0.5,
+            6
+          ],
+          [
+            1,
+            -2,
+            4.5
+          ],
+          [
+            2.5,
+            -1.5,
+            -4.5
+          ],
+          [
+            2.5,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ]
+        ],
+        "plus": [
+          [
+            1.5,
+            1.5,
+            3
+          ],
+          [
+            0,
+            0.5,
+            2.5
+          ],
+          [
+            -1.5,
+            0,
+            6
+          ],
+          [
+            -3,
+            0,
+            6
+          ],
+          [
+            -0.5,
+            0,
+            6
+          ],
+          [
+            2.5,
+            0,
+            -5
+          ],
+          [
+            0.5,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "solver": [
+        {
+          "sign": -1,
+          "constraints": 41311,
+          "depth_delta": [
+            -2.985003372024677,
+            5
+          ],
+          "max_violation": 7.105427357601002e-15
+        },
+        {
+          "sign": 1,
+          "constraints": 38841,
+          "depth_delta": [
+            -2.985003586966497,
+            5
+          ],
+          "max_violation": 4.440892098500626e-16
+        }
+      ]
+    },
+    "metrics": {
+      "minus": {
+        "upper_iou": [
+          0.4629697525206233,
+          0.5604722422494592
+        ],
+        "upper_mean": [
+          2.8273708165527944,
+          2.307791995713605
+        ],
+        "upper_max": [
+          8.131727983645296,
+          8.131727983645296
+        ],
+        "belt_iou": [
+          0.39931793520384434,
+          0.4992661259173426
+        ],
+        "belt_mean": [
+          3.686901801849841,
+          2.9914882344844345
+        ],
+        "belt_max": [
+          9.222933372848358,
+          9.222933372848358
+        ],
+        "main_iou": [
+          0.502377071447976,
+          0.5744466800804829
+        ],
+        "main_mean": [
+          2.5644957004023703,
+          2.1966563806373145
+        ],
+        "nasal_width": 2.164814814814815
+      },
+      "plus": {
+        "upper_iou": [
+          0.48192430803991715,
+          0.58474732571007
+        ],
+        "upper_mean": [
+          2.6586566038145336,
+          2.111199479187983
+        ],
+        "upper_max": [
+          7.6198753270640855,
+          7.6198753270640855
+        ],
+        "belt_iou": [
+          0.41532835108920335,
+          0.5240734874881217
+        ],
+        "belt_mean": [
+          3.5385911118683415,
+          2.780965146385176
+        ],
+        "belt_max": [
+          9,
+          8.838834764831844
+        ],
+        "main_iou": [
+          0.5145222393714045,
+          0.5910472506217187
+        ],
+        "main_mean": [
+          2.412993202468992,
+          2.027233567754554
+        ],
+        "nasal_width": 1.8696428571428572
+      },
+      "other_regions": "All front region metrics and both profile aperture, sclera, iris, lower pigment, brow unchanged",
+      "checked": 96,
+      "improved": 13,
+      "unchanged": 83,
+      "regressed": 0
+    },
+    "geometry": {
+      "changed_parts": [
+        7,
+        8
+      ],
+      "changed_vertices": [
+        268,
+        267
+      ],
+      "fixed_vertices_each": 107,
+      "changed_bufferViews": [
+        1281,
+        1282,
+        1381,
+        1382
+      ],
+      "min_normal_cos": [
+        0.534695882449049,
+        0.8341040237474048
+      ],
+      "aabb_triangle_pairs": [
+        5497,
+        4908
+      ],
+      "new_degenerate": 0,
+      "negative_face_dot": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_index_faces": 0,
+      "open_edges_unchanged": [
+        156,
+        156
+      ],
+      "new_contacts": 0,
+      "invalid_projection": 0,
+      "rigid_strand_delta_error_px_max": 0.000005017280727770412,
+      "original_BIN_prefix_exact": true,
+      "all_non_target_bufferViews_exact": true,
+      "all_non_target_json_except_accessor_bounds_exact": true,
+      "joints": 67,
+      "animations": 6
+    },
+    "sweep": {
+      "views": 38,
+      "new_background": 0,
+      "opening_delta": 0,
+      "opening_lost": 0,
+      "iris_delta": 0,
+      "far_eye": 0,
+      "component_count_nonregression": true,
+      "front_profile_component_count_nonregression_4x_8x_16x": true,
+      "local_85_degree_raster_samples": {
+        "minus_4x_8x_16x_32x": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "plus_4x_8x_16x_32x": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "local_continuous_visible_projection_roi": [
+        30,
+        22,
+        40,
+        28
+      ],
+      "continuous_enclosed_holes_minus_plus": [
+        0,
+        0
+      ]
+    },
+    "replay": {
+      "local_full_generation_and_comparison_and_report_replayed": true,
+      "local_exact_depth_replay": true,
+      "full_mode": "--global-lash-stage01",
+      "remote_mode": "--replay-global-lash-depth",
+      "remote_integrated_wrapper_executed": false,
+      "binary_transfer": "Direct git DNS resolution failed; GLB/PNG not uploaded."
+    },
+    "limitations": [
+      "Static CPU two-sided base-color, no UE5 or dynamic verification. Shared-vertex self pairs excluded from contact screen.",
+      "Source and fixed camera registration approximate; 85 degree sparse raster samples audited by continuous local visible polygon projection, not exhaustive arbitrary-angle proof.",
+      "Front silhouette unchanged; side upper height/ear tip/fine strand taper, medial strands, iris lower contour and brow/crease still do not match source. Stage01 not qualified."
+    ],
+    "next": "Retain substantial profile improvement; separate upper height and fine strand tip/root structural residuals, and front excess, avoid local scalar optimization as completion."
   }
 }

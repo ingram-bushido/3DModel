@@ -5,6 +5,66 @@ No rejected diagnostic inputs. Original body, joint data, source images and anim
 bytes are preserved. New eye region topology and preview material; not approved.
 """
 import sys, json, struct, hashlib, io, copy
+
+# Replay the verified global ribbon solution from its exact predecessor.
+if len(sys.argv)==5 and sys.argv[3]=='--replay-global-lash-depth':
+ import numpy as np,base64,zlib
+ from pathlib import Path
+ from PIL import Image
+ from scipy.spatial.transform import Rotation
+ root,out=map(Path,sys.argv[1:3]);raw=Path(sys.argv[4]).read_bytes();orig=(root/'model.glb').read_bytes();out.mkdir(parents=True,exist_ok=True)
+ sha=lambda x:hashlib.sha256(x).hexdigest()
+ assert sha(raw)=='df4a67a3fb5160c72fdf0d28a1707bfa6c9455c7888df1208a93f0817768a953'
+ assert sha(orig)=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
+ def unpack(b):
+  n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n]),b[28+n:]
+ def get(g,buf,i):
+  a=g['accessors'][i];v=g['bufferViews'][a['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[a['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']];return np.ndarray((a['count'],nc),dtype=dt,buffer=buf,offset=v.get('byteOffset',0)+a.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+ def local(n):
+  if 'matrix' in n:return np.array(n['matrix']).reshape(4,4).T
+  a=np.eye(4);a[:3,:3]=Rotation.from_quat(n.get('rotation',[0,0,0,1])).as_matrix()*np.array(n.get('scale',[1,1,1]));a[:3,3]=n.get('translation',[0,0,0]);return a
+ def load(g,buf):
+  world={}
+  def walk(i,p):
+   world[i]=p@local(g['nodes'][i])
+   for j in g['nodes'][i].get('children',[]):walk(j,world[i])
+  for i in g['scenes'][g.get('scene',0)]['nodes']:walk(i,np.eye(4))
+  ib=get(g,buf,g['skins'][0]['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1);mats=np.array([np.linalg.inv(world[69])@world[j]@a for j,a in zip(g['skins'][0]['joints'],ib)])
+  ps=[];tx={};records=[]
+  for idx in sorted(world):
+   node=g['nodes'][idx]
+   if 'mesh' not in node:continue
+   assert idx in (69,70,71) or idx>=80
+   m=g['meshes'][node['mesh']];ws=node.get('weights',m.get('weights',[]))
+   for j,p in enumerate(m['primitives']):
+    at=p['attributes'];v=get(g,buf,at['POSITION']).astype(float);no=get(g,buf,at['NORMAL']).astype(float)
+    for w,t in zip(ws,p.get('targets',[])):
+     if w:v+=w*get(g,buf,t['POSITION']);no+=w*get(g,buf,t['NORMAL'])
+    jts=get(g,buf,at['JOINTS_0']);w=get(g,buf,at['WEIGHTS_0']);sm=np.einsum('ni,niab->nab',w,mats[jts]);vv=np.einsum('nab,nb->na',sm,np.c_[v,np.ones(len(v))])[:,:3];nn=np.einsum('nab,nb->na',sm[:,:3,:3],no);mat=p['material'];im=g['images'][g['textures'][g['materials'][mat]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']];bv=g['bufferViews'][im['bufferView']];tx[mat]=np.array(Image.open(io.BytesIO(buf[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']])).convert('RGB'));ps.append((vv,get(g,buf,p['indices']).reshape(-1,3).astype(int),mat,get(g,buf,at['TEXCOORD_0']),nn));records.append(dict(mesh=node['mesh'],primitive=j,skin_matrix=sm,local_default=v,local_normal=no,weights=ws))
+  return ps,tx,records
+ G,B=unpack(raw);OG,OB=unpack(orig);parts,tex,rec=load(G,B);assert B[:len(OB)]==OB
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703];scale=3.187733459448194;ty=-260.7883875466915;tx=-2087.645979287237;k=2496/1520;rate0=6000*k/scale;rate=rate0*sc
+ d=np.frombuffer(zlib.decompress(base64.b64decode('eNrtl2dUVNcWgO8MbSgSmiDFZIyoA4igDwsouScYS1QEFAVBZDSiCBohgANiuSggoiixEVBwEBsWgiKCIJ4rdiCEDo4EhiK9D9KG8g4vZE7eysrKWu/PeyvP+2f/mG/2KXdm729TOVl+jB8/kMTx/YqhSR0k5XTlvOKbGpJgfmn+WVc+Sfz2DDW0TxWJSLDhqqlnM+JUtnTVLK0jqYRc3d7EQszxOhRSDBEXELewr7qdpNpjG6PP1pLU+h/2GK4rlnDUL9I31lv2k3ybk+FXq0QkYbpb81lPK0kl8i7djKuUcKBtjF20aZAExaPx+wLRPr/zHrLd30oS/nEc8kwVzlcvnuI/Okpyr5EGB78bIMFyK21vm06S6HBbvfABzsd/eSdI5TUBAFvQFhktJtnbDrwOcOkmaT1LhndKLV43M2qTAUMKCK3yV+XCEZIftMUod1REllQo7nENwOelJ0f+NOm1DDD9bFrlIycG4KoqhLwpHiTp1CDfnkM1eH+zedbe7grAa0rKsV3S0oAI1hVfqhkh6XSp06kvWvC6Lle17rGUAT8qujlYiwW4zx9rOTEIQKtks6x3t+N7/pzNORyoAgq640KdQhQnIgMIP5NekGzahfe39uqU+z5qgCCTY/ZylSYiE3BHV49tsu6WcP6lOYtc8tRB163z3hk/TJqI6PwbjOp854rwuv96NMCvUXkiSk/E3v+QU/mbcBofub8pp7L5mMLmcPW/5PiuK240lqkBdrry5HSNSX/K3VRf4/NETg0AeGrtz3cVJ3ipP3BNWoHtt9xUge2sHxoOfKIwwTMA8Jpq6GXQI+FsU54smCxE9cCkT7AhlzXBE4AYsbCwTOuQcF5+sX25uiqAv+PgHkNaDvBd21JvXxghQSw3RmTZhOtQO+kb4a8EhC0W7VELZQH4aUhgT4lJACs8HYzrcD7/jEdugAV+5ZmALvUTmOwdIIn5rZ7rGbg+d8m5X6KbmUCo56DBeTpMUoLDTTrdqE6dmJ5H1pfgOlkbs4zzbogUFmr2nBkUkVTKrKtbJ6O6fCLkw7I3L3FdG36ZElDTSVLUWUEFr4EkVq7tLzLPI4kldsN7c67g95t00FtrPsqfHZG7RTGbJCzmXwnckAWJuPAgcdEDKOEW7//Kf7QEEuYgy+xSBST8jlFJ4reQcIs9uWzojYSjj/zYvD+qDRJn5yf257ZCsLqyyrG9DhJARyuRVyrhhHaNo4sTPkCq5qah9r5eSPhPn/bQuQVSt/sa3aorMafYJ/ZYNgwJD68jI2ZDkE/EpQxt64KguG4ouqwGc+zA14llBM01qhn8dtUoJBgP3z5giiAdQQ8Gl7zH+9Pr2c5LZtJds3l6uhEELW+zSHZedz8ktjca6to24nxDlp4h6VJ0V17Co1YWg7au5GSpJAxCYvJTzYpCzLHXvZiZIJaiv3TJCNOqZtL5nIOC09n9kJYq/FyQgrlYl1vffV0jRzsYlS/94MCkvx3tWjrOgc5Kve4szEWJ1+mPc1q7k00u1TJodnitd9xOlM8t5KD+yQYJxyWmtYfryNL0VqMjjA6Cpjb6d1y5gO4z8qjuYgV83uR87cdKwVI0uCMnfbFmFBbMG5RrChZBsNyOuaumFp/XvcEuPhrlmZfz6qf3YrSe+mKZiG7IjkwPK96N75kv4JRr7BiGtl3VtYHhA5DWbfbnNHVA6pBvSZ3hLxKugP/Eja4bgHwZz7x4bfR+ZcXR8g9bIHF8jnFqYwXm1u41zW7ohcDrDCvt6y5IV6+QYku9h3RzqOblI8WYc/4k7cPrLig06K6fWYTyrKw7mnapGoJM/aABwwJIfHz+C89vff9/MJpezbeewgD0+xwbwbsBknbihbTeQX4on+n42vgdrqc/OhbPzRojuYcMGS6ZqC4bmOf4FSN/j8o3ePYF9mLi+rmWMLthUmjf9Mgz7wNJkbnb3I2RZ7O8Mmg/nA9UD2+zbhkhCfZthbol/STYV7/2kBny/ILt02RqfreuxjmnwyNjJLvBprJwO/LxoTnG9pfH1y1xjk6rxnXcTiem7zoDsMkVmmYmyMetrGwflKO+cAYcO/8c9w8+FRPkmcYEVFP6jXs7R0iKv3YG72UPCTauGdshFOL9lRFmXoelgfCbVRl7rQhAxblOThuQ+CslqWt63zwxPCkL6Jmr7zjuZAK+F5VQ+1UfyV9j9HPk6TxJPqHO7OKwNHlgGwUdRGzUn8vVH18rRvf47O6Ck3EN+Lxl0ocuqikBvs8NqGIuA4TS9Ue+eDtEErkd8rzQ3/XV6UsSuJXKQGXhXV3t7+UAJY7LeqOG+u/BgMKZpXgOoLNjb1vOUgUF0dfmB8TLA+4BdalPfMZQX02qvbeqDffflJWah03UQNeNJxFqFooTEfmBhZSt++/6Pqt0ntyDBepA5ZabsvsepYnIBGz7XL0CAZ4X0uu2hLaXqAOvV1lK7xInTUQ0B5wK1H64XvTR2z9y/9dc5Bn72V94/PUcIMxg/UJ4oDlgRqLjgRKlP58XlLWmlT5SBbSfagajRGGCZ/6BWyTlO7z5ugoAU+dY3fKRn+AJAFatuzdwE8/xXrtN4semoP+tbNPAozWovlhsDrZvHCWJ8mVNsratmBNGyKr5ssCvPPp/KxV0+0SjeuWXzkrMf4/PWxPSpRyPvJ3WnaTfhPpDxRarsbk9JL3rlMKsXbjuEll3zzlfGSD5vh6P/WLR5/JZ+scdG0liY8ygpWkprpPV2bZF2fUkEVNBpY6g7784Km9hjvy8fbpK8M5snK81Ri6r/SUk6u4VrMt7CgmhEVFpkwoJsxwDHn1d4kOUwZ7R1fM6IXB9cSKtGvnj7PdrZJWqIHFix8Wl/XnYm+Ze7AydL4Zsm54Kn/BeSDu/LZuminw86Ozl7bbY17jGmfsrLZk0vUz/7MYQMSRM72TGD3ZDmjfruP11Ifbi9EA1QYIMLXzBqv6HMoMWFjccz/sG+ekOQa11GvbTVxovtq5Avvu9w0L9FTUMurtfTdkkcdx3vas7XZsk3IeYuUvGuadJsTorEfe2ynz2KeTPLs42nCMt2J95pbwL41xAWIH1csRd3pFzPxJxsSXSd+ZGY66l17hlOeJOVXCKxrldzydNP4M4PT0PVtJ5zL1LPXp63MfDdKbWjXNJX20yGV+XmPGpm+057OO8ffEXVyKuceugxjhHce573tdAfp8cs9m1vh7fM+uaxaZbMrRpX5H8ZneC5s9jmDrG90Kqoa3V7BX2cVp6X7MgBt1z8qfhzmHDkNLbmHu9uBuCBbmyDZvwPQtnqNpTa8YgHfwYJNgiHyc8lrsc7YDgQKFUbRieo4BiqMWccuTjdnra6a9EkOLIvnRtaYJ0Z8hqUVUZ/r08d37FWSyC3IILGzJOdkJuZiijnEbzW4bmHhezIsyVH+D25LZB/t5FgploLgHuEUs4y6sgFXvKzckhB/9ent7fFrmgHvJFheJZakJIc6vM9q9Ac6Qy8YT+9tlHb//o7f8W/wkaGZX7')),dtype='<f8').reshape(2,375)
+ ps=list(parts)
+ for k,j in enumerate([7,8]):
+  v,f,m,u,n=parts[j];vv=v.copy();vv[:,0]+=d[k]/rate;ps[j]=(vv,f,m,u,n)
+ cg=copy.deepcopy(G);cb=bytearray(B);changes=[]
+ for j in [7,8]:
+  v,f,m,uv,n=parts[j];vv=ps[j][0];r=rec[j];mats=r['skin_matrix'][:,:3,:3];delta=np.linalg.solve(mats,(vv-v)[...,None])[...,0];pr=cg['meshes'][r['mesh']]['primitives'][r['primitive']];at=pr['attributes'];p0=get(G,B,at['POSITION']);p1=(p0+delta).astype('<f4');changed=np.any(p0!=p1,axis=1)
+  def fac(x):return np.cross(x[f[:,1]]-x[f[:,0]],x[f[:,2]]-x[f[:,0]])
+  a,b=fac(p0.astype(float)),fac(p1.astype(float));an=np.linalg.norm(a,axis=1);bn=np.linalg.norm(b,axis=1);dot=np.einsum('ij,ij->i',a,b);assert not np.any((bn<1e-15)&(an>=1e-15)) and not np.any(dot<0)
+  n0=get(G,B,at['NORMAL']);dn=np.zeros_like(n0,dtype=float);aa=a/np.maximum(an[:,None],1e-30);bb=b/np.maximum(bn[:,None],1e-30);dd=bb-aa;cnt=np.zeros(len(v))
+  for k in range(3):np.add.at(dn,f[:,k],dd);np.add.at(cnt,f[:,k],1)
+  n1=n0.copy();nn=n0[changed]+dn[changed]/np.maximum(cnt[changed,None],1);n1[changed]=nn/np.maximum(np.linalg.norm(nn,axis=1,keepdims=True),1e-30)
+  fixed=((np.arange(len(v))%5==4)&(np.arange(len(v))<350))|((np.arange(len(v))>=310)&(np.arange(len(v))<355));assert np.array_equal(p1[fixed],p0[fixed]) and np.array_equal(n1[fixed],n0[fixed])
+  for key,x in [('POSITION',p1),('NORMAL',n1)]:
+   ac=cg['accessors'][at[key]];bv=cg['bufferViews'][ac['bufferView']];assert bv.get('byteStride',12)==12;off=bv.get('byteOffset',0)+ac.get('byteOffset',0);cb[off:off+x.nbytes]=x.tobytes();changes.append(ac['bufferView'])
+   if 'min' in ac:ac['min']=x.min(0).tolist();ac['max']=x.max(0).tolist()
+ j=json.dumps(cg,separators=(',',':')).encode();j+=b' '*(-len(j)%4);cb+=b'\0'*(-len(cb)%4);payload=struct.pack('<4sII',b'glTF',2,28+len(j)+len(cb))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(cb),b'BIN\0')+cb
+ assert sha(payload)=='a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56',sha(payload)
+ dest=out/'diagnostic.glb';assert not dest.exists() or sha(dest.read_bytes())==sha(payload)
+ dest.write_bytes(payload);assert sha(dest.read_bytes())==sha(payload);print('Verified global lash depth replay',sha(payload));sys.exit(0)
+
 # Exact byte replay of verified +1-side paired medial rim candidate.
 if len(sys.argv)==5 and sys.argv[3]=='--replay-paired-rim-delta':
  import base64,zlib
