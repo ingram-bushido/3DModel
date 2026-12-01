@@ -1,286 +1,805 @@
 {
-  "status": "unapproved static tip trial",
+  "status": "unapproved shared-depth aperture trial",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "input_sha256": "e3cedf8d6fc01b997da94f6c2a574e541c58b50f10cb2a83d086cf48dc1013f7",
-  "output_sha256": "1b910056855210f2c84ef9cdc85f8468147dbf0f1c83b04544353bd9b96a00ac",
-  "fits": [
+  "input_sha256": "efd41e7d82c5b578ee9cf9ed69e377545651b4edabdc60167cc4ff468f62cbed",
+  "output_sha256": "0610a467cf75afed6f46ae4cc72b31a17ff1999128cedd932999a5aa8d58b056",
+  "samples": [
+    [
+      426.5,
+      1391.125,
+      1392.0,
+      0.96,
+      1381.75,
+      1400.5,
+      1383.0,
+      1401.0
+    ],
+    [
+      427.5,
+      1391.125,
+      1393.0,
+      0.96,
+      1381.75,
+      1400.5,
+      1384.0,
+      1402.0
+    ],
+    [
+      428.5,
+      1391.25,
+      1392.5,
+      1.0,
+      1381.75,
+      1400.75,
+      1383.0,
+      1402.0
+    ],
+    [
+      429.5,
+      1391.25,
+      1395.5,
+      0.6842105263157895,
+      1381.75,
+      1400.75,
+      1389.0,
+      1402.0
+    ],
+    [
+      430.5,
+      1391.25,
+      1392.5,
+      0.7894736842105263,
+      1381.75,
+      1400.75,
+      1385.0,
+      1400.0
+    ],
+    [
+      431.5,
+      1391.25,
+      1391.0,
+      0.9473684210526315,
+      1381.75,
+      1400.75,
+      1382.0,
+      1400.0
+    ],
+    [
+      432.5,
+      1391.375,
+      1391.5,
+      0.987012987012987,
+      1381.75,
+      1401.0,
+      1382.0,
+      1401.0
+    ],
+    [
+      433.5,
+      1391.375,
+      1391.5,
+      0.987012987012987,
+      1381.75,
+      1401.0,
+      1382.0,
+      1401.0
+    ],
+    [
+      434.5,
+      1391.375,
+      1391.5,
+      0.987012987012987,
+      1381.75,
+      1401.0,
+      1382.0,
+      1401.0
+    ],
+    [
+      435.5,
+      1391.25,
+      1390.5,
+      1.0,
+      1381.75,
+      1400.75,
+      1381.0,
+      1400.0
+    ],
+    [
+      436.5,
+      1391.375,
+      1390.5,
+      1.0133333333333334,
+      1382.0,
+      1400.75,
+      1381.0,
+      1400.0
+    ],
+    [
+      437.5,
+      1391.375,
+      1390.5,
+      1.0133333333333334,
+      1382.0,
+      1400.75,
+      1381.0,
+      1400.0
+    ],
+    [
+      438.5,
+      1391.5,
+      1390.5,
+      1.027027027027027,
+      1382.25,
+      1400.75,
+      1381.0,
+      1400.0
+    ],
+    [
+      439.5,
+      1391.375,
+      1390.5,
+      1.0410958904109588,
+      1382.25,
+      1400.5,
+      1381.0,
+      1400.0
+    ],
+    [
+      440.5,
+      1391.5,
+      1390.5,
+      0.9444444444444444,
+      1382.5,
+      1400.5,
+      1382.0,
+      1399.0
+    ],
+    [
+      441.5,
+      1391.5,
+      1390.5,
+      0.9714285714285714,
+      1382.75,
+      1400.25,
+      1382.0,
+      1399.0
+    ],
+    [
+      442.5,
+      1391.5,
+      1390.5,
+      0.9714285714285714,
+      1382.75,
+      1400.25,
+      1382.0,
+      1399.0
+    ],
+    [
+      443.5,
+      1391.375,
+      1390.5,
+      1.0149253731343284,
+      1383.0,
+      1399.75,
+      1382.0,
+      1399.0
+    ],
+    [
+      444.5,
+      1391.375,
+      1391.0,
+      0.9846153846153847,
+      1383.25,
+      1399.5,
+      1383.0,
+      1399.0
+    ],
+    [
+      445.5,
+      1391.375,
+      1391.0,
+      1.0158730158730158,
+      1383.5,
+      1399.25,
+      1383.0,
+      1399.0
+    ],
+    [
+      446.5,
+      1391.375,
+      1390.5,
+      0.9836065573770492,
+      1383.75,
+      1399.0,
+      1383.0,
+      1398.0
+    ],
+    [
+      447.5,
+      1391.375,
+      1390.5,
+      1.0169491525423728,
+      1384.0,
+      1398.75,
+      1383.0,
+      1398.0
+    ],
+    [
+      448.5,
+      1391.375,
+      1390.5,
+      1.0526315789473684,
+      1384.25,
+      1398.5,
+      1383.0,
+      1398.0
+    ],
+    [
+      449.5,
+      1391.375,
+      1391.0,
+      1.018181818181818,
+      1384.5,
+      1398.25,
+      1384.0,
+      1398.0
+    ],
+    [
+      450.5,
+      1391.375,
+      1391.0,
+      1.0566037735849056,
+      1384.75,
+      1398.0,
+      1384.0,
+      1398.0
+    ],
+    [
+      451.5,
+      1391.375,
+      1391.0,
+      0.9411764705882353,
+      1385.0,
+      1397.75,
+      1385.0,
+      1397.0
+    ],
+    [
+      452.5,
+      1391.5,
+      1391.0,
+      1.0,
+      1385.5,
+      1397.5,
+      1385.0,
+      1397.0
+    ],
+    [
+      453.5,
+      1391.75,
+      1391.0,
+      1.0909090909090908,
+      1386.25,
+      1397.25,
+      1385.0,
+      1397.0
+    ],
+    [
+      454.5,
+      1391.75,
+      1392.0,
+      1.0,
+      1386.75,
+      1396.75,
+      1387.0,
+      1397.0
+    ],
+    [
+      455.5,
+      1392.0,
+      1391.5,
+      1.0,
+      1387.5,
+      1396.5,
+      1387.0,
+      1396.0
+    ],
+    [
+      456.5,
+      1392.25,
+      1392.0,
+      1.0,
+      1388.25,
+      1396.25,
+      1388.0,
+      1396.0
+    ],
+    [
+      457.5,
+      1392.5,
+      1391.5,
+      1.0769230769230769,
+      1389.25,
+      1395.75,
+      1388.0,
+      1395.0
+    ]
+  ],
+  "fit_rows": [
+    432.5,
+    433.5,
+    434.5,
+    435.5,
+    436.5,
+    437.5,
+    438.5,
+    439.5,
+    440.5,
+    441.5,
+    442.5,
+    443.5,
+    444.5,
+    445.5,
+    446.5,
+    447.5,
+    448.5,
+    449.5,
+    450.5,
+    451.5,
+    452.5,
+    453.5,
+    454.5,
+    455.5,
+    456.5
+  ],
+  "deformation": [
     {
-      "sign": -1,
-      "success": true,
-      "root_fixed": true,
-      "changed_vertices": 24,
-      "constraints": 1299,
-      "max_lateral_shift_px": 3.3936966673670668,
-      "max_forward_shift_px": 5.0,
-      "max_height_shift_px": 3.0,
-      "max_side_relief_px": 4.521142088034367,
-      "min_constraint": -1.7053025658242404e-11
+      "part": 1,
+      "delta_px": 0.8907373551244685,
+      "front_YZ_exact": true,
+      "seam_fixed": true
     },
     {
-      "sign": 1,
-      "success": true,
-      "root_fixed": true,
-      "changed_vertices": 24,
-      "constraints": 1299,
-      "max_lateral_shift_px": 3.591911529148774,
-      "max_forward_shift_px": 5.0,
-      "max_height_shift_px": 3.0,
-      "max_side_relief_px": 1.5988385700338767,
-      "min_constraint": -4.547473508864641e-13
+      "part": 3,
+      "delta_px": 0.8934614571120543,
+      "front_YZ_exact": true,
+      "seam_fixed": null
+    },
+    {
+      "part": 4,
+      "delta_px": 0.8610011860155127,
+      "front_YZ_exact": true,
+      "seam_fixed": null
+    },
+    {
+      "part": 7,
+      "delta_px": 0.3414690412681574,
+      "front_YZ_exact": true,
+      "seam_fixed": null
+    },
+    {
+      "part": 2,
+      "delta_px": 0.8907373551244685,
+      "front_YZ_exact": true,
+      "seam_fixed": true
+    },
+    {
+      "part": 5,
+      "delta_px": 0.89343371568988,
+      "front_YZ_exact": true,
+      "seam_fixed": null
+    },
+    {
+      "part": 6,
+      "delta_px": 0.8610011860155127,
+      "front_YZ_exact": true,
+      "seam_fixed": null
+    },
+    {
+      "part": 8,
+      "delta_px": 0.3314889449032807,
+      "front_YZ_exact": true,
+      "seam_fixed": null
     }
   ],
-  "before": [
+  "reconciliation": [
     {
-      "sign": -1,
-      "side": 0,
-      "iou": 0.5711282410651717,
-      "extra": 342,
-      "missing": 270,
-      "lash_visible": 878
+      "part": 4,
+      "success": true,
+      "constraints": 9302,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "max_adjustment_px": 0.0
     },
     {
-      "sign": -1,
-      "side": 1,
-      "iou": 0.5426065162907269,
-      "extra": 79,
-      "missing": 286,
-      "lash_visible": 338
+      "part": 7,
+      "success": true,
+      "constraints": 16317,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "max_adjustment_px": 0.0
     },
     {
-      "sign": 1,
-      "side": 0,
-      "iou": 0.7318663406682967,
-      "extra": 258,
-      "missing": 71,
-      "lash_visible": 878
+      "part": 6,
+      "success": true,
+      "constraints": 9537,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "max_adjustment_px": 0.0
     },
     {
-      "sign": 1,
-      "side": 1,
-      "iou": 0.5166461159062885,
-      "extra": 92,
-      "missing": 300,
-      "lash_visible": 338
+      "part": 8,
+      "success": true,
+      "constraints": 16381,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "max_adjustment_px": 0.0
     }
   ],
-  "after": [
+  "metrics": [
     {
       "sign": -1,
       "side": 0,
-      "iou": 0.5699300699300699,
-      "extra": 345,
-      "missing": 270,
-      "lash_visible": 890
+      "label": "before",
+      "ref": 1701,
+      "visible": 1996,
+      "bare": 1996,
+      "overlap": 1670,
+      "extra": 326,
+      "missing": 31,
+      "eye_iou": 0.8238776517020227,
+      "lash_eye_difference": 0,
+      "dark_iou": 0.5711282410651717
+    },
+    {
+      "sign": -1,
+      "side": 0,
+      "label": "after",
+      "ref": 1701,
+      "visible": 1996,
+      "bare": 1996,
+      "overlap": 1670,
+      "extra": 326,
+      "missing": 31,
+      "eye_iou": 0.8238776517020227,
+      "lash_eye_difference": 0,
+      "dark_iou": 0.5711282410651717
     },
     {
       "sign": -1,
       "side": 1,
-      "iou": 0.5513784461152882,
-      "extra": 79,
-      "missing": 279,
-      "lash_visible": 359
+      "label": "before",
+      "ref": 515,
+      "visible": 549,
+      "bare": 549,
+      "overlap": 480,
+      "extra": 69,
+      "missing": 35,
+      "eye_iou": 0.821917808219178,
+      "lash_eye_difference": 0,
+      "dark_iou": 0.5426065162907269
+    },
+    {
+      "sign": -1,
+      "side": 1,
+      "label": "after",
+      "ref": 515,
+      "visible": 547,
+      "bare": 547,
+      "overlap": 489,
+      "extra": 58,
+      "missing": 26,
+      "eye_iou": 0.8534031413612565,
+      "lash_eye_difference": 0,
+      "dark_iou": 0.5154130702836005
     },
     {
       "sign": 1,
       "side": 0,
-      "iou": 0.7265372168284789,
-      "extra": 267,
-      "missing": 71,
-      "lash_visible": 893
+      "label": "before",
+      "ref": 1898,
+      "visible": 1996,
+      "bare": 1996,
+      "overlap": 1868,
+      "extra": 128,
+      "missing": 30,
+      "eye_iou": 0.9220138203356367,
+      "lash_eye_difference": 0,
+      "dark_iou": 0.7318663406682967
+    },
+    {
+      "sign": 1,
+      "side": 0,
+      "label": "after",
+      "ref": 1898,
+      "visible": 1996,
+      "bare": 1996,
+      "overlap": 1868,
+      "extra": 128,
+      "missing": 30,
+      "eye_iou": 0.9220138203356367,
+      "lash_eye_difference": 0,
+      "dark_iou": 0.7318663406682967
     },
     {
       "sign": 1,
       "side": 1,
-      "iou": 0.531442663378545,
-      "extra": 92,
-      "missing": 288,
-      "lash_visible": 359
+      "label": "before",
+      "ref": 515,
+      "visible": 549,
+      "bare": 549,
+      "overlap": 480,
+      "extra": 69,
+      "missing": 35,
+      "eye_iou": 0.821917808219178,
+      "lash_eye_difference": 0,
+      "dark_iou": 0.5166461159062885
+    },
+    {
+      "sign": 1,
+      "side": 1,
+      "label": "after",
+      "ref": 515,
+      "visible": 547,
+      "bare": 547,
+      "overlap": 489,
+      "extra": 58,
+      "missing": 26,
+      "eye_iou": 0.8534031413612565,
+      "lash_eye_difference": 0,
+      "dark_iou": 0.5286069651741293
     }
   ],
   "contacts": [
     {
-      "part": 7,
-      "self": {
-        "strict": 0,
-        "nonshared_boundary": 0,
-        "near_coplanar_overlap": 0,
-        "near_coplanar_nonshared": 0
-      },
+      "i": 1,
+      "j": 1,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0,
       "nonmanifold": 0,
       "degenerate": 0
     },
     {
-      "part": 7,
-      "other": 0,
+      "i": 1,
+      "j": 0,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     },
     {
-      "part": 7,
-      "other": 1,
+      "i": 3,
+      "j": 3,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "part": 7,
-      "other": 2,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "part": 7,
-      "other": 3,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "part": 7,
-      "other": 4,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "part": 7,
-      "other": 5,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "part": 7,
-      "other": 6,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "part": 7,
-      "other": 8,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "part": 7,
-      "other": 9,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "part": 7,
-      "other": 10,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "part": 8,
-      "self": {
-        "strict": 0,
-        "nonshared_boundary": 0,
-        "near_coplanar_overlap": 0,
-        "near_coplanar_nonshared": 0
-      },
+      "near_coplanar_nonshared": 0,
       "nonmanifold": 0,
       "degenerate": 0
     },
     {
-      "part": 8,
-      "other": 0,
+      "i": 3,
+      "j": 0,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     },
     {
-      "part": 8,
-      "other": 1,
+      "i": 3,
+      "j": 1,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     },
     {
-      "part": 8,
-      "other": 2,
+      "i": 4,
+      "j": 4,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0,
+      "nonmanifold": 0,
+      "degenerate": 0
+    },
+    {
+      "i": 4,
+      "j": 0,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     },
     {
-      "part": 8,
-      "other": 3,
+      "i": 4,
+      "j": 1,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     },
     {
-      "part": 8,
-      "other": 4,
+      "i": 4,
+      "j": 3,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     },
     {
-      "part": 8,
-      "other": 5,
+      "i": 7,
+      "j": 7,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0,
+      "nonmanifold": 0,
+      "degenerate": 0
+    },
+    {
+      "i": 7,
+      "j": 0,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     },
     {
-      "part": 8,
-      "other": 6,
+      "i": 7,
+      "j": 1,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     },
     {
-      "part": 8,
-      "other": 7,
+      "i": 7,
+      "j": 3,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     },
     {
-      "part": 8,
-      "other": 9,
+      "i": 7,
+      "j": 4,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     },
     {
-      "part": 8,
-      "other": 10,
+      "i": 2,
+      "j": 2,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0,
+      "nonmanifold": 0,
+      "degenerate": 0
+    },
+    {
+      "i": 2,
+      "j": 0,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "i": 5,
+      "j": 5,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0,
+      "nonmanifold": 0,
+      "degenerate": 0
+    },
+    {
+      "i": 5,
+      "j": 0,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "i": 5,
+      "j": 2,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "i": 6,
+      "j": 6,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0,
+      "nonmanifold": 0,
+      "degenerate": 0
+    },
+    {
+      "i": 6,
+      "j": 0,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "i": 6,
+      "j": 2,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "i": 6,
+      "j": 5,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "i": 8,
+      "j": 8,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0,
+      "nonmanifold": 0,
+      "degenerate": 0
+    },
+    {
+      "i": 8,
+      "j": 0,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "i": 8,
+      "j": 2,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "i": 8,
+      "j": 5,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "i": 8,
+      "j": 6,
       "strict": 0,
       "nonshared_boundary": 0,
       "near_coplanar_overlap": 0,
       "near_coplanar_nonshared": 0
     }
   ],
+  "body_arrays_exact": true,
+  "front_yz_exact": true,
+  "indices_uv_exact": true,
+  "original_buffer_prefix_exact": true,
+  "comparison_sha256": "b895cba880fdf9ebd679d5d920eb10fdac8b27fc9607da9a7b50a98d8cf5081f",
+  "script_sha256": "3297d1c6ff859b8da1e1c0acbfb6d038bc5be85c2010f5259f190ae6e6abe227",
+  "limitations": [
+    "Approximate eye mask, color predicate, not anatomical opening. Fit excludes upper lash-occluded rows and lower tip; low-degree polynomials.",
+    "No new lash design; no UE5 or dynamic verification.",
+    "Only paired same-side local contact tests, not full model."
+  ],
+  "original_images_exact": 39,
   "sweep": [
     {
       "sign": -1,
@@ -291,37 +810,37 @@
     {
       "sign": -1,
       "angle": 15,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 29,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 30,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 57,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 45,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 82,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 60,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 103,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 75,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 121,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 90,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 124,
       "closed_background": 0
     },
     {
@@ -333,48 +852,63 @@
     {
       "sign": 1,
       "angle": 15,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 29,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 30,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 57,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 45,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 82,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 60,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 103,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 75,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 121,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 90,
-      "eye_mask_difference": 0,
+      "eye_mask_difference": 124,
       "closed_background": 0
     }
   ],
-  "nonlash_arrays_exact": true,
-  "all_faces_uv_exact": true,
-  "original_buffer_prefix_exact": true,
-  "comparison_sha256": "230086fd69f809e9b06f77a16bf4e46d5015921b92e557e7299f87a0cd7eae0b",
-  "script_sha256": "f1f193f7be90b63eb270380f007df081d25c9b49351341bb88869387524774b4",
-  "limitations": [
-    "Only tail geometry edited; prior pigment remains.",
-    "Side constraint is not complete visual matching.",
-    "Static CPU; no production skin or morph integration."
-  ]
+  "lid_curvature": [
+    {
+      "part": 1,
+      "before": [
+        47.25811484386047,
+        21.780937812233933
+      ],
+      "after": [
+        47.056828856558376,
+        21.941377564392436
+      ]
+    },
+    {
+      "part": 2,
+      "before": [
+        51.30866110444178,
+        22.616955444060924
+      ],
+      "after": [
+        51.31466882460436,
+        22.58877671020059
+      ]
+    }
+  ],
+  "iris_mirror_max_model_units": 2.332031726837158e-06
 }
