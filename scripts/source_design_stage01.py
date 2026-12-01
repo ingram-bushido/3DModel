@@ -90,14 +90,43 @@ boxes=[(1270,400,1400,470),(1348,400,1432,470)]
 # same translation for both signs. This corrects reference evaluation only.
 def camera_project(v,sg):
  p=project(v,sg);p[:,0]+=(sg-1)*dx;return p
-def render(ps,sg,side,zoom=2,solid=False,angle=None):
+def render(ps,sg,side,zoom=2,solid=False,angle=None,return_depth=False):
  box=boxes[side];W=(box[2]-box[0])*zoom;H=(box[3]-box[1])*zoom;z=np.full((H,W),-1e9);ids=np.full((H,W),-1,np.int16);rgb=np.full((H,W,3),245,np.uint8)
  for i,(v,f,m,uv,no) in enumerate(ps):
   p=camera_project(v,sg);q=p[:,[2,1,0]].copy() if side else p.copy()
   if angle is not None:
    c,s=np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle));q=np.c_[1331+c*(p[:,0]-1331)-s*(p[:,2]-1390),p[:,1],c*(p[:,2]-1390)+s*(p[:,0]-1331)]
   q[:,:2]=(q[:,:2]-box[:2])*zoom;a=q[f];keep=(a[:,:,0].max(1)>=0)&(a[:,:,0].min(1)<W)&(a[:,:,1].max(1)>=0)&(a[:,:,1].min(1)<H);t=np.uint8([[[222,174,157] if m in (20,31,32,33,36,39) else [247,245,244] if m in (26,28,34,37) else [75,145,191] if m==30 else [65,23,21]]]) if solid else tex[m];raster(q,f[keep],uv,no,t,True,z,rgb,ids,i,False,np.array([1.,0,0]))
- return rgb,ids
+ return (rgb,ids,z) if return_depth else (rgb,ids)
+
+# Read-only audit of the available frontal-facing lash depth envelope.
+# This is a necessary-condition screen, not correspondence or collision proof.
+# Reuses the corrected projection and raster; no additional files are written.
+if len(sys.argv)==5 and sys.argv[3]=='--audit-lash-envelope':
+ auditraw=Path(sys.argv[4]).read_bytes()
+ assert sha(auditraw)=='540581cab8dd774303b41697a984b035c8707986c13f0aab902fae352b611ca8'
+ ag,ab=unpack(auditraw);ap,at,_=load(ag,ab);tex.update(at)
+ def audit_ref(sg,side,shape):
+  im=Image.open(root/(names[0] if not side else names[1 if sg>0 else 2])).convert('RGB')
+  if sg<0:im=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+  r,g,b=np.asarray(im.crop(boxes[side]).resize((shape[1],shape[0]),Image.Resampling.NEAREST)).astype(float).transpose(2,0,1)
+  return (r<135)&(g<70)&(b<70)&(r>b*1.18)
+ for sg in [-1,1]:
+  a,ids,z=render(ap[:7],sg,0,4,return_depth=True)
+  f=audit_ref(sg,0,a.shape);r=audit_ref(sg,1,(280,336))
+  x=1270+(np.arange(f.shape[1])+.5)/4;xp=1348+(np.arange(r.shape[1])+.5)/4;yp=400+(np.arange(f.shape[0])+.5)/4
+  f&=(x>=1290)&(x<=1390)&(z>-1e8);r&=(xp>=1360)&(xp<=1418);r&=(yp[:,None]>=412)&(yp[:,None]<425)
+  missing=0;need=[];caps=[1,3,5.5,8,10,15];counts={str(cap):0 for cap in caps}
+  for y in range(len(yp)):
+   dep=z[y,f[y]]
+   for x0 in xp[r[y]]:
+    dd=x0-dep;dd=dd[dd>=.08]
+    if not len(dd):missing+=1;continue
+    v=float(dd.min());need.append(v)
+    for cap in caps:counts[str(cap)]+=int(v<=cap)
+  print(json.dumps(dict(sign=sg,side_dark_samples=int(r.sum()),possible_within_depth_cap=counts,unreachable_in_front_mask=missing,required_forward_clearance_percentiles=np.percentile(need,[0,25,50,75,90,95,100]).tolist())),flush=True)
+ sys.exit(0)
+
 # Measured lower-liner outer contour, applied only to the two derived skin atlases.
 # These are native design coordinates; per-eye camera dx is separately corrected.
 LOWER_OUTER_CONTROLS = {-1: [[424, 1384], [426, 1380], [429, 1376], [432, 1373], [436, 1370.5], [440, 1368], [444, 1365.7], [448, 1362.1], [452, 1357.4], [456, 1350.5], [459, 1342.5], [462, 1330]], 1: [[424, 1382], [426, 1378], [429, 1374], [432, 1372], [436, 1369.7], [440, 1367.3], [444, 1365.3], [448, 1361.7], [452, 1357], [456, 1350], [459, 1342.5], [462, 1330]]}
