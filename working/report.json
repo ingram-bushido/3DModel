@@ -3217,5 +3217,211 @@
       "Local fixed script verified GLB and full comparison/report generation. Remote integrated GLB branch not executed. Container DNS prevents git transport; GLB/PNG bytes not transferred."
     ],
     "next": "Separate upper lash attachment locus from free tips, account for front/side skin silhouette conflict, design continuous quads and independently trace upper belt and fine strands; preserve improved shared iris/support depth, white and opening."
-  }
+  },
+  "latest_lash_structure_audit": {
+    "status": "Stage01 incomplete; no trial adopted; current GLB unchanged",
+    "baseline_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
+    "baseline_bytes": 130485244,
+    "original_prefix_exact": true,
+    "diagnostic_comparison_sha256": "82913cbd5e90b1320351c1f88426e2691d2d0175abfb417798281e62101f7190",
+    "local_full_report_sha256": "e73cb6ecb983d5ff20be4f01858477446831bad1eece41555ecc8d40598f4f38",
+    "local_full_audit_script_sha256": "28ab97978f7f83feebd4a723605064d4a5f53233c553671ea8f20069998de2b5",
+    "baseline_upper_pigment": {
+      "minus": {
+        "frontIou": 0.7455956036851463,
+        "profileIou": 0.4629697525206233,
+        "frontMaxPx": 7.945124291035352,
+        "profileMaxPx": 8.131727983645296
+      },
+      "plus": {
+        "frontIou": 0.7215950989846276,
+        "profileIou": 0.48192430803991715,
+        "frontMaxPx": 7.504165509901817,
+        "profileMaxPx": 7.6198753270640855
+      }
+    },
+    "trials": [
+      {
+        "sign": -1,
+        "method": "tip_only",
+        "status": "rejected",
+        "newContactPairs": 3,
+        "frontIou": 0.74331,
+        "profileIou": 0.46096,
+        "frontMaxPx": 9.8995,
+        "profileMaxPx": 8.1317,
+        "frontOpeningChangedSamples": 0
+      },
+      {
+        "sign": -1,
+        "method": "tip_blend",
+        "status": "rejected",
+        "newContactPairs": 17,
+        "frontIou": 0.73915,
+        "profileIou": 0.47208,
+        "frontMaxPx": 9.8995,
+        "profileMaxPx": 8.1317,
+        "frontOpeningChangedSamples": 0
+      },
+      {
+        "sign": -1,
+        "method": "skin_path_015",
+        "status": "rejected",
+        "newContactPairs": 20,
+        "frontIou": 0.7515,
+        "profileIou": 0.45833,
+        "frontMaxPx": 7.9451,
+        "profileMaxPx": 11.5974,
+        "frontOpeningChangedSamples": 0
+      },
+      {
+        "sign": -1,
+        "method": "skin_path_065",
+        "status": "rejected",
+        "newContactPairs": 20,
+        "frontIou": 0.74209,
+        "profileIou": 0.48249,
+        "frontMaxPx": 9.7243,
+        "profileMaxPx": 8.1317,
+        "frontOpeningChangedSamples": 0
+      },
+      {
+        "sign": -1,
+        "method": "free_strips",
+        "status": "rejected",
+        "newContactPairs": 0,
+        "frontIou": 0.74281,
+        "profileIou": 0.45406,
+        "frontMaxPx": 7.9451,
+        "profileMaxPx": 11.4918,
+        "frontOpeningChangedSamples": 28
+      },
+      {
+        "sign": -1,
+        "method": "surface_strips",
+        "status": "rejected",
+        "newContactPairs": 0,
+        "frontIou": 0.74281,
+        "profileIou": 0.45595,
+        "frontMaxPx": 7.9451,
+        "profileMaxPx": 11.8454,
+        "frontOpeningChangedSamples": 28
+      },
+      {
+        "sign": 1,
+        "method": "tip_only",
+        "status": "rejected",
+        "newContactPairs": 3,
+        "frontIou": 0.71919,
+        "profileIou": 0.48051,
+        "frontMaxPx": 9.8615,
+        "profileMaxPx": 7.6199,
+        "frontOpeningChangedSamples": 0
+      },
+      {
+        "sign": 1,
+        "method": "tip_blend",
+        "status": "rejected",
+        "newContactPairs": 25,
+        "frontIou": 0.72571,
+        "profileIou": 0.49197,
+        "frontMaxPx": 7.5042,
+        "profileMaxPx": 7.6199,
+        "frontOpeningChangedSamples": 0
+      },
+      {
+        "sign": 1,
+        "method": "skin_path_015",
+        "status": "rejected",
+        "newContactPairs": 21,
+        "frontIou": 0.72712,
+        "profileIou": 0.47731,
+        "frontMaxPx": 7.5042,
+        "profileMaxPx": 11.5974,
+        "frontOpeningChangedSamples": 0
+      },
+      {
+        "sign": 1,
+        "method": "skin_path_065",
+        "status": "rejected",
+        "newContactPairs": 20,
+        "frontIou": 0.71838,
+        "profileIou": 0.50155,
+        "frontMaxPx": 10.636,
+        "profileMaxPx": 7.6199,
+        "frontOpeningChangedSamples": 0
+      },
+      {
+        "sign": 1,
+        "method": "free_strips",
+        "status": "rejected",
+        "newContactPairs": 9,
+        "frontIou": 0.71109,
+        "profileIou": 0.47219,
+        "frontMaxPx": 7.5042,
+        "profileMaxPx": 12.2091,
+        "frontOpeningChangedSamples": 3
+      },
+      {
+        "sign": 1,
+        "method": "surface_strips",
+        "status": "rejected",
+        "newContactPairs": 12,
+        "frontIou": 0.71022,
+        "profileIou": 0.47416,
+        "frontMaxPx": 9.25,
+        "profileMaxPx": 12.3946,
+        "frontOpeningChangedSamples": 3
+      }
+    ],
+    "exact_side_overlap_lp": [
+      {
+        "sign": -1,
+        "constraints": 1567,
+        "status": "infeasible"
+      },
+      {
+        "sign": 1,
+        "constraints": 1547,
+        "status": "infeasible"
+      }
+    ],
+    "feasibility": [
+      {
+        "sign": -1,
+        "all": {
+          "missing": 4701,
+          "compatible": 301,
+          "incompatible": 4400
+        },
+        "ear": {
+          "missing": 994,
+          "compatible": 30,
+          "incompatible": 964
+        }
+      },
+      {
+        "sign": 1,
+        "all": {
+          "missing": 4629,
+          "compatible": 343,
+          "incompatible": 4286
+        },
+        "ear": {
+          "missing": 1000,
+          "compatible": 58,
+          "incompatible": 942
+        }
+      }
+    ],
+    "feasibility_method": "Fourfold fixed camera raster. Missing source manual main belt where current visible lash ID absent, ear-side x<30 crop px. Sample candidate lateral depth from side raster without lashes +0.125 to +4px in .125 steps. Require front projected point in manual belt/strand mask or occluded by front depth excluding lashes. All tested missing samples had non-lash surface depth; hidden count zero. Point-level screen, no guarantee of connectivity or global infeasibility; side and front trace approximate.",
+    "method_notes": "tip_only changes 350..354, tip_blend also rows65..69; side path smoothstep rows64..70, actual side frontmost triangle barycentric surface, margins .15/.65; exact LP all side triangle overlap with body/near skin, .015 gap, normal dot>=.05 prior squared, variable bounds -3/+4 around target; infeasible under chosen constraints. Two tapered quad strips per eye (two roots at col4 rows3/4 and 7/8, four sections each) free or front depth guided. Static in-memory only, no serialization of failed models. Contact screen excludes self pairs sharing vertices.",
+    "limitations": [
+      "Manual source main-belt/strand traces and fixed camera approximate; point screen limited to stated offsets, not proof of all possible geometry. Existing frontmost non-lash surface includes skin and eyes.",
+      "No full 38-angle sweep, reloading of rejected candidates, motion or UE5; failed earlier acceptance gates. No rejected candidate persisted. Current GLB hash rechecked unchanged.",
+      "Local full audit CLI executed; remote integrated feasibility-only audit branch unexecuted. Local and remote script contents differ. Current comparison is explicitly rejected-trial diagnostic, not adopted before/after. GLB/PNG binary transfer incomplete."
+    ],
+    "next": "Do not retry tip relocation or simple projected skin paths. Use sampled compatible corridors to design attachment locus jointly with eyelid patch and free tips; verify local registration/drawing discrepancies and preserve immutable body, current opening and iris. If side target remains incompatible, document residual rather than force crossing. Continue stage01."
+  },
+  "latest_diagnostic_comparison_sha256": "82913cbd5e90b1320351c1f88426e2691d2d0175abfb417798281e62101f7190"
 }

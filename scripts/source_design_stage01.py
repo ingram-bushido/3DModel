@@ -18,7 +18,7 @@ root,out=map(Path,sys.argv[1:3]);out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 source=root/'model.glb';raw=source.read_bytes();assert sha(raw)=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
 names=['ph3_00078_.png','ph3_00084_1.png','ph3_00084_.png','ph3_00087_.png']
-if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline','--from-upper-profile-baseline','--from-coupled-iris-baseline')):
+if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline','--from-upper-profile-baseline','--from-coupled-iris-baseline','--audit-lash-feasibility')):
  assert [sha((root/p).read_bytes()) for p in names]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22','04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842']
 def unpack(b):
  n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n]),b[28+n:]
@@ -47,6 +47,59 @@ def load(g,buf):
    jts=get(g,buf,at['JOINTS_0']);w=get(g,buf,at['WEIGHTS_0']);sm=np.einsum('ni,niab->nab',w,mats[jts]);vv=np.einsum('nab,nb->na',sm,np.c_[v,np.ones(len(v))])[:,:3];nn=np.einsum('nab,nb->na',sm[:,:3,:3],no);mat=p['material'];im=g['images'][g['textures'][g['materials'][mat]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']];bv=g['bufferViews'][im['bufferView']];tx[mat]=np.array(Image.open(io.BytesIO(buf[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']])).convert('RGB'));ps.append((vv,get(g,buf,p['indices']).reshape(-1,3).astype(int),mat,get(g,buf,at['TEXCOORD_0']),nn));records.append(dict(mesh=node['mesh'],primitive=j,skin_matrix=sm,local_default=v,local_normal=no,weights=ws))
  return ps,tx,records
 
+
+# Read-only feasibility screen for upper lash attachment corridor.
+if len(sys.argv)==5 and sys.argv[3]=='--audit-lash-feasibility':
+ from scipy.ndimage import gaussian_filter1d
+ from scipy.sparse import coo_matrix
+ from scipy.optimize import linprog
+ import shapely
+ from shapely import STRtree
+ orig=raw;raw=Path(sys.argv[4]).read_bytes();assert sha(raw)=='df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c'
+ assert [sha((root/p).read_bytes()) for p in names[:3]]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22']
+ G,B=unpack(raw);OG,OB=unpack(orig);parts,tex,rec=load(G,B);assert B[:len(OB)]==OB
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703];scale=3.187733459448194;ty=-260.7883875466915;tx=-2087.645979287237;k=2496/1520;rate0=6000*k/scale;rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ boxes=[(1270,400,1400,470),(1348,400,1432,470)]
+ def project(v,sg):return np.c_[1248+sg*(v[:,1]*rate+dx),zo-v[:,2]*rate,1248+v[:,0]*rate+so]
+ @njit
+ def raster_lash(q,f,uv,tex,dep,rgb,ids,m):
+  H,W=dep.shape;th,tw=tex.shape[:2]
+  for a,b,c in f:
+   x0,y0,z0=q[a];x1,y1,z1=q[b];x2,y2,z2=q[c];d=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+   if abs(d)<1e-10:continue
+   for y in range(max(0,int(np.floor(min(y0,y1,y2)))),min(H-1,int(np.ceil(max(y0,y1,y2))))+1):
+    for x in range(max(0,int(np.floor(min(x0,x1,x2)))),min(W-1,int(np.ceil(max(x0,x1,x2))))+1):
+     u=((y1-y2)*(x+.5-x2)+(x2-x1)*(y+.5-y2))/d;w=((y2-y0)*(x+.5-x2)+(x0-x2)*(y+.5-y2))/d;t=1-u-w
+     if min(u,w,t)<-1e-7:continue
+     z=u*z0+w*z1+t*z2
+     if z<=dep[y,x]:continue
+     dep[y,x]=z;ids[y,x]=m;tx=(u*uv[a,0]+w*uv[b,0]+t*uv[c,0])*tw-.5;ty=(u*uv[a,1]+w*uv[b,1]+t*uv[c,1])*th-.5;ix=int(np.floor(tx));iy=int(np.floor(ty));fx=tx-ix;fy=ty-iy
+     for ch in range(3):rgb[y,x,ch]=np.uint8((1-fx)*(1-fy)*tex[iy%th,ix%tw,ch]+fx*(1-fy)*tex[iy%th,(ix+1)%tw,ch]+(1-fx)*fy*tex[(iy+1)%th,ix%tw,ch]+fx*fy*tex[(iy+1)%th,(ix+1)%tw,ch])
+ def render_lash(ps,sg,side=0,angle=None,skip=(),zoom=4):
+  box=boxes[side];W=(box[2]-box[0])*zoom;H=(box[3]-box[1])*zoom;z=np.full((H,W),-1e9);ids=np.full((H,W),-1,np.int16);rgb=np.full((H,W,3),245,np.uint8)
+  for i,(v,f,m,uv,no) in enumerate(ps):
+   if i in skip:continue
+   p=project(v,sg);q=p[:,[2,1,0]].copy() if side else p.copy()
+   if angle is not None:
+    c,s=np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle));q=np.c_[1331+c*(p[:,0]-1331)-s*(p[:,2]-1390),p[:,1],c*(p[:,2]-1390)+s*(p[:,0]-1331)]
+   q[:,:2]=(q[:,:2]-box[:2])*zoom;a=q[f];keep=(a[:,:,0].max(1)>=0)&(a[:,:,0].min(1)<W)&(a[:,:,1].max(1)>=0)&(a[:,:,1].min(1)<H);raster_lash(q,f[keep],uv,tex[m],z,rgb,ids,i)
+  return rgb,ids,z
+ refs={}
+ for sg in [-1,1]:
+  for side in [0,1]:
+   im=Image.open(root/('ph3_00078_.png' if not side else ('ph3_00084_1.png' if sg>0 else 'ph3_00084_.png'))).convert('RGB');im=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if sg<0 else im;box=boxes[side];refs[sg,side]=np.array(im.crop(box).resize(((box[2]-box[0])*4,(box[3]-box[1])*4),Image.Resampling.NEAREST))
+ def near(sg):return 3+2*int(sg>0)
+
+ traces=json.loads("[{\"sign\":-1,\"side\":0,\"belt\":[[16,37.5],[24,32],[35,26],[45,21.5],[55,18],[65,15],[75,14],[85,13.2],[91,12.5],[95,16],[104,18.3],[114,21],[119,23.5],[114,26],[102,27.5],[98,28],[95,27],[80,27],[65,28],[52,30.5],[41,34],[33,37.5],[25,40],[23,39],[19,39]],\"strands\":[[[16,38],[23,34],[29,33],[21,39],[16,38]],[[16,44],[25,38],[32,37],[25,41],[16,44]],[[25,44],[32,39],[37,37],[31,41],[25,44]]]},{\"sign\":-1,\"side\":1,\"belt\":[[12,18],[22,16.5],[32,14],[39,10.5],[45,10],[51,10.3],[57,11.5],[63,13.5],[66,16],[66,19],[72,25],[66,24.5],[66,37.5],[63,34],[60,29],[56,25],[51,22],[45,22],[39,23],[34,25],[32,26],[27,25],[25,23],[20,20]],\"strands\":[[[65,19],[71,23],[73,25],[70,24],[65,21]],[[65,27],[69,34],[66,33],[65,30]]]},{\"sign\":1,\"side\":0,\"belt\":[[13,36.5],[22,30],[33,24.5],[44,20],[54,16.5],[64,15],[74,14.5],[85,13.5],[90,13],[95,16],[104,18],[114,21],[118,23],[111,26],[100,27.5],[93,26.5],[79,26],[65,27],[50,29],[39,33],[31,36],[24,39],[20,38],[16,38]],\"strands\":[[[12,38],[21,32],[26,32],[19,38],[12,38]],[[11,46],[21,39],[28,36],[23,41],[11,46]],[[21,45],[28,39],[34,36],[29,41],[21,45]]]},{\"sign\":1,\"side\":1,\"belt\":[[12,18],[22,16.5],[32,14],[39,10.5],[45,10],[51,10.3],[57,11.5],[63,13.5],[66,16],[66,19],[72,25],[66,24.5],[66,37.5],[63,34],[60,29],[56,25],[51,22],[45,22],[39,23],[34,25],[32,26],[27,25],[25,23],[20,20]],\"strands\":[[[65,19],[71,23],[73,25],[70,24],[65,21]],[[65,27],[69,34],[66,33],[65,30]]]}]")
+ def pm(poly,shape):
+  m=np.zeros(shape,np.uint8);cv2.fillPoly(m,[np.round(np.array(poly)*4).astype(np.int32)],1);return m.astype(bool)
+ for sg in [-1,1]:
+  j=7+int(sg>0);a=render_lash(parts,sg,1);b=render_lash(parts,sg,0);ts=next(t for t in traces if t['sign']==sg and t['side']==1);tf=next(t for t in traces if t['sign']==sg and t['side']==0)
+  side=pm(ts['belt'],a[1].shape);frontmask=pm(tf['belt'],b[1].shape)|np.logical_or.reduce([pm(p,b[1].shape) for p in tf['strands']]);yy,xx=np.indices(side.shape);missing=side&(a[1]!=j);ear=missing&(xx/4<30);frontdep=render_lash(parts,sg,0,skip=(7,8))[2]-1348;sidedep=render_lash(parts,sg,1,skip=(7,8))[2]-1270;stats={}
+  for name,mask in [('all',missing),('ear',ear)]:
+   sy,sx=np.where(mask);d=sidedep[sy,sx];has=(d>-1e5);sy,sx,d=sy[has],sx[has],d[has];z=(sx+.5)/4;steps=np.arange(.125,4.001,.125);x=d[:,None]+steps;fi=np.floor(x*4).astype(int);inside=(fi>=0)&(fi<frontdep.shape[1]);fi=np.clip(fi,0,frontdep.shape[1]-1);covered=inside&frontmask[sy[:,None],fi];hidden=inside&(z[:,None]<frontdep[sy[:,None],fi]-.05);ok=(covered|hidden).any(1);stats[name]=dict(missing_samples=int(mask.sum()),with_side_surface=len(sy),feasible_sampled=int(ok.sum()),incompatible_sampled=int((~ok).sum()),covered_sampled=int(covered.any(1).sum()),hidden_sampled=int(hidden.any(1).sum()))
+  print(json.dumps(dict(sign=sg,regions=stats)),flush=True)
+ sys.exit(0)
 
 # Stage01 coupled iris/sclera depth refinement; exact input and output guards.
 if len(sys.argv)==5 and sys.argv[3]=='--from-coupled-iris-baseline':
