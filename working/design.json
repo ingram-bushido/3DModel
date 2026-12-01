@@ -2281,5 +2281,841 @@
       }
     },
     "next": "Manually distinguish pale strands, root, main belt upper/lower boundaries and separate strand tips; verify stable reference landmarks and conflicting front/side heights before reconstructing coherent lash surface. Resolve medial sclera, iris lower edge and lower eyeliner after joint contour design. Do not repeat same unconstrained deformation or adopt metric-only improvement."
+  },
+  "coupled_iris_refinement": {
+    "status": "Stage01 provisional adopted coupled iris/sclera depth refinement; NOT qualified",
+    "previous": "79924934cc7de6de3bb683cf4ed0b38391eb08484cba7bc5cbc118f8423d8e0d",
+    "current": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
+    "method": "Common average of 120 side raster rows (30..60 native px), rear/nasal visible iris limit residual Gaussian sigma 4 samples; white support target by monotone depth interpolation, nasal edge advance <=0, taper 3px beyond anterior iris depth, fixed 40 rim vertices per side. Iris vertex displacement transported from frontmost actual white triangle barycentric weights. L1 LP preserves depth order over actual overlapping triangles (0.02px clearance capped at existing gap), face normals, edge variation and target direction. Recompute POSITION/NORMAL only.",
+    "manual_belt_and_strand_traces": [
+      {
+        "sign": -1,
+        "side": 0,
+        "belt": [
+          [
+            16,
+            37.5
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            35,
+            26
+          ],
+          [
+            45,
+            21.5
+          ],
+          [
+            55,
+            18
+          ],
+          [
+            65,
+            15
+          ],
+          [
+            75,
+            14
+          ],
+          [
+            85,
+            13.2
+          ],
+          [
+            91,
+            12.5
+          ],
+          [
+            95,
+            16
+          ],
+          [
+            104,
+            18.3
+          ],
+          [
+            114,
+            21
+          ],
+          [
+            119,
+            23.5
+          ],
+          [
+            114,
+            26
+          ],
+          [
+            102,
+            27.5
+          ],
+          [
+            98,
+            28
+          ],
+          [
+            95,
+            27
+          ],
+          [
+            80,
+            27
+          ],
+          [
+            65,
+            28
+          ],
+          [
+            52,
+            30.5
+          ],
+          [
+            41,
+            34
+          ],
+          [
+            33,
+            37.5
+          ],
+          [
+            25,
+            40
+          ],
+          [
+            23,
+            39
+          ],
+          [
+            19,
+            39
+          ]
+        ],
+        "strands": [
+          [
+            [
+              16,
+              38
+            ],
+            [
+              23,
+              34
+            ],
+            [
+              29,
+              33
+            ],
+            [
+              21,
+              39
+            ],
+            [
+              16,
+              38
+            ]
+          ],
+          [
+            [
+              16,
+              44
+            ],
+            [
+              25,
+              38
+            ],
+            [
+              32,
+              37
+            ],
+            [
+              25,
+              41
+            ],
+            [
+              16,
+              44
+            ]
+          ],
+          [
+            [
+              25,
+              44
+            ],
+            [
+              32,
+              39
+            ],
+            [
+              37,
+              37
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              25,
+              44
+            ]
+          ]
+        ]
+      },
+      {
+        "sign": -1,
+        "side": 1,
+        "belt": [
+          [
+            12,
+            18
+          ],
+          [
+            22,
+            16.5
+          ],
+          [
+            32,
+            14
+          ],
+          [
+            39,
+            10.5
+          ],
+          [
+            45,
+            10
+          ],
+          [
+            51,
+            10.3
+          ],
+          [
+            57,
+            11.5
+          ],
+          [
+            63,
+            13.5
+          ],
+          [
+            66,
+            16
+          ],
+          [
+            66,
+            19
+          ],
+          [
+            72,
+            25
+          ],
+          [
+            66,
+            24.5
+          ],
+          [
+            66,
+            37.5
+          ],
+          [
+            63,
+            34
+          ],
+          [
+            60,
+            29
+          ],
+          [
+            56,
+            25
+          ],
+          [
+            51,
+            22
+          ],
+          [
+            45,
+            22
+          ],
+          [
+            39,
+            23
+          ],
+          [
+            34,
+            25
+          ],
+          [
+            32,
+            26
+          ],
+          [
+            27,
+            25
+          ],
+          [
+            25,
+            23
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "strands": [
+          [
+            [
+              65,
+              19
+            ],
+            [
+              71,
+              23
+            ],
+            [
+              73,
+              25
+            ],
+            [
+              70,
+              24
+            ],
+            [
+              65,
+              21
+            ]
+          ],
+          [
+            [
+              65,
+              27
+            ],
+            [
+              69,
+              34
+            ],
+            [
+              66,
+              33
+            ],
+            [
+              65,
+              30
+            ]
+          ]
+        ]
+      },
+      {
+        "sign": 1,
+        "side": 0,
+        "belt": [
+          [
+            13,
+            36.5
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            33,
+            24.5
+          ],
+          [
+            44,
+            20
+          ],
+          [
+            54,
+            16.5
+          ],
+          [
+            64,
+            15
+          ],
+          [
+            74,
+            14.5
+          ],
+          [
+            85,
+            13.5
+          ],
+          [
+            90,
+            13
+          ],
+          [
+            95,
+            16
+          ],
+          [
+            104,
+            18
+          ],
+          [
+            114,
+            21
+          ],
+          [
+            118,
+            23
+          ],
+          [
+            111,
+            26
+          ],
+          [
+            100,
+            27.5
+          ],
+          [
+            93,
+            26.5
+          ],
+          [
+            79,
+            26
+          ],
+          [
+            65,
+            27
+          ],
+          [
+            50,
+            29
+          ],
+          [
+            39,
+            33
+          ],
+          [
+            31,
+            36
+          ],
+          [
+            24,
+            39
+          ],
+          [
+            20,
+            38
+          ],
+          [
+            16,
+            38
+          ]
+        ],
+        "strands": [
+          [
+            [
+              12,
+              38
+            ],
+            [
+              21,
+              32
+            ],
+            [
+              26,
+              32
+            ],
+            [
+              19,
+              38
+            ],
+            [
+              12,
+              38
+            ]
+          ],
+          [
+            [
+              11,
+              46
+            ],
+            [
+              21,
+              39
+            ],
+            [
+              28,
+              36
+            ],
+            [
+              23,
+              41
+            ],
+            [
+              11,
+              46
+            ]
+          ],
+          [
+            [
+              21,
+              45
+            ],
+            [
+              28,
+              39
+            ],
+            [
+              34,
+              36
+            ],
+            [
+              29,
+              41
+            ],
+            [
+              21,
+              45
+            ]
+          ]
+        ]
+      },
+      {
+        "sign": 1,
+        "side": 1,
+        "belt": [
+          [
+            12,
+            18
+          ],
+          [
+            22,
+            16.5
+          ],
+          [
+            32,
+            14
+          ],
+          [
+            39,
+            10.5
+          ],
+          [
+            45,
+            10
+          ],
+          [
+            51,
+            10.3
+          ],
+          [
+            57,
+            11.5
+          ],
+          [
+            63,
+            13.5
+          ],
+          [
+            66,
+            16
+          ],
+          [
+            66,
+            19
+          ],
+          [
+            72,
+            25
+          ],
+          [
+            66,
+            24.5
+          ],
+          [
+            66,
+            37.5
+          ],
+          [
+            63,
+            34
+          ],
+          [
+            60,
+            29
+          ],
+          [
+            56,
+            25
+          ],
+          [
+            51,
+            22
+          ],
+          [
+            45,
+            22
+          ],
+          [
+            39,
+            23
+          ],
+          [
+            34,
+            25
+          ],
+          [
+            32,
+            26
+          ],
+          [
+            27,
+            25
+          ],
+          [
+            25,
+            23
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "strands": [
+          [
+            [
+              65,
+              19
+            ],
+            [
+              71,
+              23
+            ],
+            [
+              73,
+              25
+            ],
+            [
+              70,
+              24
+            ],
+            [
+              65,
+              21
+            ]
+          ],
+          [
+            [
+              65,
+              27
+            ],
+            [
+              69,
+              34
+            ],
+            [
+              66,
+              33
+            ],
+            [
+              65,
+              30
+            ]
+          ]
+        ]
+      }
+    ],
+    "lash_structure_diagnostic": {
+      "root_column_to_skin_count_gt_0_5": [
+        17,
+        22
+      ],
+      "root_column_max_distance_px": [
+        1.4718201154748451,
+        1.3486755840672822
+      ],
+      "all_five_vertices_of_row_gt_0_5_count": [
+        11,
+        20
+      ],
+      "side_skin_at_profile_x14_y18_front_x": [
+        125.37,
+        123.58
+      ],
+      "source_front_tip_approx_x": [
+        119,
+        118
+      ],
+      "interpretation": "Closest point on actual body/skin triangles; sampled vertex gap, not proof entire cross-section lacks contact. Some lower edge vertices lie over eye opening; not all are attachment anchors. Side skin surface requires projected lateral coordinate beyond front source tip; not proof of global infeasibility with intended occlusion and registration changes."
+    },
+    "rejected_trials": [
+      {
+        "method": "Root nearest skin point, two strip blends",
+        "reason": "New visible skin holes or side/front contour regression"
+      },
+      {
+        "method": "Side-surface guided tail to (14,18) and (17.5,20.5)",
+        "reason": "New holes and front belt regression"
+      },
+      {
+        "method": "Adaptive actual attachment column depth LP",
+        "reason": "Profile iris/opening changed and main belt fit regressed"
+      },
+      {
+        "method": "First common iris/support profile residual map",
+        "reason": "Nasal white decreased",
+        "iris_iou": [
+          0.8253201763594373,
+          0.8519064672424689
+        ],
+        "white_iou": [
+          0.6581363841637814,
+          0.6752282221878385
+        ],
+        "nasal_width": [
+          1.6111111111111112,
+          1.0035714285714286
+        ]
+      }
+    ],
+    "solver": [
+      {
+        "sign": -1,
+        "white_changed": 410,
+        "iris_changed": 3895,
+        "depth_delta_min": -0.4970293670279562,
+        "depth_delta_max": 1.7991542358339603,
+        "target_sum": 250.592698787783,
+        "achieved_sum": 241.88203036878986,
+        "constraints": {
+          "3-0": 5686,
+          "3-1": 5304,
+          "3-7": 4078,
+          "3-4": 82022,
+          "4-0": 35573,
+          "4-1": 7437,
+          "4-7": 8911,
+          "3-3": 0,
+          "4-4": 0
+        }
+      },
+      {
+        "sign": 1,
+        "white_changed": 418,
+        "iris_changed": 3895,
+        "depth_delta_min": -0.4867135978227889,
+        "depth_delta_max": 1.897534638032314,
+        "target_sum": 245.69225567194053,
+        "achieved_sum": 240.01142357496525,
+        "constraints": {
+          "5-0": 5991,
+          "5-2": 5555,
+          "5-8": 3642,
+          "5-6": 82516,
+          "6-0": 35464,
+          "6-2": 6619,
+          "6-8": 6665,
+          "5-5": 0,
+          "6-6": 0
+        }
+      }
+    ],
+    "geometry": {
+      "parts": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "changed_vertices": [
+        410,
+        3895,
+        418,
+        3895
+      ],
+      "changed_bufferViews": [
+        1203,
+        1204,
+        1210,
+        1211,
+        1303,
+        1304,
+        1310,
+        1311
+      ],
+      "new_degenerate": 0,
+      "negative_face_normal_dot": 0,
+      "nonmanifold": 0,
+      "duplicate_index_faces": 0,
+      "front_projection_sign_changes": 0,
+      "open_edges_unchanged": [
+        80,
+        128,
+        80,
+        128
+      ],
+      "min_normal_cos": [
+        0.8151990354647609,
+        0.8713002380700677,
+        0.8306663838465395,
+        0.8962158085491091
+      ],
+      "triangle_pairs_before": [
+        42658,
+        40424,
+        42925,
+        40264
+      ],
+      "triangle_pairs_after": [
+        42301,
+        39884,
+        42493,
+        39206
+      ],
+      "crossing_or_projected_near_touch_pairs_before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crossing_or_projected_near_touch_pairs_after": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalid_projections": 0,
+      "contact_threshold_native_px": 0.00001,
+      "shared_vertex_self_pairs_excluded": true,
+      "rim_fixed_vertices_each": 40,
+      "angle_sweep_views": 38,
+      "new_background": 0,
+      "opening_mask_diff": 0,
+      "new_lash_hidden": 0,
+      "far_eye_visible_at_90": 0,
+      "front_iris_mask_diff": 0,
+      "max_oblique_or_side_iris_mask_delta_samples": 742,
+      "iris_support_vertex_gap_min_after": [
+        0.0299974360238906,
+        0.03114061137093671
+      ],
+      "iris_support_vertex_gap_max_delta": [
+        0.000005532108488637277,
+        0.000005393625563954174
+      ],
+      "iris_dimensions_after": [
+        [
+          43.999999662669325,
+          43.59992756875204
+        ],
+        [
+          44.000006027016525,
+          43.59992749746152
+        ]
+      ],
+      "all_non_target_views_exact": true,
+      "all_other_json_except_accessor_bounds_exact": true,
+      "original_binary_prefix_exact": true,
+      "joints": 67,
+      "animations": 6,
+      "local_replay_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c"
+    },
+    "next": "Separate upper lash attachment locus from free tips, account for front/side skin silhouette conflict, design continuous quads and independently trace upper belt and fine strands; preserve improved shared iris/support depth, white and opening."
   }
 }

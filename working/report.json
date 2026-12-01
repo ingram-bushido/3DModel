@@ -1,13 +1,13 @@
 {
-  "status": "Stage01 provisional adopted upper profile edge refinement; NOT qualified",
+  "status": "Stage01 provisional adopted coupled iris/sclera depth refinement; NOT qualified",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "previous_baseline_sha256": "f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d",
-  "candidate_sha256": "79924934cc7de6de3bb683cf4ed0b38391eb08484cba7bc5cbc118f8423d8e0d",
+  "previous_baseline_sha256": "79924934cc7de6de3bb683cf4ed0b38391eb08484cba7bc5cbc118f8423d8e0d",
+  "candidate_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
   "previous_report_commit": "bb4cdd5d440d28581481db2e88dea7dd9b02c785",
   "previous_report_sha256": "83d1764ed313f5a268be3874c406a0ed0a36827c0a190c36f67b7940b65b5311",
   "design_sha256": "bee7b3fa6a72d44b1936b68011087a4f088f87df6bd456a855e088fdcc35f278",
   "script_sha256": "b6e5e86b17ddd6690dd021a4c15600e053b4bb6617e292a12ba9849b86c75fdb",
-  "comparison_sha256": "5e16e0f1b809b9033e528954d8aacc188bf788ef8804c9609de8348a53380272",
+  "comparison_sha256": "1906d8249900a44f0cf9b3ec4391344ec786ca4a6490ee313384f7763adae5fc",
   "local_report_sha256": "6661c4be94e3dc66c6beb9e5d4c837cdc38951777f198e5586a1a8ed2e03d57b",
   "before_bytes": 130485236,
   "after_bytes": 130485248,
@@ -2194,5 +2194,1028 @@
       "Local script reproduced both GLB and PNG hashes. Remote integrated GLB-generation branch not executed. GLB/PNG binary transfer not completed."
     ],
     "next": "Manually distinguish pale strands, root, main belt upper/lower boundaries and separate strand tips; verify stable reference landmarks and conflicting front/side heights before reconstructing coherent lash surface. Resolve medial sclera, iris lower edge and lower eyeliner after joint contour design. Do not repeat same unconstrained deformation or adopt metric-only improvement."
+  },
+  "latest_coupled_iris_refinement": {
+    "status": "Stage01 provisional adopted coupled iris/sclera depth refinement; NOT qualified",
+    "previous_baseline_sha256": "79924934cc7de6de3bb683cf4ed0b38391eb08484cba7bc5cbc118f8423d8e0d",
+    "candidate_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
+    "candidate_bytes": 130485244,
+    "comparison_sha256": "1906d8249900a44f0cf9b3ec4391344ec786ca4a6490ee313384f7763adae5fc",
+    "local_report_sha256": "14726650a06bedbfd021ae74c4457df938b55e0681a97710649afcc3c0c71c2d",
+    "local_script_sha256": "e204f46bb83777169a913d1b39f1fdd9a66b15dfc9c70100a3b5b104b8eb62cc",
+    "manual_belt_and_strand_traces": [
+      {
+        "sign": -1,
+        "side": 0,
+        "belt": [
+          [
+            16,
+            37.5
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            35,
+            26
+          ],
+          [
+            45,
+            21.5
+          ],
+          [
+            55,
+            18
+          ],
+          [
+            65,
+            15
+          ],
+          [
+            75,
+            14
+          ],
+          [
+            85,
+            13.2
+          ],
+          [
+            91,
+            12.5
+          ],
+          [
+            95,
+            16
+          ],
+          [
+            104,
+            18.3
+          ],
+          [
+            114,
+            21
+          ],
+          [
+            119,
+            23.5
+          ],
+          [
+            114,
+            26
+          ],
+          [
+            102,
+            27.5
+          ],
+          [
+            98,
+            28
+          ],
+          [
+            95,
+            27
+          ],
+          [
+            80,
+            27
+          ],
+          [
+            65,
+            28
+          ],
+          [
+            52,
+            30.5
+          ],
+          [
+            41,
+            34
+          ],
+          [
+            33,
+            37.5
+          ],
+          [
+            25,
+            40
+          ],
+          [
+            23,
+            39
+          ],
+          [
+            19,
+            39
+          ]
+        ],
+        "strands": [
+          [
+            [
+              16,
+              38
+            ],
+            [
+              23,
+              34
+            ],
+            [
+              29,
+              33
+            ],
+            [
+              21,
+              39
+            ],
+            [
+              16,
+              38
+            ]
+          ],
+          [
+            [
+              16,
+              44
+            ],
+            [
+              25,
+              38
+            ],
+            [
+              32,
+              37
+            ],
+            [
+              25,
+              41
+            ],
+            [
+              16,
+              44
+            ]
+          ],
+          [
+            [
+              25,
+              44
+            ],
+            [
+              32,
+              39
+            ],
+            [
+              37,
+              37
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              25,
+              44
+            ]
+          ]
+        ]
+      },
+      {
+        "sign": -1,
+        "side": 1,
+        "belt": [
+          [
+            12,
+            18
+          ],
+          [
+            22,
+            16.5
+          ],
+          [
+            32,
+            14
+          ],
+          [
+            39,
+            10.5
+          ],
+          [
+            45,
+            10
+          ],
+          [
+            51,
+            10.3
+          ],
+          [
+            57,
+            11.5
+          ],
+          [
+            63,
+            13.5
+          ],
+          [
+            66,
+            16
+          ],
+          [
+            66,
+            19
+          ],
+          [
+            72,
+            25
+          ],
+          [
+            66,
+            24.5
+          ],
+          [
+            66,
+            37.5
+          ],
+          [
+            63,
+            34
+          ],
+          [
+            60,
+            29
+          ],
+          [
+            56,
+            25
+          ],
+          [
+            51,
+            22
+          ],
+          [
+            45,
+            22
+          ],
+          [
+            39,
+            23
+          ],
+          [
+            34,
+            25
+          ],
+          [
+            32,
+            26
+          ],
+          [
+            27,
+            25
+          ],
+          [
+            25,
+            23
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "strands": [
+          [
+            [
+              65,
+              19
+            ],
+            [
+              71,
+              23
+            ],
+            [
+              73,
+              25
+            ],
+            [
+              70,
+              24
+            ],
+            [
+              65,
+              21
+            ]
+          ],
+          [
+            [
+              65,
+              27
+            ],
+            [
+              69,
+              34
+            ],
+            [
+              66,
+              33
+            ],
+            [
+              65,
+              30
+            ]
+          ]
+        ]
+      },
+      {
+        "sign": 1,
+        "side": 0,
+        "belt": [
+          [
+            13,
+            36.5
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            33,
+            24.5
+          ],
+          [
+            44,
+            20
+          ],
+          [
+            54,
+            16.5
+          ],
+          [
+            64,
+            15
+          ],
+          [
+            74,
+            14.5
+          ],
+          [
+            85,
+            13.5
+          ],
+          [
+            90,
+            13
+          ],
+          [
+            95,
+            16
+          ],
+          [
+            104,
+            18
+          ],
+          [
+            114,
+            21
+          ],
+          [
+            118,
+            23
+          ],
+          [
+            111,
+            26
+          ],
+          [
+            100,
+            27.5
+          ],
+          [
+            93,
+            26.5
+          ],
+          [
+            79,
+            26
+          ],
+          [
+            65,
+            27
+          ],
+          [
+            50,
+            29
+          ],
+          [
+            39,
+            33
+          ],
+          [
+            31,
+            36
+          ],
+          [
+            24,
+            39
+          ],
+          [
+            20,
+            38
+          ],
+          [
+            16,
+            38
+          ]
+        ],
+        "strands": [
+          [
+            [
+              12,
+              38
+            ],
+            [
+              21,
+              32
+            ],
+            [
+              26,
+              32
+            ],
+            [
+              19,
+              38
+            ],
+            [
+              12,
+              38
+            ]
+          ],
+          [
+            [
+              11,
+              46
+            ],
+            [
+              21,
+              39
+            ],
+            [
+              28,
+              36
+            ],
+            [
+              23,
+              41
+            ],
+            [
+              11,
+              46
+            ]
+          ],
+          [
+            [
+              21,
+              45
+            ],
+            [
+              28,
+              39
+            ],
+            [
+              34,
+              36
+            ],
+            [
+              29,
+              41
+            ],
+            [
+              21,
+              45
+            ]
+          ]
+        ]
+      },
+      {
+        "sign": 1,
+        "side": 1,
+        "belt": [
+          [
+            12,
+            18
+          ],
+          [
+            22,
+            16.5
+          ],
+          [
+            32,
+            14
+          ],
+          [
+            39,
+            10.5
+          ],
+          [
+            45,
+            10
+          ],
+          [
+            51,
+            10.3
+          ],
+          [
+            57,
+            11.5
+          ],
+          [
+            63,
+            13.5
+          ],
+          [
+            66,
+            16
+          ],
+          [
+            66,
+            19
+          ],
+          [
+            72,
+            25
+          ],
+          [
+            66,
+            24.5
+          ],
+          [
+            66,
+            37.5
+          ],
+          [
+            63,
+            34
+          ],
+          [
+            60,
+            29
+          ],
+          [
+            56,
+            25
+          ],
+          [
+            51,
+            22
+          ],
+          [
+            45,
+            22
+          ],
+          [
+            39,
+            23
+          ],
+          [
+            34,
+            25
+          ],
+          [
+            32,
+            26
+          ],
+          [
+            27,
+            25
+          ],
+          [
+            25,
+            23
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "strands": [
+          [
+            [
+              65,
+              19
+            ],
+            [
+              71,
+              23
+            ],
+            [
+              73,
+              25
+            ],
+            [
+              70,
+              24
+            ],
+            [
+              65,
+              21
+            ]
+          ],
+          [
+            [
+              65,
+              27
+            ],
+            [
+              69,
+              34
+            ],
+            [
+              66,
+              33
+            ],
+            [
+              65,
+              30
+            ]
+          ]
+        ]
+      }
+    ],
+    "views": [
+      {
+        "sign": -1,
+        "side": 0,
+        "opening": [
+          0.99069,
+          0.99069
+        ],
+        "iris": [
+          0.91468,
+          0.91468
+        ],
+        "white": [
+          0.82789,
+          0.82789
+        ],
+        "upper_pigment": [
+          0.7456,
+          0.7456
+        ],
+        "lower_pigment": [
+          0.52182,
+          0.52182
+        ],
+        "brow": [
+          0,
+          0
+        ],
+        "main_belt_trace": [
+          0.778,
+          0.778
+        ]
+      },
+      {
+        "sign": 1,
+        "side": 0,
+        "opening": [
+          0.99321,
+          0.99321
+        ],
+        "iris": [
+          0.89888,
+          0.89888
+        ],
+        "white": [
+          0.78751,
+          0.78751
+        ],
+        "upper_pigment": [
+          0.7216,
+          0.7216
+        ],
+        "lower_pigment": [
+          0.70404,
+          0.70404
+        ],
+        "brow": [
+          0.52651,
+          0.52651
+        ],
+        "main_belt_trace": [
+          0.83427,
+          0.83427
+        ]
+      },
+      {
+        "sign": -1,
+        "side": 1,
+        "opening": [
+          0.750622332859175,
+          0.750622332859175
+        ],
+        "iris": [
+          0.7047287390029325,
+          0.8081932773109244
+        ],
+        "iris_mean": [
+          1.165975895920447,
+          0.6495590742614271
+        ],
+        "iris_max": [
+          4.596194077712559,
+          4.596194077712559
+        ],
+        "white": [
+          0.5515802027429935,
+          0.6503642039542143
+        ],
+        "white_mean": [
+          1.37924000894382,
+          1.0882708210453527
+        ],
+        "white_max": [
+          9.25,
+          9.25
+        ],
+        "nasal_area": [
+          58,
+          59.75
+        ],
+        "nasal_width": [
+          1.7185185185185186,
+          1.7703703703703704
+        ],
+        "upper_pigment": [
+          0.46297,
+          0.46297
+        ],
+        "lower_pigment": [
+          0.58316,
+          0.58316
+        ],
+        "brow": [
+          0.32419,
+          0.32419
+        ],
+        "main_belt_trace": [
+          0.39176,
+          0.39176
+        ]
+      },
+      {
+        "sign": 1,
+        "side": 1,
+        "opening": [
+          0.7772941603191875,
+          0.7772941603191875
+        ],
+        "iris": [
+          0.7285217072723942,
+          0.8362523739185482
+        ],
+        "iris_mean": [
+          1.0655498429282888,
+          0.5438869180743846
+        ],
+        "iris_max": [
+          3.5355339059327378,
+          3.5355339059327378
+        ],
+        "white": [
+          0.5640552995391706,
+          0.6680929095354523
+        ],
+        "white_mean": [
+          1.2090357357269124,
+          0.8936539787344513
+        ],
+        "white_max": [
+          8,
+          7.75
+        ],
+        "nasal_area": [
+          38.875,
+          40.8125
+        ],
+        "nasal_width": [
+          1.1107142857142858,
+          1.1660714285714286
+        ],
+        "upper_pigment": [
+          0.48192,
+          0.48192
+        ],
+        "lower_pigment": [
+          0.56491,
+          0.56491
+        ],
+        "brow": [
+          0.3687,
+          0.3687
+        ],
+        "main_belt_trace": [
+          0.40911,
+          0.40911
+        ]
+      }
+    ],
+    "method": "Common average of 120 side raster rows (30..60 native px), rear/nasal visible iris limit residual Gaussian sigma 4 samples; white support target by monotone depth interpolation, nasal edge advance <=0, taper 3px beyond anterior iris depth, fixed 40 rim vertices per side. Iris vertex displacement transported from frontmost actual white triangle barycentric weights. L1 LP preserves depth order over actual overlapping triangles (0.02px clearance capped at existing gap), face normals, edge variation and target direction. Recompute POSITION/NORMAL only.",
+    "solver": [
+      {
+        "sign": -1,
+        "white_changed": 410,
+        "iris_changed": 3895,
+        "depth_delta_min": -0.4970293670279562,
+        "depth_delta_max": 1.7991542358339603,
+        "target_sum": 250.592698787783,
+        "achieved_sum": 241.88203036878986,
+        "constraints": {
+          "3-0": 5686,
+          "3-1": 5304,
+          "3-7": 4078,
+          "3-4": 82022,
+          "4-0": 35573,
+          "4-1": 7437,
+          "4-7": 8911,
+          "3-3": 0,
+          "4-4": 0
+        }
+      },
+      {
+        "sign": 1,
+        "white_changed": 418,
+        "iris_changed": 3895,
+        "depth_delta_min": -0.4867135978227889,
+        "depth_delta_max": 1.897534638032314,
+        "target_sum": 245.69225567194053,
+        "achieved_sum": 240.01142357496525,
+        "constraints": {
+          "5-0": 5991,
+          "5-2": 5555,
+          "5-8": 3642,
+          "5-6": 82516,
+          "6-0": 35464,
+          "6-2": 6619,
+          "6-8": 6665,
+          "5-5": 0,
+          "6-6": 0
+        }
+      }
+    ],
+    "lash_structure_diagnostic": {
+      "root_column_to_skin_count_gt_0_5": [
+        17,
+        22
+      ],
+      "root_column_max_distance_px": [
+        1.4718201154748451,
+        1.3486755840672822
+      ],
+      "all_five_vertices_of_row_gt_0_5_count": [
+        11,
+        20
+      ],
+      "side_skin_at_profile_x14_y18_front_x": [
+        125.37,
+        123.58
+      ],
+      "source_front_tip_approx_x": [
+        119,
+        118
+      ],
+      "interpretation": "Closest point on actual body/skin triangles; sampled vertex gap, not proof entire cross-section lacks contact. Some lower edge vertices lie over eye opening; not all are attachment anchors. Side skin surface requires projected lateral coordinate beyond front source tip; not proof of global infeasibility with intended occlusion and registration changes."
+    },
+    "rejected_trials": [
+      {
+        "method": "Root nearest skin point, two strip blends",
+        "reason": "New visible skin holes or side/front contour regression"
+      },
+      {
+        "method": "Side-surface guided tail to (14,18) and (17.5,20.5)",
+        "reason": "New holes and front belt regression"
+      },
+      {
+        "method": "Adaptive actual attachment column depth LP",
+        "reason": "Profile iris/opening changed and main belt fit regressed"
+      },
+      {
+        "method": "First common iris/support profile residual map",
+        "reason": "Nasal white decreased",
+        "iris_iou": [
+          0.8253201763594373,
+          0.8519064672424689
+        ],
+        "white_iou": [
+          0.6581363841637814,
+          0.6752282221878385
+        ],
+        "nasal_width": [
+          1.6111111111111112,
+          1.0035714285714286
+        ]
+      }
+    ],
+    "geometry": {
+      "parts": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "changed_vertices": [
+        410,
+        3895,
+        418,
+        3895
+      ],
+      "changed_bufferViews": [
+        1203,
+        1204,
+        1210,
+        1211,
+        1303,
+        1304,
+        1310,
+        1311
+      ],
+      "new_degenerate": 0,
+      "negative_face_normal_dot": 0,
+      "nonmanifold": 0,
+      "duplicate_index_faces": 0,
+      "front_projection_sign_changes": 0,
+      "open_edges_unchanged": [
+        80,
+        128,
+        80,
+        128
+      ],
+      "min_normal_cos": [
+        0.8151990354647609,
+        0.8713002380700677,
+        0.8306663838465395,
+        0.8962158085491091
+      ],
+      "triangle_pairs_before": [
+        42658,
+        40424,
+        42925,
+        40264
+      ],
+      "triangle_pairs_after": [
+        42301,
+        39884,
+        42493,
+        39206
+      ],
+      "crossing_or_projected_near_touch_pairs_before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crossing_or_projected_near_touch_pairs_after": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalid_projections": 0,
+      "contact_threshold_native_px": 0.00001,
+      "shared_vertex_self_pairs_excluded": true,
+      "rim_fixed_vertices_each": 40,
+      "angle_sweep_views": 38,
+      "new_background": 0,
+      "opening_mask_diff": 0,
+      "new_lash_hidden": 0,
+      "far_eye_visible_at_90": 0,
+      "front_iris_mask_diff": 0,
+      "max_oblique_or_side_iris_mask_delta_samples": 742,
+      "iris_support_vertex_gap_min_after": [
+        0.0299974360238906,
+        0.03114061137093671
+      ],
+      "iris_support_vertex_gap_max_delta": [
+        0.000005532108488637277,
+        0.000005393625563954174
+      ],
+      "iris_dimensions_after": [
+        [
+          43.999999662669325,
+          43.59992756875204
+        ],
+        [
+          44.000006027016525,
+          43.59992749746152
+        ]
+      ],
+      "all_non_target_views_exact": true,
+      "all_other_json_except_accessor_bounds_exact": true,
+      "original_binary_prefix_exact": true,
+      "joints": 67,
+      "animations": 6,
+      "local_replay_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c"
+    },
+    "limitations": [
+      "Manual belt and fine-strand traces approximate; model branch not a one-to-one equivalent. Nasal target and registration approximate, no original rear verification. Stage01 incomplete: upper lash and attachment, lower liner, side maximum errors, nasal white and iris lower edge.",
+      "CPU static two-sided base color; dynamics and UE5 not validated. Triangle overlap near-contact test excludes shared-vertex self pairs. Sequential test timed out; batched equivalent completed for all four parts; -1 result agrees with sequential.",
+      "Local fixed script verified GLB and full comparison/report generation. Remote integrated GLB branch not executed. Container DNS prevents git transport; GLB/PNG bytes not transferred."
+    ],
+    "next": "Separate upper lash attachment locus from free tips, account for front/side skin silhouette conflict, design continuous quads and independently trace upper belt and fine strands; preserve improved shared iris/support depth, white and opening."
   }
 }
