@@ -90,7 +90,7 @@ def render(ps,sg,side,zoom=2,solid=False,angle=None):
   p=project(v,sg);q=p[:,[2,1,0]].copy() if side else p.copy()
   if angle is not None:
    c,s=np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle));q=np.c_[1331+c*(p[:,0]-1331)-s*(p[:,2]-1390),p[:,1],c*(p[:,2]-1390)+s*(p[:,0]-1331)]
-  q[:,:2]=(q[:,:2]-box[:2])*zoom;a=q[f];keep=(a[:,:,0].max(1)>=0)&(a[:,:,0].min(1)<W)&(a[:,:,1].max(1)>=0)&(a[:,:,1].min(1)<H);t=np.uint8([[[222,174,157] if i in (0,1,2) else [247,245,244] if i in (3,5) else [75,145,191] if i in (4,6) else [65,23,21]]]) if solid else tex[m];raster(q,f[keep],uv,no,t,True,z,rgb,ids,i,False,np.array([1.,0,0]))
+  q[:,:2]=(q[:,:2]-box[:2])*zoom;a=q[f];keep=(a[:,:,0].max(1)>=0)&(a[:,:,0].min(1)<W)&(a[:,:,1].max(1)>=0)&(a[:,:,1].min(1)<H);t=np.uint8([[[222,174,157] if m in (20,31,32,33,36,39) else [247,245,244] if m in (26,28,34,37) else [75,145,191] if m==30 else [65,23,21]]]) if solid else tex[m];raster(q,f[keep],uv,no,t,True,z,rgb,ids,i,False,np.array([1.,0,0]))
  return rgb,ids
 # Explicit reference geometry, not the old dark-pixel mask. Native coordinates,
 # manually traced visible opening, with the occluded upper edge explicitly provisional.
@@ -226,122 +226,18 @@ for sg,pi,wi,ii in [(-1,1,5,6),(1,3,7,8)]:
 # Independent upper-lash sheet: separate root curve and taper tips. One frontal
 # design projected onto the actual newly constructed skin / original body, not
 # view-dependent material. Exact nonpenetration constraints over triangles.
-# Direct native reference outline, not an offset of the root. The fine
-# outer corner is a pointed polygonal control, not a rectangular strip cap.
-start=int(np.argmin(np.linalg.norm(rim-[1294,439],axis=1)));end=int(np.argmin(np.linalg.norm(rim-[1338,461],axis=1)))
-seq=np.array([(start+i)%N for i in range((end-start)%N+1)]);inner=rim[seq].copy();assert inner[:,1].min()<426 and inner[:,0].max()>1362
-ctrl_out=np.array([[1282.0,438.7],[1290,433.6],[1299,426.1],[1308,421.7],[1320,418.2],[1333,415.9],[1348,414.5],[1356,414.0],[1361.6,412.7],[1362.4,415.5],[1370,418.9],[1378,421.0],[1387.4,422.3],[1378.8,424.5],[1370.0,430.3],[1366.1,438.3],[1361.0,446.8],[1354.4,454.1],[1346.5,459.1],[inner[-1,0]+.1,inner[-1,1]+.4]],float)
-# Piecewise cubic arc with deliberate sharp tips at the two ends and corner.
-# Dense outline is simplified before clipping to avoid tiny sliver polygons.
-def contour_segment(ctrl,n):
- a=np.r_[0,np.cumsum(np.linalg.norm(np.diff(ctrl,axis=0),axis=1))];return PchipInterpolator(a,ctrl,axis=0)(np.linspace(0,a[-1],n))
-outer=np.vstack([contour_segment(ctrl_out[:9],42)[:-1],contour_segment(ctrl_out[8:13],18)[:-1],contour_segment(ctrl_out[12:],30)]);root_tail=np.array([[1291.3,438.8],[1287.8,439.0]])
-region=Polygon(np.vstack([outer,inner[::-1],root_tail])).simplify(.04,preserve_topology=True).difference(rim_poly);assert region.geom_type=='Polygon' and region.is_valid,region.geom_type
-trace=ctrl_out;ctrl_in=inner
-from shapely import constrained_delaunay_triangles, union_all
-from scipy.ndimage import distance_transform_edt,gaussian_filter,map_coordinates
-# Native pixel masks. Largest main-line connected component excludes separate crease and nose.
-def dark_mask(im,box):
- rgb=np.asarray(im.crop(box)).astype(float);r,g,b=rgb.transpose(2,0,1);m=(r<135)&(g<70)&(b<70)&(r>1.18*b);n,l,st,_=cv2.connectedComponentsWithStats(m.astype(np.uint8),8);lab=1+np.argmax(st[1:,4]);return l==lab
-fb,sb=(1270,400,1400,470),(1348,400,1432,470)
-fmask=[dark_mask(images[0] if sg>0 else images[0].transpose(Image.Transpose.FLIP_LEFT_RIGHT),fb) for sg in (-1,1)];pmask=dark_mask(images[1],sb)
-# EDT in native reference pixel coordinates, positive within mask.
-sdf=lambda m:distance_transform_edt(m)-distance_transform_edt(~m)
-front_sdf=sum(sdf(m) for m in fmask)/2;profile_sdf=sdf(pmask)
-step=.25;xx,yy=np.meshgrid(np.arange(fb[0]+step/2,fb[2],step),np.arange(fb[1]+step/2,fb[3],step));xy=np.c_[xx.ravel(),yy.ravel()];scores=[];zlist=[];vs=[]
-def sdf_sample(a,p,box):return map_coordinates(a,np.array([p[:,1]-box[1]-.5,p[:,0]-box[0]-.5]),order=1,mode='constant',cval=-15)
+trace=np.array([[1283,436.6,437.1],[1290,429.7,434.2],[1298,424.4,431.6],[1308,420.2,427.9],[1320,416.8,425.2],[1333,414.2,424.1],[1347,413.1,424.4],[1358,413.1,426.1],[1365,415.4,427.6],[1374,418,426.4],[1381,420,424],[1388,422.1,422.5]])
+xs=np.linspace(trace[0,0],trace[-1,0],71);top=PchipInterpolator(trace[:,0],trace[:,1])(xs);bot=PchipInterpolator(trace[:,0],trace[:,2])(xs)
+# Upper opening y at each x is the actual root constraint; avoid exposed gap.
+for j,x in enumerate(xs):
+ z=span(rim[:,::-1],x)
+ if z is not None:bot[j]=max(top[j]+.25,z[0]+.18)
+nr=5;lp=np.c_[np.repeat(xs,nr),(top[:,None]+(bot-top)[:,None]*np.linspace(0,1,nr)).ravel()];lq=np.array([[i*nr+j,(i+1)*nr+j,(i+1)*nr+j+1,i*nr+j+1] for i in range(len(xs)-1) for j in range(nr-1)]);lf0=triang(lq)
 for idx,sg in enumerate([-1,1]):
- bodyq=project(parts[0][0],sg);bf=parts[0][1];bt=bodyq[bf];cross0=np.cross(parts[0][0][bf[:,1]]-parts[0][0][bf[:,0]],parts[0][0][bf[:,2]]-parts[0][0][bf[:,0]]);keep=(bt[:,:,0].max(1)>=1270)&(bt[:,:,0].min(1)<=1400)&(bt[:,:,1].max(1)>=400)&(bt[:,:,1].min(1)<=470)&(bt[:,:,2].max(1)>1330)&(cross0[:,0]>0);surfs=[prep(bodyq,bf[keep]),prep(skins[idx]['q'],skins[idx]['f'])];z=np.max([lookup(xy,p) for p in surfs],axis=0);ok=np.isfinite(z);zlist.append(z);spxy=np.c_[z[ok],xy[ok,1]]
- # Side visibility uses actual source body and both eye surfaces at the same fixed rest pose.
- bs=bodyq[:,[2,1,0]];bt=bs[bf];keep=(bt[:,:,0].max(1)>=1348)&(bt[:,:,0].min(1)<=1432)&(bt[:,:,1].max(1)>=400)&(bt[:,:,1].min(1)<=470);side_src=[prep(bs,bf[keep])]+[prep(a['q'][:,[2,1,0]],a['f']) for a in (skins[idx],whites[idx],irises[idx])];dep=np.max([lookup(spxy,p) for p in side_src],axis=0);visible=np.zeros(len(xy));visible[ok]=np.clip(1-(dep-xy[ok,0]-.04)/.35,0,1);vs.append(visible);ps=np.full(len(xy),-15.);ps[ok]=sdf_sample(profile_sdf,spxy,sb);scores.append(ps);print('SIDE VISIBLE',sg,int((visible>.5).sum()),'total',int(ok.sum()),flush=True)
-# The side mask constraints are fixed surface classification, not view-dependent shading.
-fs=sdf_sample(front_sdf,xy,fb);z=np.mean(np.where(np.isfinite(zlist),zlist,0),axis=0).reshape(xx.shape);grad=np.abs(np.gradient(z,step,axis=1)).ravel();vis=np.minimum(vs[0],vs[1]);ps=np.mean(scores,axis=0);weight=np.clip(2.5*grad,0,1.8)*vis;field=np.clip(fs,-5,5)+weight*np.clip(ps,-5,5);field[~np.isfinite(zlist).all(0)]=-20
-# Restrict to eye patch neighborhood; preserve actual upper rim continuous line.
-# Use manually traced direct outline as design prior, allow only nearby changes.
-from shapely import contains_xy,distance
-near=contains_xy(region.buffer(7),xy[:,0],xy[:,1]);outside_rim=~contains_xy(rim_poly,xy[:,0],xy[:,1]);rootdist=distance(points(xy),Polygon(rim).boundary);upper=contains_xy(Polygon(np.vstack([outer,inner[::-1],root_tail])).buffer(1.1),xy[:,0],xy[:,1]);keep=near&outside_rim;field[~keep]=-20;field[(rootdist<.55)&upper&outside_rim&np.isfinite(zlist).all(0)]=4
-F=gaussian_filter(field.reshape(xx.shape),1.8);m=(F>0)&keep.reshape(xx.shape);n,l,st,c=cv2.connectedComponentsWithStats(m.astype(np.uint8),8);m=l==1+np.argmax(st[1:,4]);# use marching contours at native grid; simplify preserves deliberate feather tips
-contours,_=cv2.findContours(m.astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE);c=max(contours,key=cv2.contourArea).reshape(-1,2);poly=Polygon(np.c_[fb[0]+(c[:,0]+.5)*step,fb[1]+(c[:,1]+.5)*step]).simplify(.22,preserve_topology=True).difference(rim_poly);print('JOINT REGION',poly.geom_type,poly.is_valid,poly.area,'original',region.area,flush=True)
-
-# Preserve a narrow continuous root along the entire original designed opening.
-prior_region=region;root_support=prior_region.intersection(rim_poly.buffer(.85)).difference(rim_poly)
-region=poly.union(root_support).buffer(.12).buffer(-.12).simplify(.10,preserve_topology=True).difference(rim_poly)
-if region.geom_type=='MultiPolygon':region=max(region.geoms,key=lambda p:p.area)
-assert region.geom_type=='Polygon' and region.is_valid
-# A single root-connected radial band. The binary dual-view selection is
-# NOT retained as a jagged silhouette or disconnected strips. Extract its
-# outer envelope along rays from the designed aperture center, smooth the
-# width along the arc, and fill each section continuously to the exact rim.
-from shapely.geometry import LineString
-from scipy.ndimage import gaussian_filter1d
-angles=np.unwrap(np.arctan2(inner[:,1]-center[1],inner[:,0]-center[0]));assert np.all(np.diff(angles)>-1e-6),angles
-coords0=np.asarray(region.exterior.coords);ang=np.arctan2(coords0[:,1]-center[1],coords0[:,0]-center[0]);midangle=.5*(angles[0]+angles[-1]);ang=midangle+(ang-midangle+np.pi)%(2*np.pi)-np.pi
-loang=min(angles[0],ang.min());hiang=max(angles[-1],ang.max());aa=np.linspace(loang,hiang,180);roots=[];widths=[]
-for th in aa:
- direction=np.array([np.cos(th),np.sin(th)]);ray=LineString([center,center+100*direction]);rr0=get_coordinates(rim_poly.intersection(ray));assert len(rr0);ri0=float(np.max((rr0-center)@direction));hit=get_coordinates(region.intersection(ray));ro0=float(np.max((hit-center)@direction)) if len(hit) else ri0;roots.append(ri0);widths.append(max(0.,ro0-ri0))
-roots=np.array(roots);widths=gaussian_filter1d(np.array(widths),2.0,mode='nearest');taper=np.minimum(1,np.minimum(np.arange(len(aa)),np.arange(len(aa))[::-1])/5);widths=np.maximum(0,widths)*taper;outer2=center+np.c_[np.cos(aa),np.sin(aa)]*(roots+widths)[:,None];sector=Polygon(np.vstack([center,outer2,center]));assert sector.is_valid
-raw_joint_area=float(region.area);region=sector.simplify(.08,preserve_topology=True).difference(rim_poly)
-if region.geom_type=='MultiPolygon':region=max(region.geoms,key=lambda p:p.area)
-assert region.geom_type=='Polygon' and region.is_valid
-joint_region_audit=dict(front_dark_native_pixels=[int(x.sum()) for x in fmask],profile_dark_native_pixels=int(pmask.sum()),sample_spacing_native_px=step,valid_surface_samples=int(np.isfinite(zlist).all(0).sum()),side_visible_samples=[int((x>.5).sum()) for x in vs],prior_outline_area_px2=float(prior_region.area),raw_joint_outline_area_px2=raw_joint_area,joint_outline_area_px2=float(region.area),radial_smoothing_sigma_samples=2.0,radial_width_samples=widths.tolist(),joint_outline_points=np.asarray(region.exterior.coords).tolist(),method='fixed surface region from both frontal SDFs and the side SDF, actual side visibility and local projection area; root continuity retained; no camera dependent material')
-print('JOINT FINAL',joint_region_audit['joint_outline_area_px2'],flush=True)
-for idx,sg in enumerate([-1,1]):
- bodyq=project(parts[0][0],sg);bf=parts[0][1];bt=bodyq[bf];cross0=np.cross(parts[0][0][bf[:,1]]-parts[0][0][bf[:,0]],parts[0][0][bf[:,2]]-parts[0][0][bf[:,0]]);keep=(bt[:,:,0].max(1)>=1278)&(bt[:,:,0].min(1)<=1393)&(bt[:,:,1].max(1)>=409)&(bt[:,:,1].min(1)<=465)&(bt[:,:,2].max(1)>1330)&(cross0[:,0]>0)
- skinprep=[prep(bodyq,bf[keep]),prep(skins[idx]['q'],skins[idx]['f'])];vv=[];vvmap={};ff=[];pieces=[];depth_disagreement=[]
- def vertex(xy,depth):
-  key=tuple(np.round(xy,7));j=vvmap.get(key)
-  if j is None:j=len(vv);vvmap[key]=j;vv.append([*xy,depth+.10])
-  else:depth_disagreement.append(abs(vv[j][2]-depth-.10))
-  return j
- for source in skinprep:
-  sf,st,sp,tree,M=source
-  for i in tree.query(region,predicate='intersects'):
-   p=sp[i].intersection(region)
-   for poly in ([p] if p.geom_type=='Polygon' else getattr(p,'geoms',[])):
-    if poly.geom_type!='Polygon' or poly.area<1e-10:continue
-    pieces.append(poly)
-    for tri in constrained_delaunay_triangles(poly).geoms:
-     xy=np.asarray(tri.exterior.coords)[:3];z=(np.c_[xy,np.ones(3)]@M[i].T)@st[i,:,2];ff.append([vertex(x,d) for x,d in zip(xy,z)])
- united=union_all(pieces);missing=region.difference(united).area;overlap=sum(p.area for p in pieces)-united.area;assert missing<1e-6 and abs(overlap)<1e-6 and max(depth_disagreement,default=0)<1e-4,(missing,overlap,max(depth_disagreement,default=0))
- ff=np.array(ff);vv=np.array(vv);assert len(ff) and np.all(np.diff(np.sort(ff,axis=1),axis=1)>0)
- # Remove numerical sliver triangles by a topology-preserving short-edge
- # collapse BEFORE quad subdivision. Endpoint motion is bounded in native
- # coordinates; the complete depth order is checked again afterwards.
- collapse_count=0;max_collapse_px=0.;threshold=1.5e-4
- for iteration in range(100):
-  tt=vv[ff,:2];ar2=(tt[:,1,0]-tt[:,0,0])*(tt[:,2,1]-tt[:,0,1])-(tt[:,1,1]-tt[:,0,1])*(tt[:,2,0]-tt[:,0,0]);small=np.where(abs(ar2)<threshold)[0]
-  if not len(small):break
-  j=small[np.argmin(abs(ar2[small]))];tri0=ff[j];edges0=[(tri0[k],tri0[(k+1)%3]) for k in range(3)];edges0.sort(key=lambda ab:np.linalg.norm(vv[ab[0],:2]-vv[ab[1],:2]));success=False
-  E=np.sort(np.vstack([ff[:,[0,1]],ff[:,[1,2]],ff[:,[2,0]]]),axis=1);EE,CC=np.unique(E,axis=0,return_counts=True);boundary=set(EE[CC==1].ravel().tolist());NBR={}
-  for a0,b0 in EE:NBR.setdefault(int(a0),set()).add(int(b0));NBR.setdefault(int(b0),set()).add(int(a0))
-  for a0,b0 in edges0:
-   a0=int(a0);b0=int(b0);dist0=float(np.linalg.norm(vv[a0,:2]-vv[b0,:2]));shared=int(((ff==a0).any(1)&(ff==b0).any(1)).sum());common=NBR[a0]&NBR[b0]
-   if dist0>.10 or len(common)!=shared or (a0 in boundary and b0 in boundary and shared!=1):continue
-   for rem,keepv in [(a0,b0),(b0,a0)]:
-    if rem in boundary and keepv not in boundary:continue
-    fnew=ff.copy();fnew[fnew==rem]=keepv;valid=np.all(np.diff(np.sort(fnew,axis=1),axis=1)>0,axis=1);nt=vv[fnew[valid],:2];na=(nt[:,1,0]-nt[:,0,0])*(nt[:,2,1]-nt[:,0,1])-(nt[:,1,1]-nt[:,0,1])*(nt[:,2,0]-nt[:,0,0]);oldar=ar2[valid]
-    if np.any(na*oldar<=0):continue
-    ff=fnew[valid];collapse_count+=1;max_collapse_px=max(max_collapse_px,dist0);success=True;break
-   if success:break
-  assert success,('unresolved tiny triangle',sg,float(abs(ar2[j])),edges0)
- else:raise RuntimeError('sliver cleanup did not converge')
- used,remap=np.unique(ff,return_inverse=True);vv=vv[used];ff=remap.reshape(-1,3);print('SLIVER CLEANUP',sg,collapse_count,max_collapse_px,flush=True)
- # Subdivide each clipped triangle into three editing quads, sharing exact
- # edge midpoints at all common edges. No unshared interior vertices.
- q=vv.tolist();quads=[];mid={}
- def midpoint(a,b):
-  key=tuple(sorted((a,b)));j=mid.get(key)
-  if j is None:j=len(q);mid[key]=j;q.append(((vv[a]+vv[b])*.5).tolist())
-  return j
- for a,b,c in ff:
-  ab=midpoint(a,b);bc=midpoint(b,c);ca=midpoint(c,a);o=len(q);q.append(((vv[a]+vv[b]+vv[c])/3).tolist());quads.extend([[a,ab,o,ca],[b,bc,o,ab],[c,ca,o,bc]])
- q=np.array(q);lq=np.array(quads);v=unproject(q,sg);lf=orient(v,triang(lq));tri=v[lf];ar=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]);edges=np.sort(np.vstack([lf[:,[0,1]],lf[:,[1,2]],lf[:,[2,0]]]),axis=1);ed,ct=np.unique(edges,axis=0,return_counts=True);from shapely import distance
- bd=ed[ct==1];dist=distance(points(q[bd].mean(1)[:,:2]),region.boundary);print('CLIPPED',sg,'area_min',np.linalg.norm(ar,axis=1).min(),'bad_boundary',int((dist>1e-5).sum()),'max_boundary_distance',float(dist.max()),'quads',len(lq),flush=True)
- assert np.all(ct<=2) and np.max(dist)<.10 and np.min(np.linalg.norm(ar,axis=1))>1e-12
- allsurfs=skinprep+[prep(whites[idx]['q'],whites[idx]['f']),prep(irises[idx]['q'],irises[idx]['f'])];q,stat=constrained_depth(q,lf,allsurfs,[],clear=.075,limit=.04);v=unproject(q,sg);stat.update(surface_missing_px2=float(missing),surface_overlap_px2=float(overlap),shared_depth_disagreement_px=float(max(depth_disagreement,default=0)),max_boundary_error_px=float(dist.max()),clip_triangle_count=len(ff),offset_px=.10,sliver_collapses=collapse_count,max_short_edge_collapse_px=max_collapse_px);lashes.append(dict(sign=sg,q=q,v=v,f=lf,quads=lq,no=normals(v,lf),uv=(q[:,:2]-q[:,:2].min(0))/np.ptp(q[:,:2],axis=0)));geo[idx]['lash']=dict(quads=len(lq),**stat);print('LASH',sg,geo[idx]['lash'],flush=True)
+ bodyq=project(parts[0][0],sg);bf=parts[0][1];t=bodyq[bf];keep=(t[:,:,0].max(1)>=1278)&(t[:,:,0].min(1)<=1393)&(t[:,:,1].max(1)>=409)&(t[:,:,1].min(1)<=445);surfs=[prep(bodyq,bf[keep]),prep(skins[idx]['q'],skins[idx]['f']),prep(whites[idx]['q'],whites[idx]['f']),prep(irises[idx]['q'],irises[idx]['f'])];dep=np.max([lookup(lp,s) for s in surfs],axis=0);assert np.isfinite(dep).all();q=np.c_[lp,dep+.15];lf=orient(unproject(q,sg),lf0);q,stat=constrained_depth(q,lf,surfs,[],clear=.08,limit=1.8);v=unproject(q,sg);lashes.append(dict(sign=sg,q=q,v=v,f=lf,quads=lq,no=normals(v,lf),uv=np.c_[np.repeat(np.linspace(0,1,len(xs)),nr),np.tile(np.linspace(0,1,nr),len(xs))]));geo[idx]['lash']=dict(quads=len(lq),**stat);print('LASH',sg,stat,flush=True)
 # Design lock is generated before serializing the candidate. The source-only
 # operational design is not itself an assertion that visual stage01 has passed.
-lock=dict(status='Stage00 operational baseline fixed; original camera and hidden anatomy remain approximate',source_sha256=sha(raw),reference_sha256={p:sha((root/p).read_bytes()) for p in names},registration_parameters=fit.x.tolist(),registration_holdout=registration,coordinate_system='source mesh-local X depth, signed Y lateral, Z height; common scale and vertical origin',front_opening_controls_px=front.tolist(),side_visible_eye_controls_px=profile.tolist(),iris_center_px=iris_center.tolist(),iris_radii_px=iris_radius.tolist(),support_coefficients=coef.tolist(),support_slope_range=[float(rr.min()),float(rr.max())],support_observations=observations,ring_fractions=fracs,lash_outline_controls_px=trace.tolist(),liner_root_controls_px=ctrl_in.tolist(),joint_liner_region=joint_region_audit,role_design={'body':'source body primitive immutable, original face boundary exact','skin':'continuous new quad patch, shared radial opening and boundary','white':'new fixed nonspherical quad support; covered ring depth below skin','iris':'original shared UV, existing triangulation, identical ellipse; projected overlap constrained to support','lash':'independent surface-conforming quad liner over exact skin/body triangles; fixed view-independent pigment','texture':'clean derived local skin atlas; limited eye-region source body residue cleanup on a new 4K atlas; original images not changed'},acceptance={'appearance':'major contour mean error <=2% of eye width target, visual agreement front/side/oblique; no local improvement used to accept worsening','geometry':'no new degeneration, nonmanifold, unintended overlap or background; skin/body seam fixed','protection':'body, 67 joints, inverse bind matrices, original body skin weights and original 4K image exact','dynamic':'not qualified in stage01; eye movement vectors preserved by target names and regenerated depth, later full validation required','files':'one source-only script, one working candidate, report and comparison; no rejected inputs'},limitations=['Common registration is approximate, not camera calibration. Side references are mirror-equivalent.','Upper opening hidden by lash; its provisional design boundary is the visible silhouette.','Reference-derived projected eye ellipse and fixed outline are design choices, not unique anatomical solutions.'])
+lock=dict(status='Stage00 operational baseline fixed; original camera and hidden anatomy remain approximate',source_sha256=sha(raw),reference_sha256={p:sha((root/p).read_bytes()) for p in names},registration_parameters=fit.x.tolist(),registration_holdout=registration,coordinate_system='source mesh-local X depth, signed Y lateral, Z height; common scale and vertical origin',front_opening_controls_px=front.tolist(),side_visible_eye_controls_px=profile.tolist(),iris_center_px=iris_center.tolist(),iris_radii_px=iris_radius.tolist(),support_coefficients=coef.tolist(),support_slope_range=[float(rr.min()),float(rr.max())],support_observations=observations,ring_fractions=fracs,lash_outline_controls_px=trace.tolist(),role_design={'body':'source body primitive immutable, original face boundary exact','skin':'continuous new quad patch, shared radial opening and boundary','white':'new fixed nonspherical quad support; covered ring depth below skin','iris':'original shared UV, existing triangulation, identical ellipse; projected overlap constrained to support','lash':'independent quad sheet with root and tapered tips; fixed view-independent pigment','texture':'clean derived local skin atlas; limited eye-region source body residue cleanup on a new 4K atlas; original images not changed'},acceptance={'appearance':'major contour mean error <=2% of eye width target, visual agreement front/side/oblique; no local improvement used to accept worsening','geometry':'no new degeneration, nonmanifold, unintended overlap or background; skin/body seam fixed','protection':'body, 67 joints, inverse bind matrices, original body skin weights and original 4K image exact','dynamic':'not qualified in stage01; eye movement vectors preserved by target names and regenerated depth, later full validation required','files':'one source-only script, one working candidate, report and comparison; no rejected inputs'},limitations=['Common registration is approximate, not camera calibration. Side references are mirror-equivalent.','Upper opening hidden by lash; its provisional design boundary is the visible silhouette.','Reference-derived projected eye ellipse and fixed outline are design choices, not unique anatomical solutions.'])
 (out/'design.json').write_text(json.dumps(lock,indent=2)+'\n');print('LOCK',sha((out/'design.json').read_bytes()),flush=True)
 # Serialize the rigged candidate. Original BIN prefix and all original images are retained.
 H=copy.deepcopy(G);bb=bytearray(B)
@@ -416,20 +312,10 @@ def nearest_boundary_uv(pts,xy,uv):
    if dd<best:best=dd;ou[i]=uv[j]+t*(uv[k]-uv[j])
   ds[i]=np.sqrt(best)
  return ds,ou
-# Fixed shared iris preview. Measure colors in the visible reference annulus,
-# keeping original iris UV, centered pupil and highlights; no per-eye texture.
-irs=tex[30].astype(float);HH,WW=irs.shape[:2];iy,ix=np.meshgrid((np.arange(HH)+.5-HH/2)/(.48*HH),(np.arange(WW)+.5-WW/2)/(.48*WW),indexing='ij');irad=np.hypot(ix,iy)
-ref_rgb=[];ry,rx=np.meshgrid(np.arange(420,464),np.arange(1302,1350),indexing='ij');ru=(rx+.5-iris_center[0])/iris_radius[0];rv=(ry+.5-iris_center[1])/iris_radius[1];rrad=np.hypot(ru,rv)
-for im in (images[0],images[0].transpose(Image.Transpose.FLIP_LEFT_RIGHT)):ref_rgb.append(np.asarray(im)[ry,rx].astype(float))
-ref_rgb=np.array(ref_rgb);bands=np.array([-.65,-.4,-.15,.1,.35,.6,.85]);ref_medians=[];src_medians=[];sample_counts=[]
-for y0 in bands:
- mask=(abs(rv-y0)<.14)&(rrad>.43)&(rrad<.92);p=ref_rgb[:,mask].reshape(-1,3);p=p[(p[:,2]>p[:,0]+12)&(p[:,2]>p[:,1]+3)];assert len(p)>30;ref_medians.append(np.median(p,0));sample_counts.append(len(p));src_medians.append(np.median(irs[(abs(iy-y0)<.14)&(irad>.43)&(irad<.92)],0))
-ref_medians=np.array(ref_medians);src_medians=np.array(src_medians);correction=PchipInterpolator(bands,ref_medians-src_medians,axis=0)(np.clip(iy,bands[0],bands[-1]));baseline=PchipInterpolator(bands,src_medians,axis=0)(np.clip(iy,bands[0],bands[-1]));highlight=np.clip((np.max(irs-baseline,axis=2)-18)/25,0,1);pupil_dark=np.clip((np.mean(baseline-irs,axis=2)-8)/26,0,1)*np.clip((.58-irad)/.12,0,1);annulus=np.clip((irad-.30)/.19,0,1)*np.clip((1.00-irad)/.12,0,1)*(1-highlight)*(1-pupil_dark)
-center_ref=ref_rgb[:,rrad<.18].reshape(-1,3);center_src=irs[irad<.18];pc=np.median(center_ref,0)-np.median(center_src,0);pupil=np.exp(-(irad/.30)**4)*(1-highlight);new_iris=np.uint8(np.clip(irs+annulus[:,:,None]*correction,0,255)+.5);iris_preview_mat=mat(new_iris,'shared_iris_reference_palette_preview');iris_palette_audit=dict(band_positions=bands.tolist(),reference_medians=ref_medians.tolist(),original_medians=src_medians.tolist(),reference_sample_counts=sample_counts,pupil_center_unchanged=bool(np.array_equal(new_iris[irad<.18],irs[irad<.18])),center_reference_median=np.median(center_ref,0).tolist(),center_source_median=np.median(center_src,0).tolist(),common_material=iris_preview_mat,geometry_uv_unchanged=True,original_texture_unchanged=True)
 for idx,(s,w,i,l) in enumerate(zip(skins,whites,irises,lashes)):
  sg=s['sign'];q=s['q'];p=parts[s['source_part']];srcq=project(p[0],sg);lo=q[:,:2].min(0)-1;hi=q[:,:2].max(0)+1;W=768;Hh=512;xx,yy=np.meshgrid(lo[0]+(np.arange(W)+.5)*(hi[0]-lo[0])/W,lo[1]+(np.arange(Hh)+.5)*(hi[1]-lo[1])/Hh);pts=np.c_[xx.ravel(),yy.ravel()];col=skin_predict(pts,skin_fields[sg]);bd=s['q'][s['outer'],:2];uv0=parts[0][3][s['source_body_indices']];ds,bu=nearest_boundary_uv(pts,bd,uv0);bc=sample_tex(body_img,bu);w0=np.exp(-(ds/4.0)**2);col=(col*(1-w0[:,None])+bc*w0[:,None]).reshape(Hh,W,3);
  d,j=cKDTree(rim).query(pts);near=rim[j];# Continuous lower temporal liner, taper to lower center, independent of view.
- y=near[:,1];x=near[:,0];width=np.zeros_like(y)-1.0;alpha=np.clip((width-d+.3)/.6,0,1).reshape(Hh,W);col=col*(1-alpha[:,:,None])+np.array([68.,22.,22.])*alpha[:,:,None]
+ y=near[:,1];x=near[:,0];width=5.0*np.clip((462-y)/29,0,1)*np.clip((x-1332)/14,0,1);width=np.where(y>432,width,0.);alpha=np.clip((width-d+.3)/.6,0,1).reshape(Hh,W);col=col*(1-alpha[:,:,None])+np.array([68.,22.,22.])*alpha[:,:,None]
  # Reference crease, narrow fixed pigment where it lies on the new skin patch.
  ctrl=np.array([[1282.5,420.1,.10],[1287,416.8,.55],[1293,413.5,.95],[1300,410.7,1.05],[1310,408.0,.85],[1320,406.4,.70],[1330,405.5,.48],[1340,405.15,.28],[1350,405.3,.08]]);xx0=np.clip(pts[:,0],ctrl[0,0],ctrl[-1,0]);cy=PchipInterpolator(ctrl[:,0],ctrl[:,1])(xx0);cw=PchipInterpolator(ctrl[:,0],ctrl[:,2])(xx0);alpha=np.where((pts[:,0]>=ctrl[0,0])&(pts[:,0]<=ctrl[-1,0]),np.clip((cw-abs(pts[:,1]-cy)+.2)/.4,0,1),0).reshape(Hh,W);col=col*(1-alpha[:,:,None])+np.array([139.,76.,69.])*alpha[:,:,None]
  skinmat=mat(np.uint8(np.clip(col,0,255)+.5),f'new_source_skin_{sg}');uv=(q[:,:2]-lo)/(hi-lo);n=len(q);jt,ww,sm=headarrays(n);bp=G['meshes'][0]['primitives'][0];ba=bp['attributes'];ids=s['source_body_indices'];outer=s['outer'];jt[outer]=get(G,B,ba['JOINTS_0'])[ids];ww[outer]=get(G,B,ba['WEIGHTS_0'])[ids];sm[outer]=rec[0]['skin_matrix'][ids]
@@ -445,7 +331,7 @@ for idx,(s,w,i,l) in enumerate(zip(skins,whites,irises,lashes)):
  base[outer]=get(G,B,ba['POSITION'])[ids];bn[outer]=get(G,B,ba['NORMAL'])[ids];pp['attributes']['POSITION']=add(base,'VEC3',target=34962);pp['attributes']['NORMAL']=add(bn,'VEC3',target=34962);pp['targets']=targets;patchprim.append(pp);patchmeta.append(dict(side=sg,position_accessor=pp['attributes']['POSITION'],quad_index_accessor=add(s['quads'].ravel(),'SCALAR',5125),quad_count=len(s['quads']),face_boundary_vertex_indices=ids.tolist(),patch_boundary_vertex_indices=outer.tolist(),description='source-only new continuous quad patch; original body seam exact'));newparts.append((s['v'],s['f'],skinmat,uv,s['no']))
  # Fixed white shadow gradient; geometry remains independent of viewing angle.
  grad=np.arange(256)/255;Y=418+grad*52;alpha=np.clip((440-Y)/1.2,0,1);rgb=np.uint8(np.array([250,244,243])*(1-alpha[:,None])+np.array([181,175,181])*alpha[:,None]+.5);white_mat=mat(rgb[:,None,:],f'new_white_fixed_shadow_{sg}');wu=np.c_[np.full(len(w['q']),.5),np.clip((w['q'][:,1]-418)/52,0,1)];p0,_,_=simple_primitive(w['v'],w['f'],w['no'],wu,white_mat,*headarrays(len(w['v'])));z=add(np.zeros_like(w['v']),'VEC3');p0['targets']=[dict(POSITION=z,NORMAL=z) for _ in range(32)]
- p1,il,inorm=simple_primitive(i['v'],i['f'],i['no'],i['uv'],iris_preview_mat,*headarrays(len(i['v'])));oldp=G['meshes'][1+idx]['primitives'][1];targets=[]
+ p1,il,inorm=simple_primitive(i['v'],i['f'],i['no'],i['uv'],30,*headarrays(len(i['v'])));oldp=G['meshes'][1+idx]['primitives'][1];targets=[]
  for t in oldp['targets']:
   # Original gaze Y/Z displacement preserved; depth follows the new support
   # analytic tangent. Continuous and compound states must be verified in stage05.
@@ -453,7 +339,7 @@ for idx,(s,w,i,l) in enumerate(zip(skins,whites,irises,lashes)):
  p1['targets']=targets;eyep.append((p0,p1));
  # A real independent skinned upper lash. Existing disconnected old lash nodes
  # are preserved but not reactivated. No new view-dependent material.
- lashmat=mat(np.array([[[56,18,18]]],np.uint8),f'new_continuous_liner_{sg}');pl,_,_=simple_primitive(l['v'],l['f'],l['no'],l['uv'],lashmat,*headarrays(len(l['v'])));mi=len(H['meshes']);H['meshes'].append(dict(name=f'SourceDesign_UpperLash_{sg}',primitives=[pl],extras=dict(quad_index_accessor=add(l['quads'].ravel(),'SCALAR',5125),intentional_thin_sheet=True)));node=copy.deepcopy(G['nodes'][69]);node.pop('weights',None);node['name']=f'SourceDesign_UpperLash_{sg}';node['mesh']=mi;H['nodes'].append(node);H['nodes'][2]['children'].append(len(H['nodes'])-1);geo[idx]['material_ids']=[skinmat,white_mat,lashmat]
+ lashmat=mat(np.array([[[56,18,18]]],np.uint8),f'new_upper_lash_{sg}');pl,_,_=simple_primitive(l['v'],l['f'],l['no'],l['uv'],lashmat,*headarrays(len(l['v'])));mi=len(H['meshes']);H['meshes'].append(dict(name=f'SourceDesign_UpperLash_{sg}',primitives=[pl],extras=dict(quad_index_accessor=add(l['quads'].ravel(),'SCALAR',5125),intentional_thin_sheet=True)));node=copy.deepcopy(G['nodes'][69]);node.pop('weights',None);node['name']=f'SourceDesign_UpperLash_{sg}';node['mesh']=mi;H['nodes'].append(node);H['nodes'][2]['children'].append(len(H['nodes'])-1);geo[idx]['material_ids']=[skinmat,white_mat,lashmat]
 H['meshes'][0]['primitives']=[copy.deepcopy(G['meshes'][0]['primitives'][0]),*patchprim];H['meshes'][0]['extras']['workingQuadTopology']=dict(description='Source-only continuous new quad skin patches; original face boundary and body primitive protected',patches=patchmeta)
 for idx,(p0,p1) in enumerate(eyep):H['meshes'][idx+1]['primitives']=[p0,p1];H['meshes'][idx+1]['extras']['white_quad_index_accessor']=add(whites[idx]['quads'].ravel(),'SCALAR',5125)
 bodymat=mat(body_img,'source_body_eye_residue_cleanup');newti=H['materials'][bodymat]['pbrMetallicRoughness']['baseColorTexture']['index'];H['materials'][bodymat]=copy.deepcopy(G['materials'][20]);H['materials'][bodymat]['name']='source_body_eye_residue_cleanup';H['materials'][bodymat]['pbrMetallicRoughness']['baseColorTexture']['index']=newti;H['meshes'][0]['primitives'][0]['material']=bodymat
@@ -508,7 +394,7 @@ for ix,sg in enumerate([-1,1]):
  s=skins[ix];lid=after[li];ids=s['source_body_indices'];oo=s['outer'];err=float(np.max(abs(lid[0][oo]-after[0][0][ids])));pr=H2['meshes'][0]['primitives'][li];bp=H2['meshes'][0]['primitives'][0];at=pr['attributes'];ba=bp['attributes'];weight_match=all(np.array_equal(get(H2,B2,at[k])[oo],get(H2,B2,ba[k])[ids]) for k in ['JOINTS_0','WEIGHTS_0','POSITION','NORMAL']);target_match=all(np.array_equal(get(H2,B2,t[k])[oo],get(H2,B2,u[k])[ids]) for t,u in zip(pr['targets'],bp['targets']) for k in ['POSITION','NORMAL']);assert err<1e-8 and weight_match and target_match;seamstats.append(dict(sign=sg,vertices=len(ids),position_max_model_units=err,source_base_position_normal_joints_weights_exact=weight_match,source_morph_endpoint_arrays_exact=target_match))
  for j in local:
   v,f,*_=after[j];tri=v[f];ar=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]);ed=np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),axis=1);_,ct=np.unique(ed,axis=0,return_counts=True);geometry.append(dict(part=j,sign=sg,vertices=len(v),triangles=len(f),degenerate=int((np.linalg.norm(ar,axis=1)<1e-12).sum()),nonmanifold=int((ct>2).sum()),boundary_edges=int((ct==1).sum()),reverse_front_triangles=int((ar[:,0]<=0).sum())))
-font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';head=ImageFont.truetype(bold,20);small=ImageFont.truetype(font,16);canvas=Image.new('RGB',(1540,1540),'#f5f7f8');dr=ImageDraw.Draw(canvas);dr.text((20,14),'COMMON SURFACE | Unified eye reconstruction',font=ImageFont.truetype(bold,30),fill='#14283b');dr.text((20,54),'Fixed multiview liner and shared iris palette preview; source rig and eye geometry protected.',font=small,fill='#34485a')
+font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';head=ImageFont.truetype(bold,20);small=ImageFont.truetype(font,16);canvas=Image.new('RGB',(1540,1540),'#f5f7f8');dr=ImageDraw.Draw(canvas);dr.text((20,14),'SOURCE RESET | Unified eye reconstruction',font=ImageFont.truetype(bold,30),fill='#14283b');dr.text((20,54),'Original rig and body preserved. New common aperture, quad white and skin, independent upper lash.',font=small,fill='#34485a')
 for j,t in enumerate(['Reference','Original GLB','New rigged GLB','New geometry (flat)']):dr.text((20+380*j,94),t,font=head,fill='#14283b')
 def paste(a,col,y,h=245):
  im=Image.fromarray(a) if isinstance(a,np.ndarray) else a;fac=min(360/im.width,h/im.height);im=im.resize((round(im.width*fac),round(im.height*fac)),Image.Resampling.LANCZOS);canvas.paste(im,(20+380*col+(360-im.width)//2,y+(h-im.height)//2))
@@ -534,5 +420,5 @@ for sg in (-1,1):
  for zoom,angleset in [(2,range(0,91,5)),(4,[0,30,45,75,90])]:
   for ang in angleset:
    _,ids=render(after,sg,0,zoom,angle=ang);other=[5,6] if sg<0 else [3,4];sweep.append(dict(sign=sg,angle=ang,zoom=zoom,closed_background=int((binary_fill_holes(ids>=0)&(ids<0)).sum()),far_eye_pixels=int(np.isin(ids,other).sum()) if ang==90 else None))
-report=dict(status='source-only baseline re-established; new source-based rigged static candidate, NOT APPROVED',design=lock,design_sha256=sha((out/'design.json').read_bytes()),source_sha256=sha(raw),candidate_sha256=sha(saved),preservation=dict(original_binary_prefix=True,body_geometry_and_skin_primitive_exact=True,body_material_derived_eye_cleanup=body_cleanup,joints=len(G['skins'][0]['joints']),source_nodes=len(G['nodes']),output_nodes=len(H2['nodes']),animations=len(G['animations']),images=len(ih),original_image_hashes=ih,skin_and_inverse_bind_exact=True,body_skin_weights_exact=True,inactive_meshes_exact=True,body_morphs_exact=True),construction=geo,iris_palette_preview=iris_palette_audit,seams=seamstats,geometry=geometry,contacts=contacts,metrics=metrics,angle_sweep=sweep,iris_dimensions_native_px=dims,comparison_sha256=sha((out/'comparison.png').read_bytes()),script_sha256=sha(Path(__file__).read_bytes()),limitations=['New eye-region topology, skin UV, preview textures and eye targets differ from source. Existing source animations retained, no claim of working blink/wink/continuous gaze; old disconnected eyelid/lash animation nodes unchanged, new lashes lack blink targets.','Eye iris uses retained original fan triangulation; all new skin/white/lash editing faces are quads.','CPU two-sided base-color rest-pose preview, not UE5.','Source aperture fit target was used in construction, so polygon overlap is not independent reference validation.','Approximate registration and manually traced visible boundary.'])
+report=dict(status='source-only baseline re-established; new source-based rigged static candidate, NOT APPROVED',design=lock,design_sha256=sha((out/'design.json').read_bytes()),source_sha256=sha(raw),candidate_sha256=sha(saved),preservation=dict(original_binary_prefix=True,body_geometry_and_skin_primitive_exact=True,body_material_derived_eye_cleanup=body_cleanup,joints=len(G['skins'][0]['joints']),source_nodes=len(G['nodes']),output_nodes=len(H2['nodes']),animations=len(G['animations']),images=len(ih),original_image_hashes=ih,skin_and_inverse_bind_exact=True,body_skin_weights_exact=True,inactive_meshes_exact=True,body_morphs_exact=True),construction=geo,seams=seamstats,geometry=geometry,contacts=contacts,metrics=metrics,angle_sweep=sweep,iris_dimensions_native_px=dims,comparison_sha256=sha((out/'comparison.png').read_bytes()),script_sha256=sha(Path(__file__).read_bytes()),limitations=['New eye-region topology, skin UV, preview textures and eye targets differ from source. Existing source animations retained, no claim of working blink/wink/continuous gaze; old disconnected eyelid/lash animation nodes unchanged, new lashes lack blink targets.','Eye iris uses retained original fan triangulation; all new skin/white/lash editing faces are quads.','CPU two-sided base-color rest-pose preview, not UE5.','Source aperture fit target was used in construction, so polygon overlap is not independent reference validation.','Approximate registration and manually traced visible boundary.'])
 (out/'report.json').write_text(json.dumps(report,indent=2)+'\n');print('METRICS',metrics,flush=True);print('GEOMETRY',geometry,flush=True);print('IRIS',dims,flush=True)
