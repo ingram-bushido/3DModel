@@ -18,7 +18,7 @@ root,out=map(Path,sys.argv[1:3]);out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 source=root/'model.glb';raw=source.read_bytes();assert sha(raw)=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
 names=['ph3_00078_.png','ph3_00084_1.png','ph3_00084_.png','ph3_00087_.png']
-if not (len(sys.argv)==5 and sys.argv[3]=='--from-nasal-constraint-baseline'):
+if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline')):
  assert [sha((root/p).read_bytes()) for p in names]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22','04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842']
 def unpack(b):
  n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n]),b[28+n:]
@@ -46,6 +46,145 @@ def load(g,buf):
     if w:v+=w*get(g,buf,t['POSITION']);no+=w*get(g,buf,t['NORMAL'])
    jts=get(g,buf,at['JOINTS_0']);w=get(g,buf,at['WEIGHTS_0']);sm=np.einsum('ni,niab->nab',w,mats[jts]);vv=np.einsum('nab,nb->na',sm,np.c_[v,np.ones(len(v))])[:,:3];nn=np.einsum('nab,nb->na',sm[:,:3,:3],no);mat=p['material'];im=g['images'][g['textures'][g['materials'][mat]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']];bv=g['bufferViews'][im['bufferView']];tx[mat]=np.array(Image.open(io.BytesIO(buf[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']])).convert('RGB'));ps.append((vv,get(g,buf,p['indices']).reshape(-1,3).astype(int),mat,get(g,buf,at['TEXCOORD_0']),nn));records.append(dict(mesh=node['mesh'],primitive=j,skin_matrix=sm,local_default=v,local_normal=no,weights=ws))
  return ps,tx,records
+
+
+# Stage01 constrained lash depth reconstruction. Original fixed registration,
+# actual front/profile RGB raster, largest connected main-pigment boundary.
+# Input exact preceding model; reproduce adopted SHA before writing.
+if len(sys.argv)==5 and sys.argv[3]=='--from-lash-depth-baseline':
+ from scipy.ndimage import gaussian_filter1d
+ from scipy.sparse import coo_matrix
+ from scipy.optimize import linprog
+ import shapely
+ from shapely import STRtree
+ orig=raw;raw=Path(sys.argv[4]).read_bytes();assert sha(raw)=='7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134'
+ assert [sha((root/p).read_bytes()) for p in names[:3]]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22']
+ G,B=unpack(raw);OG,OB=unpack(orig);parts,tex,rec=load(G,B);assert B[:len(OB)]==OB
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703];scale=3.187733459448194;ty=-260.7883875466915;tx=-2087.645979287237;k=2496/1520;rate0=6000*k/scale;rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ boxes=[(1270,400,1400,470),(1348,400,1432,470)]
+ def project(v,sg):return np.c_[1248+sg*(v[:,1]*rate+dx),zo-v[:,2]*rate,1248+v[:,0]*rate+so]
+ @njit
+ def raster_lash(q,f,uv,tex,dep,rgb,ids,m):
+  H,W=dep.shape;th,tw=tex.shape[:2]
+  for a,b,c in f:
+   x0,y0,z0=q[a];x1,y1,z1=q[b];x2,y2,z2=q[c];d=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+   if abs(d)<1e-10:continue
+   for y in range(max(0,int(np.floor(min(y0,y1,y2)))),min(H-1,int(np.ceil(max(y0,y1,y2))))+1):
+    for x in range(max(0,int(np.floor(min(x0,x1,x2)))),min(W-1,int(np.ceil(max(x0,x1,x2))))+1):
+     u=((y1-y2)*(x+.5-x2)+(x2-x1)*(y+.5-y2))/d;w=((y2-y0)*(x+.5-x2)+(x0-x2)*(y+.5-y2))/d;t=1-u-w
+     if min(u,w,t)<-1e-7:continue
+     z=u*z0+w*z1+t*z2
+     if z<=dep[y,x]:continue
+     dep[y,x]=z;ids[y,x]=m;tx=(u*uv[a,0]+w*uv[b,0]+t*uv[c,0])*tw-.5;ty=(u*uv[a,1]+w*uv[b,1]+t*uv[c,1])*th-.5;ix=int(np.floor(tx));iy=int(np.floor(ty));fx=tx-ix;fy=ty-iy
+     for ch in range(3):rgb[y,x,ch]=np.uint8((1-fx)*(1-fy)*tex[iy%th,ix%tw,ch]+fx*(1-fy)*tex[iy%th,(ix+1)%tw,ch]+(1-fx)*fy*tex[(iy+1)%th,ix%tw,ch]+fx*fy*tex[(iy+1)%th,(ix+1)%tw,ch])
+ def render_lash(ps,sg,side=0,angle=None,skip=(),zoom=4):
+  box=boxes[side];W=(box[2]-box[0])*zoom;H=(box[3]-box[1])*zoom;z=np.full((H,W),-1e9);ids=np.full((H,W),-1,np.int16);rgb=np.full((H,W,3),245,np.uint8)
+  for i,(v,f,m,uv,no) in enumerate(ps):
+   if i in skip:continue
+   p=project(v,sg);q=p[:,[2,1,0]].copy() if side else p.copy()
+   if angle is not None:
+    c,s=np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle));q=np.c_[1331+c*(p[:,0]-1331)-s*(p[:,2]-1390),p[:,1],c*(p[:,2]-1390)+s*(p[:,0]-1331)]
+   q[:,:2]=(q[:,:2]-box[:2])*zoom;a=q[f];keep=(a[:,:,0].max(1)>=0)&(a[:,:,0].min(1)<W)&(a[:,:,1].max(1)>=0)&(a[:,:,1].min(1)<H);raster_lash(q,f[keep],uv,tex[m],z,rgb,ids,i)
+  return rgb,ids,z
+ refs={}
+ for sg in [-1,1]:
+  for side in [0,1]:
+   im=Image.open(root/('ph3_00078_.png' if not side else ('ph3_00084_1.png' if sg>0 else 'ph3_00084_.png'))).convert('RGB');im=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if sg<0 else im;box=boxes[side];refs[sg,side]=np.array(im.crop(box).resize(((box[2]-box[0])*4,(box[3]-box[1])*4),Image.Resampling.NEAREST))
+ def near(sg):return 3+2*int(sg>0)
+ def dark(rgb,side):
+  r,g,b=rgb.astype(float).transpose(2,0,1);yy,xx=np.indices(r.shape)
+  return (r<135)&(g<70)&(b<70)&(r>b*1.18)&(yy>=9*4)&(yy<64*4)&(xx>=5*4)&(xx<(70 if side else 125)*4)
+ def main_dark(rgb,side):
+  m=dark(rgb,side);n,l,s,c=cv2.connectedComponentsWithStats(m.astype(np.uint8),8);return l==1+np.argmax(s[1:,4])
+ def split(m,side):
+  yy,xx=np.indices(m.shape);x=xx/4;y=yy/4
+  up=m & ((y<25+np.clip((x-35)*.45,0,14)) if side else ((y<38)&((x<90)|(y<29))))
+  return up,m&~up
+ def top(m):
+  return np.array([np.flatnonzero(m[:,i])[0]/4 if m[:,i].any() else np.nan for i in range(m.shape[1])])
+ base2={};tar={}
+ for sg in [-1,1]:
+  for side in [0,1]:
+   base2[sg,side]=split(main_dark(render_lash(parts,sg,side)[0],side),side)[0];tar[sg,side]=split(main_dark(refs[sg,side],side),side)[0]
+ def warp(sg):
+  j=7+int(sg>0);v,f,m,u,n=parts[j];q=(project(v,sg)-[1270,400,1348]).reshape(-1,5,3);old=q.copy();a=q[:70,0];xx,yy,zz=a.T
+  def sample(vec,pos):
+   k=np.flatnonzero(np.isfinite(vec));return np.interp(pos*4,k,vec[k])
+  front_delta=sample(top(tar[sg,0]),xx)-sample(top(base2[sg,0]),xx)
+  side_delta=sample(top(tar[sg,1]),zz)-sample(top(base2[sg,1]),zz)
+  wf=np.exp(-.5*((yy-sample(top(base2[sg,0]),xx))/2)**2);ws=np.exp(-.5*((yy-sample(top(base2[sg,1]),zz))/2)**2)
+  dy=(wf*np.clip(front_delta,-5,5)+ws*np.clip(side_delta,-5,5))/(wf+ws+.7)
+  def edges(mask):
+   return np.array([(np.flatnonzero(row)[0]/4,np.flatnonzero(row)[-1]/4) if row.any() else (np.nan,np.nan) for row in mask]).T
+  e=edges(base2[sg,1]);t=edges(tar[sg,1]);lo,hi=sample(e[0],yy),sample(e[1],yy);tl,th=sample(t[0],yy),sample(t[1],yy);wl=np.exp(-.5*((zz-lo)/3)**2);wr=np.exp(-.5*((zz-hi)/3)**2)
+  dz=(wl*np.clip(tl-lo,-7,7)+wr*np.clip(th-hi,-7,7))/(wl+wr+.6)
+  e=edges(base2[sg,0]);t=edges(tar[sg,0]);lo,hi=sample(e[0],yy),sample(e[1],yy);tl,th=sample(t[0],yy),sample(t[1],yy);wl=np.exp(-.5*((xx-lo)/3)**2);wr=np.exp(-.5*((xx-hi)/3)**2);dx0=(wl*np.clip(tl-lo,-5,5)+wr*np.clip(th-hi,-5,5))/(wl+wr+.6)
+  d=np.stack([dx0,dy,dz],1);d=gaussian_filter1d(d,2,axis=0);d*=.85
+  q[:70]+=d[:,None,:]*np.array([1,.75,.45,.15,0])[None,:,None]
+  diff=(q-old).reshape(-1,3);vv=v+np.c_[diff[:,2],sg*diff[:,0],-diff[:,1]]/rate
+  return (vv,f,m,u,n),d
+ def depth_solve(sg):
+  j=7+int(sg>0);v,f,m,u,n=parts[j];original=project(v,sg)-[1270,400,1348];target=original.copy();target[:,2]=(project(warp(sg)[0][0],sg)-[1270,400,1348])[:,2];q=target.copy();N=len(v);target_z=target[:,2].copy();fixed=np.arange(N)%5==4;fixed[350:]=True
+  q[fixed]=original[fixed];a=q[f];mat=np.stack([a[:,0,:2]-a[:,2,:2],a[:,1,:2]-a[:,2,:2]],2);valid=abs(np.linalg.det(mat))>1e-9;ff=f[valid];a=a[valid];inv=np.linalg.inv(mat[valid]);polys=shapely.polygons(a[:,:,:2]);rr=[];cc=[];dd=[];bb=[];stats={}
+  def add(cols,vals,b):
+   rr.extend([len(bb)]*len(cols));cc.extend(cols);dd.extend(vals);bb.append(b)
+  for k in [0,1+int(sg>0),near(sg),near(sg)+1]:
+   qk=project(parts[k][0],sg)-[1270,400,1348];fk=parts[k][1];ak=qk[fk];lo=a[:,:,:2].min((0,1));hi=a[:,:,:2].max((0,1));sel=((ak[:,:,:2].max(1)>=lo)&(ak[:,:,:2].min(1)<=hi)).all(1);ak=ak[sel];mk=np.stack([ak[:,0,:2]-ak[:,2,:2],ak[:,1,:2]-ak[:,2,:2]],2);ok=abs(np.linalg.det(mk))>1e-9;ak=ak[ok];ik=np.linalg.inv(mk[ok]);pk=shapely.polygons(ak[:,:,:2]);pairs=STRtree(pk).query(polys,predicate='intersects');ia,ib=pairs;inter=shapely.intersection(polys[ia],pk[ib]);xy,ii=shapely.get_coordinates(inter,return_index=True);ia=ia[ii];ib=ib[ii];wa=np.einsum('nij,nj->ni',inv[ia],xy-a[ia,2,:2]);wa=np.c_[wa,1-wa.sum(1)];wb=np.einsum('nij,nj->ni',ik[ib],xy-ak[ib,2,:2]);wb=np.c_[wb,1-wb.sum(1)];z=np.einsum('ij,ij->i',wb,ak[ib,:,2]);start=len(bb)
+   for idx,w,depth in zip(ia,wa,z):
+    ids=ff[idx]
+    if fixed[ids].all():continue
+    if np.sum(w[~fixed[ids]])<1e-8:continue
+    add(ids.tolist(),(-w).tolist(),-float(depth)-.005*float(np.sum(w[~fixed[ids]])))
+   stats[str(k)]=len(bb)-start
+  pair=STRtree(polys).query(polys,predicate='intersects');ia,ib=pair;keep=ia<ib;ia,ib=ia[keep],ib[keep];inter=shapely.intersection(polys[ia],polys[ib]);xy,ii=shapely.get_coordinates(inter,return_index=True);ia,ib=ia[ii],ib[ii];wa=np.einsum('nij,nj->ni',inv[ia],xy-a[ia,2,:2]);wa=np.c_[wa,1-wa.sum(1)];wb=np.einsum('nij,nj->ni',inv[ib],xy-a[ib,2,:2]);wb=np.c_[wb,1-wb.sum(1)];za=np.einsum('ij,ij->i',wa,original[ff[ia],2]);zb=np.einsum('ij,ij->i',wb,original[ff[ib],2]);gaps=za-zb;start=len(bb)
+  for ia0,ib0,wa0,wb0,gap in zip(ia,ib,wa,wb,gaps):
+   if abs(gap)<1e-9:continue
+   sign=1 if gap>0 else -1;add(ff[ia0].tolist()+ff[ib0].tolist(),(-sign*wa0).tolist()+(sign*wb0).tolist(),-min(.005,abs(float(gap))))
+  stats['self']=len(bb)-start
+  for tri in f:
+   qq=original[tri];oldnormal=np.cross(qq[1]-qq[0],qq[2]-qq[0]);fixed_normal=oldnormal[2]**2;coeff=[]
+   for k in range(3):
+    unit=qq.copy();unit[:,2]=0;unit[k,2]=1;nc=np.cross(unit[1]-unit[0],unit[2]-unit[0]);nc[2]=0;coeff.append(float(np.dot(oldnormal,nc)))
+   add(tri.tolist(),(-np.array(coeff)).tolist(),float(fixed_normal-.2*np.dot(oldnormal,oldnormal)))
+  for i in range(N):
+   add([i,N+i],[1,-1],target_z[i]);add([i,N+i],[-1,-1],-target_z[i])
+  edges=np.unique(np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),1),axis=0)
+  for a0,b0 in edges:
+   lim=abs(original[a0,2]-original[b0,2])+1.0
+   od=float(original[a0,2]-original[b0,2]);add([a0,b0],[1,-1],od+.75);add([a0,b0],[-1,1],-od+.75)
+   add([a0,b0],[1,-1],lim);add([a0,b0],[-1,1],lim)
+  bounds=[(float(z),float(z)) if fix else (float(z-8),float(z+8)) for z,fix in zip(original[:,2],fixed)]+[(0,None)]*N
+  A=coo_matrix((dd,(rr,cc)),shape=(len(bb),2*N)).tocsr();res=linprog(np.r_[np.zeros(N),np.ones(N)],A_ub=A,b_ub=np.array(bb),bounds=bounds,method='highs');assert res.success,res.message
+  q[:,2]=res.x[:N];d=q-original;vv=v+np.c_[d[:,2],sg*d[:,0],-d[:,1]]/rate
+  print('DEPTH SOLVER',sg,stats,float(np.max(abs(d[:,2]))),float((A@res.x-np.array(bb)).max()),flush=True)
+  return (vv,f,m,u,n)
+ z={str(7+int(sg>0)):depth_solve(sg)[0] for sg in [-1,1]};cg=copy.deepcopy(G);cb=bytearray(B);changes=[];geom=[]
+ for j in [7,8]:
+  v,f,m,uv,n=parts[j];vv=z[str(j)];r=rec[j];mats=r['skin_matrix'][:,:3,:3];delta=np.linalg.solve(mats,(vv-v)[...,None])[...,0];pr=cg['meshes'][r['mesh']]['primitives'][r['primitive']];at=pr['attributes'];p0=get(G,B,at['POSITION']);p1=(p0+delta).astype('<f4');changed=np.any(p0!=p1,axis=1);fixed=np.arange(len(v))%5==4;fixed[350:]=True
+  def fac(v):return np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+  a,b=fac(p0.astype(float)),fac(p1.astype(float));an=np.linalg.norm(a,axis=1);bn=np.linalg.norm(b,axis=1);edges=np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),1);_,counts=np.unique(edges,axis=0,return_counts=True)
+  g=dict(part=j,new_degenerate=int(((bn<1e-15)&(an>=1e-15)).sum()),negative_face_normal_dot=int((np.einsum('ij,ij->i',a,b)<0).sum()),changed_vertices=int(changed.sum()),open_edges=int((counts==1).sum()),nonmanifold_edges=int((counts>2).sum()),duplicate_index_faces=int(len(f)-len(np.unique(np.sort(f,axis=1),axis=0))),front_projection_sign_changes=int((fac(v)[:,0]*fac(vv)[:,0]<0).sum()),fixed_vertices=int(fixed.sum()),max_depth_delta_native_px=float(np.max(abs(vv[:,0]-v[:,0]))*rate));geom.append(g)
+  n0=get(G,B,at['NORMAL']);dn=np.zeros_like(n0,dtype=float);aa=a/np.maximum(an[:,None],1e-30);bb=b/np.maximum(bn[:,None],1e-30);dd=bb-aa;cnt=np.zeros(len(v))
+  for k in range(3):np.add.at(dn,f[:,k],dd);np.add.at(cnt,f[:,k],1)
+  n1=n0.copy();nn=n0[changed]+dn[changed]/np.maximum(cnt[changed,None],1);n1[changed]=nn/np.maximum(np.linalg.norm(nn,axis=1,keepdims=True),1e-30)
+  assert np.array_equal(p1[fixed],p0[fixed]) and np.array_equal(n1[fixed],n0[fixed])
+  for key,x in [('POSITION',p1),('NORMAL',n1)]:
+   ac=cg['accessors'][at[key]];bv=cg['bufferViews'][ac['bufferView']];assert bv.get('byteStride',12)==12;off=bv.get('byteOffset',0)+ac.get('byteOffset',0);cb[off:off+x.nbytes]=x.tobytes();changes.append(ac['bufferView'])
+   if 'min' in ac:ac['min']=x.min(0).tolist();ac['max']=x.max(0).tolist()
+ assert all(x['new_degenerate']==0 and x['negative_face_normal_dot']==0 and x['nonmanifold_edges']==0 and x['duplicate_index_faces']==0 and x['front_projection_sign_changes']==0 for x in geom)
+ j=json.dumps(cg,separators=(',',':')).encode();j+=b' '*(-len(j)%4);cb+=b'\0'*(-len(cb)%4);payload=struct.pack('<4sII',b'glTF',2,28+len(j)+len(cb))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(cb),b'BIN\0')+cb
+ assert sha(payload)=='f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d',sha(payload)
+ p=out/'diagnostic.glb';assert not p.exists() or sha(p.read_bytes())==sha(payload),'Refuse to overwrite differing file'
+ p.write_bytes(payload);rr=p.read_bytes();rg,rb=unpack(rr);rp,rt,_=load(rg,rb);tex.update(rt)
+ assert all(B[x.get('byteOffset',0):x.get('byteOffset',0)+x['byteLength']]==rb[x.get('byteOffset',0):x.get('byteOffset',0)+x['byteLength']] for i,x in enumerate(G['bufferViews']) if i not in changes) and rb[:len(OB)]==OB
+ clean=copy.deepcopy(rg)
+ for a,b in zip(clean['accessors'],G['accessors']):
+  if a['bufferView'] in changes:
+   for key in ['min','max']:
+    if key in b:a[key]=b[key]
+ assert clean==G and sha(rr)=='f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d'
+ print('SAVED',sha(rr),len(rr),geom,flush=True)
+ sys.exit(0)
 
 # Verified incremental generation core, derived from the separately executed local
 # extract. The wrapper bypasses refitting the camera and does not require the

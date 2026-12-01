@@ -1,13 +1,13 @@
 {
-  "status": "Stage01 provisional adopted constrained nasal white improvement; not approved",
+  "status": "Stage01 provisional adopted; NOT stage qualification",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "previous_baseline_sha256": "514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5",
-  "candidate_sha256": "7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134",
+  "previous_baseline_sha256": "7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134",
+  "candidate_sha256": "f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d",
   "previous_report_commit": "bb4cdd5d440d28581481db2e88dea7dd9b02c785",
   "previous_report_sha256": "83d1764ed313f5a268be3874c406a0ed0a36827c0a190c36f67b7940b65b5311",
   "design_sha256": "bee7b3fa6a72d44b1936b68011087a4f088f87df6bd456a855e088fdcc35f278",
   "script_sha256": "b6e5e86b17ddd6690dd021a4c15600e053b4bb6617e292a12ba9849b86c75fdb",
-  "comparison_sha256": "d24a22180e326563877529b443cfd34d60c69a0de289a4c787a8b4d0223931e7",
+  "comparison_sha256": "46a58a5c373a2ab3fbc9917b812a35f3ea37ada49045d1411bd46327ccb1da27",
   "local_report_sha256": "6661c4be94e3dc66c6beb9e5d4c837cdc38951777f198e5586a1a8ed2e03d57b",
   "before_bytes": 130485236,
   "after_bytes": 130485248,
@@ -1602,5 +1602,355 @@
       "GLB and PNG binary transfer to GitHub not completed. Local generation extract executed and reproduced exact GLB hash; integrated remote wrapper not run."
     ],
     "next": "Measure side lash and skin silhouette residual by row and root versus tip depth, solve medial upper white and upper lash as coupled constrained geometry without moving front iris/aperture. Continue stage01."
+  },
+  "latest_part_contour_audit": {
+    "status": "Stage01 provisional adopted; NOT stage qualification",
+    "baseline_sha256": "7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134",
+    "candidate_sha256": "f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d",
+    "candidate_bytes": 130485248,
+    "comparison_sha256": "46a58a5c373a2ab3fbc9917b812a35f3ea37ada49045d1411bd46327ccb1da27",
+    "local_full_report_sha256": "dc68f92202fd518197a24fa29b85b51d6994ff0cc1c1de2670c7b64f7b7ce8ac",
+    "metric_units": "IoU, symmetric visible-boundary mean and maximum native px; rounded from saved/reloaded render. Single triplet = unchanged. Source iris/aperture prior traces; nasal hypothesis not independent. Upper/lower are ROI-separated main pigment, not anatomical material boundary. Brow source manually approximated, model color mask. Crease not isolated.",
+    "views": [
+      {
+        "sign": -1,
+        "profile": false,
+        "opening": [
+          0.99069,
+          0.1069,
+          1.7678
+        ],
+        "iris": [
+          0.91468,
+          0.8804,
+          7.4917
+        ],
+        "white": [
+          0.82789,
+          2.0909,
+          19.6977
+        ],
+        "upper": [
+          [
+            0.7456,
+            1.2502,
+            7.9451
+          ],
+          [
+            0.7456,
+            1.2502,
+            7.9451
+          ]
+        ],
+        "lower": [
+          0.52182,
+          1.0255,
+          6.8237
+        ],
+        "brow": [
+          0,
+          2.6099,
+          16.481
+        ],
+        "main": [
+          [
+            0.71735,
+            1.2543,
+            7.9451
+          ],
+          [
+            0.71735,
+            1.2543,
+            7.9451
+          ]
+        ]
+      },
+      {
+        "sign": 1,
+        "profile": false,
+        "opening": [
+          0.99321,
+          0.0788,
+          0.9014
+        ],
+        "iris": [
+          0.89888,
+          1.0085,
+          6.9462
+        ],
+        "white": [
+          0.78751,
+          2.109,
+          18.6682
+        ],
+        "upper": [
+          [
+            0.7216,
+            1.342,
+            7.5042
+          ],
+          [
+            0.7216,
+            1.342,
+            7.5042
+          ]
+        ],
+        "lower": [
+          0.70404,
+          0.5049,
+          2.0156
+        ],
+        "brow": [
+          0.52651,
+          1.2974,
+          16.344
+        ],
+        "main": [
+          [
+            0.71949,
+            1.1854,
+            7.5042
+          ],
+          [
+            0.71949,
+            1.1854,
+            7.5042
+          ]
+        ]
+      },
+      {
+        "sign": -1,
+        "profile": true,
+        "opening": [
+          0.75062,
+          1.7628,
+          5.75
+        ],
+        "iris": [
+          0.70473,
+          1.166,
+          4.5962
+        ],
+        "white": [
+          0.55158,
+          1.3792,
+          9.25
+        ],
+        "upper": [
+          [
+            0.41407,
+            3.0081,
+            9.0139
+          ],
+          [
+            0.46114,
+            2.8376,
+            9.0139
+          ]
+        ],
+        "lower": [
+          0.58316,
+          1.1158,
+          7.7782
+        ],
+        "brow": [
+          0.32419,
+          1.3425,
+          5.4829
+        ],
+        "main": [
+          [
+            0.45915,
+            2.7466,
+            9.0139
+          ],
+          [
+            0.49346,
+            2.6223,
+            9.0139
+          ]
+        ],
+        "nasal": [
+          58,
+          1.7185185185185186
+        ]
+      },
+      {
+        "sign": 1,
+        "profile": true,
+        "opening": [
+          0.77729,
+          1.5255,
+          5.75
+        ],
+        "iris": [
+          0.72852,
+          1.0655,
+          3.5355
+        ],
+        "white": [
+          0.56406,
+          1.209,
+          8
+        ],
+        "upper": [
+          [
+            0.43213,
+            2.9021,
+            8.8671
+          ],
+          [
+            0.48004,
+            2.6802,
+            8.8671
+          ]
+        ],
+        "lower": [
+          0.56491,
+          1.1457,
+          7.433
+        ],
+        "brow": [
+          0.3687,
+          1.0517,
+          5.534
+        ],
+        "main": [
+          [
+            0.4668,
+            2.6503,
+            8.8671
+          ],
+          [
+            0.50199,
+            2.4948,
+            8.8671
+          ]
+        ],
+        "nasal": [
+          38.875,
+          1.1107142857142858
+        ]
+      }
+    ],
+    "rejected": {
+      "outline_trial1": "Raw threshold mixed in detached eyebrow; side -1 regression and newly hidden lash; rejected.",
+      "outline_trial2": {
+        "main_iou_before_after": [
+          [
+            [
+              0.717352,
+              0.593138
+            ],
+            [
+              0.719493,
+              0.58839
+            ]
+          ],
+          [
+            [
+              0.45915,
+              0.38937
+            ],
+            [
+              0.466803,
+              0.401109
+            ]
+          ]
+        ],
+        "front_hidden_skin_area": [
+          80.125,
+          91.8125
+        ],
+        "side_hidden_skin_area": [
+          51.375,
+          57
+        ],
+        "reason": "Visible silhouette deterioration despite isolated projected mesh area maintained/increased. Not saved as GLB."
+      },
+      "xyz_depth_constraint": "Infeasible both signs; unmodified control solved exactly with zero displacement, so conflict pertains to selected targets and constraints, not proof of global impossibility.",
+      "depth_without_self_order": {
+        "new_self_crossings": [
+          6,
+          14
+        ]
+      },
+      "self_order_without_normal_constraint": {
+        "negative_face_normal_dot": [
+          5,
+          0
+        ]
+      }
+    },
+    "adopted": {
+      "method": "Keep projected front coordinates, root column row4 and separate last 25 vertices fixed. Derive desired depth from matched profile row envelope residual. LP minimizes L1 distance to target; overlapping triangle depth order 0.005px front clearance weighted by movable barycentric influence, preserve self order, face normal dot >= .2 original squared normal, adjacent displacement delta difference <= .75px, adjacent depth change bound +1px, per-vertex depth bound ±8px.",
+      "constraint_counts": [
+        {
+          "0": 3185,
+          "1": 10627,
+          "3": 10752,
+          "4": 10013,
+          "self": 561
+        },
+        {
+          "0": 3159,
+          "2": 10678,
+          "5": 10834,
+          "6": 8174,
+          "self": 375
+        }
+      ],
+      "changed_parts": [
+        7,
+        8
+      ],
+      "changed_vertices": [
+        280,
+        280
+      ],
+      "fixed_vertices": [
+        95,
+        95
+      ],
+      "max_depth_delta_px": [
+        3,
+        3
+      ],
+      "changed_attributes": [
+        "POSITION",
+        "NORMAL"
+      ],
+      "new_degenerate": 0,
+      "negative_face_normal_dot": 0,
+      "nonmanifold": 0,
+      "duplicate_index_faces": 0,
+      "front_projection_sign_changes": 0,
+      "open_edges_each": 156,
+      "open_edges_unchanged": true,
+      "triangle_candidate_pairs": 15905,
+      "new_strict_crossings": 0,
+      "new_near_touch_pairs": 0,
+      "contact_threshold_native_px": 0.00001,
+      "shared_vertex_self_pairs_excluded": true,
+      "angle_sweep_views": 38,
+      "angle_sweep": "Both signs, 0..90 at 5 degree steps; true side at 90",
+      "new_bg_px2": 0,
+      "visible_opening_mask_delta_px2": 0,
+      "visible_iris_mask_delta_px2": 0,
+      "new_hidden_lash_px2": 0,
+      "all_non_target_views_exact": true,
+      "all_non_target_json_except_accessor_bounds_exact": true,
+      "original_binary_prefix_exact": true,
+      "original_images_unchanged": true,
+      "joints": 67,
+      "animations": 6,
+      "replay_sha256": "f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d"
+    },
+    "limitations": [
+      "Source nasal white and crease boundaries not independently established; prior registration holdout error and source pigment threshold uncertainty. Side top height, lash tip taper, lower liner, iris and white shapes still mismatch. No source oblique drawing. CPU static two-sided base color only; motion and UE5 untested.",
+      "3D crossing/near-touch screen excludes self pairs sharing vertices. No claim of closed lash volume; existing intentional open edges unchanged.",
+      "Local generation extract executed and reproduced exact SHA. Integrated remote wrapper not run. Full local report/comparison available in chat; binary GLB/PNG transfer to GitHub not completed."
+    ],
+    "next": "Separate tip/base and lower liner shapes in a geometry model which permits intended front-versus-profile occlusion without holes; maintain existing front opening, iris and white, root and body. Re-evaluate source vertical registration uncertainty and independently trace crease, iris lower contour and medial sclera. Continue stage01."
   }
 }
