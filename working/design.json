@@ -256,7 +256,7 @@
     "visible_color_subset_best_iou": 0.8783098591549295,
     "limitations": "Color-selected visible subset; dark iris and thin lashes excluded. Apparent asymmetry is not assumed anatomical; retain common iris dimensions and existing geometry pending contour validation."
   },
-  "selected_change": "retain measured lower liner and all baseline geometry; add one connected side-facing tapered 16-quad free tip per eye",
+  "selected_change": "provisional upper lash lateral-axis contour refinement; retained prior tip and all topology",
   "front_opening_controls_px": [
     [
       1294,
@@ -1883,5 +1883,115 @@
     ],
     "geometry_acceptance": "all four static reference comparisons non-regression; exact four-view and 48-angle eye ID masks preserved; new triangles against all old active surfaces and self audited; full reference fidelity and deformation unqualified",
     "limits": "reference registration approximate; free tip extends about 8.2 native pixels in depth; side-oriented visible tip has intentionally open thin-sheet boundary; do not treat local improvement as completion"
+  },
+  "lateral_contour_plan": {
+    "status": "Stage01 provisional, not approved",
+    "retained_baseline_sha256": "d6d6de3eb88c24c526a995796b0e0b3eb4eb4d11db03602f5f81ddab9f68168e",
+    "method": "Shift upper rows laterally via PCHIP; first eight columns and lower boundary fixed; side tip follows existing shared roots. Preserve front/back depth and height.",
+    "construction": [
+      {
+        "sign": -1,
+        "ctrl": [
+          0,
+          6,
+          8,
+          12,
+          16,
+          22,
+          28,
+          34,
+          40,
+          46,
+          52,
+          70
+        ],
+        "amp": [
+          0,
+          0,
+          0,
+          3.5,
+          8,
+          10,
+          8.5,
+          6,
+          3,
+          1,
+          0,
+          0
+        ],
+        "moved": 192,
+        "max_lateral": 10
+      },
+      {
+        "sign": 1,
+        "ctrl": [
+          0,
+          6,
+          8,
+          12,
+          16,
+          22,
+          28,
+          34,
+          40,
+          46,
+          52,
+          70
+        ],
+        "amp": [
+          0,
+          0,
+          0,
+          1.4,
+          3.4,
+          4,
+          3,
+          2,
+          1,
+          0.3,
+          0,
+          0
+        ],
+        "moved": 192,
+        "max_lateral": 4
+      }
+    ],
+    "clearance": [
+      {
+        "sign": -1,
+        "before": [
+          0.14993053951889124,
+          1.8911009394103075,
+          12.045116357897314
+        ],
+        "after": [
+          0.14995887365603267,
+          3.742843645726225,
+          14.259155155961935
+        ],
+        "definition": "front projected vertex clearance min/max main lash and max side tip; not nearest 3D distance"
+      },
+      {
+        "sign": 1,
+        "before": [
+          0.14994550365508985,
+          1.4265382144667456,
+          12.044079337330004
+        ],
+        "after": [
+          0.14994550365508985,
+          1.6253244790368626,
+          13.054945361966475
+        ],
+        "definition": "front projected vertex clearance min/max main lash and max side tip; not nearest 3D distance"
+      }
+    ],
+    "acceptance": "four static views non-regression, 48-angle eye ID unchanged, affected triangles collision/topology audit, visual smoothness",
+    "limitations": [
+      "Approximate registration; observed frontal differences, not inferred anatomical asymmetry. Side height/depth fixed to float precision.",
+      "Lower root, iris/white shapes, skin, topology, UV, weights, materials and textures unchanged. CPU static two-sided preview only; dynamics/UE5 untested.",
+      "Front-projected clearance increased; not nearest 3D distance. Standoff and side silhouette unresolved; no formal acceptance.",
+      "2% contour error target not verified."
+    ]
   }
 }

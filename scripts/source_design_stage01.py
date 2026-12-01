@@ -208,6 +208,47 @@ if len(sys.argv)==5 and sys.argv[3]=='--from-side-tip-baseline':
  sys.exit(0)
 
 
+
+# Lateral-only refinement: existing topology, lower root, depth and height fixed.
+def persist_lateral(baseline):
+ from scipy.interpolate import PchipInterpolator
+ assert sha(baseline)=='d6d6de3eb88c24c526a995796b0e0b3eb4eb4d11db03602f5f81ddab9f68168e'
+ g,b=unpack(baseline);p,tx0,r=load(g,b);spec=[];changes=[]
+ for sg in [-1,1]:
+  i=7+int(sg>0);v,f,m,uv,no=p[i];q=camera_project(v,sg);q2=q.copy();c=np.arange(71)
+  ctrl=[0,6,8,12,16,22,28,34,40,46,52,70];amp=[0,0,0,3.5,8,10,8.5,6,3,1,0,0] if sg<0 else [0,0,0,1.4,3.4,4,3,2,1,.3,0,0]
+  s=PchipInterpolator(ctrl,amp)(c);ramp=1-np.clip((c-2)/6,0,1);ramp=ramp*ramp*(3-2*ramp);w=(1-np.arange(5)/4)**1.5;W=w[None,:]+ramp[:,None]*(1-w[None,:]);D=s[:,None]*W;q2[:355,0]+=D.ravel();roots=np.arange(16,21)*5;rootshift=q2[roots,0]-q[roots,0]
+  for j in range(4):
+   t=(j+1)/4;q2[355+j*5:360+j*5,0]+=rootshift*(1-t)+rootshift.mean()*t
+  move=abs(q2[:,0]-q[:,0])>1e-12;nv=v.copy();a=q2[move];nv[move]=np.c_[(a[:,2]-1248-so)/rate,sg*(a[:,0]-1248-sg*dx)/rate,(zo-a[:,1])/rate]
+  nn=no.copy();touch=np.unique(f[np.any(move[f],axis=1)]);a=np.cross(nv[f[:,1]]-nv[f[:,0]],nv[f[:,2]]-nv[f[:,0]]);n=np.zeros_like(nv)
+  for j in range(3):np.add.at(n,f[:,j],a)
+  nn[touch]=(n/np.maximum(np.linalg.norm(n,axis=-1,keepdims=True),1e-25))[touch]
+  mv=np.any(nv!=v,axis=1);mn=np.any(nn!=no,axis=1);mesh=g['meshes'][r[i]['mesh']];pr=mesh['primitives'][0];at=pr['attributes'];assert not pr.get('targets');sm=r[i]['skin_matrix'];assert np.array_equal(sm,np.broadcast_to(sm[0],sm.shape));mat=sm[0]
+  assert np.max(abs(camera_project(nv,sg)[:,1:]-q[:,1:]))<1e-9
+  for ai,sel,arr in [(at['POSITION'],mv,np.linalg.solve(mat[:3,:3],(nv[mv]-mat[:3,3]).T).T),(at['NORMAL'],mn,np.linalg.solve(mat[:3,:3],nn[mn].T).T)]:
+   ac=g['accessors'][ai];bi=ac['bufferView'];bv=g['bufferViews'][bi];old=get(g,b,ai);assert not ac.get('byteOffset') and not bv.get('byteStride') and old.nbytes==bv['byteLength'];assert sum(x.get('bufferView')==bi for x in g['accessors'])==1;new=old.copy();new[sel]=arr.astype(old.dtype);assert np.array_equal(new[~sel],old[~sel]);off=bv.get('byteOffset',0);b=b[:off]+new.tobytes()+b[off+bv['byteLength']:];assert len(new.tobytes())==bv['byteLength'];changes.append(bi)
+   if 'min' in ac:ac['min']=new.min(0).tolist()
+   if 'max' in ac:ac['max']=new.max(0).tolist()
+  spec.append(dict(sign=sg,ctrl=ctrl,amp=amp,moved=int(move.sum()),max_lateral=float(abs(q2[:,0]-q[:,0]).max())))
+ js=json.dumps(g,separators=(',',':')).encode();js+=b' '*((-len(js))%4);result=struct.pack('<4sIIII',b'glTF',2,12+8+len(js)+8+len(b),len(js),0x4e4f534a)+js+struct.pack('<II',len(b),0x004e4942)+b
+ return result,spec,sorted(changes)
+
+if len(sys.argv)==5 and sys.argv[3]=='--from-lateral-baseline':
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703]
+ rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ prior=Path(sys.argv[4]).read_bytes()
+ if sha(prior)=='e30734efdb76697fbd713eed6a137845addc1b7b99b2a0a26f8006bd08658176':prior,_=apply_smooth_lower(prior)
+ if sha(prior)=='540581cab8dd774303b41697a984b035c8707986c13f0aab902fae352b611ca8':prior,_,_=add_side_tip(prior)
+ saved,spec,changed=persist_lateral(prior);assert sha(saved)=='55026d237add16a8feb057837031b77a554152feac7a880e6e3f6095e6da107c'
+ pg,pb=unpack(prior);ag,ab=unpack(saved);assert ab[:len(B)]==B and all(pg[k]==ag[k] for k in pg if k!='accessors')
+ for j,v in enumerate(pg['bufferViews']):
+  if j not in changed:
+   off=v.get('byteOffset',0);end=off+v['byteLength'];assert pb[off:end]==ab[off:end]
+ (out/'diagnostic.glb').write_bytes(saved);assert sha((out/'diagnostic.glb').read_bytes())==sha(saved)
+ print('REPLAY LATERAL',sha(saved),spec,changed,flush=True);sys.exit(0)
+
+
 # Optional deterministic incremental replay: only the pinned, source-generated
 # predecessor is accepted. All geometry and all non-target bytes are compared.
 # Full source-only generation remains the default path below.
