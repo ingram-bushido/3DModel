@@ -1,735 +1,1009 @@
 {
-  "status": "provisional lateral contour refinement; stage01 NOT APPROVED",
+  "status": "provisional full contour fit; Stage01 NOT APPROVED",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "candidate_sha256": "55026d237add16a8feb057837031b77a554152feac7a880e6e3f6095e6da107c",
-  "previous_baseline_sha256": "d6d6de3eb88c24c526a995796b0e0b3eb4eb4d11db03602f5f81ddab9f68168e",
-  "prior_report_commit": "9dec95c5e0a394173467126d48caea64432d019f",
-  "prior_report_sha256": "76ff730539096243f67a9675d4f3da851313806081bf12f6eb7422dd527cb093",
-  "design_sha256": "c712cc88a84144a1b7c6935929b65608fc45f9ac4812938369c1116246504162",
-  "script_sha256": "3456153b7225d26622afed00341ad7ace6d24ba309ccb013b253a74fb9b57fab",
-  "comparison_sha256": "8fa111de712ba467bd74cca12e432c0bd141b6dc90424a4efd43e54df8abcea8",
-  "local_report_sha256": "565aa58a6db0f8fca7502238e88fba85770b63a78c17d9d938b6e60318ab2cf1",
+  "previous_baseline_sha256": "55026d237add16a8feb057837031b77a554152feac7a880e6e3f6095e6da107c",
+  "candidate_sha256": "514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5",
+  "previous_report_commit": "bb4cdd5d440d28581481db2e88dea7dd9b02c785",
+  "previous_report_sha256": "83d1764ed313f5a268be3874c406a0ed0a36827c0a190c36f67b7940b65b5311",
+  "design_sha256": "bee7b3fa6a72d44b1936b68011087a4f088f87df6bd456a855e088fdcc35f278",
+  "script_sha256": "2ef5690bb061da06f4acf2f65febe858bea22846d5f7031cff4dc3fd56da487e",
+  "comparison_sha256": "9088236702806563f03a0a5bfb787dfa8d3f352b14260fe926a2f6134111f52e",
+  "local_report_sha256": "6661c4be94e3dc66c6beb9e5d4c837cdc38951777f198e5586a1a8ed2e03d57b",
   "before_bytes": 130485236,
-  "after_bytes": 130485236,
-  "construction": [
-    {
-      "sign": -1,
-      "ctrl": [
-        0,
-        6,
-        8,
-        12,
-        16,
-        22,
-        28,
-        34,
-        40,
-        46,
-        52,
-        70
-      ],
-      "amp": [
-        0,
-        0,
-        0,
-        3.5,
-        8,
-        10,
-        8.5,
-        6,
-        3,
-        1,
-        0,
-        0
-      ],
-      "moved": 192,
-      "max_lateral": 10
-    },
-    {
-      "sign": 1,
-      "ctrl": [
-        0,
-        6,
-        8,
-        12,
-        16,
-        22,
-        28,
-        34,
-        40,
-        46,
-        52,
-        70
-      ],
-      "amp": [
-        0,
-        0,
-        0,
-        1.4,
-        3.4,
-        4,
-        3,
-        2,
-        1,
-        0.3,
-        0,
-        0
-      ],
-      "moved": 192,
-      "max_lateral": 4
-    }
-  ],
+  "after_bytes": 130485248,
   "metrics": [
     {
       "sign": -1,
-      "side": 0,
-      "before": 0.4700304916252454,
-      "after": 0.4966460723742277,
-      "eye_mask_changed": 0
+      "profile": false,
+      "visible_opening": {
+        "before": {
+          "iou": 0.808020720669437,
+          "symmetric_mean_px": 2.374381972926627,
+          "p95_px": 5.618051263561058,
+          "max_px": 5.926634795564849,
+          "reference_area_px": 1903.1875,
+          "model_area_px": 2067
+        },
+        "after": {
+          "iou": 0.990692661898697,
+          "symmetric_mean_px": 0.10691700361906706,
+          "p95_px": 0.25,
+          "max_px": 1.7677669529663689,
+          "model_area_px": 1906.625,
+          "reference_area_px": 1903.1875
+        }
+      },
+      "visible_iris_trace": {
+        "before": {
+          "iou": 0.8005730417562045,
+          "symmetric_mean_px": 2.175724636763689,
+          "p95_px": 5.618051263561058,
+          "max_px": 6.149186938124422,
+          "reference_area_px": 1278.1875,
+          "model_area_px": 1392.625
+        },
+        "after": {
+          "iou": 0.9146751218588803,
+          "symmetric_mean_px": 0.8804350749432993,
+          "p95_px": 4.248896103067892,
+          "max_px": 7.4916620318858484,
+          "model_area_px": 1250.5,
+          "reference_area_px": 1278.1875
+        }
+      },
+      "dark_pigment": {
+        "before": {
+          "iou": 0.5093460058836841,
+          "symmetric_mean_px": 2.347223124380245,
+          "p95_px": 5.949781482629929,
+          "max_px": 12.432316759156356,
+          "reference_area_px": 1078,
+          "model_area_px": 1006.3125
+        },
+        "after": {
+          "iou": 0.7213254437869823,
+          "symmetric_mean_px": 1.3497114158833652,
+          "p95_px": 3.824264635194589,
+          "max_px": 11.423659658795863,
+          "model_area_px": 1194.6875,
+          "reference_area_px": 1078
+        }
+      }
+    },
+    {
+      "sign": 1,
+      "profile": false,
+      "visible_opening": {
+        "before": {
+          "iou": 0.867681150805445,
+          "symmetric_mean_px": 1.6144779695425482,
+          "p95_px": 4.589389937671455,
+          "max_px": 4.911720676097125,
+          "reference_area_px": 1859.6875,
+          "model_area_px": 2067.8125
+        },
+        "after": {
+          "iou": 0.9932075219166164,
+          "symmetric_mean_px": 0.07877183238097404,
+          "p95_px": 0.25,
+          "max_px": 0.9013878188659973,
+          "model_area_px": 1863.375,
+          "reference_area_px": 1859.6875
+        }
+      },
+      "visible_iris_trace": {
+        "before": {
+          "iou": 0.7950698577518889,
+          "symmetric_mean_px": 2.211543211974159,
+          "p95_px": 4.430011286667337,
+          "max_px": 4.828301978956992,
+          "reference_area_px": 1265.4375,
+          "model_area_px": 1392.5
+        },
+        "after": {
+          "iou": 0.8988821611551001,
+          "symmetric_mean_px": 1.0085057665159896,
+          "p95_px": 3.618845057052848,
+          "max_px": 6.946221994724902,
+          "model_area_px": 1282.625,
+          "reference_area_px": 1265.4375
+        }
+      },
+      "dark_pigment": {
+        "before": {
+          "iou": 0.6932433868054818,
+          "symmetric_mean_px": 1.2414570722534568,
+          "p95_px": 2.94463123325993,
+          "max_px": 8.246211251235321,
+          "reference_area_px": 964,
+          "model_area_px": 1028.3125
+        },
+        "after": {
+          "iou": 0.7209977960328592,
+          "symmetric_mean_px": 1.1855097123808502,
+          "p95_px": 3.3354160160315836,
+          "max_px": 7.7014609003746815,
+          "model_area_px": 1183.375,
+          "reference_area_px": 964
+        }
+      }
     },
     {
       "sign": -1,
-      "side": 1,
-      "before": 0.42710557124165005,
-      "after": 0.42710557124165005,
-      "eye_mask_changed": 0
+      "profile": true,
+      "visible_opening": {
+        "before": {
+          "iou": 0.8019218846869188,
+          "symmetric_mean_px": 1.2153900791034533,
+          "p95_px": 2.2638462845343543,
+          "max_px": 2.57390753524675,
+          "reference_area_px": 582.4375,
+          "model_area_px": 507.5
+        },
+        "after": {
+          "iou": 0.8185119850575905,
+          "symmetric_mean_px": 1.1249186468021855,
+          "p95_px": 3.75,
+          "max_px": 4.272001872658765,
+          "model_area_px": 512.875,
+          "reference_area_px": 582.4375
+        }
+      },
+      "visible_iris_trace": {
+        "before": {
+          "iou": 0.6399590862598022,
+          "symmetric_mean_px": 1.5153279998466476,
+          "p95_px": 2.75,
+          "max_px": 2.7613402542968153,
+          "reference_area_px": 286.9375,
+          "model_area_px": 314.3125
+        },
+        "after": {
+          "iou": 0.7047287390029325,
+          "symmetric_mean_px": 1.1659758959204471,
+          "p95_px": 3.5,
+          "max_px": 4.596194077712559,
+          "model_area_px": 294.375,
+          "reference_area_px": 286.9375
+        }
+      },
+      "dark_pigment": {
+        "before": {
+          "iou": 0.43284936479128855,
+          "symmetric_mean_px": 2.6576735427735536,
+          "p95_px": 6.665822700070086,
+          "max_px": 8.75,
+          "reference_area_px": 719,
+          "model_area_px": 563.9375
+        },
+        "after": {
+          "iou": 0.4591753695917537,
+          "symmetric_mean_px": 2.740998579257975,
+          "p95_px": 6.25,
+          "max_px": 9.013878188659973,
+          "model_area_px": 625.8125,
+          "reference_area_px": 719
+        }
+      }
     },
     {
       "sign": 1,
-      "side": 0,
-      "before": 0.6673971764945722,
-      "after": 0.6823498694516972,
-      "eye_mask_changed": 0
+      "profile": true,
+      "visible_opening": {
+        "before": {
+          "iou": 0.8019218846869188,
+          "symmetric_mean_px": 1.2153900791034533,
+          "p95_px": 2.2638462845343543,
+          "max_px": 2.57390753524675,
+          "reference_area_px": 582.4375,
+          "model_area_px": 507.5
+        },
+        "after": {
+          "iou": 0.8541383279271738,
+          "symmetric_mean_px": 0.8836150898645428,
+          "p95_px": 2.692582403567252,
+          "max_px": 3.5355339059327378,
+          "model_area_px": 525.0625,
+          "reference_area_px": 582.4375
+        }
+      },
+      "visible_iris_trace": {
+        "before": {
+          "iou": 0.6399590862598022,
+          "symmetric_mean_px": 1.5153279998466476,
+          "p95_px": 2.75,
+          "max_px": 2.7613402542968153,
+          "reference_area_px": 286.9375,
+          "model_area_px": 314.3125
+        },
+        "after": {
+          "iou": 0.7285217072723942,
+          "symmetric_mean_px": 1.0655498429282886,
+          "p95_px": 2.57390753524675,
+          "max_px": 3.5355339059327378,
+          "model_area_px": 302.8125,
+          "reference_area_px": 286.9375
+        }
+      },
+      "dark_pigment": {
+        "before": {
+          "iou": 0.41347433293648017,
+          "symmetric_mean_px": 2.756123168365733,
+          "p95_px": 6.598290040371101,
+          "max_px": 8.75,
+          "reference_area_px": 719,
+          "model_area_px": 542.4375
+        },
+        "after": {
+          "iou": 0.46680293205525797,
+          "symmetric_mean_px": 2.650310963523394,
+          "p95_px": 6.189709201569974,
+          "max_px": 8.8670739254841,
+          "model_area_px": 581.6875,
+          "reference_area_px": 719
+        }
+      }
+    }
+  ],
+  "trace_and_method": "Fixed existing common registration, front crop [1270,400,1400,470], profile [1348,400,1432,470]; negative sign mirrored. Original PNGs and actual skinned rest mesh triangles with depth buffer, 4x raster. Source visible opening and iris manually traced on native pixel grid, cv2.fillPoly with rounded 4x points. Model eye IDs 3..6, iris IDs 4,6. Main dark connected component (4-connected) using R<135 G<70 B<70 R>1.18B and ROI x<1393 front/1420 side. Symmetric nearest boundary distance weighted by boundary samples, scipy binary erosion default cross and Euclidean distance transform /4. Initial color-based opening mask rejected due skin inclusion. Comparison: original/render/50% image blend with contour overlay (red source, cyan model, yellow overlap).",
+  "traces_crop_native_px": [
+    {
+      "sign": -1,
+      "profile": false,
+      "opening": [
+        [
+          28,
+          40
+        ],
+        [
+          34,
+          37
+        ],
+        [
+          42,
+          33
+        ],
+        [
+          52,
+          29
+        ],
+        [
+          65,
+          27.5
+        ],
+        [
+          79,
+          27
+        ],
+        [
+          90,
+          28
+        ],
+        [
+          98,
+          29
+        ],
+        [
+          96,
+          36
+        ],
+        [
+          93,
+          43
+        ],
+        [
+          89,
+          50
+        ],
+        [
+          84,
+          55
+        ],
+        [
+          78,
+          59
+        ],
+        [
+          70,
+          61.5
+        ],
+        [
+          60,
+          62.5
+        ],
+        [
+          49,
+          62.5
+        ],
+        [
+          42,
+          61.5
+        ],
+        [
+          36,
+          58
+        ],
+        [
+          31,
+          53
+        ],
+        [
+          28,
+          47
+        ]
+      ],
+      "iris": [
+        [
+          34,
+          38
+        ],
+        [
+          43,
+          33
+        ],
+        [
+          55,
+          29
+        ],
+        [
+          67,
+          27.5
+        ],
+        [
+          80,
+          27
+        ],
+        [
+          79,
+          37
+        ],
+        [
+          77,
+          46
+        ],
+        [
+          74,
+          53
+        ],
+        [
+          69,
+          59
+        ],
+        [
+          63,
+          62
+        ],
+        [
+          53,
+          62.5
+        ],
+        [
+          45,
+          61
+        ],
+        [
+          39,
+          57
+        ],
+        [
+          35,
+          51
+        ],
+        [
+          33,
+          44
+        ]
+      ]
     },
     {
       "sign": 1,
-      "side": 1,
-      "before": 0.4080292979546711,
-      "after": 0.4080292979546711,
-      "eye_mask_changed": 0
+      "profile": false,
+      "opening": [
+        [
+          27,
+          39
+        ],
+        [
+          32,
+          35.5
+        ],
+        [
+          43,
+          31
+        ],
+        [
+          54,
+          27.5
+        ],
+        [
+          65,
+          26
+        ],
+        [
+          78,
+          26
+        ],
+        [
+          88,
+          27
+        ],
+        [
+          93,
+          29
+        ],
+        [
+          92.5,
+          35
+        ],
+        [
+          90,
+          43
+        ],
+        [
+          86,
+          50
+        ],
+        [
+          81,
+          55.5
+        ],
+        [
+          74,
+          59.5
+        ],
+        [
+          65,
+          62
+        ],
+        [
+          55,
+          62.5
+        ],
+        [
+          46,
+          62
+        ],
+        [
+          40,
+          59.5
+        ],
+        [
+          34,
+          55
+        ],
+        [
+          30,
+          50
+        ],
+        [
+          27.5,
+          44
+        ]
+      ],
+      "iris": [
+        [
+          31,
+          36
+        ],
+        [
+          43,
+          31
+        ],
+        [
+          54,
+          28
+        ],
+        [
+          65,
+          26
+        ],
+        [
+          77,
+          26
+        ],
+        [
+          76,
+          36
+        ],
+        [
+          74,
+          45
+        ],
+        [
+          70,
+          53
+        ],
+        [
+          66,
+          58
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          52,
+          62
+        ],
+        [
+          44,
+          61
+        ],
+        [
+          38,
+          57
+        ],
+        [
+          34,
+          51
+        ],
+        [
+          31,
+          45
+        ]
+      ]
+    },
+    {
+      "sign": -1,
+      "profile": true,
+      "opening": [
+        [
+          34,
+          25
+        ],
+        [
+          39,
+          24
+        ],
+        [
+          44,
+          23.5
+        ],
+        [
+          49,
+          23.5
+        ],
+        [
+          53,
+          25
+        ],
+        [
+          54,
+          29
+        ],
+        [
+          53,
+          36
+        ],
+        [
+          51,
+          44
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          45,
+          59
+        ],
+        [
+          43,
+          61
+        ],
+        [
+          41,
+          60
+        ],
+        [
+          38,
+          55
+        ],
+        [
+          35,
+          49
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          33,
+          33
+        ]
+      ],
+      "iris": [
+        [
+          45,
+          24
+        ],
+        [
+          50,
+          23.5
+        ],
+        [
+          53,
+          25
+        ],
+        [
+          53.5,
+          31
+        ],
+        [
+          52,
+          39
+        ],
+        [
+          49,
+          48
+        ],
+        [
+          47,
+          54
+        ],
+        [
+          44.5,
+          60
+        ],
+        [
+          43,
+          61
+        ],
+        [
+          41.5,
+          60
+        ],
+        [
+          41.5,
+          54
+        ],
+        [
+          42,
+          46
+        ],
+        [
+          43,
+          38
+        ],
+        [
+          44,
+          29
+        ]
+      ]
+    },
+    {
+      "sign": 1,
+      "profile": true,
+      "opening": [
+        [
+          34,
+          25
+        ],
+        [
+          39,
+          24
+        ],
+        [
+          44,
+          23.5
+        ],
+        [
+          49,
+          23.5
+        ],
+        [
+          53,
+          25
+        ],
+        [
+          54,
+          29
+        ],
+        [
+          53,
+          36
+        ],
+        [
+          51,
+          44
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          45,
+          59
+        ],
+        [
+          43,
+          61
+        ],
+        [
+          41,
+          60
+        ],
+        [
+          38,
+          55
+        ],
+        [
+          35,
+          49
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          33,
+          33
+        ]
+      ],
+      "iris": [
+        [
+          45,
+          24
+        ],
+        [
+          50,
+          23.5
+        ],
+        [
+          53,
+          25
+        ],
+        [
+          53.5,
+          31
+        ],
+        [
+          52,
+          39
+        ],
+        [
+          49,
+          48
+        ],
+        [
+          47,
+          54
+        ],
+        [
+          44.5,
+          60
+        ],
+        [
+          43,
+          61
+        ],
+        [
+          41.5,
+          60
+        ],
+        [
+          41.5,
+          54
+        ],
+        [
+          42,
+          46
+        ],
+        [
+          43,
+          38
+        ],
+        [
+          44,
+          29
+        ]
+      ]
+    }
+  ],
+  "construction": {
+    "baseline_sha256": "55026d237add16a8feb057837031b77a554152feac7a880e6e3f6095e6da107c",
+    "candidate_sha256": "514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5",
+    "method": "360 front rays against previous visible opening mask and fixed trace, Gaussian sigma 3; profile row endpoint residuals Gaussian sigma 2, scale .8 with tapered endpoints; shared radial weights to fixed outer body seam, lash weights [.25,.4,.6,.8,1]; local +.45 native px Gaussian convexity correction at rim vertex 20 on both sides eliminates projected folds; common iris front translation [-2.5,+1] native px, depth from actual support +.12, projected affine triangle separation inequalities clear .05, L1 motion plus edge total variation 1.5",
+    "trace_source": "previous latest_full_eye_audit.traces_crop_native_px",
+    "limitations": [
+      "CPU static base-color approximation, 4x reference sampling. Fit uses the same manually traced approximate contours evaluated; not independent proof of reference fidelity.",
+      "Negative-profile dark boundary mean 2.658→2.741 native px despite increased dark IoU. Several maximum and p95 errors increased (iris, side aperture and dark). Side upper lash shape, lower visible iris end, brows, pigment and iris design remain incomplete.",
+      "Only base POSITION/NORMAL updated. Existing morph targets, skin weights and body preserved byte-for-byte, but dynamic gaze/blink and UE5 not qualified.",
+      "Remote combined wrapper not executed; exact generation core with equivalent local renderer replayed from earlier uploaded GLB and matched saved SHA-256. GLB/PNG binary transfer remains incomplete."
+    ]
+  },
+  "depth_constraints": [
+    {
+      "sign": -1,
+      "part": 3,
+      "constraints": 10127,
+      "max_adjustment": 0
+    },
+    {
+      "sign": -1,
+      "part": 4,
+      "constraints": 86969,
+      "max_adjustment": 0.050088764237627335
+    },
+    {
+      "sign": -1,
+      "part": 7,
+      "constraints": 37747,
+      "max_adjustment": 4.2952977648418535
+    },
+    {
+      "sign": 1,
+      "part": 5,
+      "constraints": 10065,
+      "max_adjustment": 0
+    },
+    {
+      "sign": 1,
+      "part": 6,
+      "constraints": 87091,
+      "max_adjustment": 0.026796644927852088
+    },
+    {
+      "sign": 1,
+      "part": 8,
+      "constraints": 35649,
+      "max_adjustment": 3.8244611833706834
     }
   ],
   "geometry": [
     {
-      "sign": -1,
-      "vertices": 375,
-      "triangles": 592,
+      "part": 1,
+      "vertices": 510,
+      "triangles": 910,
+      "boundary_edges": 110,
+      "moved": 480,
       "degenerate": 0,
       "nonmanifold": 0,
       "bad_internal_winding": 0,
-      "duplicate_triangles": 0,
-      "boundary_edges": 156,
-      "min_new_triangle_area_twice": 1.4600040714966758e-8,
-      "moved_vertices": 192,
-      "maximum_depth_height_change_native_px": 4.043165517941816e-7,
-      "maximum_lateral_shift_native_px": 9.999998385111894
+      "duplicate_triangles": 0
     },
     {
-      "sign": 1,
-      "vertices": 375,
-      "triangles": 592,
+      "part": 2,
+      "vertices": 512,
+      "triangles": 912,
+      "boundary_edges": 112,
+      "moved": 480,
       "degenerate": 0,
       "nonmanifold": 0,
       "bad_internal_winding": 0,
-      "duplicate_triangles": 0,
+      "duplicate_triangles": 0
+    },
+    {
+      "part": 3,
+      "vertices": 841,
+      "triangles": 1600,
+      "boundary_edges": 80,
+      "moved": 841,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "bad_internal_winding": 0,
+      "duplicate_triangles": 0
+    },
+    {
+      "part": 4,
+      "vertices": 4097,
+      "triangles": 8064,
+      "boundary_edges": 128,
+      "moved": 4097,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "bad_internal_winding": 0,
+      "duplicate_triangles": 0
+    },
+    {
+      "part": 5,
+      "vertices": 841,
+      "triangles": 1600,
+      "boundary_edges": 80,
+      "moved": 841,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "bad_internal_winding": 0,
+      "duplicate_triangles": 0
+    },
+    {
+      "part": 6,
+      "vertices": 4097,
+      "triangles": 8064,
+      "boundary_edges": 128,
+      "moved": 4097,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "bad_internal_winding": 0,
+      "duplicate_triangles": 0
+    },
+    {
+      "part": 7,
+      "vertices": 375,
+      "triangles": 592,
       "boundary_edges": 156,
-      "min_new_triangle_area_twice": 1.4713976112409642e-8,
-      "moved_vertices": 192,
-      "maximum_depth_height_change_native_px": 1.6172680261661299e-7,
-      "maximum_lateral_shift_native_px": 4.000000524461939
-    }
-  ],
-  "contacts": [
-    {
-      "sign": -1,
-      "part": 0,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
+      "moved": 359,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "bad_internal_winding": 0,
+      "duplicate_triangles": 0
     },
     {
-      "sign": -1,
-      "part": 1,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": -1,
-      "part": 2,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": -1,
-      "part": 3,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": -1,
-      "part": 4,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": -1,
-      "part": 5,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": -1,
-      "part": 6,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": -1,
-      "part": 7,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": -1,
       "part": 8,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": -1,
-      "part": "modified_self",
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": 1,
-      "part": 0,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": 1,
-      "part": 1,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": 1,
-      "part": 2,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": 1,
-      "part": 3,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": 1,
-      "part": 4,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": 1,
-      "part": 5,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": 1,
-      "part": 6,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": 1,
-      "part": 7,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": 1,
-      "part": 8,
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
-    },
-    {
-      "sign": 1,
-      "part": "modified_self",
-      "strict": 0,
-      "nonshared_boundary": 0,
-      "near_coplanar_overlap": 0,
-      "near_coplanar_nonshared": 0
+      "vertices": 375,
+      "triangles": 592,
+      "boundary_edges": 156,
+      "moved": 360,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "bad_internal_winding": 0,
+      "duplicate_triangles": 0
     }
   ],
-  "angle_sweep": [
-    {
-      "sign": -1,
-      "angle": 0,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 5,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 10,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 15,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 20,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 25,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 30,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 35,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 40,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 45,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 50,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 55,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 60,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 65,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 70,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 75,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 80,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 85,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 90,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": 0,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 0,
-      "zoom": 4,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 30,
-      "zoom": 4,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 45,
-      "zoom": 4,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 75,
-      "zoom": 4,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": -1,
-      "angle": 90,
-      "zoom": 4,
-      "closed_background": 0,
-      "far_eye_pixels": 0,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 0,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 5,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 10,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 15,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 20,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 25,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 30,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 35,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 40,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 45,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 50,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 55,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 60,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 65,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 70,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 75,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 80,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 85,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 90,
-      "zoom": 2,
-      "closed_background": 0,
-      "far_eye_pixels": 0,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 0,
-      "zoom": 4,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 30,
-      "zoom": 4,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 45,
-      "zoom": 4,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 75,
-      "zoom": 4,
-      "closed_background": 0,
-      "far_eye_pixels": null,
-      "eye_mask_difference": 0
-    },
-    {
-      "sign": 1,
-      "angle": 90,
-      "zoom": 4,
-      "closed_background": 0,
-      "far_eye_pixels": 0,
-      "eye_mask_difference": 0
-    }
-  ],
-  "clearance": [
-    {
-      "sign": -1,
-      "before": [
-        0.14993053951889124,
-        1.8911009394103075,
-        12.045116357897314
-      ],
-      "after": [
-        0.14995887365603267,
-        3.742843645726225,
-        14.259155155961935
-      ],
-      "definition": "front projected vertex clearance min/max main lash and max side tip; not nearest 3D distance"
-    },
-    {
-      "sign": 1,
-      "before": [
-        0.14994550365508985,
-        1.4265382144667456,
-        12.044079337330004
-      ],
-      "after": [
-        0.14994550365508985,
-        1.6253244790368626,
-        13.054945361966475
-      ],
-      "definition": "front projected vertex clearance min/max main lash and max side tip; not nearest 3D distance"
-    }
-  ],
+  "contacts": {
+    "checks": 80,
+    "scope": "each affected part versus nine active parts and self; pair groups include repeated orientations; static exact triangle contact audit after reload",
+    "strict": 0,
+    "nonshared_boundary": 0,
+    "near_coplanar_overlap": 0,
+    "near_coplanar_nonshared": 0
+  },
+  "angle_sweep": {
+    "count": 48,
+    "angles": "each sign: zoom2 angles 0..90 step5 and zoom4 at 0,30,45,75,90",
+    "closed_background": 0,
+    "far_eye_pixels_at_90": 0
+  },
   "changed_bufferViews": [
+    1199,
+    1200,
+    1203,
+    1204,
+    1210,
+    1211,
     1281,
     1282,
+    1299,
+    1300,
+    1303,
+    1304,
+    1310,
+    1311,
     1381,
     1382
   ],
   "all_non_target_bufferViews_exact": true,
-  "all_other_mesh_geometry_exact": true,
-  "previous_all_geometry_arrays_exact": false,
-  "all_existing_primitive_attributes_indices_morphs_exact": false,
-  "non_target_attributes_indices_morphs_exact": true,
-  "previous_existing_geometry_prefix_exact": false,
   "original_binary_prefix_exact": true,
+  "all_indices_uv_weights_morphs_exact": true,
+  "all_other_json_except_accessor_bounds_exact": true,
+  "unchanged_face_boundary_vertices": [
+    30,
+    32
+  ],
+  "unchanged_boundary_positions_and_normals": true,
+  "iris_dimensions_native_px": [
+    [
+      43.99999961188223,
+      43.59992756721272
+    ],
+    [
+      44.00000608123946,
+      43.599927495801694
+    ]
+  ],
+  "iris_front_projected_gap_px": [
+    [
+      0.11997500965503605,
+      0.17009461178895435
+    ],
+    [
+      0.11997152333105987,
+      0.14679658426712194
+    ]
+  ],
+  "projection_sign_checks": {
+    "skin_white_iris_changes": 0
+  },
   "preservation": {
     "original_binary_prefix": true,
     "body_geometry_and_skin_primitive_exact": true,
@@ -793,910 +1067,16 @@
     "inactive_meshes_exact": true,
     "body_morphs_exact": true
   },
-  "seams": [
-    {
-      "sign": -1,
-      "vertices": 30,
-      "position_max_model_units": 0,
-      "source_base_position_normal_joints_weights_exact": true,
-      "source_morph_endpoint_arrays_exact": true
-    },
-    {
-      "sign": 1,
-      "vertices": 32,
-      "position_max_model_units": 0,
-      "source_base_position_normal_joints_weights_exact": true,
-      "source_morph_endpoint_arrays_exact": true
-    }
-  ],
-  "iris_dimensions_native_px": [
-    [
-      43.99999960346486,
-      43.59992715246358
-    ],
-    [
-      44.000006082612344,
-      43.599927152931514
-    ]
-  ],
-  "contact_audit_basis": "Prior untouched geometry audit carried forward; modified triangles against all nine active parts and self checked after disk reload.",
-  "replay_from_earlier_user_upload_exact": true,
   "trial_log": [
-    {
-      "trial": "existing side tip angle",
-      "serialized": false,
-      "front_iou": [
-        0.46979501523817474,
-        0.6669552816542732
-      ],
-      "side_iou": [
-        0.43378555195923146,
-        0.4147318960751797
-      ],
-      "reason": "oblique bulge, frontal regression"
-    },
-    {
-      "trial": "lower nasal strand",
-      "serialized": false,
-      "front_iou": [
-        0.46807189001159516,
-        0.6630527961272755
-      ],
-      "side_iou": [
-        0.41976311336717426,
-        0.40101867572156197
-      ],
-      "eye_mask_difference": [
-        1,
-        0,
-        0,
-        0
-      ],
-      "reason": "four-view regression"
-    },
-    {
-      "trial": "initial lateral controls",
-      "serialized": false,
-      "front_iou": [
-        0.5297518330513254,
-        0.6980152998448617
-      ],
-      "reason": "upper contour kink"
-    },
-    {
-      "trial": "smoother lateral controls including first columns",
-      "serialized": false,
-      "front_iou": [
-        0.5277244864536054,
-        0.6988003427592117
-      ],
-      "reason": "visible small break near nasal tip"
-    }
+    "Uncoupled field failed prior depth constraints; no trial GLB saved.",
+    "Independent iris translation plus minimax depth correction worsened shape; switched to actual white support and L1+edge variation.",
+    "Trial projected folds and 3 self-intersections in white support; local convexity correction applied to both eyes, final folds and contacts zero."
   ],
+  "replay_from_earlier_upload_exact": true,
   "limitations": [
-    "Approximate registration; observed frontal differences, not inferred anatomical asymmetry. Side height/depth fixed to float precision.",
-    "Lower root, iris/white shapes, skin, topology, UV, weights, materials and textures unchanged. CPU static two-sided preview only; dynamics/UE5 untested.",
-    "Front-projected clearance increased; not nearest 3D distance. Standoff and side silhouette unresolved; no formal acceptance.",
-    "2% contour error target not verified."
-  ],
-  "remote_script_replay": "Equivalent local core and full incremental chain replayed byte-identically; combined remote wrapper not run; CLI reproduces GLB only.",
-  "binary_remote_status": "Direct git DNS failure, GLB/PNG not uploaded.",
-  "latest_opening_audit": {
-    "status": "rejected trial; verified baseline restored byte-identically",
-    "invalidated_measurement": "Previous screenshot-derived projection of occluded white mesh and its reported errors are invalid. The visible opening is the target, not the unoccluded white support envelope.",
-    "source": "ph3_00078_.png; fixed common camera registration; negative sign mirrored",
-    "roi": "native pixels x1294..1379, y424..463; eye component at x1330,y444; color predicate (R-G<30 and R>95) or (B>R+12 and G>40); exclude other components",
-    "measurement": "4x rasterized actual skinned rest triangles and depth; visible IDs 3..6; fixed projection. Upper vertical error at x1351..1363, right horizontal error at y429..458. Approximate color boundary and registration, not exact anatomy.",
-    "metrics": [
-      {
-        "sign": -1,
-        "upper_mae_before": 2.9903846153846154,
-        "upper_mae_trial": 0.3557692307692308,
-        "right_mae_before": 1.8833333333333333,
-        "right_mae_trial": 0.49166666666666664,
-        "upper_max_before": 3.375,
-        "upper_max_trial": 0.875,
-        "right_max_before": 4.625,
-        "right_max_trial": 1.125
-      },
-      {
-        "sign": 1,
-        "upper_mae_before": 2.355769230769231,
-        "upper_mae_trial": 0.25,
-        "right_mae_before": 1.2333333333333334,
-        "right_mae_trial": 0.6166666666666667,
-        "upper_max_before": 3.375,
-        "upper_max_trial": 0.625,
-        "right_max_before": 3.375,
-        "right_max_trial": 1.625
-      }
-    ],
-    "trial_controls": {
-      "rim_indices": [
-        23,
-        26,
-        29,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        38,
-        40,
-        44,
-        48,
-        51,
-        54,
-        58,
-        62
-      ],
-      "delta_x_negative": [
-        0,
-        0,
-        0,
-        0,
-        0.2,
-        1.2,
-        2.5,
-        2,
-        1,
-        0.7,
-        1.2,
-        2.5,
-        3.5,
-        4,
-        3,
-        1,
-        0
-      ],
-      "delta_x_positive": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0.3,
-        0.4,
-        0,
-        -0.8,
-        -1.7,
-        -1.8,
-        -0.7,
-        0.3,
-        2,
-        2,
-        0.5,
-        0
-      ],
-      "delta_y": [
-        0,
-        0.8,
-        3.4,
-        3.3,
-        2.9,
-        1.8,
-        0.8,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "method": "PCHIP along shared rim, radial interpolation from center [1331+sign*dx,444]; interior radial fraction cubed, exterior linear taper to face boundary. Skin and white coupled. Lash row weights [0,.15,.45,.8,1], side tip fixed; exact projected triangle depth-order inequalities, clearance .05px, max adjustment 3px; unchanged iris."
-    },
-    "dark_iou": [
-      {
-        "sign": -1,
-        "front": [
-          0.4966460723742277,
-          0.5630225372591785
-        ],
-        "profile": [
-          0.42710557124165005,
-          0.412483955954874
-        ]
-      },
-      {
-        "sign": 1,
-        "front": [
-          0.6823498694516972,
-          0.6595068824686129
-        ],
-        "profile": [
-          0.4080292979546711,
-          0.3944692964619764
-        ]
-      }
-    ],
-    "trial_geometry": "Modified triangles checked against nine active parts and self in memory. No reported strict or nonshared intersections, coplanar overlaps, degeneracies, nonmanifold or duplicate faces. Not serialized, no reloaded candidate validation.",
-    "disposition": "Rejected due profile and one front dark-region regression; no trial GLB retained. The saved GLB remains 55026d23...; comparison shows rejected in-memory geometry in column 3. Local audit implementation executed; not added to remote script. No new remote files.",
-    "comparison_sha256": "1205bebeda2e0f724922d1f1158eabc64f43542ceb2f26e4da1fb05ae1907153",
-    "local_report_sha256": "0bce7b161b47e42bebcfadbc96e5b22e522e4c5fa54adc4b692c47a2f8b91699"
-  },
-  "previous_comparison_sha256": "1205bebeda2e0f724922d1f1158eabc64f43542ceb2f26e4da1fb05ae1907153",
-  "latest_full_eye_audit": {
-    "status": "Stage01 not approved; audit only; saved GLB unchanged",
-    "candidate_sha256": "55026d237add16a8feb057837031b77a554152feac7a880e6e3f6095e6da107c",
-    "comparison_sha256": "8fa111de712ba467bd74cca12e432c0bd141b6dc90424a4efd43e54df8abcea8",
-    "measurement": "Fixed existing common registration, front crop [1270,400,1400,470], profile [1348,400,1432,470]; negative sign mirrored. Original PNGs and actual skinned rest mesh triangles with depth buffer, 4x raster. Source visible opening and iris manually traced on native pixel grid, cv2.fillPoly with rounded 4x points. Model eye IDs 3..6, iris IDs 4,6. Main dark connected component (4-connected) using R<135 G<70 B<70 R>1.18B and ROI x<1393 front/1420 side. Symmetric nearest boundary distance weighted by boundary samples, scipy binary erosion default cross and Euclidean distance transform /4. Initial color-based opening mask rejected due skin inclusion. Comparison: original/render/50% image blend with contour overlay (red source, cyan model, yellow overlap).",
-    "traces_crop_native_px": [
-      {
-        "sign": -1,
-        "profile": false,
-        "opening": [
-          [
-            28,
-            40
-          ],
-          [
-            34,
-            37
-          ],
-          [
-            42,
-            33
-          ],
-          [
-            52,
-            29
-          ],
-          [
-            65,
-            27.5
-          ],
-          [
-            79,
-            27
-          ],
-          [
-            90,
-            28
-          ],
-          [
-            98,
-            29
-          ],
-          [
-            96,
-            36
-          ],
-          [
-            93,
-            43
-          ],
-          [
-            89,
-            50
-          ],
-          [
-            84,
-            55
-          ],
-          [
-            78,
-            59
-          ],
-          [
-            70,
-            61.5
-          ],
-          [
-            60,
-            62.5
-          ],
-          [
-            49,
-            62.5
-          ],
-          [
-            42,
-            61.5
-          ],
-          [
-            36,
-            58
-          ],
-          [
-            31,
-            53
-          ],
-          [
-            28,
-            47
-          ]
-        ],
-        "iris": [
-          [
-            34,
-            38
-          ],
-          [
-            43,
-            33
-          ],
-          [
-            55,
-            29
-          ],
-          [
-            67,
-            27.5
-          ],
-          [
-            80,
-            27
-          ],
-          [
-            79,
-            37
-          ],
-          [
-            77,
-            46
-          ],
-          [
-            74,
-            53
-          ],
-          [
-            69,
-            59
-          ],
-          [
-            63,
-            62
-          ],
-          [
-            53,
-            62.5
-          ],
-          [
-            45,
-            61
-          ],
-          [
-            39,
-            57
-          ],
-          [
-            35,
-            51
-          ],
-          [
-            33,
-            44
-          ]
-        ]
-      },
-      {
-        "sign": 1,
-        "profile": false,
-        "opening": [
-          [
-            27,
-            39
-          ],
-          [
-            32,
-            35.5
-          ],
-          [
-            43,
-            31
-          ],
-          [
-            54,
-            27.5
-          ],
-          [
-            65,
-            26
-          ],
-          [
-            78,
-            26
-          ],
-          [
-            88,
-            27
-          ],
-          [
-            93,
-            29
-          ],
-          [
-            92.5,
-            35
-          ],
-          [
-            90,
-            43
-          ],
-          [
-            86,
-            50
-          ],
-          [
-            81,
-            55.5
-          ],
-          [
-            74,
-            59.5
-          ],
-          [
-            65,
-            62
-          ],
-          [
-            55,
-            62.5
-          ],
-          [
-            46,
-            62
-          ],
-          [
-            40,
-            59.5
-          ],
-          [
-            34,
-            55
-          ],
-          [
-            30,
-            50
-          ],
-          [
-            27.5,
-            44
-          ]
-        ],
-        "iris": [
-          [
-            31,
-            36
-          ],
-          [
-            43,
-            31
-          ],
-          [
-            54,
-            28
-          ],
-          [
-            65,
-            26
-          ],
-          [
-            77,
-            26
-          ],
-          [
-            76,
-            36
-          ],
-          [
-            74,
-            45
-          ],
-          [
-            70,
-            53
-          ],
-          [
-            66,
-            58
-          ],
-          [
-            60,
-            61
-          ],
-          [
-            52,
-            62
-          ],
-          [
-            44,
-            61
-          ],
-          [
-            38,
-            57
-          ],
-          [
-            34,
-            51
-          ],
-          [
-            31,
-            45
-          ]
-        ]
-      },
-      {
-        "sign": -1,
-        "profile": true,
-        "opening": [
-          [
-            34,
-            25
-          ],
-          [
-            39,
-            24
-          ],
-          [
-            44,
-            23.5
-          ],
-          [
-            49,
-            23.5
-          ],
-          [
-            53,
-            25
-          ],
-          [
-            54,
-            29
-          ],
-          [
-            53,
-            36
-          ],
-          [
-            51,
-            44
-          ],
-          [
-            48,
-            52
-          ],
-          [
-            45,
-            59
-          ],
-          [
-            43,
-            61
-          ],
-          [
-            41,
-            60
-          ],
-          [
-            38,
-            55
-          ],
-          [
-            35,
-            49
-          ],
-          [
-            33,
-            41
-          ],
-          [
-            33,
-            33
-          ]
-        ],
-        "iris": [
-          [
-            45,
-            24
-          ],
-          [
-            50,
-            23.5
-          ],
-          [
-            53,
-            25
-          ],
-          [
-            53.5,
-            31
-          ],
-          [
-            52,
-            39
-          ],
-          [
-            49,
-            48
-          ],
-          [
-            47,
-            54
-          ],
-          [
-            44.5,
-            60
-          ],
-          [
-            43,
-            61
-          ],
-          [
-            41.5,
-            60
-          ],
-          [
-            41.5,
-            54
-          ],
-          [
-            42,
-            46
-          ],
-          [
-            43,
-            38
-          ],
-          [
-            44,
-            29
-          ]
-        ]
-      },
-      {
-        "sign": 1,
-        "profile": true,
-        "opening": [
-          [
-            34,
-            25
-          ],
-          [
-            39,
-            24
-          ],
-          [
-            44,
-            23.5
-          ],
-          [
-            49,
-            23.5
-          ],
-          [
-            53,
-            25
-          ],
-          [
-            54,
-            29
-          ],
-          [
-            53,
-            36
-          ],
-          [
-            51,
-            44
-          ],
-          [
-            48,
-            52
-          ],
-          [
-            45,
-            59
-          ],
-          [
-            43,
-            61
-          ],
-          [
-            41,
-            60
-          ],
-          [
-            38,
-            55
-          ],
-          [
-            35,
-            49
-          ],
-          [
-            33,
-            41
-          ],
-          [
-            33,
-            33
-          ]
-        ],
-        "iris": [
-          [
-            45,
-            24
-          ],
-          [
-            50,
-            23.5
-          ],
-          [
-            53,
-            25
-          ],
-          [
-            53.5,
-            31
-          ],
-          [
-            52,
-            39
-          ],
-          [
-            49,
-            48
-          ],
-          [
-            47,
-            54
-          ],
-          [
-            44.5,
-            60
-          ],
-          [
-            43,
-            61
-          ],
-          [
-            41.5,
-            60
-          ],
-          [
-            41.5,
-            54
-          ],
-          [
-            42,
-            46
-          ],
-          [
-            43,
-            38
-          ],
-          [
-            44,
-            29
-          ]
-        ]
-      }
-    ],
-    "metrics": [
-      {
-        "sign": -1,
-        "profile": false,
-        "visible_opening": {
-          "iou": 0.808020720669437,
-          "symmetric_mean_px": 2.374381972926627,
-          "p95_px": 5.618051263561058,
-          "max_px": 5.926634795564849,
-          "reference_area_px": 1903.1875,
-          "model_area_px": 2067
-        },
-        "visible_iris_trace": {
-          "iou": 0.8005730417562045,
-          "symmetric_mean_px": 2.175724636763689,
-          "p95_px": 5.618051263561058,
-          "max_px": 6.149186938124422,
-          "reference_area_px": 1278.1875,
-          "model_area_px": 1392.625
-        },
-        "dark_pigment": {
-          "iou": 0.5093460058836841,
-          "symmetric_mean_px": 2.347223124380245,
-          "p95_px": 5.949781482629929,
-          "max_px": 12.432316759156356,
-          "reference_area_px": 1078,
-          "model_area_px": 1006.3125
-        }
-      },
-      {
-        "sign": 1,
-        "profile": false,
-        "visible_opening": {
-          "iou": 0.867681150805445,
-          "symmetric_mean_px": 1.6144779695425482,
-          "p95_px": 4.589389937671455,
-          "max_px": 4.911720676097125,
-          "reference_area_px": 1859.6875,
-          "model_area_px": 2067.8125
-        },
-        "visible_iris_trace": {
-          "iou": 0.7950698577518889,
-          "symmetric_mean_px": 2.211543211974159,
-          "p95_px": 4.430011286667337,
-          "max_px": 4.828301978956992,
-          "reference_area_px": 1265.4375,
-          "model_area_px": 1392.5
-        },
-        "dark_pigment": {
-          "iou": 0.6932433868054818,
-          "symmetric_mean_px": 1.2414570722534568,
-          "p95_px": 2.94463123325993,
-          "max_px": 8.246211251235321,
-          "reference_area_px": 964,
-          "model_area_px": 1028.3125
-        }
-      },
-      {
-        "sign": -1,
-        "profile": true,
-        "visible_opening": {
-          "iou": 0.8019218846869188,
-          "symmetric_mean_px": 1.2153900791034533,
-          "p95_px": 2.2638462845343543,
-          "max_px": 2.57390753524675,
-          "reference_area_px": 582.4375,
-          "model_area_px": 507.5
-        },
-        "visible_iris_trace": {
-          "iou": 0.6399590862598022,
-          "symmetric_mean_px": 1.5153279998466476,
-          "p95_px": 2.75,
-          "max_px": 2.7613402542968153,
-          "reference_area_px": 286.9375,
-          "model_area_px": 314.3125
-        },
-        "dark_pigment": {
-          "iou": 0.43284936479128855,
-          "symmetric_mean_px": 2.6576735427735536,
-          "p95_px": 6.665822700070086,
-          "max_px": 8.75,
-          "reference_area_px": 719,
-          "model_area_px": 563.9375
-        }
-      },
-      {
-        "sign": 1,
-        "profile": true,
-        "visible_opening": {
-          "iou": 0.8019218846869188,
-          "symmetric_mean_px": 1.2153900791034533,
-          "p95_px": 2.2638462845343543,
-          "max_px": 2.57390753524675,
-          "reference_area_px": 582.4375,
-          "model_area_px": 507.5
-        },
-        "visible_iris_trace": {
-          "iou": 0.6399590862598022,
-          "symmetric_mean_px": 1.5153279998466476,
-          "p95_px": 2.75,
-          "max_px": 2.7613402542968153,
-          "reference_area_px": 286.9375,
-          "model_area_px": 314.3125
-        },
-        "dark_pigment": {
-          "iou": 0.41347433293648017,
-          "symmetric_mean_px": 2.756123168365733,
-          "p95_px": 6.598290040371101,
-          "max_px": 8.75,
-          "reference_area_px": 719,
-          "model_area_px": 542.4375
-        }
-      }
-    ],
-    "limitations": [
-      "Manual trace and approximate registration; not anatomical or exact 3D error. No independent oblique source. Dark main-component metric differs from earlier broader dark ROI metric; do not compare them directly.",
-      "No GLB change; CPU static rendering only. No UE5 or dynamics. Audit code executed locally, not yet integrated into remote script. GLB/PNG binary transfer incomplete."
-    ],
-    "local_report_sha256": "2e4e4b8d37338509a22c331c2f8212e94a61860ef76bf32811ebfec62cc1553d"
-  }
+    "CPU static base-color approximation, 4x reference sampling. Fit uses the same manually traced approximate contours evaluated; not independent proof of reference fidelity.",
+    "Negative-profile dark boundary mean 2.658→2.741 native px despite increased dark IoU. Several maximum and p95 errors increased (iris, side aperture and dark). Side upper lash shape, lower visible iris end, brows, pigment and iris design remain incomplete.",
+    "Only base POSITION/NORMAL updated. Existing morph targets, skin weights and body preserved byte-for-byte, but dynamic gaze/blink and UE5 not qualified.",
+    "Remote combined wrapper not executed; exact generation core with equivalent local renderer replayed from earlier uploaded GLB and matched saved SHA-256. GLB/PNG binary transfer remains incomplete."
+  ]
 }

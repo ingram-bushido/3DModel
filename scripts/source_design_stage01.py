@@ -249,6 +249,114 @@ if len(sys.argv)==5 and sys.argv[3]=='--from-lateral-baseline':
  print('REPLAY LATERAL',sha(saved),spec,changed,flush=True);sys.exit(0)
 
 
+
+# Registered full eye-opening fit. Exact baseline, shared topology, curve-following iris.
+def persist_full_contour(baseline):
+ assert sha(baseline)=='55026d237add16a8feb057837031b77a554152feac7a880e6e3f6095e6da107c'
+ from scipy.ndimage import gaussian_filter1d
+ from scipy.optimize import linprog
+ from scipy.sparse import coo_matrix, eye, csr_matrix, vstack, hstack
+ from shapely import polygons, points, intersection, area, get_coordinates, STRtree
+ TRACES={
+ (-1,0):([[28,40],[34,37],[42,33],[52,29],[65,27.5],[79,27],[90,28],[98,29],[96,36],[93,43],[89,50],[84,55],[78,59],[70,61.5],[60,62.5],[49,62.5],[42,61.5],[36,58],[31,53],[28,47]],[[34,38],[43,33],[55,29],[67,27.5],[80,27],[79,37],[77,46],[74,53],[69,59],[63,62],[53,62.5],[45,61],[39,57],[35,51],[33,44]]),
+ (1,0):([[27,39],[32,35.5],[43,31],[54,27.5],[65,26],[78,26],[88,27],[93,29],[92.5,35],[90,43],[86,50],[81,55.5],[74,59.5],[65,62],[55,62.5],[46,62],[40,59.5],[34,55],[30,50],[27.5,44]],[[31,36],[43,31],[54,28],[65,26],[77,26],[76,36],[74,45],[70,53],[66,58],[60,61],[52,62],[44,61],[38,57],[34,51],[31,45]]),
+ (-1,1):([[34,25],[39,24],[44,23.5],[49,23.5],[53,25],[54,29],[53,36],[51,44],[48,52],[45,59],[43,61],[41,60],[38,55],[35,49],[33,41],[33,33]],[[45,24],[50,23.5],[53,25],[53.5,31],[52,39],[49,48],[47,54],[44.5,60],[43,61],[41.5,60],[41.5,54],[42,46],[43,38],[44,29]]),
+ (1,1):([[34,25],[39,24],[44,23.5],[49,23.5],[53,25],[54,29],[53,36],[51,44],[48,52],[45,59],[43,61],[41,60],[38,55],[35,49],[33,41],[33,33]],[[45,24],[50,23.5],[53,25],[53.5,31],[52,39],[49,48],[47,54],[44.5,60],[43,61],[41.5,60],[41.5,54],[42,46],[43,38],[44,29]])}
+ def prep(q,f):
+  t=q[f];a=np.cross(t[:,1,:2]-t[:,0,:2],t[:,2,:2]-t[:,0,:2]);keep=np.abs(a)>1e-8;f=f[keep];t=t[keep];p=polygons(t[:,:,:2]);M=np.linalg.inv(np.concatenate([t[:,:,:2].transpose(0,2,1),np.ones((len(t),1,3))],axis=1));return f,t,p,STRtree(p),M
+
+ def lookup(xy,prepared):
+  f,t,p,tree,M=prepared;i,j=tree.query(points(xy));w=np.einsum('nij,nj->ni',M[j],np.c_[xy[i],np.ones(len(i))]);ok=(w.min(1)>=-1e-6);i,j,w=i[ok],j[ok],w[ok];z=np.einsum('ni,ni->n',w,t[j,:,2]);out=np.full(len(xy),-np.inf);np.maximum.at(out,i,z);return out
+
+ def normals(v,f):
+  a=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);n=np.zeros_like(v)
+  for k in range(3):np.add.at(n,f[:,k],a)
+  return n/np.maximum(np.linalg.norm(n,axis=-1,keepdims=True),1e-25)
+ def uncamera(q,sg):return np.c_[(q[:,2]-1248-so)/rate,sg*(q[:,0]-1248-sg*dx)/rate,(zo-q[:,1])/rate]
+ def radial(xy,poly,center):
+  a=poly-center;edge=np.roll(a,-1,axis=0)-a;d=xy-center;cross=lambda a,b:a[...,0]*b[...,1]-a[...,1]*b[...,0];den=cross(d[:,None,:],edge[None,:,:]);ok=abs(den)>1e-10;den=np.where(ok,den,1);u=cross(a,edge)[None,:]/den;t=cross(a[None,:,:],d[:,None,:])/den;ok&=(u>=0)&(t>=-1e-7)&(t<=1+1e-7);u=np.where(ok,u,np.inf);i=u.argmin(1);rows=np.arange(len(xy));return u[rows,i],i,np.clip(t[rows,i],0,1)
+ def raydist(mask,ctr,theta):
+  d=np.arange(0,60,.125);xy=ctr[None,None,:]+np.stack([np.cos(theta),np.sin(theta)],1)[:,None,:]*d[None,:,None];i=np.floor(xy*4).astype(int);ok=(i[:,:,0]>=0)&(i[:,:,0]<mask.shape[1])&(i[:,:,1]>=0)&(i[:,:,1]<mask.shape[0]);z=mask[np.clip(i[:,:,1],0,mask.shape[0]-1),np.clip(i[:,:,0],0,mask.shape[1]-1)]&ok;return np.max(z*d,axis=1)
+ def opening_masks(sg,side):
+  rgb,ids,_=render(p,sg,side,4,return_depth=True);m=np.zeros(ids.shape,np.uint8);cv2.fillPoly(m,[np.rint(np.array(TRACES[(sg,side)][0])*4).astype(np.int32)],1);return m>0,np.isin(ids,[3,4,5,6])
+ def front_field(sg):
+  a,m=opening_masks(sg,0);ctr=np.array([61+sg*dx,44.]);th=np.linspace(0,2*np.pi,360,endpoint=False);diff=gaussian_filter1d(raydist(a,ctr,th)-raydist(m,ctr,th),3,mode='wrap');q=camera_project(p[1+int(sg>0)][0],sg)[20,:2];ctr=np.array([1331+sg*dx,444]);theta=np.arctan2(*(q-ctr)[::-1]);d=np.angle(np.exp(1j*(th-theta)));diff=diff+.45*np.exp(-.5*(d/np.deg2rad(4))**2);return th,diff
+ def side_field(sg):
+  a,m=opening_masks(sg,1);ys=np.arange(24,61);vals=[]
+  for y in ys:
+   x0=np.flatnonzero(a[y*4+2]);x1=np.flatnonzero(m[y*4+2]);vals.append([(x0.min()-x1.min())/4,(x0.max()-x1.max())/4] if len(x0) and len(x1) else [0,0])
+  ds=gaussian_filter1d(np.array(vals),2,axis=0);ys=ys+400;return np.r_[417,421,ys,463,467],np.vstack([[0,0],ds[0]*.5,ds,ds[-1]*.65,[0,0]])
+ def build(factor=1.,sd=.8,iris=True):
+  out=list(p);spec=[]
+  for sg in [-1,1]:
+   k=int(sg>0);s=1+k;w=3+2*k;l=7+k;irisid=w+1
+   skin=camera_project(p[s][0],sg);rim=skin[:80,:2];bids=g['meshes'][0]['extras']['workingQuadTopology']['patches'][k]['patch_boundary_vertex_indices'];outer=skin[bids,:2];ctr=np.array([1331+sg*dx,444.]);th,diff=front_field(sg);ys,ds=side_field(sg);spec.append(dict(sign=sg,front_radial_diff=diff.tolist(),side_y=ys.tolist(),side_diff=ds.tolist()))
+   for j in [s,w,l]:
+    v,f,m,uv,no=p[j];q=camera_project(v,sg);q2=q.copy();rr,i,a=radial(q[:,:2],rim,ctr);oo,_,_=radial(q[:,:2],outer,ctr);good=np.isfinite(rr)&np.isfinite(oo)&(oo>rr+1e-6);weight=np.zeros(len(q));inside=good&(rr>=1);weight[inside]=1/rr[inside]**2;ext=good&(rr<1)&(oo>1);weight[ext]=(oo[ext]-1)/(oo[ext]-rr[ext]);weight=np.clip(weight,0,1)
+    ray=q[:,:2]-ctr;theta=np.mod(np.arctan2(ray[:,1],ray[:,0]),2*np.pi);d=np.interp(theta,np.r_[th,2*np.pi],np.r_[diff,diff[0]]);unit=ray/np.maximum(np.linalg.norm(ray,axis=1,keepdims=True),1e-9);delta=d[:,None]*unit
+    if j==l:
+     weight[:355]*=np.tile(np.array([.25,.4,.6,.8,1.]),71);weight[355:]*=.25
+    q2[:,:2]+=factor*delta*weight[:,None]
+    z=q[:,2]-1348;u=np.clip((z-34)/18,0,1);v0=np.interp(q[:,1],ys,ds[:,0],left=0,right=0);v1=np.interp(q[:,1],ys,ds[:,1],left=0,right=0);q2[:,2]+=sd*weight*(v0*(1-u)+v1*u)
+    if j==s:q2[bids]=q[bids]
+    moved=np.linalg.norm(q2-q,axis=1)>1e-8;nv=v.copy();nv[moved]=uncamera(q2[moved],sg);nn=no.copy();touch=np.unique(f[np.any(moved[f],axis=1)]);nn[touch]=normals(nv,f)[touch];out[j]=(nv,f,m,uv,nn)
+   if iris:
+    v,f,m,uv,no=p[irisid];q=camera_project(v,sg);q[:,0]-=2.5;q[:,1]+=1.;q[:,2]+=1.4;nv=uncamera(q,sg);out[irisid]=(nv,f,m,uv,normals(nv,f))
+  return out,spec
+ def smooth_constraint(q,f,lower,upper,clear=.05,limit=6):
+  F,T,P,Tree,M=prep(q,f);n=len(q);ri=[];ci=[];vv=[];rhs=[]
+  for sign,seq in [(1,lower),(-1,upper)]:
+   for sf,st,sp,tree,sm in seq:
+    ii,jj=tree.query(P,predicate='intersects');ints=intersection(P[ii],sp[jj]);ok=area(ints)>1e-9;ii,jj,ints=ii[ok],jj[ok],ints[ok];xy,k=get_coordinates(ints,return_index=True);a,b=ii[k],jj[k];xyh=np.c_[xy,np.ones(len(xy))];wa=np.einsum('nij,nj->ni',M[a],xyh);wb=np.einsum('nij,nj->ni',sm[b],xyh);src=np.einsum('ni,ni->n',wb,st[b,:,2]);offset=len(rhs);ri.extend(np.repeat(np.arange(offset,offset+len(a)),3));ci.extend(F[a].ravel());vv.extend((-sign*wa).ravel());rhs.extend(-sign*src-clear)
+  L=coo_matrix((vv,(ri,ci)),shape=(len(rhs),n)).tocsr();I=eye(n,format='csr');edges=np.unique(np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),axis=1),axis=0);e=len(edges);D=coo_matrix((np.tile([1,-1],e),(np.repeat(np.arange(e),2),edges.ravel())),shape=(e,n)).tocsr();E=eye(e,format='csr');Z=lambda a,b:csr_matrix((a,b));target=q[:,2].copy();rhs0=np.asarray(rhs)-L@target
+  if rhs0.min(initial=0)>=-1e-8:return q.copy(),dict(constraints=len(rhs),max_adjustment=0.,min_slack=float(rhs0.min(initial=0)))
+  # L1 smallest motion + total variation of displacement; no arbitrary minimax extremes.
+  A=vstack([hstack([L,Z(len(rhs),n),Z(len(rhs),e)]),hstack([I,-I,Z(n,e)]),hstack([-I,-I,Z(n,e)]),hstack([D,Z(e,n),-E]),hstack([-D,Z(e,n),-E])]).tocsr()
+  res=linprog(np.r_[np.zeros(n),np.ones(n),np.full(e,1.5)],A_ub=A,b_ub=np.r_[rhs0,np.zeros(2*n+2*e)],bounds=[(-limit,limit)]*n+[(0,None)]*(n+e),method='highs');assert res.success,res.message;q=q.copy();q[:,2]+=res.x[:n];return q,dict(constraints=len(rhs),max_adjustment=float(abs(res.x[:n]).max()),min_slack=float((rhs0-L@res.x[:n]).min()))
+
+ def smooth_follow(a,sg):
+  k=int(sg>0);s=1+k;w=3+2*k;i=w+1;l=7+k
+  def pr(j):
+   v,f,*_=a[j];q=camera_project(v,sg)
+   if j==0:
+    T=q[f];keep=(T[:,:,0].max(1)>1278)&(T[:,:,0].min(1)<1393)&(T[:,:,1].max(1)>409)&(T[:,:,1].min(1)<467);f=f[keep]
+   return prep(q,f)
+  stats=[]
+  for j,lower,upper,limit in [(w,[],[pr(s)],5),(i,[pr(w)],[],2),(l,[pr(s),pr(w),pr(i),pr(0)],[],6)]:
+   v,f,m,uv,no=a[j];q=camera_project(v,sg)
+   if j==i:
+    lower=[pr(w)];dep=lookup(q[:,:2],lower[0]);assert np.isfinite(dep).all();q[:,2]=dep+.12
+   if j==l:lower=[pr(s),pr(w),pr(i),pr(0)]
+   q2,st=smooth_constraint(q,f,lower,upper,clear=.05,limit=limit);print('depth',sg,j,st,flush=True);nv=uncamera(q2,sg);moved=np.linalg.norm(nv-v,axis=1)>1e-10;nv[~moved]=v[~moved];nn=no.copy();touch=np.unique(f[np.any(moved[f],axis=1)]);nn[touch]=normals(nv,f)[touch];a[j]=(nv,f,m,uv,nn);stats.append(dict(sign=sg,part=j,**st))
+  return a,stats
+ g,b=unpack(baseline);p,t,rec=load(g,b);tex.update(t)
+ a,spec=build(1,.8,True);a,st0=smooth_follow(a,-1);a,st1=smooth_follow(a,1)
+ # Match preserved outer face boundary normals as well as positions.
+ for k in range(2):
+  j=1+k;ids=g['meshes'][0]['extras']['workingQuadTopology']['patches'][k]['patch_boundary_vertex_indices'];assert np.array_equal(a[j][0][ids],p[j][0][ids]);a[j][4][ids]=p[j][4][ids]
+ h=copy.deepcopy(g);c=bytearray(b);changed=[];changed_accessors=[]
+ for i in range(1,9):
+  v,f,m,uv,no=a[i];pv,_,_,_,pn=p[i];r=rec[i];pr=h['meshes'][r['mesh']]['primitives'][r['primitive']];at=pr['attributes'];mat=r['skin_matrix'][:,:3,:3]
+  for key,x,x0 in [('POSITION',v,pv),('NORMAL',no,pn)]:
+   ai=at[key];ac=h['accessors'][ai];bi=ac['bufferView'];bv=h['bufferViews'][bi];old=get(g,b,ai);mask=np.linalg.norm(x-x0,axis=1)>1e-10;new=old.copy();delta=np.linalg.solve(mat[mask],(x[mask]-x0[mask])[...,None])[...,0];new[mask]=(old[mask].astype(float)+delta).astype(old.dtype);assert np.isfinite(new).all();assert not ac.get('byteOffset') and not bv.get('byteStride') and old.nbytes==bv['byteLength'];assert sum(x.get('bufferView')==bi for x in g['accessors'])==1;off=bv.get('byteOffset',0);c[off:off+len(new.tobytes())]=new.tobytes();changed.append(bi);changed_accessors.append(ai)
+   if 'min' in ac:ac['min']=new.min(0).tolist()
+   if 'max' in ac:ac['max']=new.max(0).tolist()
+ js=json.dumps(h,separators=(',',':'),allow_nan=False).encode();js+=b' '*((-len(js))%4);saved=struct.pack('<4sIIII',b'glTF',2,12+8+len(js)+8+len(c),len(js),0x4e4f534a)+js+struct.pack('<II',len(c),0x004e4942)+c
+ assert c[:len(B)]==B;assert all(g[k]==h[k] for k in g if k!='accessors');assert all(x==y for n,(x,y) in enumerate(zip(g['accessors'],h['accessors'])) if n not in changed_accessors);assert all(b[x.get('byteOffset',0):x.get('byteOffset',0)+x['byteLength']]==c[x.get('byteOffset',0):x.get('byteOffset',0)+x['byteLength']] for n,x in enumerate(g['bufferViews']) if n not in changed)
+ return saved,sorted(changed),spec,st0+st1
+
+if len(sys.argv)==5 and sys.argv[3]=='--from-full-contour-baseline':
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703]
+ rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ prior=Path(sys.argv[4]).read_bytes()
+ if sha(prior)=='e30734efdb76697fbd713eed6a137845addc1b7b99b2a0a26f8006bd08658176':prior,_=apply_smooth_lower(prior)
+ if sha(prior)=='540581cab8dd774303b41697a984b035c8707986c13f0aab902fae352b611ca8':prior,_,_=add_side_tip(prior)
+ if sha(prior)=='d6d6de3eb88c24c526a995796b0e0b3eb4eb4d11db03602f5f81ddab9f68168e':prior,_,_=persist_lateral(prior)
+ saved,changed,spec,depth=persist_full_contour(prior);assert sha(saved)=='514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5'
+ (out/'diagnostic.glb').write_bytes(saved);assert sha((out/'diagnostic.glb').read_bytes())==sha(saved)
+ print('FULL CONTOUR REPLAY',sha(saved),changed,depth,flush=True);sys.exit(0)
+
+
 # Optional deterministic incremental replay: only the pinned, source-generated
 # predecessor is accepted. All geometry and all non-target bytes are compared.
 # Full source-only generation remains the default path below.

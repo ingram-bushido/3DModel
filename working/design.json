@@ -256,7 +256,7 @@
     "visible_color_subset_best_iou": 0.8783098591549295,
     "limitations": "Color-selected visible subset; dark iris and thin lashes excluded. Apparent asymmetry is not assumed anatomical; retain common iris dimensions and existing geometry pending contour validation."
   },
-  "selected_change": "provisional upper lash lateral-axis contour refinement; retained prior tip and all topology",
+  "selected_change": "provisional full visible aperture contour fit with independent profile depth correction, linked skin/white/lash and symmetric translated curve-following iris",
   "front_opening_controls_px": [
     [
       1294,
@@ -1992,6 +1992,18 @@
       "Lower root, iris/white shapes, skin, topology, UV, weights, materials and textures unchanged. CPU static two-sided preview only; dynamics/UE5 untested.",
       "Front-projected clearance increased; not nearest 3D distance. Standoff and side silhouette unresolved; no formal acceptance.",
       "2% contour error target not verified."
+    ]
+  },
+  "full_contour_plan": {
+    "baseline_sha256": "55026d237add16a8feb057837031b77a554152feac7a880e6e3f6095e6da107c",
+    "candidate_sha256": "514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5",
+    "method": "360 front rays against previous visible opening mask and fixed trace, Gaussian sigma 3; profile row endpoint residuals Gaussian sigma 2, scale .8 with tapered endpoints; shared radial weights to fixed outer body seam, lash weights [.25,.4,.6,.8,1]; local +.45 native px Gaussian convexity correction at rim vertex 20 on both sides eliminates projected folds; common iris front translation [-2.5,+1] native px, depth from actual support +.12, projected affine triangle separation inequalities clear .05, L1 motion plus edge total variation 1.5",
+    "trace_source": "previous latest_full_eye_audit.traces_crop_native_px",
+    "limitations": [
+      "CPU static base-color approximation, 4x reference sampling. Fit uses the same manually traced approximate contours evaluated; not independent proof of reference fidelity.",
+      "Negative-profile dark boundary mean 2.658→2.741 native px despite increased dark IoU. Several maximum and p95 errors increased (iris, side aperture and dark). Side upper lash shape, lower visible iris end, brows, pigment and iris design remain incomplete.",
+      "Only base POSITION/NORMAL updated. Existing morph targets, skin weights and body preserved byte-for-byte, but dynamic gaze/blink and UE5 not qualified.",
+      "Remote combined wrapper not executed; exact generation core with equivalent local renderer replayed from earlier uploaded GLB and matched saved SHA-256. GLB/PNG binary transfer remains incomplete."
     ]
   }
 }
