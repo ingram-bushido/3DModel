@@ -3164,5 +3164,201 @@
       }
     ],
     "next": "Do not retry tip relocation or simple projected skin paths. Use sampled compatible corridors to design attachment locus jointly with eyelid patch and free tips; verify local registration/drawing discrepancies and preserve immutable body, current opening and iris. If side target remains incompatible, document residual rather than force crossing. Continue stage01."
+  },
+  "latest_lower_skin_refinement": {
+    "status": "Stage01 provisional lower-skin depth refinement; NOT qualified",
+    "previous_baseline_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
+    "candidate_sha256": "c4f43d9a89d8254a0d21168a7e20ddb42d832106b91d5f004e62c33a6fc9c01a",
+    "candidate_bytes": 130485244,
+    "comparison_sha256": "40438d4b33ae08c08bbb735cc651aa141fbe5dc968d0f53d67475ff143223fd2",
+    "local_report_sha256": "fe0dfc43b054c175e3c6e219de8a712b42c1b5a45936b8138c97ec595e478b3a",
+    "local_full_script_sha256": "213dfb46f575d42733e723747383d40e9a5833c2474aa3083e687275b74ebff0",
+    "registration_sensitivity": {
+      "front_holdout_mae_before_after": [
+        2.504266154929954,
+        1.3168727
+      ],
+      "profile_holdout_mae_before_after": [
+        2.654747190787374,
+        1.8256063922276868
+      ],
+      "alternate_profile_dy": 3.0249288728115524,
+      "adopted_registration": "unchanged fixed registration"
+    },
+    "rejected_quad_patch": [
+      {
+        "sign": -1,
+        "quads": 11,
+        "new_vertices": 19,
+        "front_trace_iou": [
+          0.7748441510817748,
+          0.8080247236917919
+        ],
+        "profile_trace_iou": [
+          0.39931793520384434,
+          0.3858267716535433
+        ],
+        "contacts": 0,
+        "opening_changed": 7
+      },
+      {
+        "sign": 1,
+        "quads": 8,
+        "new_vertices": 13,
+        "front_trace_iou": [
+          0.8131745441012281,
+          0.823463687150838
+        ],
+        "profile_trace_iou": [
+          0.41532835108920335,
+          0.4106679254189285
+        ],
+        "contacts": 0,
+        "opening_changed": 0
+      }
+    ],
+    "front_strand_feasibility": {
+      "depth_8px_fixed": [
+        {
+          "sign": -1,
+          "compatible": 144,
+          "total": 687
+        },
+        {
+          "sign": 1,
+          "compatible": 99,
+          "total": 179
+        }
+      ],
+      "depth_8px_alternate": [
+        {
+          "sign": -1,
+          "compatible": 122,
+          "total": 665
+        },
+        {
+          "sign": 1,
+          "compatible": 70,
+          "total": 168
+        }
+      ],
+      "note": "4x sampled corridor feasibility, not proof of continuous infeasibility"
+    },
+    "adopted_profile_iou": {
+      "lower_dark": [
+        {
+          "sign": -1,
+          "before": 0.5832,
+          "after": 0.6151
+        },
+        {
+          "sign": 1,
+          "before": 0.5649,
+          "after": 0.6099
+        }
+      ],
+      "sclera": [
+        {
+          "sign": -1,
+          "before": 0.6504,
+          "after": 0.6609
+        },
+        {
+          "sign": 1,
+          "before": 0.6681,
+          "after": 0.6804
+        }
+      ],
+      "opening": [
+        {
+          "sign": -1,
+          "before": 0.7506,
+          "after": 0.7564
+        },
+        {
+          "sign": 1,
+          "before": 0.7773,
+          "after": 0.7841
+        }
+      ]
+    },
+    "solver": [
+      {
+        "sign": -1,
+        "target_rows": 100,
+        "changed_vertices": 70,
+        "delta_min": -0.5455866343928935,
+        "delta_max": 0.3018214702018194
+      },
+      {
+        "sign": 1,
+        "target_rows": 100,
+        "changed_vertices": 70,
+        "delta_min": -0.5455924716903372,
+        "delta_max": 0.03439832235178128
+      }
+    ],
+    "geometry": {
+      "changed_bufferViews": [
+        1199,
+        1200,
+        1299,
+        1300
+      ],
+      "fixed_rim_each": 40,
+      "fixed_outer": [
+        30,
+        32
+      ],
+      "new_degenerate": 0,
+      "negative_face_dot": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_index_faces": 0,
+      "contacts_before_after": [
+        [
+          387,
+          387
+        ],
+        [
+          396,
+          396
+        ]
+      ],
+      "new_contacts": 0,
+      "existing_open_edges": [
+        110,
+        112
+      ],
+      "invalid_projection": 0,
+      "min_normal_cos": [
+        0.9048268057892622,
+        0.9144362047463258
+      ]
+    },
+    "sweep": {
+      "views": 38,
+      "new_background_max": 0,
+      "opening_delta_max_samples": 174,
+      "opening_lost_max": 0,
+      "iris_delta_max": 0,
+      "new_hidden_lash_max": 0,
+      "far_eye_max": 0
+    },
+    "preservation": {
+      "all_non_target_bufferViews_exact": true,
+      "original_BIN_prefix_exact": true,
+      "all_non_target_JSON_except_accessor_bounds_exact": true,
+      "front_visible_regions_unchanged": true,
+      "profile_iris_unchanged": true,
+      "profile_nasal_sclera_width_unchanged": true
+    },
+    "replay": {
+      "local_full_solver_executed": true,
+      "local_exact_delta_replay_executed": true,
+      "remote_command": "python scripts/source_design_stage01.py INPUT_ROOT OUTPUT_DIR --replay-lower-skin-delta PREDECESSOR_GLB",
+      "remote_scope": "exact byte replay only; local script contains full diagnostic generation",
+      "binary_transfer": "not completed"
+    },
+    "remaining": "Upper lashes and side/front compatibility, lower iris contour, brow/crease, color and dynamics; Stage01 remains unqualified."
   }
 }
