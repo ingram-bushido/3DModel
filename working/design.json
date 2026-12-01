@@ -1,0 +1,455 @@
+{
+  "status": "Stage00 operational baseline fixed; original camera and hidden anatomy remain approximate",
+  "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+  "reference_sha256": {
+    "ph3_00078_.png": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+    "ph3_00084_1.png": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+    "ph3_00084_.png": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
+    "ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
+  },
+  "registration_parameters": [
+    1.0165067773169767,
+    5.9066730053755,
+    -0.834208057801102,
+    -15.770326599766703
+  ],
+  "registration_holdout": [
+    {
+      "view": "ph3_00078_.png",
+      "holdout_count": 168,
+      "MAE_px": 2.884117683763474,
+      "max_px": 12.134889856749169
+    },
+    {
+      "view": "ph3_00084_1.png",
+      "holdout_count": 168,
+      "MAE_px": 2.505986003916432,
+      "max_px": 10.667848978575648
+    },
+    {
+      "view": "ph3_00084_.png",
+      "holdout_count": 168,
+      "MAE_px": 2.505986003916432,
+      "max_px": 10.667848978575648
+    },
+    {
+      "view": "ph3_00087_.png",
+      "holdout_count": 168,
+      "MAE_px": 2.4906204430795356,
+      "max_px": 18.45989014517818
+    }
+  ],
+  "coordinate_system": "source mesh-local X depth, signed Y lateral, Z height; common scale and vertical origin",
+  "front_opening_controls_px": [
+    [
+      1294.0,
+      439.0
+    ],
+    [
+      1303.0,
+      430.0
+    ],
+    [
+      1318.0,
+      425.0
+    ],
+    [
+      1348.0,
+      424.0
+    ],
+    [
+      1361.0,
+      426.0
+    ],
+    [
+      1364.0,
+      432.0
+    ],
+    [
+      1361.0,
+      441.0
+    ],
+    [
+      1356.0,
+      450.0
+    ],
+    [
+      1348.0,
+      456.0
+    ],
+    [
+      1338.0,
+      461.0
+    ],
+    [
+      1320.0,
+      462.0
+    ],
+    [
+      1308.0,
+      458.0
+    ],
+    [
+      1300.0,
+      450.0
+    ]
+  ],
+  "side_visible_eye_controls_px": [
+    [
+      1381.0,
+      425.0
+    ],
+    [
+      1387.0,
+      423.0
+    ],
+    [
+      1398.0,
+      422.0
+    ],
+    [
+      1401.0,
+      427.0
+    ],
+    [
+      1399.0,
+      437.0
+    ],
+    [
+      1397.0,
+      449.0
+    ],
+    [
+      1395.0,
+      456.0
+    ],
+    [
+      1391.0,
+      462.0
+    ],
+    [
+      1386.0,
+      455.0
+    ],
+    [
+      1383.0,
+      447.0
+    ],
+    [
+      1381.0,
+      437.0
+    ]
+  ],
+  "iris_center_px": [
+    1325.8,
+    441.3
+  ],
+  "iris_radii_px": [
+    22.0,
+    21.8
+  ],
+  "support_coefficients": [
+    1392.714498104389,
+    -8.784708803937985,
+    -1.6933674956141693,
+    1.2462912996974145,
+    -3.1810894922012247,
+    -0.12080621886534296
+  ],
+  "support_slope_range": [
+    -0.45620889823680955,
+    -0.02500000000509317
+  ],
+  "support_observations": [
+    [
+      432.5,
+      1298.9605230341008,
+      1364.0216488804374,
+      1381.0,
+      1399.9,
+      1390.0
+    ],
+    [
+      433.5,
+      1297.669791424688,
+      1363.97093721023,
+      1381.0,
+      1399.7,
+      1391.0
+    ],
+    [
+      434.5,
+      1296.5667453384794,
+      1363.8015112316448,
+      1381.0,
+      1399.5,
+      1390.0
+    ],
+    [
+      435.5,
+      1295.652581786288,
+      1363.5295894652543,
+      1381.0,
+      1399.3,
+      1390.0
+    ],
+    [
+      436.5,
+      1294.9326193907518,
+      1363.1714809810542,
+      1381.0,
+      1399.1,
+      1390.0
+    ],
+    [
+      437.5,
+      1294.4086124374846,
+      1362.7439850292983,
+      1381.1,
+      1398.9166666666667,
+      1390.0
+    ],
+    [
+      438.5,
+      1294.0855877663269,
+      1362.2680071141942,
+      1381.3,
+      1398.75,
+      1390.0
+    ],
+    [
+      439.5,
+      1293.9678769050727,
+      1361.763528365091,
+      1381.5,
+      1398.5833333333333,
+      1390.0
+    ],
+    [
+      440.5,
+      1294.0413842227606,
+      1361.2519314683584,
+      1381.7,
+      1398.4166666666667,
+      1390.0
+    ],
+    [
+      441.5,
+      1294.277276666932,
+      1360.7537092998411,
+      1381.9,
+      1398.25,
+      1390.0
+    ],
+    [
+      442.5,
+      1294.6520448510705,
+      1360.2739271328296,
+      1382.1,
+      1398.0833333333333,
+      1390.0
+    ],
+    [
+      443.5,
+      1295.142661546336,
+      1359.8021708287802,
+      1382.3,
+      1397.9166666666667,
+      1390.0
+    ],
+    [
+      444.5,
+      1295.730870154236,
+      1359.3272530143652,
+      1382.5,
+      1397.75,
+      1390.0
+    ],
+    [
+      445.5,
+      1296.4006123367944,
+      1358.8373594100906,
+      1382.7,
+      1397.5833333333333,
+      1389.0
+    ],
+    [
+      446.5,
+      1297.135104202544,
+      1358.3187739829377,
+      1382.9,
+      1397.4166666666667,
+      1389.0
+    ],
+    [
+      447.5,
+      1297.9197183281492,
+      1357.7554720548203,
+      1383.1875,
+      1397.25,
+      1389.0
+    ],
+    [
+      448.5,
+      1298.7394404080549,
+      1357.1271889980674,
+      1383.5625,
+      1397.0833333333333,
+      1390.0
+    ],
+    [
+      449.5,
+      1299.578412472286,
+      1356.406555527359,
+      1383.9375,
+      1396.857142857143,
+      1390.0
+    ],
+    [
+      450.5,
+      1300.4205994297126,
+      1355.5539727603352,
+      1384.3125,
+      1396.5714285714287,
+      1390.0
+    ],
+    [
+      451.5,
+      1301.2624995841456,
+      1354.5384777864565,
+      1384.6875,
+      1396.2857142857142,
+      1390.0
+    ],
+    [
+      452.5,
+      1302.115480298353,
+      1353.3501462908544,
+      1385.0625,
+      1396.0,
+      1390.0
+    ],
+    [
+      453.5,
+      1302.9940329966394,
+      1351.9886119911,
+      1385.4375,
+      1395.7142857142858,
+      1390.0
+    ],
+    [
+      454.5,
+      1303.9173185108789,
+      1350.471517268016,
+      1385.8125,
+      1395.4285714285713,
+      1390.0
+    ],
+    [
+      455.5,
+      1304.9103354395872,
+      1348.8396740851322,
+      1386.357142857143,
+      1395.142857142857,
+      1390.0
+    ],
+    [
+      456.5,
+      1306.0098618814684,
+      1347.1547447804753,
+      1387.0714285714287,
+      1394.6666666666667,
+      null
+    ]
+  ],
+  "ring_fractions": [
+    0,
+    0.04,
+    0.12,
+    0.25,
+    0.43,
+    0.63
+  ],
+  "lash_outline_controls_px": [
+    [
+      1283.0,
+      436.6,
+      437.1
+    ],
+    [
+      1290.0,
+      429.7,
+      434.2
+    ],
+    [
+      1298.0,
+      424.4,
+      431.6
+    ],
+    [
+      1308.0,
+      420.2,
+      427.9
+    ],
+    [
+      1320.0,
+      416.8,
+      425.2
+    ],
+    [
+      1333.0,
+      414.2,
+      424.1
+    ],
+    [
+      1347.0,
+      413.1,
+      424.4
+    ],
+    [
+      1358.0,
+      413.1,
+      426.1
+    ],
+    [
+      1365.0,
+      415.4,
+      427.6
+    ],
+    [
+      1374.0,
+      418.0,
+      426.4
+    ],
+    [
+      1381.0,
+      420.0,
+      424.0
+    ],
+    [
+      1388.0,
+      422.1,
+      422.5
+    ]
+  ],
+  "role_design": {
+    "body": "source body primitive immutable, original face boundary exact",
+    "skin": "continuous new quad patch, shared radial opening and boundary",
+    "white": "new fixed nonspherical quad support; covered ring depth below skin",
+    "iris": "original shared UV, existing triangulation, identical ellipse; projected overlap constrained to support",
+    "lash": "independent quad sheet with root and tapered tips; fixed view-independent pigment",
+    "texture": "clean derived local skin atlas; limited eye-region source body residue cleanup on a new 4K atlas; original images not changed"
+  },
+  "acceptance": {
+    "appearance": "major contour mean error <=2% of eye width target, visual agreement front/side/oblique; no local improvement used to accept worsening",
+    "geometry": "no new degeneration, nonmanifold, unintended overlap or background; skin/body seam fixed",
+    "protection": "body, 67 joints, inverse bind matrices, original body skin weights and original 4K image exact",
+    "dynamic": "not qualified in stage01; eye movement vectors preserved by target names and regenerated depth, later full validation required",
+    "files": "one source-only script, one working candidate, report and comparison; no rejected inputs"
+  },
+  "limitations": [
+    "Common registration is approximate, not camera calibration. Side references are mirror-equivalent.",
+    "Upper opening hidden by lash; its provisional design boundary is the visible silhouette.",
+    "Reference-derived projected eye ellipse and fixed outline are design choices, not unique anatomical solutions."
+  ]
+}
