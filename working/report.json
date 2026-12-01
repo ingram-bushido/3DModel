@@ -7,7 +7,7 @@
   "prior_report_sha256": "76ff730539096243f67a9675d4f3da851313806081bf12f6eb7422dd527cb093",
   "design_sha256": "c712cc88a84144a1b7c6935929b65608fc45f9ac4812938369c1116246504162",
   "script_sha256": "3456153b7225d26622afed00341ad7ace6d24ba309ccb013b253a74fb9b57fab",
-  "comparison_sha256": "23436aebdc3860a5852dbdd59ad8dc516b232d4af41ae7c7881f3469c561daaa",
+  "comparison_sha256": "1205bebeda2e0f724922d1f1158eabc64f43542ceb2f26e4da1fb05ae1907153",
   "local_report_sha256": "565aa58a6db0f8fca7502238e88fba85770b63a78c17d9d938b6e60318ab2cf1",
   "before_bytes": 130485236,
   "after_bytes": 130485236,
@@ -880,5 +880,144 @@
     "2% contour error target not verified."
   ],
   "remote_script_replay": "Equivalent local core and full incremental chain replayed byte-identically; combined remote wrapper not run; CLI reproduces GLB only.",
-  "binary_remote_status": "Direct git DNS failure, GLB/PNG not uploaded."
+  "binary_remote_status": "Direct git DNS failure, GLB/PNG not uploaded.",
+  "latest_opening_audit": {
+    "status": "rejected trial; verified baseline restored byte-identically",
+    "invalidated_measurement": "Previous screenshot-derived projection of occluded white mesh and its reported errors are invalid. The visible opening is the target, not the unoccluded white support envelope.",
+    "source": "ph3_00078_.png; fixed common camera registration; negative sign mirrored",
+    "roi": "native pixels x1294..1379, y424..463; eye component at x1330,y444; color predicate (R-G<30 and R>95) or (B>R+12 and G>40); exclude other components",
+    "measurement": "4x rasterized actual skinned rest triangles and depth; visible IDs 3..6; fixed projection. Upper vertical error at x1351..1363, right horizontal error at y429..458. Approximate color boundary and registration, not exact anatomy.",
+    "metrics": [
+      {
+        "sign": -1,
+        "upper_mae_before": 2.9903846153846154,
+        "upper_mae_trial": 0.3557692307692308,
+        "right_mae_before": 1.8833333333333333,
+        "right_mae_trial": 0.49166666666666664,
+        "upper_max_before": 3.375,
+        "upper_max_trial": 0.875,
+        "right_max_before": 4.625,
+        "right_max_trial": 1.125
+      },
+      {
+        "sign": 1,
+        "upper_mae_before": 2.355769230769231,
+        "upper_mae_trial": 0.25,
+        "right_mae_before": 1.2333333333333334,
+        "right_mae_trial": 0.6166666666666667,
+        "upper_max_before": 3.375,
+        "upper_max_trial": 0.625,
+        "right_max_before": 3.375,
+        "right_max_trial": 1.625
+      }
+    ],
+    "trial_controls": {
+      "rim_indices": [
+        23,
+        26,
+        29,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        38,
+        40,
+        44,
+        48,
+        51,
+        54,
+        58,
+        62
+      ],
+      "delta_x_negative": [
+        0,
+        0,
+        0,
+        0,
+        0.2,
+        1.2,
+        2.5,
+        2,
+        1,
+        0.7,
+        1.2,
+        2.5,
+        3.5,
+        4,
+        3,
+        1,
+        0
+      ],
+      "delta_x_positive": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.3,
+        0.4,
+        0,
+        -0.8,
+        -1.7,
+        -1.8,
+        -0.7,
+        0.3,
+        2,
+        2,
+        0.5,
+        0
+      ],
+      "delta_y": [
+        0,
+        0.8,
+        3.4,
+        3.3,
+        2.9,
+        1.8,
+        0.8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "method": "PCHIP along shared rim, radial interpolation from center [1331+sign*dx,444]; interior radial fraction cubed, exterior linear taper to face boundary. Skin and white coupled. Lash row weights [0,.15,.45,.8,1], side tip fixed; exact projected triangle depth-order inequalities, clearance .05px, max adjustment 3px; unchanged iris."
+    },
+    "dark_iou": [
+      {
+        "sign": -1,
+        "front": [
+          0.4966460723742277,
+          0.5630225372591785
+        ],
+        "profile": [
+          0.42710557124165005,
+          0.412483955954874
+        ]
+      },
+      {
+        "sign": 1,
+        "front": [
+          0.6823498694516972,
+          0.6595068824686129
+        ],
+        "profile": [
+          0.4080292979546711,
+          0.3944692964619764
+        ]
+      }
+    ],
+    "trial_geometry": "Modified triangles checked against nine active parts and self in memory. No reported strict or nonshared intersections, coplanar overlaps, degeneracies, nonmanifold or duplicate faces. Not serialized, no reloaded candidate validation.",
+    "disposition": "Rejected due profile and one front dark-region regression; no trial GLB retained. The saved GLB remains 55026d23...; comparison shows rejected in-memory geometry in column 3. Local audit implementation executed; not added to remote script. No new remote files.",
+    "comparison_sha256": "1205bebeda2e0f724922d1f1158eabc64f43542ceb2f26e4da1fb05ae1907153",
+    "local_report_sha256": "0bce7b161b47e42bebcfadbc96e5b22e522e4c5fa54adc4b692c47a2f8b91699"
+  },
+  "previous_comparison_sha256": "23436aebdc3860a5852dbdd59ad8dc516b232d4af41ae7c7881f3469c561daaa"
 }
