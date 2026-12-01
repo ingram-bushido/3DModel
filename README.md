@@ -33,3 +33,11 @@
 - working/design.json: bee7b3fa6a72d44b1936b68011087a4f088f87df6bd456a855e088fdcc35f278
 - working/report.json: e540909b5864e592264546f25929a3f2e96bd8a5aa8982be8503422e57bafcb1
 - scripts/source_design_stage01.py: b6e5e86b17ddd6690dd021a4c15600e053b4bb6617e292a12ba9849b86c75fdb
+
+## 追加診断：鼻側遮蔽の個別分離と不採用試験（2026-12-01）
+- 現行GLB・原本GLB・正面/左右側面原画のSHA照合済み。背面は今回の再添付で縮小画像に置換され、旧原画のSHA不一致。背面は未検証。mainに原本実体なし。
+- 固定カメラ4倍CPU描画。既存身体または反対側まぶた非表示では鼻側白目幅不変。手前の新設皮膚パッチ1/2だけを非表示にすると0.533/0.475→7.446/7.091px。直接遮蔽原因を特定。原画の淡色境界は曖昧で、鼻側トレースは仮説（面積112.0625px²）と明記。
+- 共有奥行き場の3/5.5px試験は虹彩側面IoU悪化で不採用。虹彩固定・皮膚/支持面/まつ毛の4px局所場では鼻側幅2.031/1.318px、正面開口維持100%、奥側眼球露出0。ただしまつ毛に皮膚色の抜けを生じ、側面虹彩も微悪化のため不採用。試験GLBを一時保存・再読込、新規縮退0、面法線反転指標0、非対象bufferViewと原本BIN接頭部保持。試験GLB削除。現行基準GLB上書きなし。全三次元交差・動的・UE5未検証。
+- 診断再現：`OPENBLAS_NUM_THREADS=1 python scripts/source_design_stage01.py INPUT_ROOT working --audit-nasal-redesign PATH_TO_514af0d6_GLB`（原本4枚必要、読取専用）。等価ローカル処理実行済み、統合リモートCLI未実行。report.jsonのlatest_nasal_redesign_audit、design.jsonのnasal_redesign_plan参照。旧比較画像の正式基準は維持、今回不採用比較はローカルのみ、SHA-256 2db235f0116aa2446687b0fe27e4ceb19cd1b049ac457c5521b87c8dd4b72860。GLB/PNG転送未完了。
+- 再開点：皮膚の直接遮蔽とまつ毛付着を別制約で解く。虹彩側面輪郭を固定し鼻側淡色境界を独立再検討。工程01未合格、現行514af0d6基準維持。
+- 上記旧design/report/script SHA-256は追加診断前の履歴値。今回更新のGit blobは当該コミットで確認する。

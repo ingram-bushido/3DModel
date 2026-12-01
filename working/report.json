@@ -1162,5 +1162,208 @@
     "reproduction": "Read-only equivalent local audit executed. Added --audit-nasal-white to fixed remote script; complete remote wrapper not yet executed. Does not write files.",
     "binary_status": "Baseline GLB and existing comparison PNG present and hash verified locally; binary remote transfer still incomplete."
   },
-  "previous_script_sha256": "2ef5690bb061da06f4acf2f65febe858bea22846d5f7031cff4dc3fd56da487e"
+  "previous_script_sha256": "2ef5690bb061da06f4acf2f65febe858bea22846d5f7031cff4dc3fd56da487e",
+  "latest_nasal_redesign_audit": {
+    "status": "stage01 incomplete; all trials rejected; baseline unchanged",
+    "baseline_sha256": "514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5",
+    "baseline_bytes": 130485248,
+    "original_prefix_exact": true,
+    "individual_ablation": {
+      "minus": {
+        "full": [
+          18,
+          0.5333333333333333
+        ],
+        "hide_body": [
+          18,
+          0.5333333333333333
+        ],
+        "hide_near_skin": [
+          251.3125,
+          7.446296296296296
+        ],
+        "hide_far_skin": [
+          18,
+          0.5333333333333333
+        ]
+      },
+      "plus": {
+        "full": [
+          16.625,
+          0.475
+        ],
+        "hide_body": [
+          16.625,
+          0.475
+        ],
+        "hide_near_skin": [
+          248.1875,
+          7.0910714285714285
+        ],
+        "hide_far_skin": [
+          16.625,
+          0.475
+        ]
+      }
+    },
+    "units": "area native px², mean width native px",
+    "nasal_trace_hypothesis": [
+      [
+        53.5,
+        31
+      ],
+      [
+        59,
+        34
+      ],
+      [
+        58,
+        38
+      ],
+      [
+        56.5,
+        42
+      ],
+      [
+        54,
+        46
+      ],
+      [
+        51.5,
+        50
+      ],
+      [
+        48.5,
+        54
+      ],
+      [
+        46,
+        58
+      ],
+      [
+        44,
+        61
+      ],
+      [
+        44.5,
+        60
+      ],
+      [
+        47,
+        54
+      ],
+      [
+        49,
+        48
+      ],
+      [
+        52,
+        39
+      ]
+    ],
+    "trace_area_px2": 112.0625,
+    "trace_uncertainty": "Pale wedge blends into skin; proposed contour is hypothesis, not verified anatomical target. Identical normalized side originals.",
+    "trial_metrics": {
+      "baseline": {
+        "nasal_width": [
+          0.5333333333333333,
+          0.475
+        ],
+        "profile_iris_iou": [
+          0.7047287390029325,
+          0.7285217072723942
+        ],
+        "profile_open_union_hypothesis_iou": [
+          0.7189135535101967,
+          0.745012694958288
+        ],
+        "nasal_hypothesis_iou": [
+          0.09411146161934805,
+          0.09057203389830508
+        ]
+      },
+      "common_field_3": {
+        "nasal_width": [
+          0.8796296296296297,
+          0.6214285714285714
+        ],
+        "profile_iris_iou": [
+          0.6608681245858185,
+          0.6733235914921254
+        ],
+        "front_open_iou_vs_baseline": [
+          1,
+          1
+        ]
+      },
+      "common_field_5_5": {
+        "nasal_width": [
+          1.1592592592592592,
+          0.7767857142857143
+        ],
+        "profile_iris_iou": [
+          0.6018085908063301,
+          0.6046003785121561
+        ],
+        "front_open_iou_vs_baseline": [
+          1,
+          1
+        ]
+      },
+      "iris_fixed_4": {
+        "nasal_width": [
+          2.0314814814814817,
+          1.3178571428571428
+        ],
+        "nasal_area": [
+          68.5625,
+          46.125
+        ],
+        "nasal_hypothesis_iou": [
+          0.4421157684630739,
+          0.33986236103758605
+        ],
+        "profile_open_union_hypothesis_iou": [
+          0.7761968680089485,
+          0.7875408052230686
+        ],
+        "profile_open_mean_error": [
+          1.569275612004449,
+          1.4398666204348756
+        ],
+        "profile_open_max_error": [
+          5.75,
+          5.75
+        ],
+        "profile_iris_iou": [
+          0.7027126099706745,
+          0.7279721560725407
+        ],
+        "front_open_iou_vs_baseline": [
+          1,
+          1
+        ],
+        "front_iris_iou_vs_baseline": [
+          0.9954018392642943,
+          0.9982945132053406
+        ],
+        "far_eye_area": [
+          0,
+          0
+        ]
+      }
+    },
+    "rejected_reloaded": {
+      "sha256": "4e3157be8d46e8263863895c6b4c5adc53585f041f470d30b4f3a2ed6abc9fe9",
+      "bytes": 130485248,
+      "new_degenerate": 0,
+      "negative_face_normal_dot": 0,
+      "original_prefix_exact": true,
+      "reason": "New visible skin-colored holes in upper lash; slight side iris regression; full 3D intersection unverified; deleted after reload."
+    },
+    "comparison_trial_local_sha256": "2db235f0116aa2446687b0fe27e4ceb19cd1b049ac457c5521b87c8dd4b72860",
+    "local_detailed_report_sha256": "36f5910bf006138806c92b68f250475870bf664e76d5f671174996d0d2d71278",
+    "source_hashes": "Original front and side source hashes match. Back reference overwritten by resized upload; SHA c12d8254557b095b68b15e7ef81ea67374d42571cbcfdd39e54f152f46c34d2b, not original. No back evaluation.",
+    "limitations": "CPU static two-sided raster; no 3D contact/dynamics/UE5 clearance. Remote diagnostic wrapper not executed; equivalent local implementation executed. No GLB/PNG binary transfer."
+  }
 }

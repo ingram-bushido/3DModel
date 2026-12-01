@@ -2005,5 +2005,68 @@
       "Only base POSITION/NORMAL updated. Existing morph targets, skin weights and body preserved byte-for-byte, but dynamic gaze/blink and UE5 not qualified.",
       "Remote combined wrapper not executed; exact generation core with equivalent local renderer replayed from earlier uploaded GLB and matched saved SHA-256. GLB/PNG binary transfer remains incomplete."
     ]
+  },
+  "nasal_redesign_plan": {
+    "status": "not adopted",
+    "trace_hypothesis": [
+      [
+        53.5,
+        31
+      ],
+      [
+        59,
+        34
+      ],
+      [
+        58,
+        38
+      ],
+      [
+        56.5,
+        42
+      ],
+      [
+        54,
+        46
+      ],
+      [
+        51.5,
+        50
+      ],
+      [
+        48.5,
+        54
+      ],
+      [
+        46,
+        58
+      ],
+      [
+        44,
+        61
+      ],
+      [
+        44.5,
+        60
+      ],
+      [
+        47,
+        54
+      ],
+      [
+        49,
+        48
+      ],
+      [
+        52,
+        39
+      ]
+    ],
+    "confirmed_occluder": "near-side skin patch 1/2, not original body or lash",
+    "rejected_methods": [
+      "common depth field amplitudes 3 and 5.5 native px worsened iris side contour",
+      "iris-fixed field amplitude 4 native px increased visible nasal sclera but produced lash holes"
+    ],
+    "next": "Separate lash attachment and medial rim/support depth constraints; protect visible iris and independently refine pale wedge boundary; preserve baseline."
   }
 }

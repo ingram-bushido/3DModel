@@ -100,6 +100,61 @@ def render(ps,sg,side,zoom=2,solid=False,angle=None,return_depth=False):
  return (rgb,ids,z) if return_depth else (rgb,ids)
 
 
+# Read-only medial white redesign trials; never overwrite baseline.
+# Requires the four original source images for the existing registration loader.
+if len(sys.argv)==5 and sys.argv[3]=='--audit-nasal-redesign':
+ from scipy.spatial import cKDTree
+ from scipy.ndimage import binary_erosion,distance_transform_edt
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703]
+ rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ ar=Path(sys.argv[4]).read_bytes();assert sha(ar)=='514af0d6100cfe0050f48b1eae1552c76db6aae220459f8d9e442170ca4aa3a5'
+ ag,ab=unpack(ar);ap,at,_=load(ag,ab);tex.update(at);assert ab[:len(B)]==B
+ def near(sg):return 3+2*int(sg>0)
+ def maskpoly(poly,shape):
+  m=np.zeros(shape,np.uint8);cv2.fillPoly(m,[np.round(np.array(poly)*4).astype(np.int32)],1);return m.astype(bool)
+ def compare(a,b):
+  x=a^binary_erosion(a);y=b^binary_erosion(b)
+  if not x.any() or not y.any():return None
+  d=np.r_[distance_transform_edt(~x)[y],distance_transform_edt(~y)[x]]/4
+  return dict(iou=float((a&b).sum()/(a|b).sum()),mae=float(d.mean()),max=float(d.max()))
+ tr_n=[[53.5,31],[59,34],[58,38],[56.5,42],[54,46],[51.5,50],[48.5,54],[46,58],[44,61],[44.5,60],[47,54],[49,48],[52,39]]
+ tr_i=[[45,24],[50,23.5],[53,25],[53.5,31],[52,39],[49,48],[47,54],[44.5,60],[43,61],[41.5,60],[41.5,54],[42,46],[43,38],[44,29]]
+ tr_o=[[34,25],[39,24],[44,23.5],[49,23.5],[53,25],[54,29],[53,36],[51,44],[48,52],[45,59],[43,61],[41,60],[38,55],[35,49],[33,41],[33,33]]
+ def nasal(ids,sg,full=None):
+  w=near(sg);i=w+1;full=ids if full is None else full;counts=[]
+  for y in range(26*4,61*4):
+   a=np.flatnonzero(full[y]==i)
+   if len(a):counts.append(int(np.sum(ids[y,a.max()+1:]==w)))
+  return [sum(counts)/16,sum(counts)/4/max(1,len(counts))]
+ def make(amp,fixed):
+  ps=list(ap)
+  for sg in [-1,1]:
+   w=near(sg);p=1+int(sg>0);l=7+int(sg>0);tree=cKDTree(ap[p][0][480:]*rate)
+   iq=camera_project(ap[w+1][0],sg)-[1270,400,1348];cx=(iq[:,0].max()+iq[:,0].min())/2;cy=(iq[:,1].max()+iq[:,1].min())/2
+   for j in ([p,w,l] if fixed else [p,w,w+1,l]):
+    v,f,m,uv,no=ap[j];q=camera_project(v,sg)-[1270,400,1348];x,y=q[:,:2].T
+    dist=tree.query(v*rate)[0];taper=np.clip(dist/12,0,1);taper=taper*taper*(3-2*taper)
+    if fixed:
+     left=cx-22*np.sqrt(np.maximum(0,1-((y-cy)/21.8)**2));a=np.clip((left-x-.4)/6,0,1);a=a*a*(3-2*a)
+     dz=amp*a*np.exp(-.5*((x-27)/10)**2-.5*((y-43)/11)**2)*taper
+    else:dz=amp*np.exp(-.5*((x-27)/9)**2-.5*((y-43)/12)**2)*taper
+    vv=v.copy();vv[:,0]+=dz/rate;ps[j]=(vv,f,m,uv,no)
+  return ps
+ for sg in [-1,1]:
+  w=near(sg);full=render(ap,sg,1,4)[1]
+  for skip in [(),(0,),(1,),(2,),(7,8)]:
+   ps=[(v,f[:0] if n in skip else f,m,uv,no) for n,(v,f,m,uv,no) in enumerate(ap)]
+   print(json.dumps(dict(sign=sg,skip=skip,nasal=nasal(render(ps,sg,1,4)[1],sg,full))),flush=True)
+  front=render(ap,sg,0,4)[1]
+  for amp,fixed in [(0,False),(3,False),(5.5,False),(4,True)]:
+   ps=ap if not amp else make(amp,fixed);i=render(ps,sg,0,4)[1];ii=render(ps,sg,1,4)[1]
+   target=maskpoly(tr_n,ii.shape);iris=maskpoly(tr_i,ii.shape);op=maskpoly(tr_o,ii.shape)|target;ns=np.zeros(ii.shape,bool)
+   for y in range(26*4,61*4):
+    a=np.flatnonzero(ii[y]==w+1)
+    if len(a):ns[y,a.max()+1:]=ii[y,a.max()+1:]==w
+   print(json.dumps(dict(sign=sg,amp=amp,fixed=fixed,nasal=nasal(ii,sg),nasal_target=compare(ns,target),front_open=compare(np.isin(i,[w,w+1]),np.isin(front,[w,w+1])),front_iris=compare(i==w+1,front==w+1),profile_open=compare(np.isin(ii,[w,w+1]),op),profile_iris=compare(ii==w+1,iris),far=float(np.isin(ii,[near(-sg),near(-sg)+1]).sum()/16))),flush=True)
+ sys.exit(0)
+
 # Read-only nasal sclera visibility audit. Hide parts in the renderer only.
 # Compare all diagnostic passes with the full-render iris edge held fixed.
 if len(sys.argv)==5 and sys.argv[3]=='--audit-nasal-white':
