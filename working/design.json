@@ -2217,5 +2217,69 @@
       "replay_sha256": "f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d"
     },
     "next": "Separate tip/base and lower liner shapes in a geometry model which permits intended front-versus-profile occlusion without holes; maintain existing front opening, iris and white, root and body. Re-evaluate source vertical registration uncertainty and independently trace crease, iris lower contour and medial sclera. Continue stage01."
+  },
+  "upper_profile_refinement": {
+    "status": "Stage01 provisional adopted upper profile edge refinement; NOT qualified",
+    "previous": "f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d",
+    "current": "79924934cc7de6de3bb683cf4ed0b38391eb08484cba7bc5cbc118f8423d8e0d",
+    "method": "Preserve frontal XY, roots and last 25 vertices. For upper outer row y use source profile rightmost upper-mask x in that row, positive depth residual clipped 0..10px, Gaussian weight center y=15 sigma=2, smooth longitudinally sigma=2, cross-strip weights [1,.75,.45,.15,0]. Existing constrained L1 depth solve preserves front clearance, self depth order, face normal dot, adjacent depth and displacement differences.",
+    "source_height_diagnostic": {
+      "front_top_native_px": [
+        13,
+        14
+      ],
+      "profile_top_native_px": [
+        10,
+        10
+      ],
+      "model_top_native_px": [
+        13.5,
+        13.25
+      ],
+      "profile_upper_mask_area_above_front_top_px2": [
+        41,
+        68
+      ],
+      "note": "Fixed camera and threshold dependent. Drawing inconsistency, registration uncertainty and occlusion cannot be disentangled yet; no absolute 3D anatomical inference."
+    },
+    "decisions": {
+      "medial_skin_transfer": {
+        "front_max_before": [
+          7.945124291035352,
+          7.504165509901817
+        ],
+        "front_max_after": [
+          4.430011286667337,
+          4.123105625617661
+        ],
+        "alternate_profile_iou_before": [
+          0.4682952182952183,
+          0.4879593292900464
+        ],
+        "alternate_profile_iou_after": [
+          0.4544814227857017,
+          0.4769481106490689
+        ],
+        "reason": "profile worse and aperture changed"
+      },
+      "medial_separate_root_tip": {
+        "reason": "one negative normal dot; aperture changed"
+      },
+      "medial_anchor26": {
+        "alternate_front_iou_after": [
+          0.7811666473385133,
+          0.7332654161922455
+        ],
+        "reason": "blunt cut tip; threshold omits faint strands"
+      },
+      "independent_branch": {
+        "alternate_profile_iou_after": [
+          0.4715003465003465,
+          0.49884052800570816
+        ],
+        "reason": "unwanted upward spike"
+      }
+    },
+    "next": "Manually distinguish pale strands, root, main belt upper/lower boundaries and separate strand tips; verify stable reference landmarks and conflicting front/side heights before reconstructing coherent lash surface. Resolve medial sclera, iris lower edge and lower eyeliner after joint contour design. Do not repeat same unconstrained deformation or adopt metric-only improvement."
   }
 }

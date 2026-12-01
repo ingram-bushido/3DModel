@@ -1,13 +1,13 @@
 {
-  "status": "Stage01 provisional adopted; NOT stage qualification",
+  "status": "Stage01 provisional adopted upper profile edge refinement; NOT qualified",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "previous_baseline_sha256": "7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134",
-  "candidate_sha256": "f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d",
+  "previous_baseline_sha256": "f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d",
+  "candidate_sha256": "79924934cc7de6de3bb683cf4ed0b38391eb08484cba7bc5cbc118f8423d8e0d",
   "previous_report_commit": "bb4cdd5d440d28581481db2e88dea7dd9b02c785",
   "previous_report_sha256": "83d1764ed313f5a268be3874c406a0ed0a36827c0a190c36f67b7940b65b5311",
   "design_sha256": "bee7b3fa6a72d44b1936b68011087a4f088f87df6bd456a855e088fdcc35f278",
   "script_sha256": "b6e5e86b17ddd6690dd021a4c15600e053b4bb6617e292a12ba9849b86c75fdb",
-  "comparison_sha256": "46a58a5c373a2ab3fbc9917b812a35f3ea37ada49045d1411bd46327ccb1da27",
+  "comparison_sha256": "5e16e0f1b809b9033e528954d8aacc188bf788ef8804c9609de8348a53380272",
   "local_report_sha256": "6661c4be94e3dc66c6beb9e5d4c837cdc38951777f198e5586a1a8ed2e03d57b",
   "before_bytes": 130485236,
   "after_bytes": 130485248,
@@ -1952,5 +1952,247 @@
       "Local generation extract executed and reproduced exact SHA. Integrated remote wrapper not run. Full local report/comparison available in chat; binary GLB/PNG transfer to GitHub not completed."
     ],
     "next": "Separate tip/base and lower liner shapes in a geometry model which permits intended front-versus-profile occlusion without holes; maintain existing front opening, iris and white, root and body. Re-evaluate source vertical registration uncertainty and independently trace crease, iris lower contour and medial sclera. Continue stage01."
+  },
+  "latest_upper_profile_refinement": {
+    "status": "Stage01 provisional adopted upper profile edge refinement; NOT qualified",
+    "baseline_sha256": "f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d",
+    "candidate_sha256": "79924934cc7de6de3bb683cf4ed0b38391eb08484cba7bc5cbc118f8423d8e0d",
+    "candidate_bytes": 130485244,
+    "comparison_sha256": "5e16e0f1b809b9033e528954d8aacc188bf788ef8804c9609de8348a53380272",
+    "local_report_sha256": "931843690badd0a514869ec4e1dc9b8f8f542791d9bd9c5c0e9956e5f9ba0412",
+    "local_script_sha256": "e2cdfbef48619382ca0647b1950c2ae7f17190ba725dfc6219152b478ed566fa",
+    "plan": [
+      "Locate maximum visible contour residual in fixed registered reference and GLB separately by anatomical region.",
+      "Test root attachment vs tip geometry; reject visually blunt or protruding tips even if metrics improve.",
+      "Retain original frontal XY and solve depth target for upper profile outline with clearance, face normal and edge constraints.",
+      "Validate actual mesh after save/reload, independent replay, full region contours and 38 directions."
+    ],
+    "source_height_diagnostic": {
+      "front_top_native_px": [
+        13,
+        14
+      ],
+      "profile_top_native_px": [
+        10,
+        10
+      ],
+      "model_top_native_px": [
+        13.5,
+        13.25
+      ],
+      "profile_upper_mask_area_above_front_top_px2": [
+        41,
+        68
+      ],
+      "note": "Fixed camera and threshold dependent. Drawing inconsistency, registration uncertainty and occlusion cannot be disentangled yet; no absolute 3D anatomical inference."
+    },
+    "medial_dark_overextension_px": [
+      7.75,
+      6.5
+    ],
+    "rejected_trials": {
+      "medial_skin_transfer": {
+        "front_max_before": [
+          7.945124291035352,
+          7.504165509901817
+        ],
+        "front_max_after": [
+          4.430011286667337,
+          4.123105625617661
+        ],
+        "alternate_profile_iou_before": [
+          0.4682952182952183,
+          0.4879593292900464
+        ],
+        "alternate_profile_iou_after": [
+          0.4544814227857017,
+          0.4769481106490689
+        ],
+        "reason": "profile worse and aperture changed"
+      },
+      "medial_separate_root_tip": {
+        "reason": "one negative normal dot; aperture changed"
+      },
+      "medial_anchor26": {
+        "alternate_front_iou_after": [
+          0.7811666473385133,
+          0.7332654161922455
+        ],
+        "reason": "blunt cut tip; threshold omits faint strands"
+      },
+      "independent_branch": {
+        "alternate_profile_iou_after": [
+          0.4715003465003465,
+          0.49884052800570816
+        ],
+        "reason": "unwanted upward spike"
+      }
+    },
+    "adopted": {
+      "method": "Preserve frontal XY, roots and last 25 vertices. For upper outer row y use source profile rightmost upper-mask x in that row, positive depth residual clipped 0..10px, Gaussian weight center y=15 sigma=2, smooth longitudinally sigma=2, cross-strip weights [1,.75,.45,.15,0]. Existing constrained L1 depth solve preserves front clearance, self depth order, face normal dot, adjacent depth and displacement differences.",
+      "solver": [
+        {
+          "sign": -1,
+          "constraints": {
+            "0": 3185,
+            "1": 10627,
+            "3": 10752,
+            "4": 10013,
+            "self": 561
+          },
+          "max_depth_delta_px": 3,
+          "max_violation": 0,
+          "objective": 401.1508082901617
+        },
+        {
+          "sign": 1,
+          "constraints": {
+            "0": 3159,
+            "2": 10678,
+            "5": 10834,
+            "6": 8174,
+            "self": 375
+          },
+          "max_depth_delta_px": 3,
+          "max_violation": 3.552713678800501e-15,
+          "objective": 384.4270744444841
+        }
+      ],
+      "changed_parts": [
+        7,
+        8
+      ],
+      "changed_vertices": [
+        250,
+        250
+      ],
+      "fixed_vertices_each": 95,
+      "changed_bufferViews": [
+        1281,
+        1282,
+        1381,
+        1382
+      ],
+      "new_degenerate": 0,
+      "negative_face_normal_dot": 0,
+      "min_normal_cos": [
+        0.7574440344417288,
+        0.6679078840790752
+      ],
+      "aabb_triangle_pairs_after": [
+        5742,
+        5307
+      ],
+      "crossing_or_projected_near_touch_pairs_before": [
+        0,
+        0
+      ],
+      "crossing_or_projected_near_touch_pairs_after": [
+        0,
+        0
+      ],
+      "invalid_projections": [
+        0,
+        0
+      ],
+      "contact_threshold_native_px": 0.00001,
+      "shared_vertex_self_pairs_excluded": true,
+      "angle_sweep_views": 38,
+      "new_background_pixels": 0,
+      "opening_mask_diff": 0,
+      "iris_mask_diff": 0,
+      "far_eye_visible_at_profile": 0,
+      "all_non_target_bufferViews_exact": true,
+      "all_other_json_except_accessor_bounds_exact": true,
+      "original_binary_prefix_exact": true,
+      "joints": 67,
+      "animations": 6,
+      "local_replay_sha256": "79924934cc7de6de3bb683cf4ed0b38391eb08484cba7bc5cbc118f8423d8e0d",
+      "local_comparison_replay_sha256": "5e16e0f1b809b9033e528954d8aacc188bf788ef8804c9609de8348a53380272"
+    },
+    "profile_metrics": [
+      {
+        "sign": -1,
+        "upper_pigment": {
+          "iou": [
+            0.4611365719523373,
+            0.4629697525206233
+          ],
+          "mean": [
+            2.837625530785351,
+            2.8273708165527944
+          ],
+          "max": [
+            9.013878188659973,
+            8.131727983645296
+          ]
+        },
+        "alternate_upper_roi": {
+          "iou": [
+            0.4682952182952183,
+            0.47002772002772003
+          ],
+          "mean": [
+            2.93502733387964,
+            2.9285320564487054
+          ],
+          "max": [
+            9.013878188659973,
+            6.932712311931024
+          ]
+        },
+        "main_pigment_iou": [
+          0.49346,
+          0.49481
+        ],
+        "nasal_width_unchanged": 1.7185185185185186,
+        "nasal_area_unchanged": 58
+      },
+      {
+        "sign": 1,
+        "upper_pigment": {
+          "iou": [
+            0.48004142346074186,
+            0.48192430803991715
+          ],
+          "mean": [
+            2.6802473152595017,
+            2.6586566038145336
+          ],
+          "max": [
+            8.8670739254841,
+            7.6198753270640855
+          ]
+        },
+        "alternate_upper_roi": {
+          "iou": [
+            0.4879593292900464,
+            0.48974313235818767
+          ],
+          "mean": [
+            2.7572445908837935,
+            2.7360677302316923
+          ],
+          "max": [
+            8.8670739254841,
+            6.45174395028197
+          ]
+        },
+        "main_pigment_iou": [
+          0.50199,
+          0.50339
+        ],
+        "nasal_width_unchanged": 1.1107142857142858,
+        "nasal_area_unchanged": 38.875
+      }
+    ],
+    "other_regions": "Frontal aperture, iris, white, upper/lower pigment, brow unchanged; profile aperture, iris, white, lower pigment, brow unchanged. ROI-dependent errors are reported separately, not mixed.",
+    "limitations": [
+      "Visible improvement confined to side upper edge; overall source difference still large. Main-region upper pigment maximum errors 8.13/7.62px, not the narrower alternate ROI's 6.93/6.45px. Thin strands are not established by color threshold.",
+      "Source registration/trace uncertainty; original rear reference hash mismatch (not used). Static CPU; no dynamics or UE5.",
+      "3D projected overlap crossing/near-touch screening excludes self pairs sharing vertices; not proof of arbitrary minimum distance.",
+      "Local script reproduced both GLB and PNG hashes. Remote integrated GLB-generation branch not executed. GLB/PNG binary transfer not completed."
+    ],
+    "next": "Manually distinguish pale strands, root, main belt upper/lower boundaries and separate strand tips; verify stable reference landmarks and conflicting front/side heights before reconstructing coherent lash surface. Resolve medial sclera, iris lower edge and lower eyeliner after joint contour design. Do not repeat same unconstrained deformation or adopt metric-only improvement."
   }
 }

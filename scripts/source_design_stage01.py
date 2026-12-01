@@ -18,7 +18,7 @@ root,out=map(Path,sys.argv[1:3]);out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 source=root/'model.glb';raw=source.read_bytes();assert sha(raw)=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
 names=['ph3_00078_.png','ph3_00084_1.png','ph3_00084_.png','ph3_00087_.png']
-if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline')):
+if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline','--from-upper-profile-baseline')):
  assert [sha((root/p).read_bytes()) for p in names]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22','04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842']
 def unpack(b):
  n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n]),b[28+n:]
@@ -51,13 +51,14 @@ def load(g,buf):
 # Stage01 constrained lash depth reconstruction. Original fixed registration,
 # actual front/profile RGB raster, largest connected main-pigment boundary.
 # Input exact preceding model; reproduce adopted SHA before writing.
-if len(sys.argv)==5 and sys.argv[3]=='--from-lash-depth-baseline':
+if len(sys.argv)==5 and sys.argv[3] in ('--from-lash-depth-baseline','--from-upper-profile-baseline'):
+ upper_profile_mode=sys.argv[3]=='--from-upper-profile-baseline'
  from scipy.ndimage import gaussian_filter1d
  from scipy.sparse import coo_matrix
  from scipy.optimize import linprog
  import shapely
  from shapely import STRtree
- orig=raw;raw=Path(sys.argv[4]).read_bytes();assert sha(raw)=='7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134'
+ orig=raw;raw=Path(sys.argv[4]).read_bytes();assert sha(raw)==('f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d' if upper_profile_mode else '7cbb362e3fe9511ee1f56f9644845d74c5fdcf2640819c001cc2ff30c79b5134')
  assert [sha((root/p).read_bytes()) for p in names[:3]]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22']
  G,B=unpack(raw);OG,OB=unpack(orig);parts,tex,rec=load(G,B);assert B[:len(OB)]==OB
  sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703];scale=3.187733459448194;ty=-260.7883875466915;tx=-2087.645979287237;k=2496/1520;rate0=6000*k/scale;rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
@@ -123,8 +124,15 @@ if len(sys.argv)==5 and sys.argv[3]=='--from-lash-depth-baseline':
   q[:70]+=d[:,None,:]*np.array([1,.75,.45,.15,0])[None,:,None]
   diff=(q-old).reshape(-1,3);vv=v+np.c_[diff[:,2],sg*diff[:,0],-diff[:,1]]/rate
   return (vv,f,m,u,n),d
+ def upper_target(sg,q):
+  y=q[:350:5,1];x=q[:350:5,2];m=tar[sg,1]
+  hi=np.array([np.flatnonzero(r).max()/4 if r.any() else np.nan for r in m]);ok=np.isfinite(hi)
+  right=np.interp(y*4,np.flatnonzero(ok),hi[ok]);w=np.exp(-.5*((y-15.0)/2.0)**2)
+  d=np.clip(right-x,0,10)*w;d=gaussian_filter1d(d,2);z=q[:,2].copy()
+  z[:350]+=(d[:,None]*np.array([1,.75,.45,.15,0])[None,:]).ravel()
+  return z
  def depth_solve(sg):
-  j=7+int(sg>0);v,f,m,u,n=parts[j];original=project(v,sg)-[1270,400,1348];target=original.copy();target[:,2]=(project(warp(sg)[0][0],sg)-[1270,400,1348])[:,2];q=target.copy();N=len(v);target_z=target[:,2].copy();fixed=np.arange(N)%5==4;fixed[350:]=True
+  j=7+int(sg>0);v,f,m,u,n=parts[j];original=project(v,sg)-[1270,400,1348];target=original.copy();target[:,2]=upper_target(sg,original) if upper_profile_mode else (project(warp(sg)[0][0],sg)-[1270,400,1348])[:,2];q=target.copy();N=len(v);target_z=target[:,2].copy();fixed=np.arange(N)%5==4;fixed[350:]=True
   q[fixed]=original[fixed];a=q[f];mat=np.stack([a[:,0,:2]-a[:,2,:2],a[:,1,:2]-a[:,2,:2]],2);valid=abs(np.linalg.det(mat))>1e-9;ff=f[valid];a=a[valid];inv=np.linalg.inv(mat[valid]);polys=shapely.polygons(a[:,:,:2]);rr=[];cc=[];dd=[];bb=[];stats={}
   def add(cols,vals,b):
    rr.extend([len(bb)]*len(cols));cc.extend(cols);dd.extend(vals);bb.append(b)
@@ -173,7 +181,7 @@ if len(sys.argv)==5 and sys.argv[3]=='--from-lash-depth-baseline':
    if 'min' in ac:ac['min']=x.min(0).tolist();ac['max']=x.max(0).tolist()
  assert all(x['new_degenerate']==0 and x['negative_face_normal_dot']==0 and x['nonmanifold_edges']==0 and x['duplicate_index_faces']==0 and x['front_projection_sign_changes']==0 for x in geom)
  j=json.dumps(cg,separators=(',',':')).encode();j+=b' '*(-len(j)%4);cb+=b'\0'*(-len(cb)%4);payload=struct.pack('<4sII',b'glTF',2,28+len(j)+len(cb))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(cb),b'BIN\0')+cb
- assert sha(payload)=='f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d',sha(payload)
+ assert sha(payload)==('79924934cc7de6de3bb683cf4ed0b38391eb08484cba7bc5cbc118f8423d8e0d' if upper_profile_mode else 'f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d'),sha(payload)
  p=out/'diagnostic.glb';assert not p.exists() or sha(p.read_bytes())==sha(payload),'Refuse to overwrite differing file'
  p.write_bytes(payload);rr=p.read_bytes();rg,rb=unpack(rr);rp,rt,_=load(rg,rb);tex.update(rt)
  assert all(B[x.get('byteOffset',0):x.get('byteOffset',0)+x['byteLength']]==rb[x.get('byteOffset',0):x.get('byteOffset',0)+x['byteLength']] for i,x in enumerate(G['bufferViews']) if i not in changes) and rb[:len(OB)]==OB
@@ -182,7 +190,7 @@ if len(sys.argv)==5 and sys.argv[3]=='--from-lash-depth-baseline':
   if a['bufferView'] in changes:
    for key in ['min','max']:
     if key in b:a[key]=b[key]
- assert clean==G and sha(rr)=='f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d'
+ assert clean==G and sha(rr)==('79924934cc7de6de3bb683cf4ed0b38391eb08484cba7bc5cbc118f8423d8e0d' if upper_profile_mode else 'f9268262a7ebc169caeb5c01f104e66372e2ac53ffba90fb275b8f73a407ee2d')
  print('SAVED',sha(rr),len(rr),geom,flush=True)
  sys.exit(0)
 
