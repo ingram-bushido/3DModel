@@ -1,4 +1,102 @@
 {
+  "status": "unapproved static tip trial",
+  "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+  "input_sha256": "e3cedf8d6fc01b997da94f6c2a574e541c58b50f10cb2a83d086cf48dc1013f7",
+  "output_sha256": "1b910056855210f2c84ef9cdc85f8468147dbf0f1c83b04544353bd9b96a00ac",
+  "fits": [
+    {
+      "sign": -1,
+      "success": true,
+      "root_fixed": true,
+      "changed_vertices": 24,
+      "constraints": 1299,
+      "max_lateral_shift_px": 3.3936966673670668,
+      "max_forward_shift_px": 5.0,
+      "max_height_shift_px": 3.0,
+      "max_side_relief_px": 4.521142088034367,
+      "min_constraint": -1.7053025658242404e-11
+    },
+    {
+      "sign": 1,
+      "success": true,
+      "root_fixed": true,
+      "changed_vertices": 24,
+      "constraints": 1299,
+      "max_lateral_shift_px": 3.591911529148774,
+      "max_forward_shift_px": 5.0,
+      "max_height_shift_px": 3.0,
+      "max_side_relief_px": 1.5988385700338767,
+      "min_constraint": -4.547473508864641e-13
+    }
+  ],
+  "before": [
+    {
+      "sign": -1,
+      "side": 0,
+      "iou": 0.5711282410651717,
+      "extra": 342,
+      "missing": 270,
+      "lash_visible": 878
+    },
+    {
+      "sign": -1,
+      "side": 1,
+      "iou": 0.5426065162907269,
+      "extra": 79,
+      "missing": 286,
+      "lash_visible": 338
+    },
+    {
+      "sign": 1,
+      "side": 0,
+      "iou": 0.7318663406682967,
+      "extra": 258,
+      "missing": 71,
+      "lash_visible": 878
+    },
+    {
+      "sign": 1,
+      "side": 1,
+      "iou": 0.5166461159062885,
+      "extra": 92,
+      "missing": 300,
+      "lash_visible": 338
+    }
+  ],
+  "after": [
+    {
+      "sign": -1,
+      "side": 0,
+      "iou": 0.5699300699300699,
+      "extra": 345,
+      "missing": 270,
+      "lash_visible": 890
+    },
+    {
+      "sign": -1,
+      "side": 1,
+      "iou": 0.5513784461152882,
+      "extra": 79,
+      "missing": 279,
+      "lash_visible": 359
+    },
+    {
+      "sign": 1,
+      "side": 0,
+      "iou": 0.7265372168284789,
+      "extra": 267,
+      "missing": 71,
+      "lash_visible": 893
+    },
+    {
+      "sign": 1,
+      "side": 1,
+      "iou": 0.531442663378545,
+      "extra": 92,
+      "missing": 288,
+      "lash_visible": 359
+    }
+  ],
   "contacts": [
     {
       "part": 7,
@@ -183,725 +281,100 @@
       "near_coplanar_nonshared": 0
     }
   ],
-  "status": "stage01 not approved; two color trials and actual root reconstruction rejected",
-  "input_sha256": "e3cedf8d6fc01b997da94f6c2a574e541c58b50f10cb2a83d086cf48dc1013f7",
-  "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "output_sha256": "a127be8d46caab56dad0d5b6e25b0c3c33c0936929d06b5d20afccde1cacb9c0",
-  "base_and_nonlash_geometry_uv_normals_exact": true,
-  "rootfits": [
-    {
-      "sign": -1,
-      "success": true,
-      "quads": 273,
-      "constraints": 30164,
-      "max_front_relief_px": 0.6829212866498438,
-      "min_constraint": -1.8144419300369918e-10
-    },
-    {
-      "sign": 1,
-      "success": true,
-      "quads": 273,
-      "constraints": 30258,
-      "max_front_relief_px": 0.6834900992939765,
-      "min_constraint": -1.8144419300369918e-10
-    }
-  ],
-  "original_39_image_hashes_exact": true,
-  "source_buffer_prefix_exact": true,
-  "texture": [
-    {
-      "part": 0,
-      "changed": 766,
-      "cleanup": 1280,
-      "rim": 0,
-      "uv_conflict": 0,
-      "outside_changed": 0
-    },
-    {
-      "part": 1,
-      "changed": 413649,
-      "cleanup": 832594,
-      "rim": 110874,
-      "uv_conflict": 0,
-      "outside_changed": 0
-    },
-    {
-      "part": 2,
-      "changed": 417955,
-      "cleanup": 828527,
-      "rim": 110198,
-      "uv_conflict": 0,
-      "outside_changed": 0
-    }
-  ],
-  "metrics": [
-    {
-      "sign": -1,
-      "profile": false,
-      "model": "before",
-      "dark_iou": 0.5711282410651717,
-      "extra": 342,
-      "missing": 270
-    },
-    {
-      "sign": -1,
-      "profile": false,
-      "model": "after",
-      "dark_iou": 0.44080604534005036,
-      "extra": 503,
-      "missing": 385
-    },
-    {
-      "sign": 1,
-      "profile": false,
-      "model": "before",
-      "dark_iou": 0.7318663406682967,
-      "extra": 258,
-      "missing": 71
-    },
-    {
-      "sign": 1,
-      "profile": false,
-      "model": "after",
-      "dark_iou": 0.677992277992278,
-      "extra": 326,
-      "missing": 91
-    },
-    {
-      "sign": -1,
-      "profile": true,
-      "model": "before",
-      "dark_iou": 0.5426065162907269,
-      "extra": 79,
-      "missing": 286
-    },
-    {
-      "sign": -1,
-      "profile": true,
-      "model": "after",
-      "dark_iou": 0.38009049773755654,
-      "extra": 165,
-      "missing": 383
-    },
-    {
-      "sign": 1,
-      "profile": true,
-      "model": "before",
-      "dark_iou": 0.5166461159062885,
-      "extra": 92,
-      "missing": 300
-    },
-    {
-      "sign": 1,
-      "profile": true,
-      "model": "after",
-      "dark_iou": 0.3733031674208145,
-      "extra": 165,
-      "missing": 389
-    }
-  ],
   "sweep": [
     {
-      "sign": 1,
-      "angle": 0,
-      "id_difference": 753
-    },
-    {
-      "sign": 1,
-      "angle": 15,
-      "id_difference": 819
-    },
-    {
-      "sign": 1,
-      "angle": 30,
-      "id_difference": 839
-    },
-    {
-      "sign": 1,
-      "angle": 45,
-      "id_difference": 800
-    },
-    {
-      "sign": 1,
-      "angle": 60,
-      "id_difference": 705
-    },
-    {
-      "sign": 1,
-      "angle": 75,
-      "id_difference": 563
-    },
-    {
-      "sign": 1,
-      "angle": 90,
-      "id_difference": 366
-    },
-    {
       "sign": -1,
       "angle": 0,
-      "id_difference": 753,
-      "eye_mask_difference": 3,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 15,
-      "id_difference": 824,
-      "eye_mask_difference": 4,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 30,
-      "id_difference": 844,
-      "eye_mask_difference": 5,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 45,
-      "id_difference": 808,
-      "eye_mask_difference": 5,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 60,
-      "id_difference": 719,
-      "eye_mask_difference": 5,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 75,
-      "id_difference": 570,
-      "eye_mask_difference": 5,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": -1,
       "angle": 90,
-      "id_difference": 391,
-      "eye_mask_difference": 13,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 0,
-      "id_difference": 753,
-      "eye_mask_difference": 3,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 15,
-      "id_difference": 819,
-      "eye_mask_difference": 4,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 30,
-      "id_difference": 839,
-      "eye_mask_difference": 5,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 45,
-      "id_difference": 800,
-      "eye_mask_difference": 6,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 60,
-      "id_difference": 705,
-      "eye_mask_difference": 5,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 75,
-      "id_difference": 563,
-      "eye_mask_difference": 5,
+      "eye_mask_difference": 0,
       "closed_background": 0
     },
     {
       "sign": 1,
       "angle": 90,
-      "id_difference": 366,
-      "eye_mask_difference": 11,
+      "eye_mask_difference": 0,
       "closed_background": 0
     }
   ],
-  "comparison_sha256": "35d20ad3268994f53687b6f196155d9930fe26f306afdd523c0eff5fa57b7e9d",
-  "script_sha256": "83206978640cc92f8275fdfa4544b8d1b67e156379da9a7763d2257903c42e4a",
+  "nonlash_arrays_exact": true,
+  "all_faces_uv_exact": true,
+  "original_buffer_prefix_exact": true,
+  "comparison_sha256": "230086fd69f809e9b06f77a16bf4e46d5015921b92e557e7299f87a0cd7eae0b",
+  "script_sha256": "f1f193f7be90b63eb270380f007df081d25c9b49351341bb88869387524774b4",
   "limitations": [
-    "Original profile tip conflict not resolved; root strip is an exploratory fit.",
-    "Color cleanup is a static diagnostic; no final UV, rig, morph, or engine test.",
-    "Rim thickness parameters manually selected in native projection units; common 3D spatial field.",
-    "Only 14 unique angular conditions (2x sampling) plus four native views and 4x crops; no 48-condition sweep."
-  ],
-  "earlier_trials": {
-    "narrow_color": {
-      "status": "unapproved static geometry-anchored rim cleanup",
-      "input_sha256": "e3cedf8d6fc01b997da94f6c2a574e541c58b50f10cb2a83d086cf48dc1013f7",
-      "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-      "output_sha256": "618bb6209bd18391c4ca8bd430599d8dc0de67eb1f7678ac4e39f20cd4ca3c2b",
-      "geometry_uv_normals_exact": true,
-      "original_39_image_hashes_exact": true,
-      "source_buffer_prefix_exact": true,
-      "texture": [
-        {
-          "part": 0,
-          "changed": 0,
-          "cleanup": 0,
-          "rim": 0,
-          "uv_conflict": 0,
-          "outside_changed": 0
-        },
-        {
-          "part": 1,
-          "changed": 301316,
-          "cleanup": 670131,
-          "rim": 68887,
-          "uv_conflict": 0,
-          "outside_changed": 0
-        },
-        {
-          "part": 2,
-          "changed": 299745,
-          "cleanup": 667720,
-          "rim": 69493,
-          "uv_conflict": 0,
-          "outside_changed": 0
-        }
-      ],
-      "metrics": [
-        {
-          "sign": -1,
-          "profile": false,
-          "model": "before",
-          "dark_iou": 0.5711282410651717,
-          "extra": 342,
-          "missing": 270
-        },
-        {
-          "sign": -1,
-          "profile": false,
-          "model": "after",
-          "dark_iou": 0.41743725231175693,
-          "extra": 429,
-          "missing": 453
-        },
-        {
-          "sign": 1,
-          "profile": false,
-          "model": "before",
-          "dark_iou": 0.7318663406682967,
-          "extra": 258,
-          "missing": 71
-        },
-        {
-          "sign": 1,
-          "profile": false,
-          "model": "after",
-          "dark_iou": 0.5930324623911323,
-          "extra": 294,
-          "missing": 220
-        },
-        {
-          "sign": -1,
-          "profile": true,
-          "model": "before",
-          "dark_iou": 0.5426065162907269,
-          "extra": 79,
-          "missing": 286
-        },
-        {
-          "sign": -1,
-          "profile": true,
-          "model": "after",
-          "dark_iou": 0.4312039312039312,
-          "extra": 95,
-          "missing": 368
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "before",
-          "dark_iou": 0.5166461159062885,
-          "extra": 92,
-          "missing": 300
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "after",
-          "dark_iou": 0.41625615763546797,
-          "extra": 93,
-          "missing": 381
-        }
-      ],
-      "sweep": [
-        {
-          "sign": 1,
-          "angle": 0,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 15,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 30,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 45,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 60,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 75,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 90,
-          "id_difference": 0
-        },
-        {
-          "sign": -1,
-          "angle": 0,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 15,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 30,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 45,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 60,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 75,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 90,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 0,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 15,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 30,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 45,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 60,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 75,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 90,
-          "id_difference": 0,
-          "closed_background": 0
-        }
-      ],
-      "comparison_sha256": "a002734759da389d10a3f07741f2bb906ebc5ea279d797ac108f31ece98d2140",
-      "script_sha256": "69af6551757277e4ca9b77fcd492d0e2084ff374dd5748d745d5afeb8d756a7d",
-      "limitations": [
-        "Main lash geometry unchanged; original profile tip conflict not resolved.",
-        "Color cleanup is a static diagnostic; no final UV, rig, morph, or engine test.",
-        "Rim thickness parameters manually selected in native projection units; common 3D spatial field."
-      ]
-    },
-    "expanded_color": {
-      "status": "unapproved static geometry-anchored rim cleanup",
-      "input_sha256": "e3cedf8d6fc01b997da94f6c2a574e541c58b50f10cb2a83d086cf48dc1013f7",
-      "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-      "output_sha256": "17477e2ab3e26890c3cf1e8c591cf6692a05d55601f9c083145d5e2bbb786d4d",
-      "geometry_uv_normals_exact": true,
-      "original_39_image_hashes_exact": true,
-      "source_buffer_prefix_exact": true,
-      "texture": [
-        {
-          "part": 0,
-          "changed": 766,
-          "cleanup": 1280,
-          "rim": 0,
-          "uv_conflict": 0,
-          "outside_changed": 0
-        },
-        {
-          "part": 1,
-          "changed": 413649,
-          "cleanup": 832594,
-          "rim": 110874,
-          "uv_conflict": 0,
-          "outside_changed": 0
-        },
-        {
-          "part": 2,
-          "changed": 417955,
-          "cleanup": 828527,
-          "rim": 110198,
-          "uv_conflict": 0,
-          "outside_changed": 0
-        }
-      ],
-      "metrics": [
-        {
-          "sign": -1,
-          "profile": false,
-          "model": "before",
-          "dark_iou": 0.5711282410651717,
-          "extra": 342,
-          "missing": 270
-        },
-        {
-          "sign": -1,
-          "profile": false,
-          "model": "after",
-          "dark_iou": 0.42359767891682787,
-          "extra": 466,
-          "missing": 428
-        },
-        {
-          "sign": 1,
-          "profile": false,
-          "model": "before",
-          "dark_iou": 0.7318663406682967,
-          "extra": 258,
-          "missing": 71
-        },
-        {
-          "sign": 1,
-          "profile": false,
-          "model": "after",
-          "dark_iou": 0.6603174603174603,
-          "extra": 291,
-          "missing": 137
-        },
-        {
-          "sign": -1,
-          "profile": true,
-          "model": "before",
-          "dark_iou": 0.5426065162907269,
-          "extra": 79,
-          "missing": 286
-        },
-        {
-          "sign": -1,
-          "profile": true,
-          "model": "after",
-          "dark_iou": 0.3902147971360382,
-          "extra": 119,
-          "missing": 392
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "before",
-          "dark_iou": 0.5166461159062885,
-          "extra": 92,
-          "missing": 300
-        },
-        {
-          "sign": 1,
-          "profile": true,
-          "model": "after",
-          "dark_iou": 0.3902147971360382,
-          "extra": 119,
-          "missing": 392
-        }
-      ],
-      "sweep": [
-        {
-          "sign": 1,
-          "angle": 0,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 15,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 30,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 45,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 60,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 75,
-          "id_difference": 0
-        },
-        {
-          "sign": 1,
-          "angle": 90,
-          "id_difference": 0
-        },
-        {
-          "sign": -1,
-          "angle": 0,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 15,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 30,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 45,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 60,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 75,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": -1,
-          "angle": 90,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 0,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 15,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 30,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 45,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 60,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 75,
-          "id_difference": 0,
-          "closed_background": 0
-        },
-        {
-          "sign": 1,
-          "angle": 90,
-          "id_difference": 0,
-          "closed_background": 0
-        }
-      ],
-      "comparison_sha256": "7e87f105db5be5746d8883c4a7f762a07d7e42a9873e15fc39cf78b9963463f8",
-      "script_sha256": "2e2d717a6c620765c06478759ac3f2c80c365a1cfdd5dc54fc75df8add07a41a",
-      "limitations": [
-        "Main lash geometry unchanged; original profile tip conflict not resolved.",
-        "Color cleanup is a static diagnostic; no final UV, rig, morph, or engine test.",
-        "Rim thickness parameters manually selected in native projection units; common 3D spatial field."
-      ]
-    }
-  },
-  "decision": "All three trials rejected. Expanded cleanup removes old dark tip mass, but some gray fringe and seams remain. Rebuilt root removes visible front gap, but profile silhouette too short and nasal hook plus eye visibility change; all 4 dark IoU lower than retained input. No promotion. No view-dependent shader or sclera trimming applied."
+    "Only tail geometry edited; prior pigment remains.",
+    "Side constraint is not complete visual matching.",
+    "Static CPU; no production skin or morph integration."
+  ]
 }
