@@ -3582,5 +3582,204 @@
       "GLB and PNG binary transfer incomplete; local full solver script delivered separately."
     ],
     "next": "Continue Stage01; remaining angular medial outline, main belt/fine lash shape and attachment, iris lower contour, brow/crease. Require strict non-regression, not metric-only adoption."
+  },
+  "latest_paired_medial_rim_refinement": {
+    "status": "Stage01 provisional paired medial rim depth refinement, plus side only; NOT qualified",
+    "previous_baseline_sha256": "afeeca4b8d5f6d6e0c7c091a5e104a86bcee9fa5925ddd5fa83ab8246161671f",
+    "candidate_sha256": "df4a67a3fb5160c72fdf0d28a1707bfa6c9455c7888df1208a93f0817768a953",
+    "candidate_bytes": 130485244,
+    "comparison_sha256": "6cca373835bcf72977e186d35bc49aaf380141104a31d68856c8b952a737f419",
+    "local_report_sha256": "69c9436741736b42ce648d406a2943766e90cf98669972c39627b79f675150b0",
+    "local_script_sha256": "b077d4cc8834b508778673de30d67372aaf047451092d6665f0b64c245e359f6",
+    "method": "Measure row residual y31..45 under fixed registration, project skin rim 40 points to corresponding exact front XY sclera vertices; pair displacement equality and freeze all white vertices of triangles intersecting front iris projection. LP on skin+white depth, actual triangle-overlap order, max edge change and normal constraints, fixed outer skin. Use pre/post concavity-defect gate in addition to strict original 96 metrics, nasal width and front ID.",
+    "smoothness_metric": "Sum of positive second differences of 1-native-px sampled nasal aperture right edge after Gaussian filter sigma=2 at 4x sample grid, crop y32..46. Concavity-defect indicator only, not general curvature or independent source truth.",
+    "trials": [
+      {
+        "sign": -1,
+        "scale": 1,
+        "defect": [
+          0.6193643331355574,
+          0.9431178013596124
+        ],
+        "white_iou": 0.7044486859491998,
+        "nasal_width": 2.387037037037037,
+        "adopted": false
+      },
+      {
+        "sign": -1,
+        "scale": 0.5,
+        "defect": [
+          0.6193643331355574,
+          0.809641991087318
+        ],
+        "white_iou": 0.6988820241247425,
+        "nasal_width": 2.275925925925926,
+        "adopted": false
+      },
+      {
+        "sign": 1,
+        "scale": 1,
+        "defect": [
+          1.3114915499510005,
+          1.3582504357459442
+        ],
+        "white_iou": 0.7401598552254562,
+        "nasal_width": 1.9910714285714286,
+        "adopted": false
+      },
+      {
+        "sign": 1,
+        "scale": 0.5,
+        "defect": [
+          1.3114915499510005,
+          1.2723836605899024
+        ],
+        "white_iou": 0.734875983061101,
+        "nasal_width": 1.8696428571428572,
+        "adopted": true
+      }
+    ],
+    "saved_checks": [
+      {
+        "sign": -1,
+        "opening_iou": [
+          0.7744586831639416,
+          0.7744586831639416
+        ],
+        "white_iou": [
+          0.6910509272887843,
+          0.6910509272887843
+        ],
+        "nasal_width": [
+          2.164814814814815,
+          2.164814814814815
+        ],
+        "defect": [
+          0.6193643331355574,
+          0.6193643331355574
+        ],
+        "paired_rim_depth_gap_max_error": 0,
+        "white_vertices_under_iris_fixed": 424
+      },
+      {
+        "sign": 1,
+        "opening_iou": [
+          0.8127763240999729,
+          0.8164203316510454
+        ],
+        "opening_mean": [
+          1.2924957606104355,
+          1.2684752653750806
+        ],
+        "opening_max": [
+          5.75,
+          5.75
+        ],
+        "white_iou": [
+          0.7285952417032884,
+          0.734875983061101
+        ],
+        "white_mean": [
+          0.7743861430705744,
+          0.7702974346116414
+        ],
+        "white_max": [
+          7.75,
+          7.75
+        ],
+        "nasal_width": [
+          1.7553571428571428,
+          1.8696428571428572
+        ],
+        "nasal_area": [
+          61.4375,
+          65.4375
+        ],
+        "defect": [
+          1.3114915499510005,
+          1.2723836605899024
+        ],
+        "paired_rim_depth_gap_max_error": 4.547473508864641e-13,
+        "white_vertices_under_iris_fixed": 423
+      }
+    ],
+    "geometry": {
+      "changed_parts": [
+        2,
+        5
+      ],
+      "changed_vertices": [
+        47,
+        46
+      ],
+      "actual_changed_bufferViews": [
+        1299,
+        1300,
+        1303,
+        1304
+      ],
+      "fixed_iris": true,
+      "paired_rim_each": 40,
+      "contacts_before_after": [
+        [
+          396,
+          396
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "aabb_pairs": [
+        13877,
+        42330
+      ],
+      "min_normal_cos": [
+        0.9891696802560513,
+        0.9893038317053493
+      ],
+      "new_degenerate": 0,
+      "negative_face_dot": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_index_faces": 0,
+      "new_contacts": 0,
+      "invalid_projections": 0
+    },
+    "sweep": {
+      "views": 38,
+      "new_background": 0,
+      "opening_lost": 0,
+      "iris_delta": 0,
+      "new_hidden_lash": 0,
+      "far_eye": 0,
+      "opening_delta_max_samples": 67
+    },
+    "non_regression": {
+      "metrics_checked": 96,
+      "numerical_regressions": 0,
+      "front_id_unchanged": true,
+      "negative_side_byte_unchanged": true,
+      "original_BIN_prefix_exact": true,
+      "all_non_target_bufferViews_exact": true,
+      "all_non_target_JSON_except_accessor_bounds_exact": true,
+      "joints": 67,
+      "animations": 6
+    },
+    "replay": {
+      "local_full_generation_replay": true,
+      "local_comparison_replay": true,
+      "local_full_mode": "--smooth-nasal-stage01",
+      "byte_patch_segments": 41,
+      "changed_bytes": 1104,
+      "remote_mode": "--replay-paired-rim-delta",
+      "remote_integrated_wrapper_executed": false,
+      "binary_transfer": "not completed"
+    },
+    "limitations": [
+      "Source nasal trace and fixed registration approximate; concavity metric is a limited shape indicator.",
+      "Static CPU 38 discrete views, no oblique source, dynamic or UE5 validation. Contact screen excludes shared-vertex self pairs.",
+      "Improvement subtle; angular nasal outline and upper lash mismatch remain. Minus side rejected for concavity regression; do not scale same displacement further. Remote wrapper and GLB/PNG transfer incomplete."
+    ],
+    "next": "Identify visible-boundary owner of minus-side concavity before further shape redesign; maintain exact iris support and non-regression. Independently trace upper lash and medial skin; stage01 not approved."
   }
 }
