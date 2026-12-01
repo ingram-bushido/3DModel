@@ -1,7 +1,13 @@
 {
-  "status": "source-only working baseline with corrected mirror evaluation and continuous fixed lower liner, NOT APPROVED",
-  "previous_baseline_sha256": "1ef73bb61d67122ef420b416e1358b872d2778e5dcd475553b54896e477d7b87",
+  "status": "source-only measured monotone fixed lower liner; no geometry change; stage01 unapproved",
+  "previous_baseline_sha256": "e30734efdb76697fbd713eed6a137845addc1b7b99b2a0a26f8006bd08658176",
   "previous_all_geometry_arrays_exact": true,
+  "all_existing_primitive_attributes_indices_morphs_exact": true,
+  "all_non_target_bufferViews_exact": true,
+  "changed_bufferViews": [
+    1188,
+    1288
+  ],
   "reference_eye_observations": {
     "eyes": [
       {
@@ -476,7 +482,7 @@
       "visible_color_subset_best_iou": 0.8783098591549295,
       "limitations": "Color-selected visible subset; dark iris and thin lashes excluded. Apparent asymmetry is not assumed anatomical; retain common iris dimensions and existing geometry pending contour validation."
     },
-    "selected_change": "fixed lower outer liner begins smoothly at upper corner (425..429 px); all three-dimensional geometry retained; no free-tip trial adopted",
+    "selected_change": "measured fixed lower liner with monotone outer contour; preserve all existing geometry and previous pigment; upper-lash preflight rejected",
     "front_opening_controls_px": [
       [
         1294.0,
@@ -888,11 +894,1198 @@
       "Common registration is approximate, not camera calibration. Side references are mirror-equivalent.",
       "Upper opening hidden by lash; its provisional design boundary is the visible silhouette.",
       "Reference-derived projected eye ellipse and fixed outline are design choices, not unique anatomical solutions."
-    ]
+    ],
+    "lower_liner_plan": {
+      "scope": "retain aperture, white, iris, lash and body geometry; isolate upper lash and fixed lower liner",
+      "fit": "4x actual skin visibility, per-row front and profile dark label fit; widths 0..18px step .25; profile weight 2; smoothness penalty .65; max adjacent change 3.5px; raw fit did not constrain source seam or prove anatomical correspondence",
+      "selected": "continuous monotone outer contour with taper, anchored to upper junction; keep all previous lower pigment, extend on derived skin only",
+      "roi": "eye-only: native x <1393 front, <1420 profile, excludes nose contour",
+      "acceptance": "all four view dark masks non-regression, no extra gap/abrupt lower taper, visible eye and all geometry unchanged; no stage01 approval from color-only improvement"
+    },
+    "lower_liner_outer_controls_px": {
+      "-1": [
+        [
+          424,
+          1384
+        ],
+        [
+          426,
+          1380
+        ],
+        [
+          429,
+          1376
+        ],
+        [
+          432,
+          1373
+        ],
+        [
+          436,
+          1370.5
+        ],
+        [
+          440,
+          1368
+        ],
+        [
+          444,
+          1365.7
+        ],
+        [
+          448,
+          1362.1
+        ],
+        [
+          452,
+          1357.4
+        ],
+        [
+          456,
+          1350.5
+        ],
+        [
+          459,
+          1342.5
+        ],
+        [
+          462,
+          1330
+        ]
+      ],
+      "1": [
+        [
+          424,
+          1382
+        ],
+        [
+          426,
+          1378
+        ],
+        [
+          429,
+          1374
+        ],
+        [
+          432,
+          1372
+        ],
+        [
+          436,
+          1369.7
+        ],
+        [
+          440,
+          1367.3
+        ],
+        [
+          444,
+          1365.3
+        ],
+        [
+          448,
+          1361.7
+        ],
+        [
+          452,
+          1357
+        ],
+        [
+          456,
+          1350
+        ],
+        [
+          459,
+          1342.5
+        ],
+        [
+          462,
+          1330
+        ]
+      ]
+    },
+    "lower_liner_fit_observations": {
+      "-1": {
+        "y": [
+          425.5,
+          426.5,
+          427.5,
+          428.5,
+          429.5,
+          430.5,
+          431.5,
+          432.5,
+          433.5,
+          434.5,
+          435.5,
+          436.5,
+          437.5,
+          438.5,
+          439.5,
+          440.5,
+          441.5,
+          442.5,
+          443.5,
+          444.5,
+          445.5,
+          446.5,
+          447.5,
+          448.5,
+          449.5,
+          450.5,
+          451.5,
+          452.5,
+          453.5,
+          454.5,
+          455.5,
+          456.5,
+          457.5,
+          458.5,
+          459.5,
+          460.5
+        ],
+        "width": [
+          18.0,
+          18.0,
+          18.0,
+          17.0,
+          15.0,
+          13.25,
+          10.75,
+          9.0,
+          8.25,
+          8.0,
+          7.25,
+          7.25,
+          7.25,
+          7.5,
+          7.0,
+          7.0,
+          7.25,
+          7.25,
+          6.75,
+          6.5,
+          5.5,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "counts": [
+          [
+            0,
+            425.5,
+            84,
+            84
+          ],
+          [
+            0,
+            426.5,
+            131,
+            131
+          ],
+          [
+            0,
+            427.5,
+            238,
+            238
+          ],
+          [
+            0,
+            428.5,
+            284,
+            208
+          ],
+          [
+            0,
+            429.5,
+            279,
+            176
+          ],
+          [
+            0,
+            430.5,
+            351,
+            160
+          ],
+          [
+            0,
+            431.5,
+            350,
+            144
+          ],
+          [
+            0,
+            432.5,
+            352,
+            144
+          ],
+          [
+            0,
+            433.5,
+            352,
+            144
+          ],
+          [
+            0,
+            434.5,
+            353,
+            128
+          ],
+          [
+            0,
+            435.5,
+            353,
+            128
+          ],
+          [
+            0,
+            436.5,
+            351,
+            112
+          ],
+          [
+            0,
+            437.5,
+            354,
+            112
+          ],
+          [
+            0,
+            438.5,
+            354,
+            112
+          ],
+          [
+            0,
+            439.5,
+            354,
+            96
+          ],
+          [
+            0,
+            440.5,
+            354,
+            96
+          ],
+          [
+            0,
+            441.5,
+            354,
+            96
+          ],
+          [
+            0,
+            442.5,
+            353,
+            80
+          ],
+          [
+            0,
+            443.5,
+            352,
+            80
+          ],
+          [
+            0,
+            444.5,
+            352,
+            80
+          ],
+          [
+            0,
+            445.5,
+            352,
+            80
+          ],
+          [
+            0,
+            446.5,
+            352,
+            64
+          ],
+          [
+            0,
+            447.5,
+            354,
+            64
+          ],
+          [
+            0,
+            448.5,
+            352,
+            48
+          ],
+          [
+            0,
+            449.5,
+            351,
+            32
+          ],
+          [
+            0,
+            450.5,
+            354,
+            48
+          ],
+          [
+            0,
+            451.5,
+            354,
+            48
+          ],
+          [
+            0,
+            452.5,
+            352,
+            48
+          ],
+          [
+            0,
+            453.5,
+            353,
+            32
+          ],
+          [
+            0,
+            454.5,
+            350,
+            32
+          ],
+          [
+            0,
+            455.5,
+            351,
+            16
+          ],
+          [
+            0,
+            456.5,
+            351,
+            32
+          ],
+          [
+            0,
+            457.5,
+            351,
+            32
+          ],
+          [
+            0,
+            458.5,
+            351,
+            16
+          ],
+          [
+            0,
+            459.5,
+            351,
+            0
+          ],
+          [
+            0,
+            460.5,
+            350,
+            0
+          ],
+          [
+            1,
+            425.5,
+            17,
+            17
+          ],
+          [
+            1,
+            426.5,
+            44,
+            44
+          ],
+          [
+            1,
+            427.5,
+            120,
+            105
+          ],
+          [
+            1,
+            428.5,
+            151,
+            120
+          ],
+          [
+            1,
+            429.5,
+            165,
+            123
+          ],
+          [
+            1,
+            430.5,
+            297,
+            128
+          ],
+          [
+            1,
+            431.5,
+            340,
+            96
+          ],
+          [
+            1,
+            432.5,
+            368,
+            96
+          ],
+          [
+            1,
+            433.5,
+            372,
+            96
+          ],
+          [
+            1,
+            434.5,
+            375,
+            96
+          ],
+          [
+            1,
+            435.5,
+            376,
+            80
+          ],
+          [
+            1,
+            436.5,
+            378,
+            80
+          ],
+          [
+            1,
+            437.5,
+            380,
+            80
+          ],
+          [
+            1,
+            438.5,
+            384,
+            80
+          ],
+          [
+            1,
+            439.5,
+            386,
+            64
+          ],
+          [
+            1,
+            440.5,
+            389,
+            64
+          ],
+          [
+            1,
+            441.5,
+            392,
+            64
+          ],
+          [
+            1,
+            442.5,
+            395,
+            64
+          ],
+          [
+            1,
+            443.5,
+            396,
+            48
+          ],
+          [
+            1,
+            444.5,
+            400,
+            48
+          ],
+          [
+            1,
+            445.5,
+            402,
+            48
+          ],
+          [
+            1,
+            446.5,
+            404,
+            48
+          ],
+          [
+            1,
+            447.5,
+            408,
+            48
+          ],
+          [
+            1,
+            448.5,
+            411,
+            32
+          ],
+          [
+            1,
+            449.5,
+            414,
+            32
+          ],
+          [
+            1,
+            450.5,
+            419,
+            32
+          ],
+          [
+            1,
+            451.5,
+            424,
+            32
+          ],
+          [
+            1,
+            452.5,
+            430,
+            16
+          ],
+          [
+            1,
+            453.5,
+            436,
+            16
+          ],
+          [
+            1,
+            454.5,
+            443,
+            0
+          ],
+          [
+            1,
+            455.5,
+            451,
+            0
+          ],
+          [
+            1,
+            456.5,
+            458,
+            0
+          ],
+          [
+            1,
+            457.5,
+            447,
+            0
+          ],
+          [
+            1,
+            458.5,
+            418,
+            0
+          ],
+          [
+            1,
+            459.5,
+            385,
+            0
+          ],
+          [
+            1,
+            460.5,
+            344,
+            0
+          ]
+        ],
+        "cost": 302.12750000000005
+      },
+      "1": {
+        "y": [
+          425.5,
+          426.5,
+          427.5,
+          428.5,
+          429.5,
+          430.5,
+          431.5,
+          432.5,
+          433.5,
+          434.5,
+          435.5,
+          436.5,
+          437.5,
+          438.5,
+          439.5,
+          440.5,
+          441.5,
+          442.5,
+          443.5,
+          444.5,
+          445.5,
+          446.5,
+          447.5,
+          448.5,
+          449.5,
+          450.5,
+          451.5,
+          452.5,
+          453.5,
+          454.5,
+          455.5,
+          456.5,
+          457.5,
+          458.5,
+          459.5,
+          460.5
+        ],
+        "width": [
+          15.0,
+          15.5,
+          14.75,
+          13.25,
+          12.0,
+          11.0,
+          9.25,
+          8.25,
+          7.75,
+          7.5,
+          7.0,
+          7.0,
+          7.0,
+          7.25,
+          6.75,
+          7.0,
+          7.0,
+          7.25,
+          6.75,
+          6.25,
+          5.5,
+          5.5,
+          5.75,
+          5.25,
+          3.0,
+          1.5,
+          0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "counts": [
+          [
+            0,
+            425.5,
+            87,
+            67
+          ],
+          [
+            0,
+            426.5,
+            139,
+            91
+          ],
+          [
+            0,
+            427.5,
+            243,
+            173
+          ],
+          [
+            0,
+            428.5,
+            288,
+            192
+          ],
+          [
+            0,
+            429.5,
+            272,
+            160
+          ],
+          [
+            0,
+            430.5,
+            338,
+            144
+          ],
+          [
+            0,
+            431.5,
+            353,
+            144
+          ],
+          [
+            0,
+            432.5,
+            352,
+            128
+          ],
+          [
+            0,
+            433.5,
+            352,
+            112
+          ],
+          [
+            0,
+            434.5,
+            352,
+            116
+          ],
+          [
+            0,
+            435.5,
+            352,
+            104
+          ],
+          [
+            0,
+            436.5,
+            354,
+            110
+          ],
+          [
+            0,
+            437.5,
+            352,
+            96
+          ],
+          [
+            0,
+            438.5,
+            352,
+            108
+          ],
+          [
+            0,
+            439.5,
+            352,
+            96
+          ],
+          [
+            0,
+            440.5,
+            352,
+            92
+          ],
+          [
+            0,
+            441.5,
+            352,
+            96
+          ],
+          [
+            0,
+            442.5,
+            352,
+            80
+          ],
+          [
+            0,
+            443.5,
+            351,
+            80
+          ],
+          [
+            0,
+            444.5,
+            350,
+            80
+          ],
+          [
+            0,
+            445.5,
+            350,
+            80
+          ],
+          [
+            0,
+            446.5,
+            352,
+            64
+          ],
+          [
+            0,
+            447.5,
+            352,
+            80
+          ],
+          [
+            0,
+            448.5,
+            351,
+            64
+          ],
+          [
+            0,
+            449.5,
+            354,
+            64
+          ],
+          [
+            0,
+            450.5,
+            352,
+            64
+          ],
+          [
+            0,
+            451.5,
+            352,
+            48
+          ],
+          [
+            0,
+            452.5,
+            351,
+            48
+          ],
+          [
+            0,
+            453.5,
+            352,
+            48
+          ],
+          [
+            0,
+            454.5,
+            352,
+            48
+          ],
+          [
+            0,
+            455.5,
+            351,
+            32
+          ],
+          [
+            0,
+            456.5,
+            353,
+            32
+          ],
+          [
+            0,
+            457.5,
+            352,
+            32
+          ],
+          [
+            0,
+            458.5,
+            351,
+            32
+          ],
+          [
+            0,
+            459.5,
+            352,
+            32
+          ],
+          [
+            0,
+            460.5,
+            349,
+            16
+          ],
+          [
+            1,
+            425.5,
+            18,
+            18
+          ],
+          [
+            1,
+            426.5,
+            43,
+            43
+          ],
+          [
+            1,
+            427.5,
+            118,
+            103
+          ],
+          [
+            1,
+            428.5,
+            151,
+            120
+          ],
+          [
+            1,
+            429.5,
+            147,
+            120
+          ],
+          [
+            1,
+            430.5,
+            314,
+            124
+          ],
+          [
+            1,
+            431.5,
+            374,
+            96
+          ],
+          [
+            1,
+            432.5,
+            372,
+            96
+          ],
+          [
+            1,
+            433.5,
+            372,
+            96
+          ],
+          [
+            1,
+            434.5,
+            375,
+            96
+          ],
+          [
+            1,
+            435.5,
+            376,
+            80
+          ],
+          [
+            1,
+            436.5,
+            378,
+            80
+          ],
+          [
+            1,
+            437.5,
+            380,
+            80
+          ],
+          [
+            1,
+            438.5,
+            384,
+            80
+          ],
+          [
+            1,
+            439.5,
+            386,
+            64
+          ],
+          [
+            1,
+            440.5,
+            389,
+            64
+          ],
+          [
+            1,
+            441.5,
+            392,
+            64
+          ],
+          [
+            1,
+            442.5,
+            395,
+            64
+          ],
+          [
+            1,
+            443.5,
+            396,
+            48
+          ],
+          [
+            1,
+            444.5,
+            400,
+            48
+          ],
+          [
+            1,
+            445.5,
+            402,
+            48
+          ],
+          [
+            1,
+            446.5,
+            404,
+            48
+          ],
+          [
+            1,
+            447.5,
+            408,
+            48
+          ],
+          [
+            1,
+            448.5,
+            411,
+            32
+          ],
+          [
+            1,
+            449.5,
+            414,
+            32
+          ],
+          [
+            1,
+            450.5,
+            419,
+            32
+          ],
+          [
+            1,
+            451.5,
+            424,
+            32
+          ],
+          [
+            1,
+            452.5,
+            430,
+            16
+          ],
+          [
+            1,
+            453.5,
+            436,
+            16
+          ],
+          [
+            1,
+            454.5,
+            443,
+            0
+          ],
+          [
+            1,
+            455.5,
+            451,
+            0
+          ],
+          [
+            1,
+            456.5,
+            458,
+            0
+          ],
+          [
+            1,
+            457.5,
+            447,
+            0
+          ],
+          [
+            1,
+            458.5,
+            418,
+            0
+          ],
+          [
+            1,
+            459.5,
+            385,
+            0
+          ],
+          [
+            1,
+            460.5,
+            344,
+            0
+          ]
+        ],
+        "cost": 241.2725
+      }
+    },
+    "upper_lash_preflight": {
+      "status": "rejected, in-memory evaluated triangle preview only",
+      "front_dark_iou_before_after": [
+        [
+          0.41595092024539876,
+          0.6807261078483716
+        ],
+        [
+          0.6196589975349219,
+          0.7381988253208615
+        ]
+      ],
+      "profile_dark_iou_before_after": [
+        [
+          0.33689538807649044,
+          0.29559748427672955
+        ],
+        [
+          0.3375263527758257,
+          0.3605061605061605
+        ]
+      ],
+      "eye_id_sample_deltas_4x_front": [
+        -3425,
+        -1012
+      ],
+      "eye_id_sample_deltas_4x_profile": [
+        -925,
+        -254
+      ],
+      "reason": "side bulges, unilateral profile regression, changed visible eye; not serialized or adopted; preflight reference used bilinear resize, scores are not final evaluation"
+    }
   },
-  "design_sha256": "f36acc48e4565c64ea36159391213cfd973010e1ae9af5ddfb9e30eaf95540cb",
+  "design_sha256": "4a8a959fabee2b3394f44907604ae0f68a32da1e0ade9cf55dbfd2b3aa25b3a3",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "candidate_sha256": "e30734efdb76697fbd713eed6a137845addc1b7b99b2a0a26f8006bd08658176",
+  "candidate_sha256": "540581cab8dd774303b41697a984b035c8707986c13f0aab902fae352b611ca8",
+  "lower_liner_texture_changes": [
+    {
+      "sign": -1,
+      "derived_image_index": 39,
+      "changed_texels": 5031,
+      "changed_outside_extension": 0,
+      "before_rgb_sha256": "6d45da14b42eb376b14f0c157eb6ce0fe5b9ac4cfc3dd3f229fdddc45eb2eecd",
+      "after_rgb_sha256": "7c56a3b5db05af8f11c8624f70fddc5a071413915b6924a8822354f3d6eafd76"
+    },
+    {
+      "sign": 1,
+      "derived_image_index": 42,
+      "changed_texels": 3986,
+      "changed_outside_extension": 0,
+      "before_rgb_sha256": "4515aac7d8717ec09ae2179202001b82dedb5164e9d78c41a097d857184025ed",
+      "after_rgb_sha256": "f5e72fd6cfeb0b872878bac960207e572f1c0170d330ea24e5719edfa32263d1"
+    }
+  ],
   "preservation": {
     "original_binary_prefix": true,
     "body_geometry_and_skin_primitive_exact": true,
@@ -1328,6 +2521,7 @@
       "near_coplanar_nonshared": 0
     }
   ],
+  "contact_audit_basis": "Prior exact static triangle audit is transferable: evaluated vertices and triangle indices bit-identical for all nine active primitives. No new triangle-pair execution in this run.",
   "metrics": [
     {
       "sign": -1,
@@ -1348,9 +2542,9 @@
         ],
         "closed_background": 0
       },
-      "dark_iou_before": 0.45388253843121795,
-      "dark_iou_after": 0.4135288237254249,
-      "previous_dark_iou": 0.4123224746091281,
+      "dark_iou_before": 0.46360415492390694,
+      "dark_iou_after": 0.4700304916252454,
+      "previous_dark_iou": 0.41714285714285715,
       "previous_eye_id_difference": 0
     },
     {
@@ -1372,9 +2566,9 @@
         ],
         "closed_background": 0
       },
-      "dark_iou_before": 0.26637049204808483,
-      "dark_iou_after": 0.6152123001730985,
-      "previous_dark_iou": 0.5954443538524256,
+      "dark_iou_before": 0.2683844273086327,
+      "dark_iou_after": 0.6673971764945722,
+      "previous_dark_iou": 0.617223414036163,
       "previous_eye_id_difference": 0
     },
     {
@@ -1396,9 +2590,9 @@
         ],
         "closed_background": 0
       },
-      "dark_iou_before": 0.22218206227087314,
-      "dark_iou_after": 0.31327652377545046,
-      "previous_dark_iou": 0.308809993425378,
+      "dark_iou_before": 0.2352008745558896,
+      "dark_iou_after": 0.4117485021692721,
+      "previous_dark_iou": 0.3367596671561429,
       "previous_eye_id_difference": 0
     },
     {
@@ -1420,9 +2614,9 @@
         ],
         "closed_background": 0
       },
-      "dark_iou_before": 0.2207309518893248,
-      "dark_iou_after": 0.31369871919901177,
-      "previous_dark_iou": 0.3095676172953082,
+      "dark_iou_before": 0.23366120218579234,
+      "dark_iou_after": 0.392620232172471,
+      "previous_dark_iou": 0.33720036340764553,
       "previous_eye_id_difference": 0
     }
   ],
@@ -1774,13 +2968,11 @@
       43.599927152931514
     ]
   ],
-  "comparison_sha256": "9407c31627c7d30e39b7f039862e4936822878a0b5206807241cb1c5cf409eff",
-  "script_sha256": "35cc2443d6892f7718bbf921042b01ed376b8b92d5de81f76d5f66347b40cc18",
+  "comparison_sha256": "ec52a150f2267c2ce5f4c0366999e729f12423fc763bfdfa7b84143a8d556e7f",
+  "script_sha256": "0622677c5f53b6626688949769e938bb2cac31373f272c312cf6156cc5bf1ca5",
   "limitations": [
-    "New eye-region topology, skin UV, preview textures and eye targets differ from source. Existing source animations retained, no claim of working blink/wink/continuous gaze; old disconnected eyelid/lash animation nodes unchanged, new lashes lack blink targets.",
-    "Eye iris uses retained original fan triangulation; all new skin/white/lash editing faces are quads.",
-    "CPU two-sided base-color rest-pose preview, not UE5.",
-    "Source aperture fit target was used in construction, so polygon overlap is not independent reference validation.",
-    "Approximate registration and manually traced visible boundary. Per-eye reference color observations are not anatomical contours. Design coordinates retained; corrected camera projection used for comparison. Free-tip trial not incorporated."
+    "CPU two-sided static rendering, no UE5 or dynamics. Final helper executed on verified previous source-generated baseline; full source-only rerun of final code not performed. Saved-GLB validation verified geometry and all primitive attributes/indices/morphs exactly and reran all 48 views.",
+    "Lower liner fitted on skin from measured native-pixel reference dark predicate; reference used for fitting, not independent. Nose excluded from eye ROI; not comparable with previous wider-ROI scores.",
+    "Upper lash geometric trial rejected (in-memory only). First lower liner width trial saved (SHA-256 30431f42f2efbb3fd8583ad952832b068caeeeec3b38d008e17ffc068024f3d1) but not retained due to abrupt taper. Final fixed material smoother but side contour still not fully matching."
   ]
 }
