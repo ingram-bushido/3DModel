@@ -1,614 +1,2075 @@
 {
-  "original_39_image_hashes_match": true,
-  "tip_audit": [
+  "status": "unapproved; concealed sclera trim and local skin warp trial",
+  "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+  "input_sha256": "e3cedf8d6fc01b997da94f6c2a574e541c58b50f10cb2a83d086cf48dc1013f7",
+  "trim_sha256": "1d0eca115e2c9d2fb29f79f8504a60fe8a6859fa723133f4756a73973c5e9735",
+  "warp_sha256": "66af5a7431855bb74854f2c0ea322a7f3a6d6f0f6adfbf9f3c6da7d9c793f436",
+  "reference_hashes": {
+    "ph3_00084_1.png": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+    "ph3_00078_.png": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+    "ph3_00084_.png": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
+    "ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
+  },
+  "trim": [
+    {
+      "part": 3,
+      "faces_before": 1920,
+      "faces_after": 1280,
+      "removed_quads": 320
+    },
+    {
+      "part": 5,
+      "faces_before": 1920,
+      "faces_after": 1280,
+      "removed_quads": 320
+    }
+  ],
+  "warp_changes": [
+    {
+      "part": 0,
+      "changed_vertices": 786,
+      "max_displacement_native_px": 18.999860403947498,
+      "min_jacobian": -0.3770584248101481,
+      "negative_jacobian_vertices": 76,
+      "max_face_rotation_deg": 48.016167466506566
+    },
+    {
+      "part": 1,
+      "changed_vertices": 65,
+      "max_displacement_native_px": 18.94353609963023,
+      "min_jacobian": -0.2416980334700647,
+      "negative_jacobian_vertices": 5,
+      "max_face_rotation_deg": 124.77355098925689
+    },
+    {
+      "part": 2,
+      "changed_vertices": 65,
+      "max_displacement_native_px": 18.999860403947498,
+      "min_jacobian": -0.2450799107759522,
+      "negative_jacobian_vertices": 5,
+      "max_face_rotation_deg": 145.3132783359651
+    },
+    {
+      "part": 3,
+      "changed_vertices": 62,
+      "max_displacement_native_px": 17.661729317835643,
+      "min_jacobian": -0.2600996954415692,
+      "negative_jacobian_vertices": 7,
+      "max_face_rotation_deg": 2.6587306452052593
+    },
+    {
+      "part": 5,
+      "changed_vertices": 61,
+      "max_displacement_native_px": 18.196085796102683,
+      "min_jacobian": -0.2452892813280923,
+      "negative_jacobian_vertices": 6,
+      "max_face_rotation_deg": 2.6587306452052593
+    }
+  ],
+  "sweep": [
     {
       "sign": -1,
-      "side_requested": [
-        [
-          1360.0,
-          418.0
-        ],
-        [
-          1364.0,
-          419.0
-        ],
-        [
-          1368.0,
-          420.0
-        ],
-        [
-          1372.0,
-          421.0
-        ],
-        [
-          1376.0,
-          422.0
-        ],
-        [
-          1380.0,
-          423.0
-        ]
+      "angle": 0,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 5,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 10,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 15,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 20,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 25,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 30,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 35,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 40,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 45,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 50,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 55,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 60,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 65,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 70,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 75,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 80,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 85,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 90,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 0,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 5,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 10,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 15,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 20,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 25,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 30,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 35,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 40,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 45,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 50,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 55,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 60,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 65,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 70,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 75,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 80,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 85,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 90,
+      "zoom": 2,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 0,
+      "zoom": 4,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 30,
+      "zoom": 4,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 45,
+      "zoom": 4,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 75,
+      "zoom": 4,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": -1,
+      "angle": 90,
+      "zoom": 4,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 0,
+      "zoom": 4,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 30,
+      "zoom": 4,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 45,
+      "zoom": 4,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 75,
+      "zoom": 4,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "angle": 90,
+      "zoom": 4,
+      "trim_eye_difference": 0,
+      "warp_eye_added": 0,
+      "warp_eye_lost": 0,
+      "closed_background": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        0,
+        0
       ],
-      "surface_points_front_height_side": [
-        [
-          1394.9449636489778,
-          418.12499999999994,
-          1360.1250000000002
-        ],
-        [
-          1391.6539729031779,
-          419.125,
-          1364.125
-        ],
-        [
-          1388.3923345325923,
-          420.12500000000006,
-          1368.125
-        ],
-        [
-          1385.5647717291968,
-          421.125,
-          1372.125
-        ],
-        [
-          1381.561415542641,
-          422.125,
-          1376.125
-        ],
-        [
-          1373.812473579328,
-          423.125,
-          1380.125
-        ]
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        1,
+        0
       ],
-      "skin_part_ids": [
-        0,
-        0,
-        0,
-        0,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
         1,
         1
       ],
-      "front_mask_at_projection": [
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
     },
     {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        3,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        3,
+        1
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        3,
+        3
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        4,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        4,
+        1
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        4,
+        3
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        4,
+        4
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        7,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        7,
+        1
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        7,
+        3
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        7,
+        4
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        7,
+        7
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        9,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        9,
+        1
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        9,
+        3
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        9,
+        4
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        9,
+        7
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "parts": [
+        9,
+        9
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
       "sign": 1,
-      "side_requested": [
-        [
-          1360.0,
-          418.0
-        ],
-        [
-          1364.0,
-          419.0
-        ],
-        [
-          1368.0,
-          420.0
-        ],
-        [
-          1372.0,
-          421.0
-        ],
-        [
-          1376.0,
-          422.0
-        ],
-        [
-          1380.0,
-          423.0
-        ]
+      "parts": [
+        0,
+        0
       ],
-      "surface_points_front_height_side": [
-        [
-          1394.70382224149,
-          418.125,
-          1360.125
-        ],
-        [
-          1391.6435250469974,
-          419.125,
-          1364.125
-        ],
-        [
-          1388.6177160763232,
-          420.125,
-          1368.125
-        ],
-        [
-          1385.8287834132175,
-          421.125,
-          1372.125
-        ],
-        [
-          1382.1057449394982,
-          422.12499999999994,
-          1376.125
-        ],
-        [
-          1376.3840988248032,
-          423.125,
-          1380.125
-        ]
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        2,
+        0
       ],
-      "skin_part_ids": [
-        0,
-        0,
-        0,
-        0,
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
         2,
         2
       ],
-      "front_mask_at_projection": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        true
-      ]
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        5,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        5,
+        2
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        5,
+        5
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        6,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        6,
+        2
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        6,
+        5
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        6,
+        6
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        8,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        8,
+        2
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        8,
+        5
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        8,
+        6
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        8,
+        8
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        10,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        10,
+        2
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        10,
+        5
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        10,
+        6
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        10,
+        8
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "parts": [
+        10,
+        10
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        0,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        1,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        1,
+        1
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        3,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        3,
+        1
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        3,
+        3
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        4,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        4,
+        1
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        4,
+        3
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        4,
+        4
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        7,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        7,
+        1
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        7,
+        3
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        7,
+        4
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        7,
+        7
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        9,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        9,
+        1
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        9,
+        3
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        9,
+        4
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        9,
+        7
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "parts": [
+        9,
+        9
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        0,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        2,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        2,
+        2
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        5,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        5,
+        2
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        5,
+        5
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        6,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        6,
+        2
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        6,
+        5
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        6,
+        6
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        8,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        8,
+        2
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        8,
+        5
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        8,
+        6
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        8,
+        8
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        10,
+        0
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        10,
+        2
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        10,
+        5
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        10,
+        6
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        10,
+        8
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "parts": [
+        10,
+        10
+      ],
+      "strict": 0,
+      "nonshared_boundary": 0,
+      "near_coplanar_overlap": 0,
+      "near_coplanar_nonshared": 0
     }
   ],
-  "angle_sweep": [
+  "tip_feasibility": [
     {
+      "model": "before",
       "sign": -1,
-      "angle": 0,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 747
+      "side_point": [
+        1360,
+        418
+      ],
+      "side_skin_depth": 1394.9449636489778,
+      "feasible_samples": 0
     },
     {
-      "sign": 1,
-      "angle": 0,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 747
-    },
-    {
+      "model": "before",
       "sign": -1,
-      "angle": 15,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 796
+      "side_point": [
+        1364,
+        419
+      ],
+      "side_skin_depth": 1391.6539729031779,
+      "feasible_samples": 0
     },
     {
-      "sign": 1,
-      "angle": 15,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 789
-    },
-    {
+      "model": "before",
       "sign": -1,
-      "angle": 30,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 793
+      "side_point": [
+        1368,
+        420
+      ],
+      "side_skin_depth": 1388.3923345325923,
+      "feasible_samples": 0
     },
     {
-      "sign": 1,
-      "angle": 30,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 785
-    },
-    {
+      "model": "before",
       "sign": -1,
-      "angle": 45,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 734
+      "side_point": [
+        1372,
+        421
+      ],
+      "side_skin_depth": 1385.5647717291968,
+      "feasible_samples": 0
     },
     {
-      "sign": 1,
-      "angle": 45,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 726
-    },
-    {
+      "model": "before",
       "sign": -1,
-      "angle": 60,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 625
+      "side_point": [
+        1376,
+        422
+      ],
+      "side_skin_depth": 1381.561415542641,
+      "feasible_samples": 11
     },
     {
-      "sign": 1,
-      "angle": 60,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 616
-    },
-    {
+      "model": "before",
       "sign": -1,
-      "angle": 75,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 476
+      "side_point": [
+        1380,
+        423
+      ],
+      "side_skin_depth": 1373.812473579328,
+      "feasible_samples": 43
     },
     {
+      "model": "before",
       "sign": 1,
-      "angle": 75,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 457
+      "side_point": [
+        1360,
+        418
+      ],
+      "side_skin_depth": 1394.70382224149,
+      "feasible_samples": 0
     },
     {
+      "model": "before",
+      "sign": 1,
+      "side_point": [
+        1364,
+        419
+      ],
+      "side_skin_depth": 1391.6435250469974,
+      "feasible_samples": 0
+    },
+    {
+      "model": "before",
+      "sign": 1,
+      "side_point": [
+        1368,
+        420
+      ],
+      "side_skin_depth": 1388.6177160763232,
+      "feasible_samples": 0
+    },
+    {
+      "model": "before",
+      "sign": 1,
+      "side_point": [
+        1372,
+        421
+      ],
+      "side_skin_depth": 1385.8287834132175,
+      "feasible_samples": 0
+    },
+    {
+      "model": "before",
+      "sign": 1,
+      "side_point": [
+        1376,
+        422
+      ],
+      "side_skin_depth": 1382.1057449394982,
+      "feasible_samples": 0
+    },
+    {
+      "model": "before",
+      "sign": 1,
+      "side_point": [
+        1380,
+        423
+      ],
+      "side_skin_depth": 1376.3840988248032,
+      "feasible_samples": 22
+    },
+    {
+      "model": "trim",
       "sign": -1,
-      "angle": 90,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 295
+      "side_point": [
+        1360,
+        418
+      ],
+      "side_skin_depth": 1394.9449636489778,
+      "feasible_samples": 0
     },
     {
+      "model": "trim",
+      "sign": -1,
+      "side_point": [
+        1364,
+        419
+      ],
+      "side_skin_depth": 1391.6539729031779,
+      "feasible_samples": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "side_point": [
+        1368,
+        420
+      ],
+      "side_skin_depth": 1388.3923345325923,
+      "feasible_samples": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "side_point": [
+        1372,
+        421
+      ],
+      "side_skin_depth": 1385.5647717291968,
+      "feasible_samples": 0
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "side_point": [
+        1376,
+        422
+      ],
+      "side_skin_depth": 1381.561415542641,
+      "feasible_samples": 11
+    },
+    {
+      "model": "trim",
+      "sign": -1,
+      "side_point": [
+        1380,
+        423
+      ],
+      "side_skin_depth": 1373.812473579328,
+      "feasible_samples": 43
+    },
+    {
+      "model": "trim",
       "sign": 1,
-      "angle": 90,
-      "eye_id_mask_difference": 0,
-      "crease_visible_pixels": 281
+      "side_point": [
+        1360,
+        418
+      ],
+      "side_skin_depth": 1394.70382224149,
+      "feasible_samples": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "side_point": [
+        1364,
+        419
+      ],
+      "side_skin_depth": 1391.6435250469974,
+      "feasible_samples": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "side_point": [
+        1368,
+        420
+      ],
+      "side_skin_depth": 1388.6177160763232,
+      "feasible_samples": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "side_point": [
+        1372,
+        421
+      ],
+      "side_skin_depth": 1385.8287834132175,
+      "feasible_samples": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "side_point": [
+        1376,
+        422
+      ],
+      "side_skin_depth": 1382.1057449394982,
+      "feasible_samples": 0
+    },
+    {
+      "model": "trim",
+      "sign": 1,
+      "side_point": [
+        1380,
+        423
+      ],
+      "side_skin_depth": 1376.3840988248032,
+      "feasible_samples": 22
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "side_point": [
+        1360,
+        418
+      ],
+      "side_skin_depth": 1376.3034811700481,
+      "feasible_samples": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "side_point": [
+        1364,
+        419
+      ],
+      "side_skin_depth": 1374.012013947704,
+      "feasible_samples": 0
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "side_point": [
+        1368,
+        420
+      ],
+      "side_skin_depth": 1371.7412701703065,
+      "feasible_samples": 23
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "side_point": [
+        1372,
+        421
+      ],
+      "side_skin_depth": 1369.7769936226862,
+      "feasible_samples": 49
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "side_point": [
+        1376,
+        422
+      ],
+      "side_skin_depth": 1369.2524292345133,
+      "feasible_samples": 60
+    },
+    {
+      "model": "warp",
+      "sign": -1,
+      "side_point": [
+        1380,
+        423
+      ],
+      "side_skin_depth": 1369.9252514438995,
+      "feasible_samples": 58
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "side_point": [
+        1360,
+        418
+      ],
+      "side_skin_depth": 1376.0737470181173,
+      "feasible_samples": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "side_point": [
+        1364,
+        419
+      ],
+      "side_skin_depth": 1373.994881206727,
+      "feasible_samples": 0
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "side_point": [
+        1368,
+        420
+      ],
+      "side_skin_depth": 1371.9342521074745,
+      "feasible_samples": 1
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "side_point": [
+        1372,
+        421
+      ],
+      "side_skin_depth": 1369.9988786623285,
+      "feasible_samples": 22
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "side_point": [
+        1376,
+        422
+      ],
+      "side_skin_depth": 1369.6110682853314,
+      "feasible_samples": 37
+    },
+    {
+      "model": "warp",
+      "sign": 1,
+      "side_point": [
+        1380,
+        423
+      ],
+      "side_skin_depth": 1370.6539939022855,
+      "feasible_samples": 45
     }
   ],
-  "status": "unapproved static crease and fixed shadow diagnostic",
-  "input_sha256": "efd41e7d82c5b578ee9cf9ed69e377545651b4edabdc60167cc4ff468f62cbed",
-  "output_sha256": "e3cedf8d6fc01b997da94f6c2a574e541c58b50f10cb2a83d086cf48dc1013f7",
-  "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "reference_hashes": {
-    "ph3_00078_.png": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
-    "ph3_00084_.png": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
-    "ph3_00084_1.png": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
-    "ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
-  },
-  "preserved_all_prior_geometry": true,
-  "original_buffer_prefix_exact": true,
-  "crease_trace_native": [
-    [
-      1282.5,
-      420.1,
-      0.1
-    ],
-    [
-      1287.0,
-      416.8,
-      0.55
-    ],
-    [
-      1293.0,
-      413.5,
-      0.95
-    ],
-    [
-      1300.0,
-      410.7,
-      1.05
-    ],
-    [
-      1310.0,
-      408.0,
-      0.85
-    ],
-    [
-      1320.0,
-      406.4,
-      0.7
-    ],
-    [
-      1330.0,
-      405.5,
-      0.48
-    ],
-    [
-      1340.0,
-      405.15,
-      0.28
-    ],
-    [
-      1350.0,
-      405.3,
-      0.08
-    ]
-  ],
-  "profile_trace_holdout_native": [
-    [
-      1405.0,
-      404.4
-    ],
-    [
-      1409.0,
-      405.7
-    ],
-    [
-      1412.0,
-      408.0
-    ],
-    [
-      1414.5,
-      410.9
-    ],
-    [
-      1416.5,
-      414.3
-    ]
-  ],
-  "crease": [
-    {
-      "sign": -1,
-      "quads": 168,
-      "constraints": 2826,
-      "min_clearance_margin": -1.348325895378366e-10,
-      "max_front_relief_px": 0.12663252274796832,
-      "held_out_profile_centerline_distance_px": [
-        0.789660136735702,
-        0.38417336084208287,
-        0.4216821211388476,
-        1.0797742885924286,
-        1.6222289035299504
-      ],
-      "held_out_profile_mean_px": 0.8595037621678022
-    },
-    {
-      "sign": 1,
-      "quads": 168,
-      "constraints": 2848,
-      "min_clearance_margin": -1.823536877054721e-10,
-      "max_front_relief_px": 0.12597665187445273,
-      "held_out_profile_centerline_distance_px": [
-        0.7938810776277039,
-        0.37327989638714437,
-        0.3676247658533233,
-        0.999856026826758,
-        1.2915061199716484
-      ],
-      "held_out_profile_mean_px": 0.7652295773333156
-    }
-  ],
-  "shadow": {
-    "coefficients": [
-      436.7458195676571,
-      -0.40694577414411703,
-      -0.30797102698787565
-    ],
-    "shadow_rgb": [
-      181.0,
-      175.0,
-      181.0
-    ],
-    "white_rgb": [
-      250.0,
-      244.0,
-      243.0
-    ],
-    "train_count": 763,
-    "holdout_count": 252,
-    "train_accuracy": 0.9226736566186108,
-    "holdout_accuracy": 0.9246031746031746,
-    "groups": [
-      {
-        "sign": -1,
-        "profile": false,
-        "heldout_count": 72,
-        "heldout_accuracy": 0.9722222222222222
-      },
-      {
-        "sign": -1,
-        "profile": true,
-        "heldout_count": 39,
-        "heldout_accuracy": 0.9230769230769231
-      },
-      {
-        "sign": 1,
-        "profile": false,
-        "heldout_count": 102,
-        "heldout_accuracy": 0.8921568627450981
-      },
-      {
-        "sign": 1,
-        "profile": true,
-        "heldout_count": 39,
-        "heldout_accuracy": 0.9230769230769231
-      }
-    ]
-  },
-  "contacts": [
-    {
-      "part": 9,
-      "open_edges": 172,
-      "nonmanifold": 0,
-      "degenerate": 0,
-      "base": [
-        {
-          "part": 0,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 1,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 2,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 3,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 4,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 5,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 6,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 7,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 8,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        }
-      ],
-      "self": {
-        "strict": 0,
-        "nonshared_boundary": 0,
-        "near_coplanar_overlap": 0,
-        "near_coplanar_nonshared": 0
-      }
-    },
-    {
-      "part": 10,
-      "open_edges": 172,
-      "nonmanifold": 0,
-      "degenerate": 0,
-      "base": [
-        {
-          "part": 0,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 1,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 2,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 3,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 4,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 5,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 6,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 7,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 8,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        },
-        {
-          "part": 9,
-          "strict": 0,
-          "nonshared_boundary": 0,
-          "near_coplanar_overlap": 0,
-          "near_coplanar_nonshared": 0
-        }
-      ],
-      "self": {
-        "strict": 0,
-        "nonshared_boundary": 0,
-        "near_coplanar_overlap": 0,
-        "near_coplanar_nonshared": 0
-      }
-    }
-  ],
-  "metrics": [
-    {
-      "sign": -1,
-      "profile": false,
-      "eye_id_pixels_before_after": [
-        31866,
-        31866
-      ],
-      "crease_visible_pixels_4x": 1345
-    },
-    {
-      "sign": 1,
-      "profile": false,
-      "eye_id_pixels_before_after": [
-        31866,
-        31866
-      ],
-      "crease_visible_pixels_4x": 1345
-    },
-    {
-      "sign": -1,
-      "profile": true,
-      "eye_id_pixels_before_after": [
-        8683,
-        8683
-      ],
-      "crease_visible_pixels_4x": 523
-    },
-    {
-      "sign": 1,
-      "profile": true,
-      "eye_id_pixels_before_after": [
-        8683,
-        8683
-      ],
-      "crease_visible_pixels_4x": 503
-    }
-  ],
-  "comparison_sha256": "4be081753c89fdff71da2ee9c1c488f613ea0d4b9ce746a6d4f5ebe70a9f51b1",
-  "script_sha256": "267e470096bea8ee8ff90e6c60fd47e46c5435fa1be13433a3abb045c3fcc774",
+  "comparison_sha256": "c15eb05549453a93d49b6289ae805c8fb6b60f3b6d64320b75cadbabbc581956",
+  "script_sha256": "71b529b22b230c515654d74182fc29ee1813079cfd53f892bfcbd83e27fd6f3d",
   "limitations": [
-    "Unapproved main lash and eye outline unchanged; old crease pigment may remain.",
-    "Thin open crease sheet intentionally independent; front trace manual, side trace approximate and not same 3D points.",
-    "Plane fitted on reference tone samples where projected white mesh coincides; checkerboard holdout is not independent source.",
-    "White UV changed only for diagnostic tone texture; original images and source GLB preserved. No rig/morph/UE5."
+    "Static diagnostic only; no rig/morph or UE5. Target face edited only in warp; production untouched.",
+    "Trimmed quads not certified for dynamic expressions or gaze. Original vertices retained.",
+    "Native masks and registration approximate. Side sample feasibility is a sampled ray test, not complete 3D feasibility.",
+    "No new lash built where side-tip visibility remains inconsistent."
   ]
 }
