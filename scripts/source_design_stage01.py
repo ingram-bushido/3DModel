@@ -157,6 +157,57 @@ def apply_smooth_lower(baseline):
  result=struct.pack('<4sIIII',b'glTF',2,12+8+len(js)+8+len(b),len(js),0x4e4f534a)+js+struct.pack('<II',len(b),0x004e4942)+b
  return result,rep
 
+
+# Provisional side-oriented lash tip, from the user's retained verified baseline.
+# Replace existing payloads in place; no new views, accessors, material or node.
+def add_side_tip(baseline):
+ assert sha(baseline)=='540581cab8dd774303b41697a984b035c8707986c13f0aab902fae352b611ca8'
+ g,b=unpack(baseline);ps,tx,recs=load(g,b);changes=[];spec=[]
+ for sg in (-1,1):
+  i=7+int(sg>0);v,f,mat,uv,no=ps[i];q=camera_project(v,sg);roots=np.arange(16,21)*5;r=q[roots].copy();center=r.mean(0);tip=np.array([center[0]+1.0,424.4,1411.8]);newq=[];qds=[];last=roots.tolist();newuv=[]
+  for t in [.25,.50,.75,1.0]:
+   ct=center*(1-t)+tip*t;factor=(1-t)*.96+.04;off=(r-center)*factor;off[:,0]*=.8;off[:,1]*=1+1.5*np.sin(np.pi*t);off[:,2]*=.8
+   if t==1:off=np.c_[np.linspace(-.08,.08,5),np.linspace(.10,-.10,5),np.zeros(5)]
+   idx=len(v)+len(newq);newq.extend(ct+off);nxt=list(range(idx,idx+5));qds.extend([[last[j],last[j+1],nxt[j+1],nxt[j]] for j in range(4)]);last=nxt;newuv.extend(uv[roots])
+  a=np.array(newq);newv=np.c_[(a[:,2]-1248-so)/rate,sg*(a[:,0]-1248-sg*dx)/rate,(zo-a[:,1])/rate];nv=np.vstack([v,newv]);nq=np.array(qds);nf=np.vstack([nq[:,[0,1,2]],nq[:,[0,2,3]]]);a,c=roots[:2]
+  for tri in f:
+   for j in range(3):
+    if tri[j]==a and tri[(j+1)%3]==c:nf=nf[:,[0,2,1]]
+  ff=np.vstack([f,nf]);t=np.cross(nv[ff[:,1]]-nv[ff[:,0]],nv[ff[:,2]]-nv[ff[:,0]]);ns=np.zeros_like(nv)
+  for j in range(3):np.add.at(ns,ff[:,j],t)
+  ns=ns/np.maximum(np.linalg.norm(ns,axis=-1,keepdims=True),1e-25)
+  mesh=g['meshes'][recs[i]['mesh']];p=mesh['primitives'][0];at=p['attributes'];assert not p.get('targets');sm=recs[i]['skin_matrix'];assert np.array_equal(sm,np.broadcast_to(sm[0],sm.shape));jt=get(g,b,at['JOINTS_0']);w=get(g,b,at['WEIGHTS_0']);assert np.array_equal(jt,np.broadcast_to(jt[0],jt.shape)) and np.array_equal(w,np.broadcast_to(w[0],w.shape));m=sm[0];pos=np.linalg.solve(m[:3,:3],(newv-m[:3,3]).T).T;norm=np.linalg.solve(m[:3,:3],ns[len(v):].T).T
+  arrays={at['POSITION']:pos,at['NORMAL']:norm,at['TEXCOORD_0']:np.asarray(newuv),at['JOINTS_0']:np.tile(jt[0],(len(newv),1)),at['WEIGHTS_0']:np.tile(w[0],(len(newv),1)),p['indices']:nf.reshape(-1,1),mesh['extras']['quad_index_accessor']:nq.reshape(-1,1)}
+  for ai,tail in arrays.items():
+   ac=g['accessors'][ai];bi=ac['bufferView'];bv=g['bufferViews'][bi];old=get(g,b,ai);assert not ac.get('byteOffset') and not bv.get('byteStride') and old.nbytes==bv['byteLength'];assert sum(x.get('bufferView')==bi for x in g['accessors'])==1;result=np.vstack([old,tail.astype(old.dtype)]);assert result[:len(old)].tobytes()==old.tobytes();ac['count']=len(result)
+   if 'min' in ac:ac['min']=result.min(0).tolist()
+   if 'max' in ac:ac['max']=result.max(0).tolist()
+   changes.append((bi,result.tobytes()))
+  spec.append(dict(sign=sg,root_indices=roots.tolist(),tip_native_px=tip.tolist(),added_vertices=20,added_quads=16,added_triangles=32))
+ for bi,payload in sorted(changes,key=lambda a:g['bufferViews'][a[0]]['byteOffset'],reverse=True):
+  view=g['bufferViews'][bi];o=view['byteOffset'];n=view['byteLength'];end=o+((n+3)//4)*4;pad=payload+b'\0'*((-len(payload))%4);delta=len(pad)-(end-o);assert not any(j!=bi and o<=v.get('byteOffset',0)<end for j,v in enumerate(g['bufferViews']));b=b[:o]+pad+b[end:];view['byteLength']=len(payload)
+  for j,v in enumerate(g['bufferViews']):
+   if j!=bi and v.get('byteOffset',0)>=end:v['byteOffset']+=delta
+ g['buffers'][0]['byteLength']=len(b);js=json.dumps(g,separators=(',',':')).encode();js+=b' '*((-len(js))%4);result=struct.pack('<4sIIII',b'glTF',2,12+8+len(js)+8+len(b),len(js),0x4e4f534a)+js+struct.pack('<II',len(b),0x004e4942)+b
+ return result,spec,sorted(x[0] for x in changes)
+
+if len(sys.argv)==5 and sys.argv[3]=='--from-side-tip-baseline':
+ # Lock the established approximate registration exactly as used in the local replay.
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703]
+ rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ prior=Path(sys.argv[4]).read_bytes()
+ if sha(prior)=='e30734efdb76697fbd713eed6a137845addc1b7b99b2a0a26f8006bd08658176':prior,_=apply_smooth_lower(prior)
+ saved,side_tip_spec,changed=add_side_tip(prior);assert sha(saved)=='d6d6de3eb88c24c526a995796b0e0b3eb4eb4d11db03602f5f81ddab9f68168e'
+ pg,pb=unpack(prior);ag,ab=unpack(saved)
+ assert ab[:len(B)]==B and all(pg[k]==ag[k] for k in pg if k not in ('accessors','buffers','bufferViews'))
+ for j,(v,w) in enumerate(zip(pg['bufferViews'],ag['bufferViews'])):
+  old=pb[v.get('byteOffset',0):v.get('byteOffset',0)+v['byteLength']];new=ab[w.get('byteOffset',0):w.get('byteOffset',0)+w['byteLength']]
+  assert (old==new if j not in changed else old==new[:len(old)])
+ (out/'diagnostic.glb').write_bytes(saved);assert sha((out/'diagnostic.glb').read_bytes())==sha(saved)
+ print('REPLAY SIDE TIP',sha(saved),side_tip_spec,changed,flush=True)
+ sys.exit(0)
+
+
 # Optional deterministic incremental replay: only the pinned, source-generated
 # predecessor is accepted. All geometry and all non-target bytes are compared.
 # Full source-only generation remains the default path below.
