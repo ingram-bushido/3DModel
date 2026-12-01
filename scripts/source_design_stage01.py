@@ -6,6 +6,68 @@ bytes are preserved. New eye region topology and preview material; not approved.
 """
 import sys, json, struct, hashlib, io, copy
 
+# Exact guarded replay of free-strand reconstruction.
+if len(sys.argv)==5 and sys.argv[3]=='--replay-free-strand-stage01':
+ import numpy as np,base64,zlib
+ from pathlib import Path
+ from PIL import Image
+ from scipy.spatial.transform import Rotation
+ root,out=map(Path,sys.argv[1:3]);raw=Path(sys.argv[4]).read_bytes();orig=(root/'model.glb').read_bytes();out.mkdir(parents=True,exist_ok=True)
+ sha=lambda x:hashlib.sha256(x).hexdigest()
+ assert sha(raw)=='a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56'
+ assert sha(orig)=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
+ def unpack(b):
+  n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n]),b[28+n:]
+ def get(g,buf,i):
+  a=g['accessors'][i];v=g['bufferViews'][a['bufferView']];dt=np.dtype({5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2'}[a['componentType']]);nc={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']];return np.ndarray((a['count'],nc),dtype=dt,buffer=buf,offset=v.get('byteOffset',0)+a.get('byteOffset',0),strides=(v.get('byteStride',nc*dt.itemsize),dt.itemsize)).copy()
+ def local(n):
+  if 'matrix' in n:return np.array(n['matrix']).reshape(4,4).T
+  a=np.eye(4);a[:3,:3]=Rotation.from_quat(n.get('rotation',[0,0,0,1])).as_matrix()*np.array(n.get('scale',[1,1,1]));a[:3,3]=n.get('translation',[0,0,0]);return a
+ def load(g,buf):
+  world={}
+  def walk(i,p):
+   world[i]=p@local(g['nodes'][i])
+   for j in g['nodes'][i].get('children',[]):walk(j,world[i])
+  for i in g['scenes'][g.get('scene',0)]['nodes']:walk(i,np.eye(4))
+  ib=get(g,buf,g['skins'][0]['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1);mats=np.array([np.linalg.inv(world[69])@world[j]@a for j,a in zip(g['skins'][0]['joints'],ib)])
+  ps=[];tx={};records=[]
+  for idx in sorted(world):
+   node=g['nodes'][idx]
+   if 'mesh' not in node:continue
+   assert idx in (69,70,71) or idx>=80
+   m=g['meshes'][node['mesh']];ws=node.get('weights',m.get('weights',[]))
+   for j,p in enumerate(m['primitives']):
+    at=p['attributes'];v=get(g,buf,at['POSITION']).astype(float);no=get(g,buf,at['NORMAL']).astype(float)
+    for w,t in zip(ws,p.get('targets',[])):
+     if w:v+=w*get(g,buf,t['POSITION']);no+=w*get(g,buf,t['NORMAL'])
+    jts=get(g,buf,at['JOINTS_0']);w=get(g,buf,at['WEIGHTS_0']);sm=np.einsum('ni,niab->nab',w,mats[jts]);vv=np.einsum('nab,nb->na',sm,np.c_[v,np.ones(len(v))])[:,:3];nn=np.einsum('nab,nb->na',sm[:,:3,:3],no);mat=p['material'];im=g['images'][g['textures'][g['materials'][mat]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']];bv=g['bufferViews'][im['bufferView']];tx[mat]=np.array(Image.open(io.BytesIO(buf[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']])).convert('RGB'));ps.append((vv,get(g,buf,p['indices']).reshape(-1,3).astype(int),mat,get(g,buf,at['TEXCOORD_0']),nn));records.append(dict(mesh=node['mesh'],primitive=j,skin_matrix=sm,local_default=v,local_normal=no,weights=ws))
+  return ps,tx,records
+ G,B=unpack(raw);OG,OB=unpack(orig);parts,tex,rec=load(G,B);assert B[:len(OB)]==OB
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703];scale=3.187733459448194;ty=-260.7883875466915;tx=-2087.645979287237;k=2496/1520;rate0=6000*k/scale;rate=rate0*sc
+
+ so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ def project(v,sg):return np.c_[1248+sg*(v[:,1]*rate+dx),zo-v[:,2]*rate,1248+v[:,0]*rate+so]
+ def q_to_v(q,sg):return np.c_[(q[:,2]+1348-1248-so)/rate,((q[:,0]+1270-1248)/sg-dx)/rate,(zo-q[:,1]-400)/rate]
+ def rebuild(sg):
+  j=7+int(sg>0);v,f,m,u,n=parts[j];q=project(v,sg)-[1270,400,1348];rootq=q[80:101:5];center=rootq[2];width=rootq-center;end=np.array([center[0]+(3. if sg>0 else 0.),23.,72.]);d=end-center;ctrl=center+d*.5;qq=q.copy();theta=np.deg2rad(-20.);R=np.array([[np.cos(theta),-np.sin(theta),0],[np.sin(theta),np.cos(theta),0],[0,0,1]])
+  for k,t in enumerate([.25,.5,.75,1]):
+   c=(1-t)**2*center+2*t*(1-t)*ctrl+t*t*end;w=width@R.T;factor=(1-t)**.85+.018;qq[355+5*k:360+5*k]=c+w*factor
+  vv=v.copy();vv[355:]=q_to_v(qq,sg)[355:];return vv
+ def fac(x,f):return np.cross(x[f[:,1]]-x[f[:,0]],x[f[:,2]]-x[f[:,0]])
+ cg=copy.deepcopy(G);cb=bytearray(B);changes=[]
+ for sg in [-1,1]:
+  j=7+int(sg>0);v,f,m,u,n=parts[j];vv=rebuild(sg);r=rec[j];pr=cg['meshes'][r['mesh']]['primitives'][r['primitive']];at=pr['attributes'];p0=get(G,B,at['POSITION']);d=np.linalg.solve(r['skin_matrix'][:,:3,:3],(vv-v)[...,None])[...,0];p1=(p0+d).astype('<f4');changed=np.any(p0!=p1,axis=1);assert not changed[:355].any();a,b=fac(p0.astype(float),f),fac(p1.astype(float),f);an=np.linalg.norm(a,axis=1);bn=np.linalg.norm(b,axis=1);dot=np.einsum('ij,ij->i',a,b);assert not np.any((bn<1e-15)&(an>=1e-15)) and not np.any(dot<0)
+  n0=get(G,B,at['NORMAL']);dn=np.zeros_like(n0,dtype=float);aa=a/np.maximum(an[:,None],1e-30);bb=b/np.maximum(bn[:,None],1e-30);dd=bb-aa;cnt=np.zeros(len(v))
+  for k in range(3):np.add.at(dn,f[:,k],dd);np.add.at(cnt,f[:,k],1)
+  n1=n0.copy();nn=n0[changed]+dn[changed]/np.maximum(cnt[changed,None],1);n1[changed]=nn/np.maximum(np.linalg.norm(nn,axis=1,keepdims=True),1e-30);assert np.array_equal(n0[:355],n1[:355])
+  for key,x in [('POSITION',p1),('NORMAL',n1)]:
+   ac=cg['accessors'][at[key]];bv=cg['bufferViews'][ac['bufferView']];off=bv.get('byteOffset',0)+ac.get('byteOffset',0);cb[off:off+x.nbytes]=x.tobytes();changes.append(ac['bufferView'])
+   if 'min' in ac:ac['min']=x.min(0).tolist();ac['max']=x.max(0).tolist()
+ jb=json.dumps(cg,separators=(',',':')).encode();jb+=b' '*(-len(jb)%4);cb+=b'\0'*(-len(cb)%4);payload=struct.pack('<4sII',b'glTF',2,28+len(jb)+len(cb))+struct.pack('<I4s',len(jb),b'JSON')+jb+struct.pack('<I4s',len(cb),b'BIN\0')+cb
+ assert sha(payload)=='3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290',sha(payload)
+ dest=out/'diagnostic.glb';assert not dest.exists() or sha(dest.read_bytes())==sha(payload),'Refuse to overwrite differing baseline'
+ dest.write_bytes(payload);assert sha(dest.read_bytes())==sha(payload);print('Verified free-strand replay',sha(payload));sys.exit(0)
+
 # Replay the verified global ribbon solution from its exact predecessor.
 if len(sys.argv)==5 and sys.argv[3]=='--replay-global-lash-depth':
  import numpy as np,base64,zlib
