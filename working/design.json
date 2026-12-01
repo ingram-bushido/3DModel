@@ -3360,5 +3360,227 @@
       "binary_transfer": "not completed"
     },
     "remaining": "Upper lashes and side/front compatibility, lower iris contour, brow/crease, color and dynamics; Stage01 remains unqualified."
+  },
+  "latest_nasal_skin_nonregression": {
+    "status": "Stage01 provisional nasal skin depth refinement; NOT qualified",
+    "previous_baseline_sha256": "c4f43d9a89d8254a0d21168a7e20ddb42d832106b91d5f004e62c33a6fc9c01a",
+    "candidate_sha256": "afeeca4b8d5f6d6e0c7c091a5e104a86bcee9fa5925ddd5fa83ab8246161671f",
+    "candidate_bytes": 130485244,
+    "comparison_sha256": "7b6455b20f79e4ab442d418eb1a7e4fd14348eb275aa7d52115c1f28ebc6aa0d",
+    "local_report_sha256": "e86652681c2e6c1f2cb80c6077c457e21938502351c10a9a9fe93c56132a5d9c",
+    "local_script_sha256": "1c75d000d36fa82a8362d7073a3c2029ea14e465eaf80b234306bf78d8c3fee3",
+    "plan": [
+      "Freeze predecessor and source/camera registration.",
+      "Identify visible occluder IDs for missing reference aperture; separate lash and skin.",
+      "Use rowwise positive nasal contour residual, taper at medial skin and fixed rim/face seam; solve actual triangle-depth order and normal/edge constraints.",
+      "Reject any worse IoU, symmetric mean or max contour error among 8 regions × 4 registered views × 3 metrics; reject nasal white loss or frontal ID changes.",
+      "Save/reload, compare 38 views and new triangle contacts; inspect actual source/front/profile and oblique renders."
+    ],
+    "baseline_missing_aperture_samples_4x": [
+      {
+        "sign": -1,
+        "skin": 888,
+        "lash": 1400
+      },
+      {
+        "sign": 1,
+        "skin": 1117,
+        "lash": 1041
+      }
+    ],
+    "solver": [
+      {
+        "sign": -1,
+        "target_rows": 92,
+        "changed_vertices": 75,
+        "max_depth_delta_px": 2.197322512305781,
+        "constraints": {
+          "body": 1137,
+          "white": 4046,
+          "iris": 4379,
+          "lash": 2828,
+          "self": 0
+        },
+        "max_violation": 3.3306690738754696e-16
+      },
+      {
+        "sign": 1,
+        "target_rows": 92,
+        "changed_vertices": 94,
+        "max_depth_delta_px": 2.21367067857642,
+        "constraints": {
+          "body": 1317,
+          "white": 4648,
+          "iris": 3287,
+          "lash": 2608,
+          "self": 0
+        },
+        "max_violation": 1.2212453270876722e-15
+      }
+    ],
+    "views": [
+      {
+        "sign": -1,
+        "profile_open": {
+          "iou": [
+            0.7564102564102564,
+            0.7744586831639416
+          ],
+          "mean": [
+            1.728520634136769,
+            1.601589326233049
+          ],
+          "max": [
+            5.75,
+            5.75
+          ]
+        },
+        "profile_white": {
+          "iou": [
+            0.6609220798350273,
+            0.6910509272887843
+          ],
+          "mean": [
+            1.0650120116055948,
+            0.9976196994224567
+          ],
+          "max": [
+            9.25,
+            9.25
+          ]
+        },
+        "nasal_area": [
+          59.75,
+          73.0625
+        ],
+        "nasal_width": [
+          1.7703703703703704,
+          2.164814814814815
+        ]
+      },
+      {
+        "sign": 1,
+        "profile_open": {
+          "iou": [
+            0.7841278439869989,
+            0.8127763240999729
+          ],
+          "mean": [
+            1.4829056227664636,
+            1.2924957606104355
+          ],
+          "max": [
+            5.75,
+            5.75
+          ]
+        },
+        "profile_white": {
+          "iou": [
+            0.680370145631068,
+            0.7285952417032884
+          ],
+          "mean": [
+            0.865747067582379,
+            0.7743861430705744
+          ],
+          "max": [
+            7.75,
+            7.75
+          ]
+        },
+        "nasal_area": [
+          40.8125,
+          61.4375
+        ],
+        "nasal_width": [
+          1.1660714285714286,
+          1.7553571428571428
+        ]
+      }
+    ],
+    "non_regression": {
+      "metrics_checked": 96,
+      "regressions": 0,
+      "all_front_regions_unchanged": true,
+      "profile_other_regions_unchanged": true,
+      "front_ID_mask_unchanged": true
+    },
+    "geometry": {
+      "changed_parts": [
+        1,
+        2
+      ],
+      "changed_bufferViews": [
+        1199,
+        1200,
+        1299,
+        1300
+      ],
+      "fixed_rim_each": 40,
+      "fixed_outer": [
+        30,
+        32
+      ],
+      "new_degenerate": 0,
+      "negative_face_dot": 0,
+      "nonmanifold": 0,
+      "duplicate_index_faces": 0,
+      "open_edges": [
+        110,
+        112
+      ],
+      "contacts_before_after": [
+        [
+          387,
+          387
+        ],
+        [
+          396,
+          396
+        ]
+      ],
+      "new_contacts": 0,
+      "aabb_pairs": [
+        14262,
+        13843
+      ],
+      "invalid_projections": 0,
+      "min_normal_cos": [
+        0.78847021991696,
+        0.8160210017680443
+      ]
+    },
+    "sweep": {
+      "views": 38,
+      "new_background": 0,
+      "opening_delta_max_samples": 330,
+      "opening_lost": 0,
+      "iris_delta": 0,
+      "new_hidden_lash": 0,
+      "far_eye": 0
+    },
+    "preservation": {
+      "original_BIN_prefix_exact": true,
+      "all_non_target_bufferViews_exact": true,
+      "all_non_target_JSON_except_accessor_bounds_exact": true,
+      "joints": 67,
+      "animations": 6
+    },
+    "visual_review": "Actual fixed front/profile and ±45-degree renders inspected; nasal white increased, no new obvious holes/silhouette defects observed; angular nasal boundary remains. No oblique reference.",
+    "replay": {
+      "local_full_solver_replayed": true,
+      "local_delta_bytes_replayed": true,
+      "segments": 25,
+      "remote_command": "python scripts/source_design_stage01.py INPUT_ROOT OUTPUT_DIR --replay-nasal-skin-delta PREDECESSOR_GLB",
+      "remote_scope": "byte replay; remote wrapper not executed",
+      "binary_transfer": "not completed"
+    },
+    "limitations": [
+      "Nasal source boundary remains provisional and camera registration approximate.",
+      "Static CPU two-sided base color; discrete sampled directions, no dynamic or UE5 validation.",
+      "Projected overlap contact screen excludes self pairs sharing vertices; no exhaustive adjacent-face/coplanar proof.",
+      "GLB and PNG binary transfer incomplete; local full solver script delivered separately."
+    ],
+    "next": "Continue Stage01; remaining angular medial outline, main belt/fine lash shape and attachment, iris lower contour, brow/crease. Require strict non-regression, not metric-only adoption."
   }
 }
