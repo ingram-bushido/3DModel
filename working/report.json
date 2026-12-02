@@ -1,5 +1,5 @@
 {
-  "status": "Stage01 incomplete; section rotation and width trials rejected; current GLB unchanged",
+  "status": "Stage01 incomplete; four attachment/reconstruction methods rejected, GLB unchanged",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "previous_baseline_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
   "candidate_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
@@ -3423,7 +3423,7 @@
     ],
     "next": "Do not retry tip relocation or simple projected skin paths. Use sampled compatible corridors to design attachment locus jointly with eyelid patch and free tips; verify local registration/drawing discrepancies and preserve immutable body, current opening and iris. If side target remains incompatible, document residual rather than force crossing. Continue stage01."
   },
-  "latest_diagnostic_comparison_sha256": "17b41804e22cefb1a0601a6bd2266174726435dfcf4ac89e643004279ca9709d",
+  "latest_diagnostic_comparison_sha256": "81b24b1ee0c0e7771251d8ec7e83a0fcbacf2e75289c1856c437a22751cfa51e",
   "latest_lower_skin_refinement": {
     "status": "Stage01 provisional lower-skin depth refinement; NOT qualified",
     "previous_baseline_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
@@ -7392,5 +7392,278 @@
       "Three-registration envelope and nearest skin distances approximate; not proof of true shape or attachment. Current frontal silhouette feasibility is a point sample; no continuous-path guarantee.",
       "Git direct DNS failed; GLB and PNG binaries not transferred. Local complete script and report supplied; remote replay subset not run."
     ]
+  },
+  "latest_joint_attachment_audit": {
+    "status": "Stage01 incomplete; four attachment/reconstruction methods rejected, GLB unchanged",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "original_prefix_exact": true,
+    "diagnostic_comparison_sha256": "81b24b1ee0c0e7771251d8ec7e83a0fcbacf2e75289c1856c437a22751cfa51e",
+    "local_report_sha256": "a026f8e3a1072855a6f456bbbba7e4aaae61ea36983b1e05e978d678b212e39a",
+    "local_full_script_sha256": "84db92546e410f6831b9a4f88595884a58de82f91ff6a443390428c6f66aa096",
+    "plan": [
+      "Protect body, eyes, baseline and registration envelope.",
+      "Use actual skin and triangle overlap to design continuous ribbon depth and interior attachment rail, not rotate sections.",
+      "Test joint skin/ribbon depth with fixed eye-near triangles, then connected quad extension of upper edge.",
+      "Reject any new crossings, eye or contour regression, or inadequate visible improvement.",
+      "Determine minimum frontal change with exact discrete row set cover; design continuous upper ribbon only from source-compatible targets."
+    ],
+    "trial_results": [
+      {
+        "method": "surface_graph",
+        "changed_vertices": [
+          96,
+          68
+        ],
+        "stable_side_missing_before_after": [
+          [
+            1375,
+            1375
+          ],
+          [
+            1301,
+            1301
+          ]
+        ],
+        "stable_side_excess_before_after": [
+          [
+            933,
+            846
+          ],
+          [
+            763,
+            675
+          ]
+        ],
+        "side_upper_iou_pct": [
+          [
+            57.6674,
+            58.0204
+          ],
+          [
+            59.9742,
+            60.3798
+          ]
+        ],
+        "new_contacts": [
+          0,
+          0
+        ],
+        "side_eye_changed_samples": [
+          17,
+          12
+        ],
+        "side_iris_changed_samples": [
+          7,
+          8
+        ],
+        "regressions": [
+          7,
+          0
+        ],
+        "decision": "Reject: eye IDs changed and inadequate visible improvement."
+      },
+      {
+        "method": "interior_attachment_rail",
+        "candidate_rows": [
+          71,
+          71
+        ],
+        "active_rows": [
+          60,
+          60
+        ],
+        "depth_gap_mean_before_after": [
+          [
+            0.605723649,
+            0.4331306405
+          ],
+          [
+            0.649326173,
+            0.5522056693
+          ]
+        ],
+        "constraint_count": [
+          38370,
+          36709
+        ],
+        "changed_vertices": [
+          180,
+          179
+        ],
+        "stable_side_missing_before_after": [
+          [
+            1375,
+            1375
+          ],
+          [
+            1301,
+            1301
+          ]
+        ],
+        "stable_side_excess_before_after": [
+          [
+            933,
+            934
+          ],
+          [
+            763,
+            763
+          ]
+        ],
+        "new_contacts": [
+          0,
+          0
+        ],
+        "regressions": [
+          10,
+          8
+        ],
+        "decision": "Reject: depth gap reduced but no substantial silhouette improvement; gap is not true 3D attachment distance."
+      },
+      {
+        "method": "joint_skin_lash",
+        "skin_target": [
+          240,
+          175
+        ],
+        "lash_target": [
+          140,
+          159
+        ],
+        "skin_changed": [
+          23,
+          10
+        ],
+        "lash_changed": [
+          38,
+          32
+        ],
+        "stable_side_missing_before_after": [
+          [
+            1375,
+            1375
+          ],
+          [
+            1301,
+            1301
+          ]
+        ],
+        "stable_side_excess_before_after": [
+          [
+            933,
+            909
+          ],
+          [
+            763,
+            744
+          ]
+        ],
+        "new_contacts": [
+          0,
+          0
+        ],
+        "regressions": [
+          12,
+          12
+        ],
+        "decision": "Reject: lower liner regression, insufficient improvement."
+      },
+      {
+        "method": "upper_quad_extension",
+        "assigned_targets": [
+          217,
+          134
+        ],
+        "runs": [
+          [
+            46,
+            53
+          ],
+          [
+            51,
+            68
+          ]
+        ],
+        "new_vertices": [
+          8,
+          18
+        ],
+        "new_quads": [
+          7,
+          17
+        ],
+        "stable_side_missing_before_after": [
+          [
+            1375,
+            1333
+          ],
+          [
+            1301,
+            1262
+          ]
+        ],
+        "side_upper_iou_pct": [
+          [
+            57.6674,
+            58.0454
+          ],
+          [
+            59.9742,
+            60.3331
+          ]
+        ],
+        "new_contacts": [
+          0,
+          15
+        ],
+        "regressions": [
+          0,
+          5
+        ],
+        "decision": "Reject: approximately 3% missing region reduction, plus-side crossings."
+      }
+    ],
+    "minimum_front_change": {
+      "method": "Row-wise binary set cover on 4x raster, actual full depth, .05px clearance, forbid current eye and stable excluded frontal labels; allow hidden or existing visible lash free. Point centers only; no continuous geometry proof.",
+      "columns": [
+        "sign",
+        "side_missing",
+        "free",
+        "needs_front_change",
+        "blocked",
+        "minimum_added_front_samples_coverable_subset"
+      ],
+      "rows": [
+        [
+          -1,
+          1375,
+          120,
+          1255,
+          0,
+          36
+        ],
+        [
+          1,
+          1301,
+          146,
+          630,
+          525,
+          34
+        ]
+      ],
+      "all_rows_optimal": true,
+      "minimum_front_area_px2": [
+        2.25,
+        2.125
+      ]
+    },
+    "limitations": [
+      "All trials in memory, no saved rejected mesh, no full 38-direction sweep or dynamic/UE5 validation.",
+      "Triangle contact screen excludes self pairs sharing vertices; no exhaustive coplanar proof.",
+      "Source labels and registration envelope provisional; discrete set cover not continuous mesh feasibility.",
+      "Full local script executed twice; report and comparison SHA matched. Remote audit replays minimum front-change diagnostic only and not executed. Direct git DNS failed; GLB/PNG binary not transferred."
+    ],
+    "next_design": "Do not repeat local attachment depth, rail relocation, joint depth or local quad extension. Reconstruct continuous upper main ribbon with explicit source-compatible frontal contour changes and attachment/free-edge separation. Resolve blocked plus-side samples under actual skin/visibility before imposing a target. Preserve original body and existing eye shape. Require meaningful multi-view visible improvement and non-regression."
   }
 }
