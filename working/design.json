@@ -8586,5 +8586,57 @@
     "local_replay": "OPENBLAS_NUM_THREADS=1 python scripts/lash_attachment_audit.py INPUT_ROOT; executed twice with exact report/PNG SHA match; initial Numba array construction corrected",
     "limitations": "No trial GLB serialization, 38 angles, dynamics or UE5. Full local code/PNG/GLB not transferred: direct Git DNS failed. Existing remote reproduction script and accepted model records unchanged. New threshold differs from previous fixed upper mask IoU. Nearest distance is unsigned and includes deliberately free ends.",
     "decision": "Reject connection-only strip. True nearest-surface distances in lower rail are generally small; adding near-root material alone produces negligible front change, side regression and contacts. Do not equate nearest distance with missing attachment. Separate attached pigment, external outline and free tip roles; establish which portions should attach before reconstructing. Do not repeat connector-strip or closed convex trials."
+  },
+  "article_based_stage01_execution_plan": {
+    "status": "Planning revision only; stage01 incomplete; baseline GLB unchanged",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "sources": [
+      "https://note.com/litaruismart/n/nd92627928c77",
+      "https://mmorley.hatenablog.com/entry/blendercharacter06",
+      "https://note.com/39borotan_z99/n/n03c22a6eca75"
+    ],
+    "verified_local": {
+      "bytes": 130485244,
+      "original_bin_prefix_exact": true,
+      "joints": 67,
+      "animations": 6,
+      "source_design_lash_vertices_each": 375,
+      "source_design_lash_triangles_each": 592
+    },
+    "diagnosis": "Previous skin-derived trial was an interpolated 36x3 grid, not a direct face clone; thickness and strands remained incomplete. Repeatedly evaluating incomplete bases against complete dark reference including strands conflates geometry, pigment and stage criteria. Prior local-normal extrusion, convex volume, separate front/profile strips and connector-only approaches rejected.",
+    "milestones": [
+      [
+        "01-A",
+        "Confirm registration and label actual rim, attached main band and each free tip in source; preserve existing accepted body and eye geometry; extract actual eyelid faces and adjacency, not old lash vertices.",
+        "Reference anchors and uncertainty recorded; selected faces and root connectivity shown."
+      ],
+      [
+        "01-B",
+        "Duplicate selected eyelid surface faces in place and separate; preserve face connectivity and root correspondence; use simplified quad control mesh only if correspondence preserved. Form base shape by edge extrusion and local sculpt-equivalent coordinated control-point adjustment in 3D, not a global projection mask solve.",
+        "Continuous root, smooth main band, no unwanted intersections or gap; compare only base role, not missing strands."
+      ],
+      [
+        "01-C",
+        "Apply thin shell thickness based on local cross-sections where needed; allow intended open render surfaces; no closed convex envelope requirement. Adjust inner and outer edges in front/profile/oblique with actual geometry.",
+        "No unintended contact, fold or abrupt side wall; main-band silhouette in all views."
+      ],
+      [
+        "01-D",
+        "Extrude tapered free tips from designated band edges or attach independent tapered quad ribbons with shared surface root correspondence, add curvature loops only where necessary; protect lower lashes as pigment by default.",
+        "Tip positions, lengths, taper and direction against all source views; no eye penetration or floating tips."
+      ],
+      [
+        "01-E",
+        "Evaluate assembled band + tips with temporary role material; assess opening, white including nasal side, iris and whole-face silhouette. Refine only documented cause of deviation.",
+        "Fixed registration whole-eye comparisons, regional contours, mean major contour error target <=2% eye width, no material visible regression; symmetric iris design."
+      ],
+      [
+        "01-F",
+        "Save/reload and verify static gate: actual triangle contact excluding documented intended root contact, topology, 38 directions, no unwanted background or far eye at profile, protected source bytes, original 4K SHA and rig unchanged. Inline actual renders. Formal topology and motion remain stages02/05; UE5 not claimed.",
+        "Adopt only if all static gate checks pass; retain current GLB otherwise."
+      ]
+    ],
+    "stop_rule": "Do not compare unfinished part to full reference mask for adoption or require per-intermediate full-mask non-regression. Still require structural and role-specific visual gate before next substep. No more than two failed trials with same mechanism: isolate cause in skin, registration, geometry or shader, then change design. Full composite must preserve prior accepted appearance; no threshold relaxation to pass. No whole-body remesh, fixed numerical thickness from tutorial or automatic spherical eye adoption. No final texture before stage04.",
+    "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   }
 }
