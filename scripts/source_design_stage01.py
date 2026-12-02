@@ -189,7 +189,7 @@ root,out=map(Path,sys.argv[1:3]);out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 source=root/'model.glb';raw=source.read_bytes();assert sha(raw)=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
 names=['ph3_00078_.png','ph3_00084_1.png','ph3_00084_.png','ph3_00087_.png']
-if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline','--from-upper-profile-baseline','--from-coupled-iris-baseline','--audit-lash-feasibility','--audit-current-strand-corridor')):
+if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline','--from-upper-profile-baseline','--from-coupled-iris-baseline','--audit-lash-feasibility','--audit-current-strand-corridor','--audit-exclusive-source-replay')):
  assert [sha((root/p).read_bytes()) for p in names]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22','04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842']
 def unpack(b):
  n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n]),b[28+n:]
@@ -218,6 +218,92 @@ def load(g,buf):
    jts=get(g,buf,at['JOINTS_0']);w=get(g,buf,at['WEIGHTS_0']);sm=np.einsum('ni,niab->nab',w,mats[jts]);vv=np.einsum('nab,nb->na',sm,np.c_[v,np.ones(len(v))])[:,:3];nn=np.einsum('nab,nb->na',sm[:,:3,:3],no);mat=p['material'];im=g['images'][g['textures'][g['materials'][mat]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']];bv=g['bufferViews'][im['bufferView']];tx[mat]=np.array(Image.open(io.BytesIO(buf[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']])).convert('RGB'));ps.append((vv,get(g,buf,p['indices']).reshape(-1,3).astype(int),mat,get(g,buf,at['TEXCOORD_0']),nn));records.append(dict(mesh=node['mesh'],primitive=j,skin_matrix=sm,local_default=v,local_normal=no,weights=ws))
  return ps,tx,records
 
+
+# Read-only exclusive source partition and exact rejected path replay.
+if len(sys.argv)==5 and sys.argv[3]=='--audit-exclusive-source-replay':
+ from scipy.ndimage import gaussian_filter1d
+ from scipy.sparse import coo_matrix
+ from scipy.optimize import linprog
+ import shapely
+ from shapely import STRtree
+ orig=raw;raw=Path(sys.argv[4]).read_bytes();assert sha(raw)=='3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290'
+ assert [sha((root/p).read_bytes()) for p in names[:3]]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22']
+ G,B=unpack(raw);OG,OB=unpack(orig);parts,tex,rec=load(G,B);assert B[:len(OB)]==OB
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703];scale=3.187733459448194;ty=-260.7883875466915;tx=-2087.645979287237;k=2496/1520;rate0=6000*k/scale;rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ boxes=[(1270,400,1400,470),(1348,400,1432,470)]
+ def project(v,sg):return np.c_[1248+sg*(v[:,1]*rate+dx),zo-v[:,2]*rate,1248+v[:,0]*rate+so]
+ @njit
+ def raster_lash(q,f,uv,tex,dep,rgb,ids,m):
+  H,W=dep.shape;th,tw=tex.shape[:2]
+  for a,b,c in f:
+   x0,y0,z0=q[a];x1,y1,z1=q[b];x2,y2,z2=q[c];d=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+   if abs(d)<1e-10:continue
+   for y in range(max(0,int(np.floor(min(y0,y1,y2)))),min(H-1,int(np.ceil(max(y0,y1,y2))))+1):
+    for x in range(max(0,int(np.floor(min(x0,x1,x2)))),min(W-1,int(np.ceil(max(x0,x1,x2))))+1):
+     u=((y1-y2)*(x+.5-x2)+(x2-x1)*(y+.5-y2))/d;w=((y2-y0)*(x+.5-x2)+(x0-x2)*(y+.5-y2))/d;t=1-u-w
+     if min(u,w,t)<-1e-7:continue
+     z=u*z0+w*z1+t*z2
+     if z<=dep[y,x]:continue
+     dep[y,x]=z;ids[y,x]=m;tx=(u*uv[a,0]+w*uv[b,0]+t*uv[c,0])*tw-.5;ty=(u*uv[a,1]+w*uv[b,1]+t*uv[c,1])*th-.5;ix=int(np.floor(tx));iy=int(np.floor(ty));fx=tx-ix;fy=ty-iy
+     for ch in range(3):rgb[y,x,ch]=np.uint8((1-fx)*(1-fy)*tex[iy%th,ix%tw,ch]+fx*(1-fy)*tex[iy%th,(ix+1)%tw,ch]+(1-fx)*fy*tex[(iy+1)%th,ix%tw,ch]+fx*fy*tex[(iy+1)%th,(ix+1)%tw,ch])
+ def render_lash(ps,sg,side=0,angle=None,skip=(),zoom=4):
+  box=boxes[side];W=(box[2]-box[0])*zoom;H=(box[3]-box[1])*zoom;z=np.full((H,W),-1e9);ids=np.full((H,W),-1,np.int16);rgb=np.full((H,W,3),245,np.uint8)
+  for i,(v,f,m,uv,no) in enumerate(ps):
+   if i in skip:continue
+   p=project(v,sg);q=p[:,[2,1,0]].copy() if side else p.copy()
+   if angle is not None:
+    c,s=np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle));q=np.c_[1331+c*(p[:,0]-1331)-s*(p[:,2]-1390),p[:,1],c*(p[:,2]-1390)+s*(p[:,0]-1331)]
+   q[:,:2]=(q[:,:2]-box[:2])*zoom;a=q[f];keep=(a[:,:,0].max(1)>=0)&(a[:,:,0].min(1)<W)&(a[:,:,1].max(1)>=0)&(a[:,:,1].min(1)<H);raster_lash(q,f[keep],uv,tex[m],z,rgb,ids,i)
+  return rgb,ids,z
+ refs={}
+ for sg in [-1,1]:
+  for side in [0,1]:
+   im=Image.open(root/('ph3_00078_.png' if not side else ('ph3_00084_1.png' if sg>0 else 'ph3_00084_.png'))).convert('RGB');im=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if sg<0 else im;box=boxes[side];refs[sg,side]=np.array(im.crop(box).resize(((box[2]-box[0])*4,(box[3]-box[1])*4),Image.Resampling.NEAREST))
+ def near(sg):return 3+2*int(sg>0)
+
+
+ from scipy.ndimage import binary_dilation,binary_erosion,shift
+ import base64,zlib
+ A=json.loads("{\"(-1, 0)\":{\"opening\":[[29,40],[35,36.5],[45,32],[55,29],[65,27.5],[78,27],[95,28],[98,29],[96,37],[91,46],[84,54],[76,59],[65,62],[52,62],[43,60.5],[36,56],[31,50],[28.5,44]],\"iris\":[[35,36],[45,32],[55,29],[65,27.5],[80,27],[80,36],[78,43],[75,51],[70,57],[65,60.5],[58,62],[50,62],[43,60.5],[38,57],[35.5,52],[34.5,44]],\"belt\":[[17,36.5],[25,31],[35,25],[47,20.5],[60,17],[75,14.5],[88,14],[94,11.5],[91,15],[103,18.5],[114,21],[120,23],[114,25],[103,27.5],[99,29],[95,28],[78,27],[65,27.5],[55,29],[45,32],[35,36.5],[29,40],[24,39]],\"strands\":[[[17,36.5],[28,31],[25,34],[16,38]],[[19,43],[29,36.5],[34,35.5],[28,40],[19,44]],[[26,45],[34,39],[35,38],[33,42]]],\"lower\":[[98,29],[103,27.5],[110,26],[106,31],[102,39],[96,47],[88,55],[79,60],[72,62],[76,59],[84,54],[91,46],[96,37]]},\"(1, 0)\":{\"opening\":[[24,40],[30,36],[39,32],[49,29],[63,26],[76,26],[91,27],[93,29],[92,36],[87,45],[80,53],[72,58],[63,61],[51,62],[43,62],[36,59],[30,53],[25,47]],\"iris\":[[30,36],[39,32],[49,29],[63,26],[76,26],[75,36],[73,45],[69,52],[64,57],[58,60],[51,62],[43,62],[36,59],[31,54],[29.5,49],[29.5,40]],\"belt\":[[13,37.5],[20,31],[30,25],[40,21],[55,17],[70,14.5],[88,13.5],[94,13],[91,16],[102,20],[116,23],[117,24],[105,26],[96,28],[93,29],[91,27],[76,26],[63,26],[49,29],[39,32],[30,36],[24,40],[21,39]],\"strands\":[[[12,37],[21,31],[25,30],[21,35],[12,39]],[[11,46],[22,37],[28,35],[24,40],[11,47]],[[20,45],[28,39],[31,38],[29,42]]],\"lower\":[[93,29],[96,28],[105,26],[108,25],[103,32],[99,39],[93,47],[85,54],[76,59],[70,62],[72,58],[80,53],[87,45],[92,36]]},\"(-1, 1)\":{\"opening\":[[33,25],[39,24],[45,23.5],[50,24],[53,26],[53,32],[51,40],[48,49],[45,56],[43,61],[41,60],[38,55],[35,49],[33,42],[33,32]],\"iris\":[[45,23.5],[50,24],[53,26],[53,32],[51,40],[48,49],[45,56],[43,61],[41.5,60],[41.5,54],[42,46],[43,37],[44,29]],\"belt\":[[12,18],[19,16.5],[28,15],[38,11.5],[42,10.5],[50,10.5],[58,12],[64,14.5],[65,16.5],[65,20],[65,24],[65,29],[65.5,35.5],[62.5,32.5],[59,28],[55,25],[50,24],[45,23.5],[39,24],[33,25],[29,25],[26,24],[22,21],[19,20]],\"strands\":[[[64,19],[70,22],[72,25],[67,23],[64,21]],[[65,27],[69,34],[66,33],[65,30]]],\"lower\":[[29,25],[33,25],[33,32],[33,42],[35,49],[35,55],[32,51],[29,44],[27,36],[25,29],[23,24]],\"nasal_uncertain\":[[53,26],[59,33],[58,38],[56,44],[52,51],[48,56],[44,61],[45,56],[48,49],[51,40],[53,32]]},\"(1, 1)\":{\"opening\":[[33,25],[39,24],[45,23.5],[50,24],[53,26],[53,32],[51,40],[48,49],[45,56],[43,61],[41,60],[38,55],[35,49],[33,42],[33,32]],\"iris\":[[45,23.5],[50,24],[53,26],[53,32],[51,40],[48,49],[45,56],[43,61],[41.5,60],[41.5,54],[42,46],[43,37],[44,29]],\"belt\":[[12,18],[19,16.5],[28,15],[38,11.5],[42,10.5],[50,10.5],[58,12],[64,14.5],[65,16.5],[65,20],[65,24],[65,29],[65.5,35.5],[62.5,32.5],[59,28],[55,25],[50,24],[45,23.5],[39,24],[33,25],[29,25],[26,24],[22,21],[19,20]],\"strands\":[[[64,19],[70,22],[72,25],[67,23],[64,21]],[[65,27],[69,34],[66,33],[65,30]]],\"lower\":[[29,25],[33,25],[33,32],[33,42],[35,49],[35,55],[32,51],[29,44],[27,36],[25,29],[23,24]],\"nasal_uncertain\":[[53,26],[59,33],[58,38],[56,44],[52,51],[48,56],[44,61],[45,56],[48,49],[51,40],[53,32]]}}")
+ def pm(p,shape):
+  a=np.zeros(shape,np.uint8);cv2.fillPoly(a,[np.round(np.array(p)*4).astype(np.int32)],1);return a.astype(bool)
+ base={(sg,s):render_lash(parts,sg,s) for sg in [-1,1] for s in [0,1]}
+ labels={};belts={}
+ for sg in [-1,1]:
+  for s in [0,1]:
+   key=sg,s;t=A[str(key)];shape=base[key][1].shape;eye=pm(t['opening'],shape);ir=pm(t['iris'],shape);belt=pm(t['belt'],shape);strand=np.logical_or.reduce([pm(p,shape) for p in t['strands']]);lower=pm(t['lower'],shape);conflict=eye&(belt|strand|lower);unc=conflict.copy()
+   for m in [eye,ir,belt,strand,lower]:unc|=binary_dilation(m,iterations=4)&~binary_erosion(m,iterations=4)
+   if 'nasal_uncertain' in t:unc|=pm(t['nasal_uncertain'],shape)
+   lab=np.zeros(shape,np.uint8);lab[eye]=1;lab[eye&ir]=2;lab[belt&~eye]=3;lab[strand&~eye&~belt]=4;lab[lower&~eye&~belt&~strand]=5;lab[unc]=255;labels[key]=lab;belts[key]=belt|strand
+   print('PARTITION',key,int(conflict.sum()),int(unc.sum()),[(lab==i).sum().item() for i in range(1,6)],flush=True)
+ paths=np.frombuffer(zlib.decompress(base64.b64decode('eNrtV3tIU2EU15VFYBIWGJKWPc0iNbHXyrsyJUqx/EMsxcwew4gE10PL3rZeIvZuURBlUZhiJZVa3CIKIpFqaWkv0roZWbu1XOlyC/Keb+0cL62ImLLvr93fLuee8zu/c8533Nw6P0EhcUrPiEbuflBd/jSVngOcW+qX551m4r4uzN6UvUNgeMmeh5mxQyzSs8jwWR6Fnrp6K+cxN1IVee0Ld2dCTdyx3QF8j9xE9ySLlTOFjf2UE2LmBie3F2dfyuTbtmWE3mi2crVR6eUj+1m54KjHDwPNxfz6WZWcpt3Cwf/bwm+/rVfq+TXf1lqDp7cxvFmd2NCaKvDgB9hpKVizSWj7wI/2H6JQmWvZdwGfnzWnZ1VgKfMT7NR45BRUcxoWF3xXioPxAH7a86dncbl1swPx42cpXobDs8QPw+EZeAJc4pfoq0N3AtFXh+4+srzZ687A8gx4sUKZ8NZiYLqwj0rkChXx2pgPFE/Y4leksVJc+qFyFlzOT6gPjENdYRzqqvPvigSHusI8Q13hvNjXlS2PWFf70hrCxywWOKw/Y9CG6rNaPcE7dHVd9n3oP9g+rlPwB9c1+A99AMcr6ZTH/Ej2CH5MkX75wlMDbx+3yF3ceG/4KG+RT//5I5Phm5Vln2IMIl+k8zleXljE8KQHqe8vV37hK3SPjr7/Vs1wX/Pd7Tnj2njzgdUhs3fWMTw24tXVhHmt5H0pPmYf4to67FCJV2st8wd4kPLL/AfepPzyuH4x/7j+//bI2bHvG7aD9Ebyi/UAPCzzHZVxybOE5DEmxLhuba6e4PUvPo5IGdREcK+6W2NnGj4T+w3qDO+FcSbiT/6ALP+9L4xEn8MjemXpnomEZ8kej/uq+67Dg5YF2HQIfbhz3Tr/wfMGx4Vx4AH3GeAN20N9gPQxrDvII55fv+ufeH4BjucXvtd01fnlLHMKcDynII94TkHesX5AJ472H9Cho7qV0zn2w7nvi6EycW11eI4/m6I8cG5yI8G1y28eKZpqIvgCn9Nvjqq+O/y+nH05f/5sPrn2Kdc+1bX3qRMXvaL7hNJ9KizSJ6x+KO3b6pRVwr6VtP8nq3eMD1crCD53fu9TuUc8CN58siy5/87eBI93Hx15xkTx8zfya8qtjuOWm1cGpv5iB+J6t2TFas1GGw485LW/nhHhY/MTeMNzGXgOqjgUXWcQSV50/Z809Y1+TPLYkqaJ3xtaSvKO5xHopKvMge5Sn397/+yYL3qZeSTIzK9mh9+Xu1c42z4FdYf7vLT3kv26+lpT1YjnItlTJu1foPF7aST79UFhykTtIhPbZxn/B8+3plcZyX4EfmK8MK2sJlUrEDvAD/6ua59y7VP/c28CfvDeBHzivQn4x3uT3H0A8ov3Jsgf3ptcc8p1/uX5AfGCMoU=')),dtype='<f8').reshape(2,2,71,3)
+ for variant in [1,2]:
+  trial=list(parts)
+  for k,sg in enumerate([-1,1]):
+   j=7+k;v,f,m,u,n=parts[j];q=project(v,sg)-[1270,400,1348];rows=q[:355].reshape(71,5,3);path=paths[variant-1,k];new=q.copy();t=np.linspace(0,1,5)[None,:,None];edge=rows[:,0];rootq=rows[:,4]
+   if variant==1:new[:355]=(rows+path[:,None,:]*np.array([1,.75,.5,.25,0])[None,:,None]).reshape(-1,3)
+   else:
+    line=(1-t)*(edge+path)[:,None,:]+t*rootq[:,None,:];oldline=(1-t)*edge[:,None,:]+t*rootq[:,None,:];bend=rows-oldline;blend=np.clip(np.linalg.norm(path,axis=1)/2,0,1)[:,None,None]*.6;new[:355]=(line+(1-blend)*bend).reshape(-1,3)
+   vv=v+np.c_[(new-q)[:,2],sg*(new-q)[:,0],-(new-q)[:,1]]/rate;trial[j]=(vv,f,m,u,n)
+  for sg in [-1,1]:
+   j=7+int(sg>0);w=near(sg)
+   for s in [0,1]:
+    key=sg,s;ib=base[key][1];ic=render_lash(trial,sg,s)[1];lab=labels[key];target=np.isin(lab,[3,4]);not_lash=(lab!=255)&~target;err=[int((target&(ids!=j)).sum()+(not_lash&(ids==j)).sum()) for ids in [ib,ic]]
+    print('REJECTED_TRIAL',variant,key,err,int((np.isin(ib,[w,w+1])^np.isin(ic,[w,w+1])).sum()),int(((ib==w+1)^(ic==w+1)).sum()),flush=True)
+ for sg in [-1,1]:
+  w=near(sg);j=7+int(sg>0);target=np.isin(labels[sg,1],[3,4]);fm=binary_dilation(belts[sg,0],iterations=4);sm=binary_dilation(belts[sg,1],iterations=4);fe=np.isin(base[sg,0][1],[w,w+1]);se=np.isin(base[sg,1][1],[w,w+1]);newfe=np.isin(labels[sg,0],[1,2]);newse=np.isin(labels[sg,1],[1,2]);X=(np.arange(fm.shape[1])+.5)/4;Z=(np.arange(sm.shape[1])+.5)/4
+  def count(tar,sa,fd,sd,fep,sep):
+   missing=tar&(base[sg,1][1]!=j);possible=np.zeros_like(tar)
+   for y in np.flatnonzero(missing.any(axis=1)):
+    fv=Z[None,:]>fd[y,:,None]+.05;sv=X[:,None]>sd[y,None,:]+.05;fh=Z[None,:]<fd[y,:,None]-.05;possible[y]=np.any(((fv&fm[y,:,None]&~fep[y,:,None])|fh)&sv&sa[y,None,:]&~sep[y,None,:],axis=0)
+   return int(missing.sum()),int((possible&missing).sum())
+  for name,extra,fep,sep in [('protected',(),fe,se),('source_eye_only',(),newfe,newse),('without_near_skin',(1+int(sg>0),),fe,se),('without_body',(0,),fe,se),('without_eyes',(3,4,5,6),fe,se),('without_skin',(0,1,2),fe,se)]:
+   fd=render_lash(parts,sg,0,skip=(7,8)+extra)[2]-1348;sd=render_lash(parts,sg,1,skip=(7,8)+extra)[2]-1270;print('FEAS',sg,name,count(target,sm,fd,sd,fep,sep),flush=True)
+  fd=render_lash(parts,sg,0,skip=(7,8))[2]-1348;sd=render_lash(parts,sg,1,skip=(7,8))[2]-1270
+  for dytest in [-3,0,3]:
+   tar=shift(target.astype(np.uint8),(dytest*4,0),order=0,mode='constant',cval=0).astype(bool);sa=shift(sm.astype(np.uint8),(dytest*4,0),order=0,mode='constant',cval=0).astype(bool);print('SENSITIVITY',sg,dytest,count(tar,sa,fd,sd,fe,se),flush=True)
+ assert sha(raw)=='3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290'
+ sys.exit(0)
 
 # Read-only current fine-strand corridor audit.
 if len(sys.argv)==5 and sys.argv[3]=='--audit-current-strand-corridor':
