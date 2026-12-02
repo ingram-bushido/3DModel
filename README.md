@@ -16,6 +16,8 @@
 
 `working/comparison.png` は `3ace8dc02796f00400f8ca7c57dbdf84899b919134af4fc411996359abd2da5c`。数値・不足過剰領域・検査条件・試行の採否は `working/report.json` の `static_eye_checkpoint`（ファイルSHA-256 `e6acaa495b9670d074c8583881ec8b287fcbb02d385d6cc803231f8cf378c8c8`）。`working/design.json` の `incremental_checkpoint.blender_checkpoint` を同期。
 
+GitHubの `9a0de08` を別フォルダーにcloneし、LFSから取得したBLENDと比較PNGのSHA-256一致を確認。取得したBLENDをBlender 5.1.2で開き直し、工程01のシーンを確認済み。
+
 ## 以前の引き継ぎ（第1毛束のチェックポイント）
 
 **操作方式：Computer Useは任意。** Blender 5.1（`D:\Program Files\Blender Foundation\Blender 5.1\blender.exe`）のbpy、バックグラウンド実行、実レンダリング、画像解析、GUIを効率に応じて選択する。Computer UseやGUI操作を実装・作業継続の前提としない。編集正本は既存 `working/character.blend`。MCP不要。工程01全体の完成目標・原画適合・データ保護条件は変更しない。

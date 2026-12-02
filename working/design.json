@@ -8801,7 +8801,8 @@
       "comparison_sha256": "3ace8dc02796f00400f8ca7c57dbdf84899b919134af4fc411996359abd2da5c",
       "result": "Bilateral eyelid rims and white support edited as one opening; shared tilted iris reprojected onto the white and centered; independent quad upper bands, thin returns, tapered front and profile strands and skin attachment flanges.",
       "next": "Resolve the registered profile temporal wing versus the protected temple cross-section at native row 18. Recheck the non-eye registration using nose and cranium landmarks before changing a drawing transform or the extent of editable facial skin. Keep the current fixed registration until that design decision.",
-      "resume": "Open working/character.blend. Validation and reproduction commands in README."
+      "resume": "Open working/character.blend. Validation and reproduction commands in README.",
+      "remote_verification": "9a0de0813e181a14de71377a8c9983519c4953d7 independently cloned from GitHub, working/character.blend separately pulled from LFS; BLEND and comparison.png matched local SHA-256. Retrieved BLEND reopened in Blender 5.1.2."
     },
     "current_static_eyes": {
       "completed": "Bilateral eyelid rims and white support edited as one opening; shared tilted iris reprojected onto the white and centered; independent quad upper bands, thin returns, tapered front and profile strands and skin attachment flanges.",
