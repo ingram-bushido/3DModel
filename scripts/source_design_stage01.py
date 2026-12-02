@@ -189,7 +189,7 @@ root,out=map(Path,sys.argv[1:3]);out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 source=root/'model.glb';raw=source.read_bytes();assert sha(raw)=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
 names=['ph3_00078_.png','ph3_00084_1.png','ph3_00084_.png','ph3_00087_.png']
-if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline','--from-upper-profile-baseline','--from-coupled-iris-baseline','--audit-lash-feasibility','--audit-current-strand-corridor','--audit-exclusive-source-replay','--audit-head-registration-stage01')):
+if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline','--from-upper-profile-baseline','--from-coupled-iris-baseline','--audit-lash-feasibility','--audit-current-strand-corridor','--audit-exclusive-source-replay','--audit-head-registration-stage01','--audit-hinge-replay-stage01')):
  assert [sha((root/p).read_bytes()) for p in names]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22','04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842']
 def unpack(b):
  n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n]),b[28+n:]
@@ -291,6 +291,93 @@ if len(sys.argv)==5 and sys.argv[3]=='--audit-head-registration-stage01':
  for k,ys in enumerate(groups):
   pp=joint_fit(np.concatenate([g for i,g in enumerate(groups) if i!=k]));folds.append(dict(group=k,params=pp.tolist(),views=[dict(side=s,old=float(np.abs(joint_pred(s,ys,[1,0,0,0])-joint_target(s,ys)).mean()),new=float(np.abs(joint_pred(s,ys,pp)-joint_target(s,ys)).mean())) for s in [0,1]]))
  print(json.dumps(dict(joint_params=jp.tolist(),folds=folds,views=[dict(side=s,old=float(np.abs(joint_pred(s,allrows,[1,0,0,0])-joint_target(s,allrows)).mean()),new=float(np.abs(joint_pred(s,allrows,jp)-joint_target(s,allrows)).mean())) for s in [0,1]])),flush=True)
+ sys.exit(0)
+
+# Read-only stable-envelope and rejected section-hinge replay.
+if len(sys.argv)==5 and sys.argv[3]=='--audit-hinge-replay-stage01':
+ from scipy.ndimage import gaussian_filter1d
+ from scipy.sparse import coo_matrix
+ from scipy.optimize import linprog
+ import shapely
+ from shapely import STRtree
+ orig=raw;raw=Path(sys.argv[4]).read_bytes();assert sha(raw)=='3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290'
+ assert [sha((root/p).read_bytes()) for p in names[:3]]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22']
+ G,B=unpack(raw);OG,OB=unpack(orig);parts,tex,rec=load(G,B);assert B[:len(OB)]==OB
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703];scale=3.187733459448194;ty=-260.7883875466915;tx=-2087.645979287237;k=2496/1520;rate0=6000*k/scale;rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ boxes=[(1270,400,1400,470),(1348,400,1432,470)]
+ def project(v,sg):return np.c_[1248+sg*(v[:,1]*rate+dx),zo-v[:,2]*rate,1248+v[:,0]*rate+so]
+ @njit
+ def raster_lash(q,f,uv,tex,dep,rgb,ids,m):
+  H,W=dep.shape;th,tw=tex.shape[:2]
+  for a,b,c in f:
+   x0,y0,z0=q[a];x1,y1,z1=q[b];x2,y2,z2=q[c];d=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+   if abs(d)<1e-10:continue
+   for y in range(max(0,int(np.floor(min(y0,y1,y2)))),min(H-1,int(np.ceil(max(y0,y1,y2))))+1):
+    for x in range(max(0,int(np.floor(min(x0,x1,x2)))),min(W-1,int(np.ceil(max(x0,x1,x2))))+1):
+     u=((y1-y2)*(x+.5-x2)+(x2-x1)*(y+.5-y2))/d;w=((y2-y0)*(x+.5-x2)+(x0-x2)*(y+.5-y2))/d;t=1-u-w
+     if min(u,w,t)<-1e-7:continue
+     z=u*z0+w*z1+t*z2
+     if z<=dep[y,x]:continue
+     dep[y,x]=z;ids[y,x]=m;tx=(u*uv[a,0]+w*uv[b,0]+t*uv[c,0])*tw-.5;ty=(u*uv[a,1]+w*uv[b,1]+t*uv[c,1])*th-.5;ix=int(np.floor(tx));iy=int(np.floor(ty));fx=tx-ix;fy=ty-iy
+     for ch in range(3):rgb[y,x,ch]=np.uint8((1-fx)*(1-fy)*tex[iy%th,ix%tw,ch]+fx*(1-fy)*tex[iy%th,(ix+1)%tw,ch]+(1-fx)*fy*tex[(iy+1)%th,ix%tw,ch]+fx*fy*tex[(iy+1)%th,(ix+1)%tw,ch])
+ def render_lash(ps,sg,side=0,angle=None,skip=(),zoom=4):
+  box=boxes[side];W=(box[2]-box[0])*zoom;H=(box[3]-box[1])*zoom;z=np.full((H,W),-1e9);ids=np.full((H,W),-1,np.int16);rgb=np.full((H,W,3),245,np.uint8)
+  for i,(v,f,m,uv,no) in enumerate(ps):
+   if i in skip:continue
+   p=project(v,sg);q=p[:,[2,1,0]].copy() if side else p.copy()
+   if angle is not None:
+    c,s=np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle));q=np.c_[1331+c*(p[:,0]-1331)-s*(p[:,2]-1390),p[:,1],c*(p[:,2]-1390)+s*(p[:,0]-1331)]
+   q[:,:2]=(q[:,:2]-box[:2])*zoom;a=q[f];keep=(a[:,:,0].max(1)>=0)&(a[:,:,0].min(1)<W)&(a[:,:,1].max(1)>=0)&(a[:,:,1].min(1)<H);raster_lash(q,f[keep],uv,tex[m],z,rgb,ids,i)
+  return rgb,ids,z
+ refs={}
+ for sg in [-1,1]:
+  for side in [0,1]:
+   im=Image.open(root/('ph3_00078_.png' if not side else ('ph3_00084_1.png' if sg>0 else 'ph3_00084_.png'))).convert('RGB');im=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if sg<0 else im;box=boxes[side];refs[sg,side]=np.array(im.crop(box).resize(((box[2]-box[0])*4,(box[3]-box[1])*4),Image.Resampling.NEAREST))
+ def near(sg):return 3+2*int(sg>0)
+
+
+ from scipy.ndimage import binary_dilation,binary_erosion,shift
+ import base64,zlib
+ A=json.loads("{\"(-1, 0)\":{\"opening\":[[29,40],[35,36.5],[45,32],[55,29],[65,27.5],[78,27],[95,28],[98,29],[96,37],[91,46],[84,54],[76,59],[65,62],[52,62],[43,60.5],[36,56],[31,50],[28.5,44]],\"iris\":[[35,36],[45,32],[55,29],[65,27.5],[80,27],[80,36],[78,43],[75,51],[70,57],[65,60.5],[58,62],[50,62],[43,60.5],[38,57],[35.5,52],[34.5,44]],\"belt\":[[17,36.5],[25,31],[35,25],[47,20.5],[60,17],[75,14.5],[88,14],[94,11.5],[91,15],[103,18.5],[114,21],[120,23],[114,25],[103,27.5],[99,29],[95,28],[78,27],[65,27.5],[55,29],[45,32],[35,36.5],[29,40],[24,39]],\"strands\":[[[17,36.5],[28,31],[25,34],[16,38]],[[19,43],[29,36.5],[34,35.5],[28,40],[19,44]],[[26,45],[34,39],[35,38],[33,42]]],\"lower\":[[98,29],[103,27.5],[110,26],[106,31],[102,39],[96,47],[88,55],[79,60],[72,62],[76,59],[84,54],[91,46],[96,37]]},\"(1, 0)\":{\"opening\":[[24,40],[30,36],[39,32],[49,29],[63,26],[76,26],[91,27],[93,29],[92,36],[87,45],[80,53],[72,58],[63,61],[51,62],[43,62],[36,59],[30,53],[25,47]],\"iris\":[[30,36],[39,32],[49,29],[63,26],[76,26],[75,36],[73,45],[69,52],[64,57],[58,60],[51,62],[43,62],[36,59],[31,54],[29.5,49],[29.5,40]],\"belt\":[[13,37.5],[20,31],[30,25],[40,21],[55,17],[70,14.5],[88,13.5],[94,13],[91,16],[102,20],[116,23],[117,24],[105,26],[96,28],[93,29],[91,27],[76,26],[63,26],[49,29],[39,32],[30,36],[24,40],[21,39]],\"strands\":[[[12,37],[21,31],[25,30],[21,35],[12,39]],[[11,46],[22,37],[28,35],[24,40],[11,47]],[[20,45],[28,39],[31,38],[29,42]]],\"lower\":[[93,29],[96,28],[105,26],[108,25],[103,32],[99,39],[93,47],[85,54],[76,59],[70,62],[72,58],[80,53],[87,45],[92,36]]},\"(-1, 1)\":{\"opening\":[[33,25],[39,24],[45,23.5],[50,24],[53,26],[53,32],[51,40],[48,49],[45,56],[43,61],[41,60],[38,55],[35,49],[33,42],[33,32]],\"iris\":[[45,23.5],[50,24],[53,26],[53,32],[51,40],[48,49],[45,56],[43,61],[41.5,60],[41.5,54],[42,46],[43,37],[44,29]],\"belt\":[[12,18],[19,16.5],[28,15],[38,11.5],[42,10.5],[50,10.5],[58,12],[64,14.5],[65,16.5],[65,20],[65,24],[65,29],[65.5,35.5],[62.5,32.5],[59,28],[55,25],[50,24],[45,23.5],[39,24],[33,25],[29,25],[26,24],[22,21],[19,20]],\"strands\":[[[64,19],[70,22],[72,25],[67,23],[64,21]],[[65,27],[69,34],[66,33],[65,30]]],\"lower\":[[29,25],[33,25],[33,32],[33,42],[35,49],[35,55],[32,51],[29,44],[27,36],[25,29],[23,24]],\"nasal_uncertain\":[[53,26],[59,33],[58,38],[56,44],[52,51],[48,56],[44,61],[45,56],[48,49],[51,40],[53,32]]},\"(1, 1)\":{\"opening\":[[33,25],[39,24],[45,23.5],[50,24],[53,26],[53,32],[51,40],[48,49],[45,56],[43,61],[41,60],[38,55],[35,49],[33,42],[33,32]],\"iris\":[[45,23.5],[50,24],[53,26],[53,32],[51,40],[48,49],[45,56],[43,61],[41.5,60],[41.5,54],[42,46],[43,37],[44,29]],\"belt\":[[12,18],[19,16.5],[28,15],[38,11.5],[42,10.5],[50,10.5],[58,12],[64,14.5],[65,16.5],[65,20],[65,24],[65,29],[65.5,35.5],[62.5,32.5],[59,28],[55,25],[50,24],[45,23.5],[39,24],[33,25],[29,25],[26,24],[22,21],[19,20]],\"strands\":[[[64,19],[70,22],[72,25],[67,23],[64,21]],[[65,27],[69,34],[66,33],[65,30]]],\"lower\":[[29,25],[33,25],[33,32],[33,42],[35,49],[35,55],[32,51],[29,44],[27,36],[25,29],[23,24]],\"nasal_uncertain\":[[53,26],[59,33],[58,38],[56,44],[52,51],[48,56],[44,61],[45,56],[48,49],[51,40],[53,32]]}}")
+ def pm(p,shape):
+  a=np.zeros(shape,np.uint8);cv2.fillPoly(a,[np.round(np.array(p)*4).astype(np.int32)],1);return a.astype(bool)
+ base={(sg,s):render_lash(parts,sg,s) for sg in [-1,1] for s in [0,1]}
+ labels={};belts={}
+ for sg in [-1,1]:
+  for s in [0,1]:
+   key=sg,s;t=A[str(key)];shape=base[key][1].shape;eye=pm(t['opening'],shape);ir=pm(t['iris'],shape);belt=pm(t['belt'],shape);strand=np.logical_or.reduce([pm(p,shape) for p in t['strands']]);lower=pm(t['lower'],shape);conflict=eye&(belt|strand|lower);unc=conflict.copy()
+   for m in [eye,ir,belt,strand,lower]:unc|=binary_dilation(m,iterations=4)&~binary_erosion(m,iterations=4)
+   if 'nasal_uncertain' in t:unc|=pm(t['nasal_uncertain'],shape)
+   lab=np.zeros(shape,np.uint8);lab[eye]=1;lab[eye&ir]=2;lab[belt&~eye]=3;lab[strand&~eye&~belt]=4;lab[lower&~eye&~belt&~strand]=5;lab[unc]=255;labels[key]=lab;belts[key]=belt|strand
+   print('PARTITION',key,int(conflict.sum()),int(unc.sum()),[(lab==i).sum().item() for i in range(1,6)],flush=True)
+
+ from scipy.ndimage import map_coordinates
+ from scipy.spatial.transform import Rotation
+ independent={(t[0],t[1]):t[2:] for t in [[-1,0,0.9911066785547961,0.42720158321347423,1.0713237829820712],[1,0,0.9911066777582898,-0.42720158321347423,1.071322560882691],[-1,1,1.009479413758523,-0.2583910695981623,2.8067592440868054],[1,1,1.009479413758523,-0.2583910695981623,2.8067592440868054]]}
+ common=[1.0003741666766985,1.4265005028594893,-0.3246713311550005,-0.23316168376144664]
+ boxes=[(1270,400,1400,470),(1348,400,1432,470)]
+ env={}
+ for sg in [-1,1]:
+  for s in [0,1]:
+   lab=labels[sg,s];yy,xx=np.indices(lab.shape);x=(xx+.5)/4+boxes[s][0];y=(yy+.5)/4+400;vv=[]
+   for a,b,c in [[1,0,0],independent[sg,s],[common[0],common[3] if s else sg*common[2],common[1]]]:
+    xp=(a*x+(1-a)*1248+b-boxes[s][0])*4-.5;yp=(a*y+(1-a)*400+c-400)*4-.5;vv.append(map_coordinates(lab,[yp,xp],order=0,mode='constant',cval=255))
+   vv=np.array(vv);yes=np.isin(vv,[3,4]);no=(vv!=255)&~yes;env[sg,s]=(yes.all(0),no.all(0))
+   j=7+int(sg>0);ids=base[sg,s][1];req,exc=env[sg,s];print('STABLE',sg,s,int(req.sum()),int((req&(ids!=j)).sum()),int((exc&(ids==j)).sum()),flush=True)
+ for sg in [-1,1]:
+  j=7+int(sg>0);w=near(sg);fd=render_lash(parts,sg,0,skip=(7,8))[2]-1348;sd=render_lash(parts,sg,1,skip=(7,8))[2]-1270;sy,sn=env[sg,1];fy,fn=env[sg,0];fe=np.isin(base[sg,0][1],[w,w+1]);se=np.isin(base[sg,1][1],[w,w+1]);X=(np.arange(fd.shape[1])+.5)/4;Z=(np.arange(sd.shape[1])+.5)/4;missing=sy&(base[sg,1][1]!=j);cnt=[0,0,0]
+  fullfd=base[sg,0][2]-1348;fullsd=base[sg,1][2]-1270;fi=base[sg,0][1]
+  for y in np.flatnonzero(missing.any(1)):
+   fv=Z[None,:]>fd[y,:,None]+.05;fh=Z[None,:]<fd[y,:,None]-.05;sv=X[:,None]>sd[y,None,:]+.05;sideok=sv&~se[y,None,:];broad=(((fv&~fn[y,:,None]&~fe[y,:,None])|fh)&sideok).any(0);strict=(((fv&fy[y,:,None]&~fe[y,:,None])|fh)&sideok).any(0);lock=(((Z[None,:]<fullfd[y,:,None]-.05)|(fi[y,:,None]==j))&(X[:,None]>fullsd[y,None,:]+.05)).any(0)
+   cnt[0]+=int((broad&missing[y]).sum());cnt[1]+=int((strict&missing[y]).sum());cnt[2]+=int((lock&missing[y]).sum())
+  print('CORRIDOR',sg,int(missing.sum()),cnt,flush=True)
+ trials=[[-1,1,[-21,-3,0,0,0,0,0,9,0,0,0,0,0,0,0,0]],[1,1,[-6,3,0,3,0,0,0,21,0,0,0,0,0,0,0,0]],[-1,2,[-18,0,0,-9,0,0,0,9,-0.21,-0.06,0.03,0.09,0.18,0,-0.06,-0.09]],[1,2,[0,0,-3,-6,0,0,0,21,-0.21,0.06,0.09,0.12,0.03,0,0,0.06]]]
+ for sg,mode,p in trials:
+  j=7+int(sg>0);w=near(sg);v,f,m,u,n=parts[j];q=project(v,sg)-[1270,400,1348];rows=q[:355].reshape(71,5,3);roots=rows[:,4];tang=np.gradient(roots,axis=0);tang/=np.maximum(np.linalg.norm(tang,axis=1,keepdims=True),1e-9);rel=rows-roots[:,None,:];ys=np.arange(71);centers=np.array([5,12,25,34,43,52,61,67]);weight=np.exp(-.5*((ys[:,None]-centers)/4.5)**2);weight/=weight.sum(1,keepdims=True);gate=np.ones(71);gate[:2]=0;gate[-2:]=0;gate[15:22]=0;gate[13:15]=[.67,.33];gate[22:24]=[.33,.67];gate[2:4]=[.33,.67];gate[-4:-2]=[.67,.33];weight*=gate[:,None];p=np.array(p);a=np.deg2rad(weight@p[:8]);ss=np.exp(weight@p[8:]) if mode==2 else np.ones(71);rot=Rotation.from_rotvec(tang*a[:,None]).as_matrix();new=q.copy();new[:355]=(roots[:,None]+np.einsum('nij,nkj->nki',rot,rel*ss[:,None,None])).reshape(-1,3)
+  vv=v+np.c_[(new-q)[:,2],sg*(new-q)[:,0],-(new-q)[:,1]]/rate;ps=list(parts);ps[j]=(vv,f,m,u,n)
+  for s in [0,1]:
+   b=base[sg,s][1];z=render_lash(ps,sg,s)[1];yes,no=env[sg,s];vis=z==j;print('REJECTED_HINGE',sg,mode,s,int((yes&~vis).sum()),int((no&vis).sum()),int((np.isin(z,[w,w+1])^np.isin(b,[w,w+1])).sum()),int(((z==w+1)^(b==w+1)).sum()),flush=True)
+ assert sha(raw)=='3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290'
  sys.exit(0)
 
 # Read-only exclusive source partition and exact rejected path replay.

@@ -6454,5 +6454,488 @@
       "Local full code differs from remote registration-only replay. GLB/PNG actual binary transfer incomplete."
     ],
     "next_gate": "No further surface-overlay accumulation or iris vertical-shift trials. Before next reconstruction, derive a compatible target envelope from source-only contour uncertainty and the fixed/holdout camera range; separate attached pigment from free tips and identify actual 3D attachment cross-sections, while keeping body and eye aperture protected. Reconstruct a continuous main ribbon with defined root and free edges, only accept if meaningful visible improvement and no regressions. Stage01 remains incomplete."
+  },
+  "latest_hinge_attachment_design": {
+    "status": "Stage01 incomplete; section rotation and width trials rejected; current GLB unchanged",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "candidate_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "original_prefix_exact": true,
+    "diagnostic_comparison_sha256": "17b41804e22cefb1a0601a6bd2266174726435dfcf4ac89e643004279ca9709d",
+    "local_report_sha256": "76d9d688218d66dbe06b6dc13f4ddec07837734ff146e1f612c2c5b8a27c1b1b",
+    "local_full_script_sha256": "730c38478e27d86716b3abfa9aed9b20f219d2741017e7c5c6819537bcc8a92b",
+    "plan": [
+      "Freeze source envelope from fixed, independent and shared-scale registrations, with uncertainty excluded from definitive labels.",
+      "Audit actual triangle distances for every main ribbon section and associate visible excess with actual mesh triangles.",
+      "Test section rotation around existing root tangent, then rotation and width, keeping root and independent strand attachment fixed.",
+      "Compare fixed and alternative registration regions, eye IDs, triangle contact and raster holes; do not adopt regressions.",
+      "After both designs fail, establish upper boundary ownership and current-front silhouette feasibility before any new geometry."
+    ],
+    "envelope": {
+      "method": "Inverse-sample source labels in fixed model pixels under fixed, independently fitted and common-scale cameras. Required if all three label lash, excluded if all three definite non-lash, otherwise uncertain. 4x raster; not anatomical certainty.",
+      "independent": [
+        [
+          -1,
+          0,
+          0.9911066785547961,
+          0.42720158321347423,
+          1.0713237829820712
+        ],
+        [
+          1,
+          0,
+          0.9911066777582898,
+          -0.42720158321347423,
+          1.071322560882691
+        ],
+        [
+          -1,
+          1,
+          1.009479413758523,
+          -0.2583910695981623,
+          2.8067592440868054
+        ],
+        [
+          1,
+          1,
+          1.009479413758523,
+          -0.2583910695981623,
+          2.8067592440868054
+        ]
+      ],
+      "common": [
+        1.0003741666766985,
+        1.4265005028594893,
+        -0.3246713311550005,
+        -0.23316168376144664
+      ],
+      "rows": [
+        [
+          -1,
+          0,
+          10133,
+          46,
+          0
+        ],
+        [
+          -1,
+          1,
+          5118,
+          1375,
+          933
+        ],
+        [
+          1,
+          0,
+          9370,
+          6,
+          0
+        ],
+        [
+          1,
+          1,
+          5118,
+          1301,
+          763
+        ]
+      ],
+      "columns": [
+        "sign",
+        "side",
+        "stable_target_samples",
+        "stable_missing_samples",
+        "stable_excess_samples"
+      ],
+      "side_missing_owner": [
+        {
+          "sign": -1,
+          "body": 199,
+          "skin": 1176
+        },
+        {
+          "sign": 1,
+          "body": 201,
+          "skin": 1100
+        }
+      ]
+    },
+    "attachment": {
+      "method": "Unsigned nearest point on actual local body/near-skin triangles for all 355 main-belt vertices per eye; bounding-box lower bound search in local ROI. Threshold .5 native px is diagnostic only, not proof of intended attachment.",
+      "rows": [
+        {
+          "sign": -1,
+          "nearest_columns": [
+            2,
+            1,
+            2,
+            12,
+            54
+          ],
+          "root_median": 0.150089076825268,
+          "root_max": 1.1931725942345015,
+          "root_far": 12,
+          "all_columns_far": 11,
+          "all_far_rows": [
+            0,
+            1,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "sign": 1,
+          "nearest_columns": [
+            3,
+            2,
+            0,
+            11,
+            55
+          ],
+          "root_median": 0.17519691206186302,
+          "root_max": 1.0708117702133282,
+          "root_far": 14,
+          "all_columns_far": 14,
+          "all_far_rows": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        }
+      ]
+    },
+    "face_owner": {
+      "method": "Actual visible lash triangle raster ID. Triangle row/column uses minimum vertex index, not a continuous anatomical classification.",
+      "side_excess": [
+        {
+          "sign": -1,
+          "triangles": 130,
+          "samples": 933,
+          "rows0to4": 297,
+          "top_rows": [
+            [
+              0,
+              77
+            ],
+            [
+              1,
+              71
+            ],
+            [
+              2,
+              62
+            ],
+            [
+              3,
+              54
+            ],
+            [
+              4,
+              33
+            ],
+            [
+              32,
+              27
+            ],
+            [
+              31,
+              26
+            ],
+            [
+              36,
+              26
+            ]
+          ]
+        },
+        {
+          "sign": 1,
+          "triangles": 125,
+          "samples": 763,
+          "rows0to4": 316,
+          "top_rows": [
+            [
+              0,
+              90
+            ],
+            [
+              1,
+              85
+            ],
+            [
+              2,
+              66
+            ],
+            [
+              3,
+              46
+            ],
+            [
+              4,
+              29
+            ],
+            [
+              69,
+              22
+            ],
+            [
+              57,
+              20
+            ],
+            [
+              5,
+              20
+            ]
+          ]
+        }
+      ],
+      "upper_profile_owner_columns": [
+        {
+          "sign": -1,
+          "counts": [
+            180,
+            4,
+            2,
+            24
+          ],
+          "total": 210
+        },
+        {
+          "sign": 1,
+          "counts": [
+            181,
+            4,
+            4,
+            21
+          ],
+          "total": 210
+        }
+      ]
+    },
+    "corridor": {
+      "method": "4x sampled orthographic rays. Side must be exterior to current non-lash surface by .05px, front hidden by surface or allowed target and no opening loss. Broad allows uncertain front; strict requires stable front target or hidden. Extra current-front test uses full baseline depth and current visible lash ID, allowing only front-hidden or existing lash-covered samples. Point feasibility is not connected physical mesh existence.",
+      "rows": [
+        {
+          "sign": -1,
+          "missing": 1375,
+          "broad": 1375,
+          "strict": 13,
+          "current_front_locked": 120
+        },
+        {
+          "sign": 1,
+          "missing": 1301,
+          "broad": 776,
+          "strict": 1,
+          "current_front_locked": 146
+        }
+      ]
+    },
+    "trial_design": {
+      "method": "Root column4 and branch attachment rows15..21 retained. For 71 main ribbon sections, rotate about tangent of root path, using 8 Gaussian longitudinal controls and end/branch gates. Mode2 additionally scales width exponentially; no topology change. Deterministic coordinate search; actual textured raster objective. Reject both approaches.",
+      "centers": [
+        5,
+        12,
+        25,
+        34,
+        43,
+        52,
+        61,
+        67
+      ],
+      "sigma": 4.5,
+      "steps": [
+        [
+          12,
+          0.12
+        ],
+        [
+          6,
+          0.06
+        ],
+        [
+          3,
+          0.03
+        ]
+      ],
+      "bounds": [
+        36,
+        0.35
+      ],
+      "tests": [
+        {
+          "sign": -1,
+          "mode": 1,
+          "params": [
+            -21,
+            -3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fixed_front_upper": [
+            0.7458248033617068,
+            0.774388537527285
+          ],
+          "fixed_side_upper": [
+            0.5766738660907127,
+            0.5650600282485876
+          ],
+          "regressions": 19,
+          "new_crossings": 30,
+          "holes_front_side": [
+            3,
+            0
+          ]
+        },
+        {
+          "sign": 1,
+          "mode": 1,
+          "params": [
+            -6,
+            3,
+            0,
+            3,
+            0,
+            0,
+            0,
+            21,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fixed_front_upper": [
+            0.7215950989846276,
+            0.7189791394304553
+          ],
+          "fixed_side_upper": [
+            0.5997423629002576,
+            0.6091901311565624
+          ],
+          "regressions": 16,
+          "new_crossings": 55,
+          "holes_front_side": [
+            17,
+            3
+          ]
+        },
+        {
+          "sign": -1,
+          "mode": 2,
+          "params": [
+            -18,
+            0,
+            0,
+            -9,
+            0,
+            0,
+            0,
+            9,
+            -0.21,
+            -0.06,
+            0.03,
+            0.09,
+            0.18,
+            0,
+            -0.06,
+            -0.09
+          ],
+          "fixed_front_upper": [
+            0.7458248033617068,
+            0.7806888763410502
+          ],
+          "fixed_side_upper": [
+            0.5766738660907127,
+            0.619936851601263
+          ],
+          "regressions": 11,
+          "new_crossings": 51,
+          "holes_front_side": [
+            20,
+            10
+          ]
+        },
+        {
+          "sign": 1,
+          "mode": 2,
+          "params": [
+            0,
+            0,
+            -3,
+            -6,
+            0,
+            0,
+            0,
+            21,
+            -0.21,
+            0.06,
+            0.09,
+            0.12,
+            0.03,
+            0,
+            0,
+            0.06
+          ],
+          "fixed_front_upper": [
+            0.7215950989846276,
+            0.7227768215720023
+          ],
+          "fixed_side_upper": [
+            0.5997423629002576,
+            0.6262943786982249
+          ],
+          "regressions": 15,
+          "new_crossings": 75,
+          "holes_front_side": [
+            20,
+            3
+          ]
+        }
+      ],
+      "geometry": "All tests: fixed frontal/profile opening and iris unchanged; no negative normal dot or new degenerate faces. But triangle crossing screen identified new crossings and 4x enclosed raster holes. Shared-vertex self pairs excluded. All rejected.",
+      "replay": "Local full diagnostic mode --audit-hinge-stage01; remote --audit-hinge-replay-stage01 reconstructs four trial meshes in memory and stable masks/point corridors. Remote wrapper not executed; full contact, face owner, registration metric and comparison generation in local full script."
+    },
+    "next_design": {
+      "stop": "Do not repeat root-tangent rotation/width, earlier surface patches, iris translation or blind edge extension.",
+      "design": "Use actual top silhouette owner column0 and excess rows0..4 as distinct from attached belt. Jointly redesign near-side skin attachment and main belt/free-tip row correspondence, explicitly distinguishing uncertain rows9..22. Do not require existing root to be correct. Keep body and existing improved iris/opening. Define continuous exterior/attachment constraints, not just point corridors.",
+      "gate": "Require feasible continuous shape and meaningful visual improvement against both views before serialization, no new unintended crossings, holes, or regressions; then full angles and save/reload. Current locked front permits only a small portion of side deficit; if target incompatible, resolve source uncertainty or shared shape target rather than repeatedly forcing deformation."
+    },
+    "limits": [
+      "No accepted model; trial arrays in memory only; no save/reload of trial, 38-direction sweep, motion or UE5.",
+      "Three-registration envelope and nearest skin distances approximate; not proof of true shape or attachment. Current frontal silhouette feasibility is a point sample; no continuous-path guarantee.",
+      "Git direct DNS failed; GLB and PNG binaries not transferred. Local complete script and report supplied; remote replay subset not run."
+    ]
   }
 }
