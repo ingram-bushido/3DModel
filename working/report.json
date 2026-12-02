@@ -1,5 +1,5 @@
 {
-  "status": "Stage01 incomplete; source eyelid extracted, reduced-density base built and reloaded; not adopted",
+  "status": "Stage01-B incomplete; skin-derived free rail constructed, serialized and reloaded; not adopted",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "previous_baseline_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
   "candidate_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
@@ -3423,7 +3423,7 @@
     ],
     "next": "Do not retry tip relocation or simple projected skin paths. Use sampled compatible corridors to design attachment locus jointly with eyelid patch and free tips; verify local registration/drawing discrepancies and preserve immutable body, current opening and iris. If side target remains incompatible, document residual rather than force crossing. Continue stage01."
   },
-  "latest_diagnostic_comparison_sha256": "b990814f8489052e9762c0ee879ff0f95a5eab1fe2faa3978eebc9b0bbb8f84e",
+  "latest_diagnostic_comparison_sha256": "5a20fd53f43e6e305400912bef46cf5887b24c31f2f6147cb215f2ff06776751",
   "latest_lower_skin_refinement": {
     "status": "Stage01 provisional lower-skin depth refinement; NOT qualified",
     "previous_baseline_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
@@ -8087,5 +8087,228 @@
       "No adoption. No dynamics/UE5, binary transfer or remote full code verification."
     ],
     "next": "Keep source eyelid extraction, do not adopt incomplete base. Resolve root pigment continuity and free protruding main ribbon as separate geometric roles before tip addition. Do not return to old lash vertex deformation."
+  },
+  "latest_skin_free_rail_audit": {
+    "status": "Stage01-B incomplete; skin-derived free rail constructed, serialized and reloaded; not adopted",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "comparison_sha256": "5a20fd53f43e6e305400912bef46cf5887b24c31f2f6147cb215f2ff06776751",
+    "local_report_sha256": "e7ff362832c65bddd19bfa137cee368f236a1abebb8638c8a2c339e5cf111c76",
+    "local_design_sha256": "c0ffc5a523677df6c8e400f47eca57d5b8c04c0f3a9774d27559da463cb98dd6",
+    "local_script_sha256": "0dc7bced7f80c3bf6f4ca79d55ef8b893e8a3826c24962dd804c6e4b42162eb9",
+    "plan": "Retain actual eyelid extraction (01-A). 01-B: rebuild a continuous free rail from 36 skin-derived sections and explicit front/profile rail targets; evaluate root pigment independently. Do not add tips or approve a regressive foundation.",
+    "method": "Source rim and ring rows 0..35, 80-vertex spacing, 36 sections x3 vertices. Width control at 9 stations. Trim .4 ring. Free outer rail with x extension -3*(1-s)^5+9*s^6, front mask top y and side rail PCHIP depth at 8 stations; blend .6 from skin outer row; middle row .52 root +.48 free +.25 prior radial bend. Exact front projected triangle overlap depth LP. Two target variants using mixed eye depth signs infeasible; consistent outward eye order variant3 solved. Provisional thickness not added. Root pigment test reassigns exact skin triangles, no geometry overlay.",
+    "controls": {
+      "width_stations": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        29,
+        35
+      ],
+      "depth_stations": [
+        0,
+        0.12,
+        0.28,
+        0.44,
+        0.6,
+        0.76,
+        0.9,
+        1
+      ],
+      "depth_values": [
+        65,
+        65,
+        63,
+        58,
+        52,
+        45,
+        30,
+        15
+      ],
+      "front_profile_y_blend": [
+        0,
+        0.4
+      ],
+      "rail_blend": 0.6,
+      "root_trim": 0.4
+    },
+    "lp": [
+      {
+        "sign": -1,
+        "variant": 1,
+        "success": false,
+        "constraints": [
+          1154,
+          4211,
+          4299,
+          7169
+        ]
+      },
+      {
+        "sign": 1,
+        "variant": 1,
+        "success": false,
+        "constraints": [
+          1179,
+          4468,
+          4642,
+          5679
+        ]
+      },
+      {
+        "sign": -1,
+        "variant": 2,
+        "success": false,
+        "constraints": [
+          1217,
+          4408,
+          4395,
+          6951
+        ]
+      },
+      {
+        "sign": 1,
+        "variant": 2,
+        "success": false,
+        "constraints": [
+          1214,
+          4532,
+          4581,
+          5651
+        ]
+      },
+      {
+        "sign": -1,
+        "variant": 3,
+        "success": true,
+        "offset_range": [
+          0,
+          6.255634356361089
+        ]
+      },
+      {
+        "sign": 1,
+        "variant": 3,
+        "success": true,
+        "offset_range": [
+          0,
+          6.2543425496893725
+        ]
+      }
+    ],
+    "metrics_columns": [
+      "sign",
+      "side",
+      "current_upper_iou",
+      "previous_base_upper_iou",
+      "free_rail_upper_iou",
+      "root_pigment_trial_upper_iou"
+    ],
+    "metrics": [
+      [
+        -1,
+        0,
+        0.7458248033617068,
+        0.7624442569603471,
+        0.7073987456149676,
+        0.7279178140224529
+      ],
+      [
+        -1,
+        1,
+        0.5766738660907127,
+        0.2787544417430335,
+        0.4325616271440622,
+        0.423394495412844
+      ],
+      [
+        1,
+        0,
+        0.7215950989846276,
+        0.7370386239823713,
+        0.7098465829846583,
+        0.6950204081632653
+      ],
+      [
+        1,
+        1,
+        0.5997423629002576,
+        0.37196817179560926,
+        0.49214003279004725,
+        0.4804632332172112
+      ]
+    ],
+    "trial_regressions_fixed": [
+      9,
+      8,
+      9,
+      8
+    ],
+    "saved_checks": [
+      {
+        "sign": -1,
+        "vertices": 108,
+        "quads": 70,
+        "triangles": 140,
+        "contacts": 0,
+        "candidate_pairs": 5307,
+        "invalid_projections": 0,
+        "position_error_native_px": 0.000046750097323402075,
+        "degenerate": 0,
+        "nonmanifold": 0,
+        "boundary_edges": 74
+      },
+      {
+        "sign": 1,
+        "vertices": 108,
+        "quads": 70,
+        "triangles": 140,
+        "contacts": 0,
+        "candidate_pairs": 5349,
+        "invalid_projections": 0,
+        "position_error_native_px": 0.000046774600107957294,
+        "degenerate": 0,
+        "nonmanifold": 0,
+        "boundary_edges": 74
+      }
+    ],
+    "angles": [
+      {
+        "sign": -1,
+        "max_new_background": 0,
+        "max_opening_loss": 0,
+        "max_opening_gain": 108,
+        "max_iris_change": 63
+      },
+      {
+        "sign": 1,
+        "max_new_background": 0,
+        "max_opening_loss": 0,
+        "max_opening_gain": 128,
+        "max_iris_change": 67
+      }
+    ],
+    "protected": {
+      "all_preexisting_binary_bytes_exact": true,
+      "non_target_mesh_geometry_exact": true,
+      "skins_animations_exact": true
+    },
+    "trial_sha256": "c740e1ce5507cdaeafea57aca8d11172722ece88c19b2fca72d94d63784a50ba",
+    "trial_bytes": 130501192,
+    "trial_deleted": true,
+    "local_mode": "--skin-free-rail-stage01",
+    "remote_mode": "--audit-skin-free-rail-stage01",
+    "remote_scope": "reconstruct geometry and render fixed-view overlap metrics in memory; local full script includes root pigment, contact, serialization and angle sweep",
+    "limitations": [
+      "Initial rail had degenerate projected triangle; corrected implementation rerun. Both mixed eye-order variants rejected at LP feasibility gate. Consistent outward order yields a viable mesh but visible regression versus current model. No adoption.",
+      "38 discrete static CPU views, no dynamic or UE5; intentional sheet boundary, triangle contact screening excludes shared-vertex pairs. Source registration uncertainty remains. Weights on new prototype are interpolated from skin ring; no dynamic validation.",
+      "Remote replay wrapper not executed. Complete local code, GLB and PNG binary not transferred."
+    ],
+    "next": "Do not repeat direct free-rail fitting. Root surface color/attachment and genuinely protruding strip must be specified separately; define attachment from actual skin face edges and evaluate geometry-specific regions separately from absent tips. Retain current GLB. 01-B visual gate not passed."
   }
 }
