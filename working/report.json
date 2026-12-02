@@ -1,5 +1,5 @@
 {
-  "status": "Stage01 incomplete; four attachment/reconstruction methods rejected, GLB unchanged",
+  "status": "Stage01 incomplete; all paired rail reconstruction designs rejected; GLB unchanged",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "previous_baseline_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
   "candidate_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
@@ -3423,7 +3423,7 @@
     ],
     "next": "Do not retry tip relocation or simple projected skin paths. Use sampled compatible corridors to design attachment locus jointly with eyelid patch and free tips; verify local registration/drawing discrepancies and preserve immutable body, current opening and iris. If side target remains incompatible, document residual rather than force crossing. Continue stage01."
   },
-  "latest_diagnostic_comparison_sha256": "81b24b1ee0c0e7771251d8ec7e83a0fcbacf2e75289c1856c437a22751cfa51e",
+  "latest_diagnostic_comparison_sha256": "83731fd763e8854df8a66f1aed1337c36c35638e28ff371430e3df8dc37806e4",
   "latest_lower_skin_refinement": {
     "status": "Stage01 provisional lower-skin depth refinement; NOT qualified",
     "previous_baseline_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
@@ -7665,5 +7665,207 @@
       "Full local script executed twice; report and comparison SHA matched. Remote audit replays minimum front-change diagnostic only and not executed. Direct git DNS failed; GLB/PNG binary not transferred."
     ],
     "next_design": "Do not repeat local attachment depth, rail relocation, joint depth or local quad extension. Reconstruct continuous upper main ribbon with explicit source-compatible frontal contour changes and attachment/free-edge separation. Resolve blocked plus-side samples under actual skin/visibility before imposing a target. Preserve original body and existing eye shape. Require meaningful multi-view visible improvement and non-regression."
+  },
+  "latest_paired_rail_audit": {
+    "status": "Stage01 incomplete; all paired rail reconstruction designs rejected; GLB unchanged",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "original_binary_prefix_exact": true,
+    "comparison_sha256": "83731fd763e8854df8a66f1aed1337c36c35638e28ff371430e3df8dc37806e4",
+    "local_report_sha256": "045ae372a631203ad3c62bbdb08afdad711dace03253890a3d7525dfa6334e0c",
+    "local_design_sha256": "05d62f058d6db9b0e5d2fc3c00285d1d1f7a3a00ee8ea472001965d07cb2dbaa",
+    "local_full_script_sha256": "95c12a9edc8c460a4855f34e210830333fe3ccdddd515aa33a83bc78e7f9773c",
+    "plan": [
+      "Parameterize independently traced front and side upper boundaries by arc length.",
+      "Monotonic paired rails and entire strip reconstruction with aperture-side lower rail.",
+      "Constrain real projected triangle overlap against skin and eyes.",
+      "Compare fixed-front and source-pixel upper rail alternatives; reject all regressions."
+    ],
+    "columns": [
+      "design",
+      "sign",
+      "front_upper_iou_pct_before",
+      "front_upper_iou_pct_after",
+      "side_upper_iou_pct_before",
+      "side_upper_iou_pct_after",
+      "new_contacts",
+      "negative_old_normal_dot",
+      "front_projection_sign_changes"
+    ],
+    "results": [
+      [
+        "paired_1",
+        -1,
+        74.582,
+        72.158,
+        57.667,
+        68.305,
+        0,
+        6,
+        6
+      ],
+      [
+        "paired_1",
+        1,
+        72.16,
+        70.022,
+        59.974,
+        68.298,
+        0,
+        3,
+        1
+      ],
+      [
+        "paired_2",
+        -1,
+        74.582,
+        70.659,
+        57.667,
+        70.751,
+        0,
+        6,
+        6
+      ],
+      [
+        "paired_2",
+        1,
+        72.16,
+        68.255,
+        59.974,
+        70.831,
+        0,
+        3,
+        1
+      ],
+      [
+        "fixed_front",
+        -1,
+        74.582,
+        74.582,
+        57.667,
+        60.291,
+        0,
+        null,
+        null
+      ],
+      [
+        "fixed_front",
+        1,
+        72.16,
+        72.16,
+        59.974,
+        62.417,
+        0,
+        null,
+        null
+      ],
+      [
+        "source_pixel",
+        -1,
+        74.582,
+        80.76,
+        57.667,
+        54.896,
+        30,
+        0,
+        1
+      ],
+      [
+        "source_pixel",
+        1,
+        72.16,
+        76.884,
+        59.974,
+        56.5,
+        0,
+        0,
+        0
+      ]
+    ],
+    "regressions_by_registration_and_view": [
+      [
+        9,
+        2,
+        4,
+        3,
+        8,
+        5
+      ],
+      [
+        7,
+        10,
+        4,
+        10,
+        3,
+        5
+      ],
+      [
+        9,
+        4,
+        9,
+        3,
+        8,
+        4
+      ],
+      [
+        7,
+        10,
+        4,
+        10,
+        3,
+        5
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        3,
+        5
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        5,
+        7
+      ],
+      [
+        2,
+        5,
+        6,
+        7,
+        5,
+        8
+      ],
+      [
+        4,
+        6,
+        6,
+        6,
+        7,
+        9
+      ]
+    ],
+    "regression_column_order": [
+      "fixed front",
+      "independent front",
+      "joint front",
+      "fixed side",
+      "independent side",
+      "joint side"
+    ],
+    "fixed_front_eye_mask_differences": [
+      22,
+      21
+    ],
+    "limits": [
+      "Rejected all trials; no serialization or all-angle/animation/UE5 test.",
+      "One initial fixed-front test used incorrect coordinate-domain constraints; discarded, corrected run only reported.",
+      "Contact screen excludes shared-vertex self pairs; negative normal dot against old face correspondence is not an independent proof of face inversion.",
+      "Local full fixed script executed. Remote design/results only; full local code and binary PNG/GLB not transferred."
+    ],
+    "next_design": "Separate skin-attached dark regions from free protruding lash geometry and define both strip boundaries and actual attachment sections before reconstruction. Avoid another upper-rail-only adjustment."
   }
 }
