@@ -9336,5 +9336,136 @@
       "command": "Generate root checkpoint with no flag in working/diagnostic.glb, generate band candidate with --central-band --output TEMP_GLB, then OPENBLAS_NUM_THREADS=1 python scripts/verify_incremental_lash.py INPUT_ROOT TEMP_GLB; do not overwrite band checkpoint except in a separate temporary reproduction directory."
     },
     "limitations": "Provisional rectangular ROI not whole source segmentation, side includes other unbuilt sections, missing top columns excluded from mean; not full contour or pass. +1 front excess 42.4375px² requires local refinement before later stage01 approval. Thin sheet only, intentional 0.08px separation; thickness, tips, entire attachment, 38 directions, dynamic and UE5 unverified. Actual GLB/PNG and verification helpers not remotely transferred; exact generator transferred. Baseline binary still required."
+  },
+  "latest_incremental_nasal_band": {
+    "status": "Nasal skin-following main band intermediate retained; stage01 not qualified",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "previous_checkpoint_sha256": "b69cf3eaa529cc2c1ac51c302d265ef4950d05651712b26a3eea8fbc0ee9f1b3",
+    "checkpoint_sha256": "68593929425e540a9a5d9b89a924862b03e0c3f25a75cdc358895295bf801c98",
+    "checkpoint_bytes": 130517656,
+    "source_mesh": 0,
+    "source_primitives": [
+      1,
+      2
+    ],
+    "appended_vertex_ranges": [
+      [
+        0,
+        13
+      ],
+      [
+        80,
+        93
+      ],
+      [
+        160,
+        173
+      ],
+      [
+        240,
+        253
+      ]
+    ],
+    "per_side": {
+      "vertices": 108,
+      "quads": 78,
+      "triangles": 156,
+      "added_quads": 42,
+      "intentional_boundary_edges": 58,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0,
+      "contact_pairs": 0
+    },
+    "previous_preserved": "First 52 vertex arrays, two morph targets and central triangle indices exact; baseline BIN and original BIN prefix and all existing meshes/images/skins/animations exact",
+    "render": "Fixed registration 4x CPU unlit, source R<115 G<80 B<90 R>B in nasal front ROI [29,18,53,41], side [50,10,65,38]. Model mask is visible incremental patch ID. Front and side source overlays, 45deg actual render only. Reference SHA verified. No eye ID gain/loss or new background vs previous at all 6 views.",
+    "columns": [
+      "sign",
+      "angle",
+      "before_iou",
+      "after_iou",
+      "before_top_mae_px",
+      "after_top_mae_px",
+      "before_comparable_cols",
+      "after_comparable_cols",
+      "before_missing_px2",
+      "after_missing_px2",
+      "after_excess_px2"
+    ],
+    "metrics": [
+      [
+        -1,
+        0,
+        0.0622198787239652,
+        0.8278487229862476,
+        0.4117647058823529,
+        0.7395833333333334,
+        17,
+        96,
+        219.125,
+        23.1875,
+        20.625
+      ],
+      [
+        -1,
+        90,
+        0.08159392789373814,
+        0.15041128084606345,
+        7.5875,
+        9,
+        20,
+        35,
+        230.1875,
+        203.6875,
+        67.4375
+      ],
+      [
+        1,
+        0,
+        0.1470513147817207,
+        0.7748469147432878,
+        0.875,
+        1.515625,
+        24,
+        96,
+        208,
+        38.375,
+        21.375
+      ],
+      [
+        1,
+        90,
+        0.09073543457497613,
+        0.16860232278734483,
+        6.85,
+        8.442857142857143,
+        20,
+        35,
+        227.9375,
+        199.0625,
+        60.4375
+      ]
+    ],
+    "contact_candidate_pairs": [
+      5108,
+      4623
+    ],
+    "comparison_sha256": "1c442a3e0618546b4ce969c384366263e0162803ff65f7ba5e7392efbd399ef1",
+    "local_report_sha256": "933d50d3cc762cc8a1ad94e22ac78e8bd6484086c4282036e441b4eab779756f",
+    "replay": {
+      "command": "OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT --nasal-band",
+      "script_sha256": "36a29444253938fb734af81f71269170cb1ac2bd6a681fb0d93890706d2bf6a3",
+      "script_git_blob": "bb1d598df49566c0ea110b7d1ba00deaf37a7f58",
+      "local_repeated_exact_glb_sha": true,
+      "requires": "Exact baseline diagnostic_202612021717.glb"
+    },
+    "local_verification": {
+      "script": "scripts/verify_incremental_lash.py",
+      "sha256": "8d421b469f7ea25ad62231c99ca57dc665be1b04201e47cfd0c2368ec99c551a",
+      "helper": "scripts/lash_attachment_audit.py",
+      "sha256_helper": "78852b2e9aee3b35800141ce3fb42226f6b8e0e8a7d59a5cd58806d5d33442c0",
+      "remote_transferred": false,
+      "command": "In temporary input directory, generate --central-band as working/diagnostic.glb, generate --nasal-band --output TEMP_GLB, run OPENBLAS_NUM_THREADS=1 python scripts/verify_incremental_lash.py INPUT_ROOT TEMP_GLB"
+    },
+    "limitations": "Nasal ROI provisional, side has substantial missing/excess and top MAE increased on unequal comparable column sets; role-specific intermediate surface only, not finished appearance. Intentional 0.08px clearance; thickness, outer corner, strands, 38-view, dynamics, UE5 not verified. SAT excludes shared-index pairs. GLB/PNG and verification scripts not remotely transferred; exact generator transferred; baseline binary still required."
   }
 }

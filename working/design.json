@@ -8640,8 +8640,8 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "central root + central main band intermediate saved, verified, retained; stage01 not qualified",
-    "stage": "01-B central main band",
+    "status": "central and nasal surface intermediate saved, verified, retained; overall stage01 incomplete",
+    "stage": "01-B nasal main band",
     "baseline": {
       "sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
       "bytes": 130485244,
@@ -8661,10 +8661,10 @@
       "ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
     },
     "completed": [
-      "Central root 12 quads each side retained exactly",
-      "Two connected rows (24 quads per side) added directly from adjacent eyelid surface; source overlays and local shape checks performed; saved/reloaded, exact replay"
+      "Central root and main band retained exactly",
+      "Nasal 42 quads per side appended, exact source topology, fixed source overlays and saved/reloaded checks; replay identical"
     ],
-    "next": "Extend only the nasal-side connected main band from the existing central rows. Preserve central vertex arrays and faces; compare fixed front/profile source overlays in relevant ROI and record overlap, missing, excess, boundary distances. Revisit central +1 excess and side depth in local shape/thickness refinement, not a full-band reset.",
+    "next": "Extend only outer corner side from existing central rows, retain all 108 vertices and existing faces; fixed front/profile ROI overlays, contact and save/reload. Then locally refine main band depth/height where side deficit and +1 excess remain before thickness and strands. Do not recreate central/nasal root.",
     "sequence": [
       "root patch",
       "main band central section",
@@ -8677,180 +8677,149 @@
     ],
     "working_checkpoint": {
       "fixed_path": "working/diagnostic.glb",
-      "local_sha256": "b69cf3eaa529cc2c1ac51c302d265ef4950d05651712b26a3eea8fbc0ee9f1b3",
-      "bytes": 130503680,
+      "local_sha256": "68593929425e540a9a5d9b89a924862b03e0c3f25a75cdc358895295bf801c98",
+      "bytes": 130517656,
       "remote_binary_verified": false,
       "remote_replay_code": "scripts/incremental_lash.py",
-      "remote_replay_blob": "31c7cd7781c6c1fb7279666b9b0e91d7ebfb7fe1"
+      "remote_replay_blob": "bb1d598df49566c0ea110b7d1ba00deaf37a7f58"
     },
     "last_local_artifacts": {
       "working/comparison.png": "4cc6421e0de304fd6ef2fe549a1f95ce3576dc0b8d7581a4de2493672e7f6d51",
       "working/report.json": "4de780a47e7e83fb0a756ae1b2f8a7f8e422c7c5cc99ba06eec9ae7665929cca",
       "scripts/lash_attachment_audit.py": "78852b2e9aee3b35800141ce3fb42226f6b8e0e8a7d59a5cd58806d5d33442c0"
     },
-    "resume": "OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT --central-band",
-    "blockers": "Provisional rectangular ROI not whole source segmentation, side includes other unbuilt sections, missing top columns excluded from mean; not full contour or pass. +1 front excess 42.4375px² requires local refinement before later stage01 approval. Thin sheet only, intentional 0.08px separation; thickness, tips, entire attachment, 38 directions, dynamic and UE5 unverified. Actual GLB/PNG and verification helpers not remotely transferred; exact generator transferred. Baseline binary still required.",
+    "resume": "OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT --nasal-band",
+    "blockers": "Nasal ROI provisional, side has substantial missing/excess and top MAE increased on unequal comparable column sets; role-specific intermediate surface only, not finished appearance. Intentional 0.08px clearance; thickness, outer corner, strands, 38-view, dynamics, UE5 not verified. SAT excludes shared-index pairs. GLB/PNG and verification scripts not remotely transferred; exact generator transferred; baseline binary still required.",
     "last_result": {
-      "status": "Central skin-following main band intermediate retained; stage01 incomplete",
+      "status": "Nasal skin-following main band intermediate retained; stage01 not qualified",
       "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
-      "previous_checkpoint_sha256": "7ae8fab68e1a6230a16a9a23d421fbb1698629086a0ecf4c5c1c476dbc39ca60",
-      "checkpoint_sha256": "b69cf3eaa529cc2c1ac51c302d265ef4950d05651712b26a3eea8fbc0ee9f1b3",
-      "checkpoint_bytes": 130503680,
+      "previous_checkpoint_sha256": "b69cf3eaa529cc2c1ac51c302d265ef4950d05651712b26a3eea8fbc0ee9f1b3",
+      "checkpoint_sha256": "68593929425e540a9a5d9b89a924862b03e0c3f25a75cdc358895295bf801c98",
+      "checkpoint_bytes": 130517656,
       "source_mesh": 0,
       "source_primitives": [
         1,
         2
       ],
-      "source_vertex_ranges": [
+      "appended_vertex_ranges": [
         [
-          14,
-          26
+          0,
+          13
         ],
         [
-          94,
-          106
+          80,
+          93
         ],
         [
-          174,
-          186
+          160,
+          173
         ],
         [
-          254,
-          266
-        ]
-      ],
-      "source_quad_ranges": [
-        [
-          14,
-          25
-        ],
-        [
-          94,
-          105
-        ],
-        [
-          174,
-          185
+          240,
+          253
         ]
       ],
       "per_side": {
-        "vertices": 52,
-        "quads": 36,
-        "triangles": 72,
-        "added_quads": 24,
-        "intentional_boundary_edges": 30,
-        "contact_pairs": 0,
+        "vertices": 108,
+        "quads": 78,
+        "triangles": 156,
+        "added_quads": 42,
+        "intentional_boundary_edges": 58,
+        "nonmanifold_edges": 0,
         "degenerate_triangles": 0,
-        "nonmanifold_edges": 0
+        "contact_pairs": 0
       },
-      "root_preserved": "First 26 vertex arrays, two morph targets and all root triangle index rows exact. First verification assumed triangles were contiguous; corrected to select triangles with all indices <26, since original face ordering interleaves rows.",
-      "protected": "Original and baseline BIN prefix, all existing mesh/image/skin/animation records exact. No eye visible ID gain/loss or new background at 0/45/90 degrees vs previous checkpoint.",
-      "source_registration": "Legacy fixed source registration. Reference files SHA verified. Fourfold CPU unlit depth raster. Source dark R<115, G<80, B<90, R>B within fixed central native-pixel rectangles front [55,10,73,31], side [43,9,50,25]. Model mask is visible incremental patch ID, not color. Red source only, cyan patch only, dark overlap; gray ROI. No oblique source.",
-      "metrics_columns": [
+      "previous_preserved": "First 52 vertex arrays, two morph targets and central triangle indices exact; baseline BIN and original BIN prefix and all existing meshes/images/skins/animations exact",
+      "render": "Fixed registration 4x CPU unlit, source R<115 G<80 B<90 R>B in nasal front ROI [29,18,53,41], side [50,10,65,38]. Model mask is visible incremental patch ID. Front and side source overlays, 45deg actual render only. Reference SHA verified. No eye ID gain/loss or new background vs previous at all 6 views.",
+      "columns": [
         "sign",
-        "view",
-        "target_area_px2",
-        "before_patch_area_px2",
-        "after_patch_area_px2",
-        "before_overlap_px2",
-        "after_overlap_px2",
+        "angle",
         "before_iou",
         "after_iou",
         "before_top_mae_px",
         "after_top_mae_px",
+        "before_comparable_cols",
+        "after_comparable_cols",
+        "before_missing_px2",
         "after_missing_px2",
-        "after_excess_px2",
-        "before_comparable_columns",
-        "after_comparable_columns"
+        "after_excess_px2"
       ],
       "metrics": [
         [
           -1,
           0,
-          196.625,
-          27.3125,
-          174.25,
-          27.1875,
-          170.1875,
-          0.13818297331639137,
-          0.8480224229212083,
-          8.847222222222221,
-          0.78125,
-          26.4375,
-          4.0625,
-          72,
-          72
+          0.0622198787239652,
+          0.8278487229862476,
+          0.4117647058823529,
+          0.7395833333333334,
+          17,
+          96,
+          219.125,
+          23.1875,
+          20.625
         ],
         [
           -1,
           90,
-          89.5625,
-          0,
-          49.6875,
-          0,
-          37.75,
-          0,
-          0.37192118226600984,
-          null,
-          7.401785714285714,
-          51.8125,
-          11.9375,
-          0,
-          28
+          0.08159392789373814,
+          0.15041128084606345,
+          7.5875,
+          9,
+          20,
+          35,
+          230.1875,
+          203.6875,
+          67.4375
         ],
         [
           1,
           0,
-          150.0625,
-          26.9375,
-          168.25,
-          3.6875,
-          125.8125,
-          0.02127659574468085,
-          0.6535714285714286,
-          9.180555555555555,
-          1.3298611111111112,
-          24.25,
-          42.4375,
-          72,
-          72
+          0.1470513147817207,
+          0.7748469147432878,
+          0.875,
+          1.515625,
+          24,
+          96,
+          208,
+          38.375,
+          21.375
         ],
         [
           1,
           90,
-          89.5625,
-          3.25,
-          56.5625,
-          0.125,
-          44.625,
-          0.0013486176668914363,
-          0.4396551724137931,
-          13.880952380952381,
-          6.419642857142857,
-          44.9375,
-          11.9375,
-          21,
-          28
+          0.09073543457497613,
+          0.16860232278734483,
+          6.85,
+          8.442857142857143,
+          20,
+          35,
+          227.9375,
+          199.0625,
+          60.4375
         ]
       ],
-      "comparison_sha256": "8ff7edf14541fb45c9e87a9edf95159835218ff875ba6d0ced995a0a04a3d9b5",
-      "local_report_sha256": "87db12de9fe11dcb4ddc14ad4402152bb920fc6598e88285a889ab8efc27ac93",
+      "contact_candidate_pairs": [
+        5108,
+        4623
+      ],
+      "comparison_sha256": "1c442a3e0618546b4ce969c384366263e0162803ff65f7ba5e7392efbd399ef1",
+      "local_report_sha256": "933d50d3cc762cc8a1ad94e22ac78e8bd6484086c4282036e441b4eab779756f",
       "replay": {
-        "command": "OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT --central-band",
-        "script_sha256": "e7beef25227fbf4a2d0fcf456f270b70029f457d13b21a12a8c52b64c4677601",
-        "script_git_blob": "31c7cd7781c6c1fb7279666b9b0e91d7ebfb7fe1",
+        "command": "OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT --nasal-band",
+        "script_sha256": "36a29444253938fb734af81f71269170cb1ac2bd6a681fb0d93890706d2bf6a3",
+        "script_git_blob": "bb1d598df49566c0ea110b7d1ba00deaf37a7f58",
         "local_repeated_exact_glb_sha": true,
-        "requires": "Exact baseline diagnostic_202612021717.glb, SHA above."
+        "requires": "Exact baseline diagnostic_202612021717.glb"
       },
       "local_verification": {
         "script": "scripts/verify_incremental_lash.py",
-        "sha256": "8c410a7e8ee825dcf7d02e9d68b2da6c89ab4106762290328c2519c638f24abd",
+        "sha256": "8d421b469f7ea25ad62231c99ca57dc665be1b04201e47cfd0c2368ec99c551a",
         "helper": "scripts/lash_attachment_audit.py",
-        "helper_git_blob": "a32f5a29c61573b5e7f822f25cacb1e133034916",
+        "sha256_helper": "78852b2e9aee3b35800141ce3fb42226f6b8e0e8a7d59a5cd58806d5d33442c0",
         "remote_transferred": false,
-        "command": "Generate root checkpoint with no flag in working/diagnostic.glb, generate band candidate with --central-band --output TEMP_GLB, then OPENBLAS_NUM_THREADS=1 python scripts/verify_incremental_lash.py INPUT_ROOT TEMP_GLB; do not overwrite band checkpoint except in a separate temporary reproduction directory."
+        "command": "In temporary input directory, generate --central-band as working/diagnostic.glb, generate --nasal-band --output TEMP_GLB, run OPENBLAS_NUM_THREADS=1 python scripts/verify_incremental_lash.py INPUT_ROOT TEMP_GLB"
       },
-      "limitations": "Provisional rectangular ROI not whole source segmentation, side includes other unbuilt sections, missing top columns excluded from mean; not full contour or pass. +1 front excess 42.4375px² requires local refinement before later stage01 approval. Thin sheet only, intentional 0.08px separation; thickness, tips, entire attachment, 38 directions, dynamic and UE5 unverified. Actual GLB/PNG and verification helpers not remotely transferred; exact generator transferred. Baseline binary still required."
+      "limitations": "Nasal ROI provisional, side has substantial missing/excess and top MAE increased on unequal comparable column sets; role-specific intermediate surface only, not finished appearance. Intentional 0.08px clearance; thickness, outer corner, strands, 38-view, dynamics, UE5 not verified. SAT excludes shared-index pairs. GLB/PNG and verification scripts not remotely transferred; exact generator transferred; baseline binary still required."
     }
   }
 }
