@@ -8789,5 +8789,99 @@
       },
       "limitations": "Thickness is local open return, not full solidification. Strand remains provisional; extra dark pixels in both front and side and +1 IoU regression. Side top MAE increases on changed comparable column sets. Do not adopt as final appearance. Normals/UV/weights/morphs copied from corresponding existing vertices; motion, final thickness, 38-direction and UE5 not verified. Baseline binary and GLB/PNG/full build script not transferred; exact replay saved."
     }
+  },
+  "codex_blender_handoff_dimensions": {
+    "checkpoint_sha256": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
+    "measurement": "Active scene meshes, default node transforms and default morph weights, skinning with joint world matrices and inverse bind matrices; no animation playback. glTF metres.",
+    "world_bounds_min_m": [
+      -0.340576215,
+      2.33246799e-8,
+      -0.0837402401
+    ],
+    "world_bounds_max_m": [
+      0.34057624,
+      0.99951191,
+      0.08374024
+    ],
+    "world_extent_mm": {
+      "height": 999.51189,
+      "width": 681.15245,
+      "depth": 167.48048
+    },
+    "body_node_index": 69,
+    "body_node_world_matrix_row_major": [
+      [
+        1.3107012740432022e-7,
+        0.9995117187500123,
+        2.3830216963269257e-7,
+        4.470348699653428e-8
+      ],
+      [
+        4.3690044835426045e-8,
+        -2.3830217673465048e-7,
+        0.9995117187500123,
+        0.4997558131651986
+      ],
+      [
+        0.99951171875,
+        -1.3107011507805106e-7,
+        -4.3690074712279673e-8,
+        7.957290886076133e-9
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "body_local_axes": {
+      "X": "forward",
+      "Y": "lateral",
+      "Z": "up"
+    },
+    "gltf_world_axes": {
+      "X": "lateral",
+      "Y": "up",
+      "Z": "forward"
+    },
+    "uniform_scale": 0.99951171875,
+    "reference_resolution_px": [
+      2496,
+      3360
+    ],
+    "reference_paths": {
+      "front": "reference/ph3_00078_.png",
+      "profile_minus": "reference/ph3_00084_.png",
+      "profile_plus": "reference/ph3_00084_1.png",
+      "back": "reference/ph3_00087_.png"
+    },
+    "reference_registration": {
+      "body_local_px_per_m": 3141.814364912723,
+      "body_local_mm_per_px": 0.3182874237153662,
+      "world_mm_per_px": 0.31813200993425517,
+      "front_plus_x_px": "1248 + 3141.814364912723 * local_y - 0.834208057801102",
+      "front_minus_normalized_x_px": "1248 - (3141.814364912723 * local_y - 0.834208057801102)",
+      "normalized_profile_x_px": "1248 + 3141.814364912723 * local_x + 60.14038559781932",
+      "y_px": "1722.4783333922803 - 3141.814364912723 * local_z",
+      "source_minus_views_horizontally_flipped": true,
+      "source_plus_views_unflipped": true,
+      "front_crop_xyxy": [
+        1270,
+        400,
+        1398,
+        480
+      ],
+      "profile_crop_xyxy": [
+        1348,
+        400,
+        1432,
+        470
+      ],
+      "orthographic_full_image_width_world_m": 0.794057496795901,
+      "orthographic_full_image_height_world_m": 1.0689235533790975,
+      "scope": "Existing fixed eye-region registration extrapolated to full image. Minus views are mirrored for comparison; no separate back registration or full-body camera calibration verified. Pixel coordinates follow legacy CPU renderer conventions. Confirm visual alignment after Blender import, do not apply unit scale or transform destructively."
+    },
+    "canonical_height": "Not specified. Preserve current scale; do not infer a real character height."
   }
 }
