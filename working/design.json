@@ -8640,8 +8640,8 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "planning only; no new geometry checkpoint yet",
-    "stage": "01-A/01-B restart; stage01 overall incomplete",
+    "status": "central root intermediate saved, verified, retained; no full stage approval",
+    "stage": "01-B central root patch",
     "baseline": {
       "sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
       "bytes": 130485244,
@@ -8661,10 +8661,9 @@
       "ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
     },
     "completed": [
-      "existing baseline and source files hash verified this turn",
-      "previous eyelid extraction recorded; new direct face duplication not yet executed"
+      "Extracted actual eyelid faces and preserved adjacency, copied 12 quads each side; saved and reloaded active independent patch; static contact and topology check passed for this patch; replay reproduced bytes"
     ],
-    "next": "Extract actual upper eyelid faces and verify adjacency and root mapping; duplicate only selected faces in place as the first separate patch. Save intermediate state with source indices, quad connectivity, weights/UV correspondence and reload validation. Do not build the full band or strands in this first unit.",
+    "next": "Read verified central root checkpoint; extend the upper edge of only this central segment into a thin main band, retaining existing root faces/indices and source correspondence. Evaluate central band role, not missing corners/strands. Save and reload before extension toward corners.",
     "sequence": [
       "root patch",
       "main band central section",
@@ -8676,16 +8675,112 @@
       "static qualification"
     ],
     "working_checkpoint": {
-      "fixed_path": "working/diagnostic.glb (current in-progress model when available)",
-      "editing_data": "working/design.json incremental_checkpoint or one fixed reproducible delta/script as needed",
-      "current_new_geometry": false
+      "fixed_path": "working/diagnostic.glb",
+      "local_sha256": "7ae8fab68e1a6230a16a9a23d421fbb1698629086a0ecf4c5c1c476dbc39ca60",
+      "bytes": 130496896,
+      "remote_binary_verified": false,
+      "remote_replay_code": "scripts/incremental_lash.py",
+      "remote_replay_blob": "d45e2172662a9a6dc28b63fc7861223dd541693b"
     },
     "last_local_artifacts": {
       "working/comparison.png": "4cc6421e0de304fd6ef2fe549a1f95ce3576dc0b8d7581a4de2493672e7f6d51",
       "working/report.json": "4de780a47e7e83fb0a756ae1b2f8a7f8e422c7c5cc99ba06eec9ae7665929cca",
       "scripts/lash_attachment_audit.py": "78852b2e9aee3b35800141ce3fb42226f6b8e0e8a7d59a5cd58806d5d33442c0"
     },
-    "resume": "Verify source and baseline hashes first; prior audit replay only: OPENBLAS_NUM_THREADS=1 python scripts/lash_attachment_audit.py /mnt/data ; next new construction script not yet implemented.",
-    "blockers": "Direct git ls-remote reproduced Could not resolve host: github.com; GitHub connector text updates work. GLB and comparison PNG actual remote transfer remains unverified; no new intermediate geometry has been created in this turn. Do not assume local files survive a new chat."
+    "resume": "OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT",
+    "blockers": "CPU unlit 4x raster; 45/90 each one eye sample lost relative to hidden-lash baseline. SAT excluding shared-index pairs. .08px front separation intentionally selected to prevent coplanarity; final root connection, thickness, extension, free strands, full 38-angle sweep, dynamics and UE5 not verified. GLB/PNG binary not transferred through connector (create_blob accepts string only; baseline exceeds standard GitHub 100MB file limit). Exact replay code transferred.",
+    "last_result": {
+      "status": "Central root patch intermediate retained; stage01 not qualified",
+      "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+      "checkpoint_sha256": "7ae8fab68e1a6230a16a9a23d421fbb1698629086a0ecf4c5c1c476dbc39ca60",
+      "checkpoint_bytes": 130496896,
+      "source_mesh": 0,
+      "source_primitives": [
+        1,
+        2
+      ],
+      "source_quad_indices": [
+        14,
+        25
+      ],
+      "source_vertex_ranges": [
+        [
+          14,
+          26
+        ],
+        [
+          94,
+          106
+        ]
+      ],
+      "method": "Copy actual 12 adjacent eyelid quads and corresponding 24 triangles per side, with source UV, normals, joint weights and two morph targets preserved. Offset +0.08 native px toward front in skinned coordinates; existing lash nodes 80/81 inactive, all original mesh records retained; new active nodes 82/83. Intentional open sheet; not exact welded attachment.",
+      "per_side": {
+        "vertices": 26,
+        "quads": 12,
+        "triangles": 24,
+        "boundary_edges": 26,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0,
+        "contact_pairs": 0,
+        "front_clearance_px": 0.079998026986,
+        "position_error_px": 0.000001973014
+      },
+      "views": {
+        "minus": {
+          "front": [
+            538,
+            0,
+            0
+          ],
+          "oblique45": [
+            544,
+            1,
+            0
+          ],
+          "side": [
+            225,
+            1,
+            0
+          ]
+        },
+        "plus": {
+          "front": [
+            566,
+            0,
+            0
+          ],
+          "oblique45": [
+            558,
+            1,
+            0
+          ],
+          "side": [
+            223,
+            1,
+            0
+          ]
+        },
+        "columns": [
+          "patch_visible_samples",
+          "eye_loss_vs_old_lashes_hidden",
+          "new_background_vs_old_lashes_hidden"
+        ]
+      },
+      "contact_candidate_pairs": {
+        "minus": 754,
+        "plus": 672
+      },
+      "protected": "Existing baseline BIN exact prefix; original BIN exact prefix; existing meshes, images, skins, animations exact; original node records except active scene children exact. Source copied attributes and morphs exact, except displaced positions.",
+      "replay": {
+        "command": "OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT",
+        "script_sha256": "4216a131217e320361b19bdedc4be88bfcb7892013bb9ac053164a279524f024",
+        "script_git_blob": "d45e2172662a9a6dc28b63fc7861223dd541693b",
+        "local_repeated_exact_glb_sha": true,
+        "requires": "baseline diagnostic_202612021717.glb with exact SHA-256; remote baseline binary still not verified"
+      },
+      "comparison_sha256": "87a7ff9ffef2976da002df7b030c31a29caace5c0e79730e5ad7eae37e57ca15",
+      "local_full_report_sha256": "10061a20607c56b94365039cbd41a7e3536e46dcbd4fd30d3598e57dfc3bfc51",
+      "limitations": "CPU unlit 4x raster; 45/90 each one eye sample lost relative to hidden-lash baseline. SAT excluding shared-index pairs. .08px front separation intentionally selected to prevent coplanarity; final root connection, thickness, extension, free strands, full 38-angle sweep, dynamics and UE5 not verified. GLB/PNG binary not transferred through connector (create_blob accepts string only; baseline exceeds standard GitHub 100MB file limit). Exact replay code transferred."
+    }
   }
 }
