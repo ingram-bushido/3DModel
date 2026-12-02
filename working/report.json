@@ -9973,5 +9973,153 @@
       "taper_append": "29480ef009210ba73eab81c98753b88cbe87842f5bcbdbfbb25296e30a926957"
     },
     "limitations": "Partial surface, residual stepped upper contour and major profile deficit; fixed counts of comparable columns do not imply identical column identities. +1 front excess +.25px². UV/weights/morph inherited from row4 rather than interpolated to new positions; dynamic attachment unverified. Previous micro eye loss not restored. No full 38-view, thickness, strands, UE5. Actual GLB/PNG and full solver scripts not remotely transferred; exact replay stored, requires baseline binary."
+  },
+  "latest_incremental_central_anterior_lip": {
+    "status": "-1 central anterior lip, 6 quads retained as intermediate; stage01 incomplete",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "previous_sha": "c827a33546855cf6e7f0a02586b181d5632fbe93cae5a7942a63cce1478187fd",
+    "checkpoint_sha": "9820c2fd549294eda8b9587ed8c6e8c3b47420f8d6f5166abda83581e292cfd7",
+    "bytes": 130566336,
+    "diagnosis": "Temporal stations 5..11 already have strong front overlap. A skin-following 6-quad extension raised front excess by 29.375 px² and produced two skin contacts; rejected. At central stations 16..22 the upper rail is higher than at outer stations and depth extension can reach a portion of profile target without moving prior vertices. Not an exact cross-view anatomical mapping.",
+    "rejected_temporal": {
+      "sign": -1,
+      "stations": [
+        5,
+        11
+      ],
+      "front_iou": [
+        0.8119266055045872,
+        0.733304423243712
+      ],
+      "side_iou": [
+        0.13187294633077765,
+        0.18590442941304822
+      ],
+      "front_excess": [
+        29,
+        58.375
+      ],
+      "contacts": 2
+    },
+    "rejected_lip": {
+      "max_forward_px": 6,
+      "max_up_px": 0.45,
+      "front_iou": 0.8555392874572962,
+      "side_iou": 0.21630204657727595,
+      "front_excess": 16.9375,
+      "contacts": 0,
+      "reason": "front excess increase 1.25 px² exceeds provisional 1 px² cap"
+    },
+    "append": {
+      "sign": -1,
+      "stations": [
+        16,
+        22
+      ],
+      "source_vertices": [
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342
+      ],
+      "source_quads": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261
+      ],
+      "taper": [
+        0.08,
+        0.35,
+        0.75,
+        1,
+        0.75,
+        0.35,
+        0.08
+      ],
+      "max_forward_px": 6,
+      "max_up_px": 0.15,
+      "source_attributes": "new vertices inherit row4 attributes and morphs; not dynamically validated",
+      "method": "append six quads from existing row3 upper edge in anterior direction, rather than widen skin surface. Existing vertices fixed. Intentional open sheet; still pointed in profile."
+    },
+    "metrics": {
+      "method": "4x CPU unlit fixed registration; target = dark threshold intersect prior provisional belt annotation and local ROI. New front ROI [48,10,72,31], profile [51,10,66,25]. These differ from prior turn, compare only within this trial. Oblique actual render, no reference.",
+      "front": {
+        "before": {
+          "iou": 0.8467385973516429,
+          "missing": 23.375,
+          "excess": 15.6875,
+          "top_mae": 0.6171875,
+          "columns": 96
+        },
+        "after": {
+          "iou": 0.8510898848885623,
+          "missing": 22,
+          "excess": 16,
+          "top_mae": 0.5729166666666666,
+          "columns": 96
+        }
+      },
+      "side": {
+        "before": {
+          "iou": 0.1803105151729005,
+          "missing": 142.3125,
+          "excess": 2.875,
+          "top_mae": 8.891666666666667,
+          "columns": 30,
+          "missing_columns": 27
+        },
+        "after": {
+          "iou": 0.21312632321806635,
+          "missing": 136.5,
+          "excess": 2.875,
+          "top_mae": 7.075,
+          "columns": 30,
+          "missing_columns": 27
+        }
+      }
+    },
+    "saved_checks": {
+      "minus": {
+        "vertices": 151,
+        "quads": 111,
+        "triangles": 222,
+        "boundary": 78,
+        "nonmanifold": 0,
+        "duplicate_faces": 0,
+        "contacts": 0,
+        "degenerate": 0
+      },
+      "plus": {
+        "vertices": 149,
+        "quads": 109,
+        "triangles": 218,
+        "mesh_record_unchanged": true
+      },
+      "previous_bin_prefix_exact": true,
+      "previous_vertex_attributes_morphs_triangles_quads_exact": true,
+      "nodes_skins_animations_images_textures_materials_scenes_exact": true,
+      "minus_eye_loss_and_new_background_zero_0_45_90": true,
+      "eye_gain_zero_candidate": true
+    },
+    "comparison_sha": "8877413303f5495eea5bebe44d7188d2f73f47e8038d8309480c46102574ef28",
+    "local_report_sha": "36f34bf7b62b545a1c9bf20cbf0eb2147649681556968a98f0a6507dc385d74c",
+    "local_solvers": {
+      "temporal": "1d563435e0ef1a17fa4f7eaeb097cc1df34b861e503985b4d9b7b4177cc41f85",
+      "central": "34b826e8ff17c6a1b052b8b9b7a59ec5b9f8e35fccfcc93ea8846b1773e21cf7"
+    },
+    "replay": {
+      "command": "OPENBLAS_NUM_THREADS=1 python scripts/replay_lash_central_lip.py PRIOR_GLB OUTPUT_GLB",
+      "requires": "PRIOR_GLB exact c827a335...; recover via prior chain",
+      "script_blob": "4f06935c6c1143a4ed482c7f7ac119090bac2187",
+      "script_sha256": "deeeaeb7293d5ea1972dae9398d5f5b6d2ae563cfad295d202f58f59a3fac867",
+      "local_exact_verified": true
+    },
+    "limitations": "Provisional ROI and manual belt mask are not exact anatomical segmentation; same comparable column count does not ensure identical set. Profile deficit substantial, pointed open sheet and prior contour discontinuity persist. +1 not edited or rerendered after this append; no full 38-view, UE5, morph/attachment qualification. New UV/weights/morph inherited from row4 despite changed location. 1 px² excess cap and extension lengths chosen for local diagnostic; not global approval criteria. GLB/PNG and full trial/verification code not remotely transferred; exact replay code stored; baseline binary required."
   }
 }
