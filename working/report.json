@@ -1,5 +1,5 @@
 {
-  "status": "Stage01-B incomplete; surface pigment, side-derived strip, conditional paint and combined-band trials rejected; current GLB unchanged",
+  "status": "Stage01-B incomplete; common continuous skin-rim strip trials rejected; interrupted response recovered",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "previous_baseline_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
   "candidate_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
@@ -3423,7 +3423,7 @@
     ],
     "next": "Do not retry tip relocation or simple projected skin paths. Use sampled compatible corridors to design attachment locus jointly with eyelid patch and free tips; verify local registration/drawing discrepancies and preserve immutable body, current opening and iris. If side target remains incompatible, document residual rather than force crossing. Continue stage01."
   },
-  "latest_diagnostic_comparison_sha256": "666a601e6d32c57f2314cc6f0a54357d563d0d0986c8f790c8effa6522316b80",
+  "latest_diagnostic_comparison_sha256": "35253e11a0e49b0d115b8560dad1ce8e6d2c776362240003594b8bd28399a4fb",
   "latest_lower_skin_refinement": {
     "status": "Stage01 provisional lower-skin depth refinement; NOT qualified",
     "previous_baseline_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
@@ -8561,5 +8561,81 @@
       "Full local script and binary GLB/PNG not transferred."
     ],
     "next": "Do not repeat separate front and side bands or direct source-rail fitting. Use common skin-derived continuous upper opening rail, make one connected ribbon with attachment and protruding portion distinguished; map same 3D sections to both views before generating. Keep current baseline, 01-B not qualified."
+  },
+  "latest_common_skin_rim_audit": {
+    "status": "Stage01-B incomplete; common continuous skin-rim strip trials rejected; interrupted response recovered",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "comparison_sha256": "35253e11a0e49b0d115b8560dad1ce8e6d2c776362240003594b8bd28399a4fb",
+    "local_report_sha256": "18ba4b4d34749d59d2445cd6c05149a3d97d4e8116c35e6d9ffa0dea3f2ebab0",
+    "local_design_sha256": "83274a9d2ac74614310ca4f7af3f1c0a4b2bd86daf7e541f9cf5346017307336",
+    "local_script_sha256": "643a0ef126a7c30bda7f89dc86388321a97cde69a67b87a338ab1bc2b3426dd8",
+    "method": "Actual upper lid rim stations, one 47-section x4 vertex connected ribbon, front source polygon/pigment and visible eye edge, exact exterior triangle overlap LP, side depth optimization. Two target modes. No stacked bands.",
+    "vertices_per_eye": 188,
+    "quads_per_eye": 138,
+    "results_columns": [
+      "sign",
+      "mode",
+      "front_upper_iou",
+      "side_upper_iou",
+      "contacts",
+      "front_regressions",
+      "side_regressions",
+      "front_eye_delta",
+      "side_eye_delta"
+    ],
+    "results": [
+      [
+        -1,
+        1,
+        0.8680330376261853,
+        0.44039295512877247,
+        0,
+        4,
+        14,
+        42,
+        29
+      ],
+      [
+        1,
+        1,
+        0.8058313042392458,
+        0.4591669698072026,
+        0,
+        5,
+        15,
+        43,
+        121
+      ],
+      [
+        -1,
+        2,
+        0.8680330376261853,
+        0.4893100970176069,
+        0,
+        4,
+        14,
+        42,
+        18
+      ],
+      [
+        1,
+        2,
+        0.8058313042392458,
+        0.5285674599499953,
+        0,
+        5,
+        15,
+        43,
+        75
+      ]
+    ],
+    "selected_modes": [
+      2,
+      2
+    ],
+    "original_prefix_exact": true,
+    "decision": "All rejected. No baseline overwrite.",
+    "recovery": "Standalone execution log DONE and comparison/report recovered from temporary output; current baseline rehashed. Full code integrated locally, syntax compiled; integrated execution not verified (streaming execution unavailable). Exact user-facing error not visible. No trial serialization, 38-view sweep, dynamics or UE5. Remote binary/full code transfer not completed."
   }
 }
