@@ -189,7 +189,7 @@ root,out=map(Path,sys.argv[1:3]);out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 source=root/'model.glb';raw=source.read_bytes();assert sha(raw)=='a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da'
 names=['ph3_00078_.png','ph3_00084_1.png','ph3_00084_.png','ph3_00087_.png']
-if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline','--from-upper-profile-baseline','--from-coupled-iris-baseline','--audit-lash-feasibility','--audit-current-strand-corridor','--audit-exclusive-source-replay','--audit-head-registration-stage01','--audit-hinge-replay-stage01','--audit-min-front-change-stage01','--audit-skin-free-rail-stage01')):
+if not (len(sys.argv)==5 and sys.argv[3] in ('--from-nasal-constraint-baseline','--from-lash-depth-baseline','--from-upper-profile-baseline','--from-coupled-iris-baseline','--audit-lash-feasibility','--audit-current-strand-corridor','--audit-exclusive-source-replay','--audit-head-registration-stage01','--audit-hinge-replay-stage01','--audit-min-front-change-stage01','--audit-skin-free-rail-stage01','--audit-skin-role-replay')):
  assert [sha((root/p).read_bytes()) for p in names]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22','04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842']
 def unpack(b):
  n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n]),b[28+n:]
@@ -291,6 +291,76 @@ if len(sys.argv)==5 and sys.argv[3]=='--audit-head-registration-stage01':
  for k,ys in enumerate(groups):
   pp=joint_fit(np.concatenate([g for i,g in enumerate(groups) if i!=k]));folds.append(dict(group=k,params=pp.tolist(),views=[dict(side=s,old=float(np.abs(joint_pred(s,ys,[1,0,0,0])-joint_target(s,ys)).mean()),new=float(np.abs(joint_pred(s,ys,pp)-joint_target(s,ys)).mean())) for s in [0,1]]))
  print(json.dumps(dict(joint_params=jp.tolist(),folds=folds,views=[dict(side=s,old=float(np.abs(joint_pred(s,allrows,[1,0,0,0])-joint_target(s,allrows)).mean()),new=float(np.abs(joint_pred(s,allrows,jp)-joint_target(s,allrows)).mean())) for s in [0,1]])),flush=True)
+ sys.exit(0)
+
+# Read-only replay of rejected side-derived strip and actual pigment mask.
+if len(sys.argv)==5 and sys.argv[3]=='--audit-skin-role-replay':
+ from scipy.ndimage import gaussian_filter1d
+ from scipy.sparse import coo_matrix
+ from scipy.optimize import linprog
+ import shapely
+ from shapely import STRtree
+ orig=raw;raw=Path(sys.argv[4]).read_bytes();assert sha(raw)=='3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290'
+ assert [sha((root/p).read_bytes()) for p in names[:3]]==['381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3','a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9','d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22']
+ G,B=unpack(raw);OG,OB=unpack(orig);parts,tex,rec=load(G,B);assert B[:len(OB)]==OB
+ sc,dy,dx,ds=[1.0165067773169767,5.9066730053755,-0.834208057801102,-15.770326599766703];scale=3.187733459448194;ty=-260.7883875466915;tx=-2087.645979287237;k=2496/1520;rate0=6000*k/scale;rate=rate0*sc;so=((480-tx)*k/scale-1248)*sc+ds;zo=(.425*6000+480-ty)*k/scale*sc+(1-sc)*400+dy
+ boxes=[(1270,400,1400,470),(1348,400,1432,470)]
+ def project(v,sg):return np.c_[1248+sg*(v[:,1]*rate+dx),zo-v[:,2]*rate,1248+v[:,0]*rate+so]
+ @njit
+ def raster_lash(q,f,uv,tex,dep,rgb,ids,m):
+  H,W=dep.shape;th,tw=tex.shape[:2]
+  for a,b,c in f:
+   x0,y0,z0=q[a];x1,y1,z1=q[b];x2,y2,z2=q[c];d=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+   if abs(d)<1e-10:continue
+   for y in range(max(0,int(np.floor(min(y0,y1,y2)))),min(H-1,int(np.ceil(max(y0,y1,y2))))+1):
+    for x in range(max(0,int(np.floor(min(x0,x1,x2)))),min(W-1,int(np.ceil(max(x0,x1,x2))))+1):
+     u=((y1-y2)*(x+.5-x2)+(x2-x1)*(y+.5-y2))/d;w=((y2-y0)*(x+.5-x2)+(x0-x2)*(y+.5-y2))/d;t=1-u-w
+     if min(u,w,t)<-1e-7:continue
+     z=u*z0+w*z1+t*z2
+     if z<=dep[y,x]:continue
+     dep[y,x]=z;ids[y,x]=m;tx=(u*uv[a,0]+w*uv[b,0]+t*uv[c,0])*tw-.5;ty=(u*uv[a,1]+w*uv[b,1]+t*uv[c,1])*th-.5;ix=int(np.floor(tx));iy=int(np.floor(ty));fx=tx-ix;fy=ty-iy
+     for ch in range(3):rgb[y,x,ch]=np.uint8((1-fx)*(1-fy)*tex[iy%th,ix%tw,ch]+fx*(1-fy)*tex[iy%th,(ix+1)%tw,ch]+(1-fx)*fy*tex[(iy+1)%th,ix%tw,ch]+fx*fy*tex[(iy+1)%th,(ix+1)%tw,ch])
+ def render_lash(ps,sg,side=0,angle=None,skip=(),zoom=4):
+  box=boxes[side];W=(box[2]-box[0])*zoom;H=(box[3]-box[1])*zoom;z=np.full((H,W),-1e9);ids=np.full((H,W),-1,np.int16);rgb=np.full((H,W,3),245,np.uint8)
+  for i,(v,f,m,uv,no) in enumerate(ps):
+   if i in skip:continue
+   p=project(v,sg);q=p[:,[2,1,0]].copy() if side else p.copy()
+   if angle is not None:
+    c,s=np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle));q=np.c_[1331+c*(p[:,0]-1331)-s*(p[:,2]-1390),p[:,1],c*(p[:,2]-1390)+s*(p[:,0]-1331)]
+   q[:,:2]=(q[:,:2]-box[:2])*zoom;a=q[f];keep=(a[:,:,0].max(1)>=0)&(a[:,:,0].min(1)<W)&(a[:,:,1].max(1)>=0)&(a[:,:,1].min(1)<H);raster_lash(q,f[keep],uv,tex[m],z,rgb,ids,i)
+  return rgb,ids,z
+ refs={}
+ for sg in [-1,1]:
+  for side in [0,1]:
+   im=Image.open(root/('ph3_00078_.png' if not side else ('ph3_00084_1.png' if sg>0 else 'ph3_00084_.png'))).convert('RGB');im=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if sg<0 else im;box=boxes[side];refs[sg,side]=np.array(im.crop(box).resize(((box[2]-box[0])*4,(box[3]-box[1])*4),Image.Resampling.NEAREST))
+ def near(sg):return 3+2*int(sg>0)
+
+
+ import base64,zlib
+ data=json.loads((Path(__file__).resolve().parents[1]/'working/report.json').read_text())['latest_skin_role_audit']['replay_data']
+ arr=np.frombuffer(zlib.decompress(base64.b64decode(data['coords'])),dtype='<f8').reshape(data['shape'])
+ def upper_role(rgb,side):
+  r,g,b=rgb.astype(float).transpose(2,0,1);yy,xx=np.indices(r.shape);x=xx/4;y=yy/4
+  mask=(r<135)&(g<70)&(b<70)&(r>b*1.18)&(yy>=9*4)&(yy<64*4)&(xx>=5*4)&(xx<(70 if side else 125)*4)
+  _,lab,st,_=cv2.connectedComponentsWithStats(mask.astype(np.uint8),8);mask=lab==1+np.argmax(st[1:,4]);lower=mask&((x<41)&(y>=23) if side else ((x>=68)&(y>=32)));return mask&~lower
+ baseline={(sg,s):render_lash(parts,sg,s) for sg in [-1,1] for s in [0,1]}
+ ps=list(parts)
+ for k,sg in enumerate([-1,1]):
+  j=7+k;q=arr[k][:,[2,1,0]];vv=np.c_[(q[:,2]+1348-1248-so)/rate,((q[:,0]+1270-1248)/sg-dx)/rate,(zo-q[:,1]-400)/rate];ff=[]
+  for i in range(17):
+   for h in range(2):
+    z=[i*3+h,(i+1)*3+h,(i+1)*3+h+1,i*3+h+1];ff.extend([[z[0],z[1],z[2]],[z[0],z[2],z[3]]])
+  ff=np.array(ff);nn=np.zeros_like(vv);cr=np.cross(vv[ff[:,1]]-vv[ff[:,0]],vv[ff[:,2]]-vv[ff[:,0]])
+  if np.median(cr[:,1])*sg<0:ff=ff[:,[0,2,1]];cr=-cr
+  for h in range(3):np.add.at(nn,ff[:,h],cr)
+  nn/=np.maximum(np.linalg.norm(nn,axis=1)[:,None],1e-20);old=parts[j];ps[j]=(vv,ff,old[2],np.tile(old[3][0],(len(vv),1)),nn)
+ for record in data['masks']:
+  mask=np.unpackbits(np.frombuffer(zlib.decompress(base64.b64decode(record['data'])),dtype=np.uint8)).reshape(record['shape']).astype(bool);assert int(mask.sum())==record['changed_texels'];m=record['material'];tex[m]=tex[m].copy();tex[m][mask]=record['rgb']
+ expected=[[.3314737123984647,.7039982568907288],[.45253686844487034,.7009478156661946]]
+ for k,sg in enumerate([-1,1]):
+  for s in [0,1]:
+   rgb,ids,_=render_lash(ps,sg,s);target=upper_role(refs[sg,s],s);pred=upper_role(rgb,s);iou=float((pred&target).sum()/max(1,(pred|target).sum()));print('REJECTED_SIDE_STRIP',sg,s,iou,flush=True);assert abs(iou-expected[k][s])<1e-10,(iou,expected[k][s])
+ assert sha(raw)=='3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290'
  sys.exit(0)
 
 # Read-only skin-derived free rail reconstruction audit.

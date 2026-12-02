@@ -1,5 +1,5 @@
 {
-  "status": "Stage01-B incomplete; skin-derived free rail constructed, serialized and reloaded; not adopted",
+  "status": "Stage01-B incomplete; surface pigment, side-derived strip, conditional paint and combined-band trials rejected; current GLB unchanged",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "previous_baseline_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
   "candidate_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
@@ -3423,7 +3423,7 @@
     ],
     "next": "Do not retry tip relocation or simple projected skin paths. Use sampled compatible corridors to design attachment locus jointly with eyelid patch and free tips; verify local registration/drawing discrepancies and preserve immutable body, current opening and iris. If side target remains incompatible, document residual rather than force crossing. Continue stage01."
   },
-  "latest_diagnostic_comparison_sha256": "5a20fd53f43e6e305400912bef46cf5887b24c31f2f6147cb215f2ff06776751",
+  "latest_diagnostic_comparison_sha256": "666a601e6d32c57f2314cc6f0a54357d563d0d0986c8f790c8effa6522316b80",
   "latest_lower_skin_refinement": {
     "status": "Stage01 provisional lower-skin depth refinement; NOT qualified",
     "previous_baseline_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
@@ -8310,5 +8310,256 @@
       "Remote replay wrapper not executed. Complete local code, GLB and PNG binary not transferred."
     ],
     "next": "Do not repeat direct free-rail fitting. Root surface color/attachment and genuinely protruding strip must be specified separately; define attachment from actual skin face edges and evaluate geometry-specific regions separately from absent tips. Retain current GLB. 01-B visual gate not passed."
+  },
+  "latest_skin_role_audit": {
+    "status": "Stage01-B incomplete; surface pigment, side-derived strip, conditional paint and combined-band trials rejected; current GLB unchanged",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "comparison_sha256": "666a601e6d32c57f2314cc6f0a54357d563d0d0986c8f790c8effa6522316b80",
+    "local_report_sha256": "bbc991e3652eb57df3495c31f8cf55eaa007dbe95e08f6a3c32958215f11151e",
+    "local_design_sha256": "2b13e162db26a9caff435ad51cf17ed89864057de5f2d40dfc494e02a60ad0ed",
+    "local_script_sha256": "afd58c378b6dbf3d23e15cdcb3fd6a5c059656b89d5f39f2c5098fbc6d6b5e88",
+    "plan": [
+      "Separate real skin surface pigment and protruding lash; project visible skin triangle UV from fixed front/profile at 8x, reject texels seen outside allowed source region.",
+      "Construct independent side-derived low-density band from actual skin triangles and source lower/upper profile lines, with exterior overlap LP.",
+      "Recompute pigment under new band visibility; diagnose combination of front-derived and side-derived bands without adopting overlapping surfaces.",
+      "Evaluate source/current/trials, preserve current baseline, do not advance to thickness or strands."
+    ],
+    "pigment_trial": {
+      "method": "Barycentric UV reconstruction at 8x; native 512x768 derived skin textures, fixed source upper region with stable exclusions, conservative texel restriction with 1-texel margin. Original lash kept in full trial. Append new material image buffers; no original geometry, UV, rig or image bytes changed.",
+      "changed_texels": [
+        552,
+        696
+      ],
+      "fixed_upper_iou": [
+        [
+          -1,
+          0,
+          0.7458248033617068,
+          0.7491110871673311
+        ],
+        [
+          -1,
+          1,
+          0.5766738660907127,
+          0.5813011787996041
+        ],
+        [
+          1,
+          0,
+          0.7215950989846276,
+          0.7274944693402916
+        ],
+        [
+          1,
+          1,
+          0.5997423629002576,
+          0.603974972396025
+        ]
+      ],
+      "regressions": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "serialized_sha256": "1ad37f5afa252482549780b0aa05d379382666a1a7877b35c9937a86f4db0d59",
+      "serialized_bytes": 130622280,
+      "checks": "Saved and reloaded, all mesh arrays identical, existing binary prefix, skins and animations identical; 38 sampled views no visible ID or new background difference; trial not retained."
+    },
+    "skin_only_coverage": {
+      "columns": [
+        "sign",
+        "side",
+        "stable_required",
+        "raw_already_pigment",
+        "raw_new_pigment",
+        "raw_uncovered"
+      ],
+      "rows": [
+        [
+          -1,
+          0,
+          10133,
+          47,
+          5438,
+          4648
+        ],
+        [
+          -1,
+          1,
+          5118,
+          0,
+          1371,
+          3747
+        ],
+        [
+          1,
+          0,
+          9370,
+          9,
+          5855,
+          3506
+        ],
+        [
+          1,
+          1,
+          5118,
+          0,
+          1855,
+          3263
+        ]
+      ],
+      "note": "4x samples. Raw upper color threshold, not largest connected component (minus profile paint is disconnected from lower liner; largest-component coverage zero even though raw pixels exist). Not proof of all achievable pigment or geometry."
+    },
+    "side_strip": {
+      "method": "18 z stations 28..62 step2; source side main belt top+.30, bottom-.30, mid; root sampled from actual near skin triangles via barycentric evaluation; candidate exterior depth in side rays with front source test; LP for all actual side-projected triangle overlap against body, skin, sclera, iris with .035px gap and bounded root displacement; no old lash positions used. 54 vertices/34 quads/68 triangles each.",
+      "constraints": [
+        7108,
+        7374
+      ],
+      "root_side_ray_gap_max": [
+        0.7996695931449196,
+        0.6433049250292129
+      ],
+      "candidate_pairs": [
+        1862,
+        1834
+      ],
+      "contacts": [
+        0,
+        0
+      ],
+      "fixed_upper_iou": [
+        [
+          0.3314737123984647,
+          0.7039982568907288
+        ],
+        [
+          0.45253686844487034,
+          0.7009478156661946
+        ]
+      ],
+      "opening_delta": [
+        [
+          108,
+          38
+        ],
+        [
+          128,
+          37
+        ]
+      ],
+      "decision": "Rejected: front disconnected gap and abrupt profile ends, eye-visible boundary changes. LP and contacts do not establish actual attachment."
+    },
+    "conditional_paint": {
+      "changed_texels": [
+        1271,
+        1003
+      ],
+      "fixed_upper_iou": [
+        [
+          0.3316968669106489,
+          0.7046519228674147
+        ],
+        [
+          0.4526965873396156,
+          0.7011657043250898
+        ]
+      ],
+      "regression_counts": [
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          7
+        ]
+      ],
+      "decision": "Rejected: fails front visible continuity."
+    },
+    "two_band_union": {
+      "front_vertices": 108,
+      "side_vertices": 54,
+      "front_quads": 70,
+      "side_quads": 34,
+      "contacts": [
+        168,
+        207
+      ],
+      "candidate_pairs": [
+        7363,
+        7325
+      ],
+      "all_contacts_between_bands": true,
+      "fixed_upper_iou": [
+        [
+          0.5686906450088093,
+          0.6033509210404517
+        ],
+        [
+          0.5976074730721571,
+          0.6209677419354839
+        ]
+      ],
+      "decision": "Reject: duplicate/overlapping surface approach creates substantial new contacts and visible regression."
+    },
+    "replay_data": {
+      "shape": [
+        2,
+        54,
+        3
+      ],
+      "encoding": "zlib+base64 little-endian float64, side coordinate order z,y,x in registered crop",
+      "coords": "eNp1lHtMk2cUh7uQKQy3QTBT5tY4lFa5uUJKkXB5C22hWCiUQgEtY7CQAA4SxlDiHJaRAVIGmUunQAbzljIw3GfcZM7IBByKspooAyImhMuWyRQsOl0X+n7vMdmB75+TPH/8cs75zvvweCtfCAlY+T4KIm4VGq9zgWmEx3F7uRdATkd+MpRnfsHrT6x8fsTa2exc5byP42E0pzuI5OpVGUaPVOD20hxA61cvuD3H3Zf0rZ/ZNr3E8gnkfF3jUf70Hx1wWricnhTgtB9vYm1Yt5TGZzlSmGu+82hX/nwycDqXP63DOuA0x4sovxvs2+vN+oygOQFB5BeZ/kqFNQm4vWRwORt1wOlcO0nW1HPJ0Uusz0ia80hC0is/fGvCOwk47UdEohSfXpDPJQOn/QjJxP7K6VEzy5Fx+5GQA9ObxdkKLXB7OSIi2SYn5zxbEnCaIyA3Cr8/9Nooy5Fz+5GQkG+Pdz9TJQK3l60i8nMmP37DMy1wmuNJEuW2Af5NNq+C24+ELEyfuDsj0wCnVUTrYiJwlvPAvXou/Qs2bxTkiDdMTI9vSQDOckQKfmngsAY4y8mcDHW5rGfzRsNctomZq++3qYGzuWTLOmtwQwJwlvOe8OX8/kg2rxL27Hj7TsvgK7HA6dmJiLnuOK+ExANnOYVdNUXpMWzeGLgfm8UpfUwbA5y+C24/lXHA6f0IiM3tWFLjX6zPPXDP2cufh756Pwo4rdwdVqqA0xwh8bky7BBZwvpUcTm7SYd0StqnlwOn/fw/RwV36PmNQ6/0S9ZnLHfPwcSSU5jZo48Azt57vkl5TLFRAZzm7CAP539zunmP9R3H5YQQQXD6T7tEYcBpFZO/O1os0QWRwOlcXmRWt9RfI+D+B0/N/a9w4lMmTFuIFwOn7yuQ6PxdKzalSYHTHB/ituWN8PptCvAb23PvkKnuoDkV+XC7xFScIcM+fPvfkSe5TXuRD/90LNn1QWsK8uFAZ8FV027sQ9+ccYnVgH1o6I0RZLeu4cN92Iet7ZdmjI2pyIe/RudX5HWs4cP92Iep+o/bS2tTkA8nks6UzZ5fw4dtyciHLSrH+pPR2IfCYkfN9d+1yIe+Z7W1DmXYh2Jlt/p6IPZhVelhV/WjRORDV0vtsl819mF7w5hlsBj7sPl5TvTkQw3yoXUs7DIpwj50mfrM/fUs7EPFyLpTHZMJq/tQi33YdOuI0rAe+7DvUJuX6kw88uFTj/Ja9Vbsw9HZB4tN/VrkQ35++clz5jjkQ7Gh5seq2/HIhwOmEIdicyLyodqwpDq8uAf50CDbmV0gUCMf9mye2lFXrkE+7Kk+8Ievt3J1Hx5UIR96bv9BeNcP+5D30pOixyOK1X14R4l8OHdhqPGaUY18aFSVui5tkq3hwyjkwz6J5Z1hfizyoWHhzVL/xwT50F4dsQ9debU3unJjsA/rzoe/Ox6MfEj7wT5sTVWHXLwWhXzYbM4qNt4XIR/SfiKQD0Pzbp266CIn/wE9f4Kl",
+      "masks": [
+        {
+          "sign": -1,
+          "material": 33,
+          "shape": [
+            512,
+            768
+          ],
+          "changed_texels": 11468,
+          "data": "eNrt2d1to0AUhuHBRGEvLDkFRMIluII1paSEdMCkMzrYFigBaW+4QEywSSQbe5nfoyTa97lKIvkzM+fMwBClAAAAAAAAAAAAAAAAAAAAAADAt2C0cL4ZhPMb4Xy5CTKjykTzz4TzOyWb3yaPzed5aTPZ/A8/PT9xfctBFWL5mbnVC+en3IDu57eJirqsbOr8f+mE881paFGOatGUqfONhXS+Fs6PWQJT+9W2/DE8vjBOtHC++a75O9H80hjR/HNzZLL50x3kl71FdfCG3zktsj5412zcStGF9o5rqduwbWdw3YS8S3C8GnedPL++GnaRPH/xqcR3meNy6y1F8gf3fB2S37nfxfqQ/GZR7mRfUN8M+u30+5/pT1eNdfm1g/e+PC4bSs9DG9TdcbW++f0y/2Pq+ps+9so/3v3ARX53/7G69Zv86yeb7HO+6sVuufPNzz2fnGqvTbqYJz6bH/p9n64bt22/O0/I6NsPzvmNV77yzp+H7ZzvU7Hys08KjxVfOuef1vl+/lF73y3sLZoHHtkyx9tAEX7knD75d3xxyA89jzzXb4PL6go+LfzOWofuDD+uHXJV2crbV+GnqZetamzTE3Hez/Xrxjr9EYfNR6WfrfkRh+Xto7LVdxdxlp0aNLNdXR31Oqey1deMVUy+fs3XN5G4/xZsVLNe32y5IfuNZrtRh/X8uJdpT1N996v5kW9yTktYicrXZmAXf/kPaxU7xF//QXZ6EhRwPV8B/6uGxfWVnoTz98L5P3xv3gjnP0j3z4ElBAAAAHcVU/ClNFMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABw6R0H4ZuP",
+          "rgb": [
+            56,
+            18,
+            18
+          ]
+        },
+        {
+          "sign": 1,
+          "material": 36,
+          "shape": [
+            512,
+            768
+          ],
+          "changed_texels": 13316,
+          "data": "eNrt2T9u2zAYh2EqBMoMhZUxBYrGvYGBLN2cA/QwvYF1NKG9iLasHDUIZmzHha1a5l99QAO/DxBkiX8mKfIjxSgFAAAAAAAAAAAAAAAAAAAAAADw3zLuaCsbf9DI5lvh9nfz59ci+dpN+gj5zg3C+btvMNP5dqb8a/qyDpjdT+XLL+yAcSHS+b1wvnNtbvjmn7U6e76L8tHz81ZA3SkXKWuLeXLx7A3mryXztUtiJcpCSQ06y4/qSupB61R2hrje2NwNy4a3sOR8fbn4n6Tym4kz1Yz5WxWX32fOniFyNQ/x6dVUv/V8u8Bm8lNmti8Y5U88k2HG/GGUf5hL62vbWpu+uM6mhf7bmW+F+VfeTsxlfj+etm3GttKOunX4vTjkD5d/32VsK+3ouYT62yXnN0kDmpD/W6mXOvLkoVOewObUcBO7bdTR+fp8XZn4qhKZX43WVUL+exe66Obb988kVMXjILVR+ceGfL9PPBW8uqj2516J6D/bqKmce56/0zbm8Q65+co0y4i5n/9GuFC/KhvMz38jX1XtYhnKL3hh7hZqFRqfgvu0ejc8bWiVF7yMf1XNIlQ6S64cH4x6DE3+ouuEx/0T8OcX3VZYo+78BaroRva5+REogNuHkvyfygZODoWXvbrxF5/S++rP6sVbm0svA62/9g+Cw7PP7wub/8W/d8n8t+C0vHrJ+Lpw6e413tlf3PzKn198U/3Jf+7vSvPv/fmis0etB9n8jejs3FW3Tji/Fc6XHX7VC+fLDo+qhJu/Es5fKgAAgNvTMAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgJv3BjWGfNk=",
+          "rgb": [
+            56,
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    "replay": {
+      "local_mode": "--skin-role-stage01",
+      "local_full_replay_executed": true,
+      "comparison_and_serialized_pigment_sha_match": true,
+      "remote_mode": "--audit-skin-role-replay",
+      "remote_scope": "Recorded side strip and skin-only pigment replay; fixed-view IoU; no solver, contact or full comparison generation",
+      "remote_wrapper_executed": false,
+      "binary_transfer": "git ls-remote failed DNS resolution"
+    },
+    "limitations": [
+      "No accepted geometry. Side-strip, conditional paint and union trials in memory only, not serialized; pigment trial serialized and reloaded. Shared-vertex self pairs excluded; side-root distance along side ray, not nearest 3D distance. 38 CPU static angles only for full pigment trial; not UE5 or dynamic.",
+      "Source registration/label uncertainty and partial UV crop/texture filter limitations. Raw color and main connected component metrics distinguished. Surface paint cannot be used to conceal geometric attachment deficiency.",
+      "Full local script and binary GLB/PNG not transferred."
+    ],
+    "next": "Do not repeat separate front and side bands or direct source-rail fitting. Use common skin-derived continuous upper opening rail, make one connected ribbon with attachment and protruding portion distinguished; map same 3D sections to both views before generating. Keep current baseline, 01-B not qualified."
   }
 }

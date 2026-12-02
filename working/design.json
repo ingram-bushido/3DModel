@@ -7855,5 +7855,215 @@
       "Remote replay wrapper not executed. Complete local code, GLB and PNG binary not transferred."
     ],
     "next": "Do not repeat direct free-rail fitting. Root surface color/attachment and genuinely protruding strip must be specified separately; define attachment from actual skin face edges and evaluate geometry-specific regions separately from absent tips. Retain current GLB. 01-B visual gate not passed."
+  },
+  "latest_skin_role_design": {
+    "status": "Stage01-B incomplete; surface pigment, side-derived strip, conditional paint and combined-band trials rejected; current GLB unchanged",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "comparison_sha256": "666a601e6d32c57f2314cc6f0a54357d563d0d0986c8f790c8effa6522316b80",
+    "local_report_sha256": "bbc991e3652eb57df3495c31f8cf55eaa007dbe95e08f6a3c32958215f11151e",
+    "local_design_sha256": "2b13e162db26a9caff435ad51cf17ed89864057de5f2d40dfc494e02a60ad0ed",
+    "local_script_sha256": "afd58c378b6dbf3d23e15cdcb3fd6a5c059656b89d5f39f2c5098fbc6d6b5e88",
+    "plan": [
+      "Separate real skin surface pigment and protruding lash; project visible skin triangle UV from fixed front/profile at 8x, reject texels seen outside allowed source region.",
+      "Construct independent side-derived low-density band from actual skin triangles and source lower/upper profile lines, with exterior overlap LP.",
+      "Recompute pigment under new band visibility; diagnose combination of front-derived and side-derived bands without adopting overlapping surfaces.",
+      "Evaluate source/current/trials, preserve current baseline, do not advance to thickness or strands."
+    ],
+    "pigment_trial": {
+      "method": "Barycentric UV reconstruction at 8x; native 512x768 derived skin textures, fixed source upper region with stable exclusions, conservative texel restriction with 1-texel margin. Original lash kept in full trial. Append new material image buffers; no original geometry, UV, rig or image bytes changed.",
+      "changed_texels": [
+        552,
+        696
+      ],
+      "fixed_upper_iou": [
+        [
+          -1,
+          0,
+          0.7458248033617068,
+          0.7491110871673311
+        ],
+        [
+          -1,
+          1,
+          0.5766738660907127,
+          0.5813011787996041
+        ],
+        [
+          1,
+          0,
+          0.7215950989846276,
+          0.7274944693402916
+        ],
+        [
+          1,
+          1,
+          0.5997423629002576,
+          0.603974972396025
+        ]
+      ],
+      "regressions": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "serialized_sha256": "1ad37f5afa252482549780b0aa05d379382666a1a7877b35c9937a86f4db0d59",
+      "serialized_bytes": 130622280,
+      "checks": "Saved and reloaded, all mesh arrays identical, existing binary prefix, skins and animations identical; 38 sampled views no visible ID or new background difference; trial not retained."
+    },
+    "skin_only_coverage": {
+      "columns": [
+        "sign",
+        "side",
+        "stable_required",
+        "raw_already_pigment",
+        "raw_new_pigment",
+        "raw_uncovered"
+      ],
+      "rows": [
+        [
+          -1,
+          0,
+          10133,
+          47,
+          5438,
+          4648
+        ],
+        [
+          -1,
+          1,
+          5118,
+          0,
+          1371,
+          3747
+        ],
+        [
+          1,
+          0,
+          9370,
+          9,
+          5855,
+          3506
+        ],
+        [
+          1,
+          1,
+          5118,
+          0,
+          1855,
+          3263
+        ]
+      ],
+      "note": "4x samples. Raw upper color threshold, not largest connected component (minus profile paint is disconnected from lower liner; largest-component coverage zero even though raw pixels exist). Not proof of all achievable pigment or geometry."
+    },
+    "side_strip": {
+      "method": "18 z stations 28..62 step2; source side main belt top+.30, bottom-.30, mid; root sampled from actual near skin triangles via barycentric evaluation; candidate exterior depth in side rays with front source test; LP for all actual side-projected triangle overlap against body, skin, sclera, iris with .035px gap and bounded root displacement; no old lash positions used. 54 vertices/34 quads/68 triangles each.",
+      "constraints": [
+        7108,
+        7374
+      ],
+      "root_side_ray_gap_max": [
+        0.7996695931449196,
+        0.6433049250292129
+      ],
+      "candidate_pairs": [
+        1862,
+        1834
+      ],
+      "contacts": [
+        0,
+        0
+      ],
+      "fixed_upper_iou": [
+        [
+          0.3314737123984647,
+          0.7039982568907288
+        ],
+        [
+          0.45253686844487034,
+          0.7009478156661946
+        ]
+      ],
+      "opening_delta": [
+        [
+          108,
+          38
+        ],
+        [
+          128,
+          37
+        ]
+      ],
+      "decision": "Rejected: front disconnected gap and abrupt profile ends, eye-visible boundary changes. LP and contacts do not establish actual attachment."
+    },
+    "conditional_paint": {
+      "changed_texels": [
+        1271,
+        1003
+      ],
+      "fixed_upper_iou": [
+        [
+          0.3316968669106489,
+          0.7046519228674147
+        ],
+        [
+          0.4526965873396156,
+          0.7011657043250898
+        ]
+      ],
+      "regression_counts": [
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          7
+        ]
+      ],
+      "decision": "Rejected: fails front visible continuity."
+    },
+    "two_band_union": {
+      "front_vertices": 108,
+      "side_vertices": 54,
+      "front_quads": 70,
+      "side_quads": 34,
+      "contacts": [
+        168,
+        207
+      ],
+      "candidate_pairs": [
+        7363,
+        7325
+      ],
+      "all_contacts_between_bands": true,
+      "fixed_upper_iou": [
+        [
+          0.5686906450088093,
+          0.6033509210404517
+        ],
+        [
+          0.5976074730721571,
+          0.6209677419354839
+        ]
+      ],
+      "decision": "Reject: duplicate/overlapping surface approach creates substantial new contacts and visible regression."
+    },
+    "replay": {
+      "local_mode": "--skin-role-stage01",
+      "local_full_replay_executed": true,
+      "comparison_and_serialized_pigment_sha_match": true,
+      "remote_mode": "--audit-skin-role-replay",
+      "remote_scope": "Recorded side strip and skin-only pigment replay; fixed-view IoU; no solver, contact or full comparison generation",
+      "remote_wrapper_executed": false,
+      "binary_transfer": "git ls-remote failed DNS resolution"
+    },
+    "limitations": [
+      "No accepted geometry. Side-strip, conditional paint and union trials in memory only, not serialized; pigment trial serialized and reloaded. Shared-vertex self pairs excluded; side-root distance along side ray, not nearest 3D distance. 38 CPU static angles only for full pigment trial; not UE5 or dynamic.",
+      "Source registration/label uncertainty and partial UV crop/texture filter limitations. Raw color and main connected component metrics distinguished. Surface paint cannot be used to conceal geometric attachment deficiency.",
+      "Full local script and binary GLB/PNG not transferred."
+    ],
+    "next": "Do not repeat separate front and side bands or direct source-rail fitting. Use common skin-derived continuous upper opening rail, make one connected ribbon with attachment and protruding portion distinguished; map same 3D sections to both views before generating. Keep current baseline, 01-B not qualified."
   }
 }
