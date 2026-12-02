@@ -8800,7 +8800,7 @@
       "glb_sha256": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
       "comparison_sha256": "3ace8dc02796f00400f8ca7c57dbdf84899b919134af4fc411996359abd2da5c",
       "result": "Bilateral eyelid rims and white support edited as one opening; shared tilted iris reprojected onto the white and centered; independent quad upper bands, thin returns, tapered front and profile strands and skin attachment flanges.",
-      "next": "頭部の非編集基準点による原画登録の妥当性を判断し、必要なら登録を修正（元登録保存、モデル寸法固定）。同一登録で前後を比較し、既存編集可能範囲内の目元形状・主帯・毛束・外周の可視性を実際に修正。保護身体変更は承認なしに行わない。設計判断や単一候補不採用だけで中断しない。工程01全体の完成まで安全な実装を継続。",
+      "next": "最優先は頬・こめかみを含む顔全体の形状復元。original/model.glbと最新working/character.blendを同条件で比較し、原本由来の皮膚構造を回復、編集を必要最小限の眼瞼領域に限定し、開口・白目・虹彩・まつ毛を再接続/修正。全顔のソリッド/セル調と原画重ね合わせで復元を確認し、工程01全体の実装を継続する。",
       "resume": "Open working/character.blend. Validation and reproduction commands in README.",
       "remote_verification": "9a0de0813e181a14de71377a8c9983519c4953d7 independently cloned from GitHub, working/character.blend separately pulled from LFS; BLEND and comparison.png matched local SHA-256. Retrieved BLEND reopened in Blender 5.1.2."
     },
@@ -8809,7 +8809,7 @@
       "limits": "Intermediate; fixed profile silhouette and protected temple cross-section conflict at the temporal lash wing",
       "report": "working/report.json / static_eye_checkpoint",
       "report_sha256": "e6acaa495b9670d074c8583881ec8b287fcbb02d385d6cc803231f8cf378c8c8",
-      "next": "頭部の非編集基準点による原画登録の妥当性を判断し、必要なら登録を修正（元登録保存、モデル寸法固定）。同一登録で前後を比較し、既存編集可能範囲内の目元形状・主帯・毛束・外周の可視性を実際に修正。保護身体変更は承認なしに行わない。設計判断や単一候補不採用だけで中断しない。工程01全体の完成まで安全な実装を継続。"
+      "next": "最優先は頬・こめかみを含む顔全体の形状復元。original/model.glbと最新working/character.blendを同条件で比較し、原本由来の皮膚構造を回復、編集を必要最小限の眼瞼領域に限定し、開口・白目・虹彩・まつ毛を再接続/修正。全顔のソリッド/セル調と原画重ね合わせで復元を確認し、工程01全体の実装を継続する。"
     }
   },
   "codex_blender_handoff_dimensions": {
@@ -8921,6 +8921,15 @@
     "supersedes": "Previous mandatory GUI/Computer Use instructions; historical reports unchanged",
     "registration_policy": "Existing eye-derived registration is provisional for full head. Check independent landmarks and orientation; correct registration only when supported, preserve original transform and model scale; compare before/after under same transform.",
     "scope_policy": "Existing editable eyelid/skin/lash region may be corrected; original body protected primitive, non-target mesh, rig and images remain protected. Do not stop for routine design decisions or a rejected shape. Approval only for unavoidable changes outside existing authorization.",
-    "resume": "頭部の非編集基準点による原画登録の妥当性を判断し、必要なら登録を修正（元登録保存、モデル寸法固定）。同一登録で前後を比較し、既存編集可能範囲内の目元形状・主帯・毛束・外周の可視性を実際に修正。保護身体変更は承認なしに行わない。設計判断や単一候補不採用だけで中断しない。工程01全体の完成まで安全な実装を継続。"
+    "resume": "最優先は頬・こめかみを含む顔全体の形状復元。original/model.glbと最新working/character.blendを同条件で比較し、原本由来の皮膚構造を回復、編集を必要最小限の眼瞼領域に限定し、開口・白目・虹彩・まつ毛を再接続/修正。全顔のソリッド/セル調と原画重ね合わせで復元を確認し、工程01全体の実装を継続する。",
+    "face_restoration": "mandatory before further local lash adjustment; original skin is canonical for non-eye areas; inspect actual latest BLEND, restore full face and integrate eye geometry"
+  },
+  "face_restoration_priority": {
+    "status": "pending",
+    "source": "user-reported cheek/face collapse",
+    "original_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+    "input_glb_sha256": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
+    "report_key": "face_restoration_audit",
+    "resume": "最優先は頬・こめかみを含む顔全体の形状復元。original/model.glbと最新working/character.blendを同条件で比較し、原本由来の皮膚構造を回復、編集を必要最小限の眼瞼領域に限定し、開口・白目・虹彩・まつ毛を再接続/修正。全顔のソリッド/セル調と原画重ね合わせで復元を確認し、工程01全体の実装を継続する。"
   }
 }
