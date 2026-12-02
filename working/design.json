@@ -8141,5 +8141,194 @@
     "original_prefix_exact": true,
     "decision": "All rejected. No baseline overwrite.",
     "recovery": "Standalone execution log DONE and comparison/report recovered from temporary output; current baseline rehashed. Full code integrated locally, syntax compiled; integrated execution not verified (streaming execution unavailable). Exact user-facing error not visible. No trial serialization, 38-view sweep, dynamics or UE5. Remote binary/full code transfer not completed."
-  }
+  },
+  "latest_section_normal_audit": {
+    "status": "Stage01-B not qualified; all section and normal extrusion trials rejected; baseline unchanged",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "original_prefix_exact": true,
+    "comparison_sha256": "0472e9052f60d23ae86f7775cb79207ae1df4cc59cfb24e411e5c971018ebb0c",
+    "local_report_sha256": "d250a97521c1eb115975b66f029c854555f6fddc14732eadc632bf2b5a94a90c",
+    "local_design_sha256": "9e7fa42311208159ed673a4493f9d6d1cbac0d4bcfe64cb90fcddc2a016e276c",
+    "local_script_sha256": "2220ac674908d5496c74227a3385df78573af1a3666de6f97d24f2c2bf348327",
+    "plan": [
+      "Reconstruct the previous common skin-rim ribbon from recorded coordinates and exact quad diagonal",
+      "Use real front triangle row slices to assign side contour targets, hard exterior overlap constraints and depth slope regularization, retain root",
+      "Test front source upper-height adjustment simultaneously",
+      "After both methods fail, stop projected graph fitting and evaluate local 3D skin-normal lip extrusion",
+      "Reject all regressions, retain baseline"
+    ],
+    "section": {
+      "method": "188 vertices, 138 quads, root fixed, hard .04px exterior depth against all actual overlapping body/skin/eye triangles. Sample horizontal triangle-edge crossings every .75 native pixel; choose source side belt extrema with exterior depth and current eye protection. L1 target and slope regularization. Mode 2 upper free height moved toward independent front trace, capped 4.5px, root retained.",
+      "columns": [
+        "sign",
+        "mode",
+        "constraints",
+        "feasible_row_targets",
+        "total_targets",
+        "front_upper_iou",
+        "side_upper_iou",
+        "contacts",
+        "tested_pairs",
+        "front_regressions",
+        "side_regressions",
+        "front_eye_delta",
+        "side_eye_delta"
+      ],
+      "rows": [
+        [
+          -1,
+          1,
+          26611,
+          44,
+          66,
+          0.8680330376261853,
+          0.4402111746590409,
+          0,
+          2793,
+          4,
+          14,
+          42,
+          18
+        ],
+        [
+          1,
+          1,
+          26447,
+          44,
+          66,
+          0.8058313042392458,
+          0.5203013044277053,
+          0,
+          3114,
+          5,
+          14,
+          43,
+          75
+        ],
+        [
+          -1,
+          2,
+          27259,
+          45,
+          66,
+          0.8203380120309367,
+          0.49665139231582656,
+          0,
+          3081,
+          4,
+          13,
+          42,
+          14
+        ],
+        [
+          1,
+          2,
+          26537,
+          46,
+          66,
+          0.7943805093046034,
+          0.45454545454545453,
+          0,
+          3038,
+          5,
+          14,
+          43,
+          60
+        ]
+      ],
+      "decision": "All rejected; positive fixed-front results do not compensate for side regression or eye changes."
+    },
+    "normal": {
+      "method": "36 skin-derived sections x4, 144 vertices, 105 quads. Interpolate actual surface and normalized skinned normals over 5 rings, width from independent front trace. Four radial stations [.0,.25,.65,1] within .4..source width; free lip offsets [.2,.35,1.4,3.5] and [.2,.35,2.5,6.5] native px; taper envelope .3+.7*sin(pi*s)^.6. No front-depth solve or old lash vertex positions.",
+      "columns": [
+        "sign",
+        "mode",
+        "front_upper_iou",
+        "side_upper_iou",
+        "skin_contacts",
+        "tested_pairs",
+        "front_regressions",
+        "side_regressions",
+        "front_eye_delta",
+        "side_eye_delta"
+      ],
+      "rows": [
+        [
+          -1,
+          1,
+          0.725411851487583,
+          0.2811872146118721,
+          8,
+          3769,
+          7,
+          8,
+          108,
+          38
+        ],
+        [
+          1,
+          1,
+          0.6476178327699471,
+          0.31594746716697936,
+          4,
+          3637,
+          9,
+          8,
+          128,
+          37
+        ],
+        [
+          -1,
+          2,
+          0.6194849519081601,
+          0.25410723957393033,
+          8,
+          2976,
+          9,
+          8,
+          108,
+          38
+        ],
+        [
+          1,
+          2,
+          0.5325409572759396,
+          0.28522432332220987,
+          4,
+          2929,
+          9,
+          8,
+          128,
+          37
+        ]
+      ],
+      "decision": "Rejected. All contact pairs against near eyelid skin; no degeneracy or invalid contact projection in any test."
+    },
+    "baseline_upper_iou": [
+      [
+        0.7458248033617068,
+        0.5766738660907127
+      ],
+      [
+        0.7215950989846276,
+        0.5997423629002576
+      ]
+    ],
+    "replay": {
+      "mode": "--audit-sectional-normal-stage01",
+      "integrated_local_executed": true,
+      "standalone_and_integrated_trial_records_equal": true,
+      "remote_full_code_transferred": false,
+      "binary_transfer": "git ls-remote DNS resolution failed"
+    },
+    "limitations": [
+      "First section trial used a different quad diagonal; corrected and rerun, only corrected results retained.",
+      "All geometry trials in memory, actual CPU registered raster including 45-degree views, no serialized candidate or 38-view sweep, dynamics/UE5. Shared-vertex pairs excluded from contact screen.",
+      "Source trace and registration provisional; row point feasibility does not establish continuous geometry feasibility.",
+      "Full local report and script delivered in conversation, remote audit summary only; binary transfer incomplete."
+    ],
+    "next": "End projected depth/height row fitting and simple normal extrusion. Establish a genuinely skin-attached free-edge topology with defined tapered ends and geometry-specific source targets, distinguish main strip and fine free tips; do not repeat parameter changes. Retain baseline; Stage01-B unqualified."
+  },
+  "latest_diagnostic_comparison_sha256": "0472e9052f60d23ae86f7775cb79207ae1df4cc59cfb24e411e5c971018ebb0c"
 }
