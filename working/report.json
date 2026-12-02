@@ -1,5 +1,5 @@
 {
-  "status": "Stage01 incomplete; all paired rail reconstruction designs rejected; GLB unchanged",
+  "status": "Stage01 incomplete; source eyelid extracted, reduced-density base built and reloaded; not adopted",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "previous_baseline_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
   "candidate_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
@@ -3423,7 +3423,7 @@
     ],
     "next": "Do not retry tip relocation or simple projected skin paths. Use sampled compatible corridors to design attachment locus jointly with eyelid patch and free tips; verify local registration/drawing discrepancies and preserve immutable body, current opening and iris. If side target remains incompatible, document residual rather than force crossing. Continue stage01."
   },
-  "latest_diagnostic_comparison_sha256": "83731fd763e8854df8a66f1aed1337c36c35638e28ff371430e3df8dc37806e4",
+  "latest_diagnostic_comparison_sha256": "b990814f8489052e9762c0ee879ff0f95a5eab1fe2faa3978eebc9b0bbb8f84e",
   "latest_lower_skin_refinement": {
     "status": "Stage01 provisional lower-skin depth refinement; NOT qualified",
     "previous_baseline_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
@@ -7867,5 +7867,225 @@
       "Local full fixed script executed. Remote design/results only; full local code and binary PNG/GLB not transferred."
     ],
     "next_design": "Separate skin-attached dark regions from free protruding lash geometry and define both strip boundaries and actual attachment sections before reconstruction. Avoid another upper-rail-only adjustment."
+  },
+  "latest_skin_derived_base_audit": {
+    "status": "Stage01 incomplete; source eyelid extracted, reduced-density base built and reloaded; not adopted",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "reference_methods": [
+      "https://note.com/litaruismart/n/nd92627928c77",
+      "https://mmorley.hatenablog.com/entry/blendercharacter06",
+      "https://note.com/39borotan_z99/n/n03c22a6eca75"
+    ],
+    "plan": [
+      [
+        "01-A",
+        "Extract actual eyelid surface and opening edge",
+        "executed"
+      ],
+      [
+        "01-B",
+        "Build independent low-density skin-derived base",
+        "prototype constructed; visual gate failed"
+      ],
+      [
+        "01-C",
+        "Define main ribbon outline and thickness",
+        "not started"
+      ],
+      [
+        "01-D",
+        "Tapered free strands",
+        "not started"
+      ],
+      [
+        "01-E",
+        "Integrate eye and lid",
+        "not started"
+      ],
+      [
+        "01-F",
+        "Cel-look evaluation",
+        "not started; CPU base-color only"
+      ],
+      [
+        "01-G",
+        "Qualification",
+        "not passed"
+      ]
+    ],
+    "method": "Original lash geometry not used to generate the new base. Upper 40-point rim and outer ring rows indexed in the actual skin. 36 radial sections (skin indices 0..35, rings spaced 80), nine width controls based on source front pigment top, three vertices per section, 70 quads per eye. Root trim .4 ring; actual projected overlap LP enforces skin and eye depth order, .04/.02px margins. Old material sampled; no thickness/free tips. Source skin joint weights interpolated for serialized trial, not morph validation.",
+    "width_stations": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      29,
+      35
+    ],
+    "width_controls": [
+      [
+        3.9737052882985213,
+        3.3585183452847645,
+        2.9579892777596877,
+        2.8313688880591155,
+        2.955491328918705,
+        3.1188184405576975,
+        3.5299756439071936,
+        3.8264905973489567,
+        3.996153194107844
+      ],
+      [
+        3.999981647472179,
+        3.8753885256930465,
+        3.345323799338228,
+        3.1988699013793767,
+        3.1671959460739125,
+        3.1987474761956864,
+        3.5105315259505243,
+        3.7752524463683024,
+        3.9749406272587646
+      ]
+    ],
+    "metrics_columns": [
+      "sign",
+      "side",
+      "upper_iou_before",
+      "upper_iou_after",
+      "opening_gain_samples",
+      "opening_loss_samples",
+      "iris_change_samples"
+    ],
+    "metrics": [
+      [
+        -1,
+        0,
+        0.7458248033617068,
+        0.7624442569603471,
+        108,
+        0,
+        63
+      ],
+      [
+        -1,
+        1,
+        0.5766738660907127,
+        0.2787544417430335,
+        38,
+        0,
+        15
+      ],
+      [
+        1,
+        0,
+        0.7215950989846276,
+        0.7370386239823713,
+        128,
+        0,
+        67
+      ],
+      [
+        1,
+        1,
+        0.5997423629002576,
+        0.37196817179560926,
+        37,
+        0,
+        8
+      ]
+    ],
+    "root_pigment_test": {
+      "method": "Reassign 70 actual skin triangles per eye to pigment in memory; no additional surface; diagnostic only",
+      "upper_iou": [
+        0.7855599567879006,
+        0.2724115873160925,
+        0.7201668156091748,
+        0.3623120739564852
+      ],
+      "decision": "Gap appearance improved but side deficit persists; not adopted"
+    },
+    "saved_checks": {
+      "vertices": [
+        108,
+        108
+      ],
+      "quads": [
+        70,
+        70
+      ],
+      "triangles": [
+        140,
+        140
+      ],
+      "contact_pairs": [
+        0,
+        0
+      ],
+      "tested_pairs": [
+        5104,
+        5005
+      ],
+      "invalid_projection": [
+        0,
+        0
+      ],
+      "degenerate": [
+        0,
+        0
+      ],
+      "nonmanifold": [
+        0,
+        0
+      ],
+      "open_boundary_edges": [
+        74,
+        74
+      ],
+      "max_reload_error_px": [
+        0.00004605060528776363,
+        0.00004662998008419995
+      ]
+    },
+    "angles": {
+      "views": 38,
+      "new_background": [
+        0,
+        0
+      ],
+      "opening_loss": [
+        0,
+        0
+      ],
+      "opening_gain_max": [
+        108,
+        128
+      ],
+      "iris_change_max": [
+        63,
+        67
+      ]
+    },
+    "protected": {
+      "all_preexisting_binary_exact": true,
+      "non_target_mesh_geometry_exact": true,
+      "skins_and_animations_exact": true
+    },
+    "trial_sha256": "9436979e97dc2b4e8df57447c2fade8a389f8582225f79f4d481abf945a8a649",
+    "trial_bytes": 130501192,
+    "trial_deleted": true,
+    "comparison_sha256": "b990814f8489052e9762c0ee879ff0f95a5eab1fe2faa3978eebc9b0bbb8f84e",
+    "local_report_sha256": "875633e8b78c91ca2c7f282580c31b52a11e9caafe11a43611886fe8a95337f8",
+    "local_design_sha256": "38c24eda7a0feb3f5772366dc04e7deab3270e74f9f0261f5d2cc908c7ea3953",
+    "local_script_sha256": "b9609bbd4721bde885e23937a7f174894a844c0ef565f8fb38033f07aa999b75",
+    "replay": "Local fixed script --skin-derived-base-stage01 executed. Remote full script transfer not completed.",
+    "limits": [
+      "Static CPU base-color not UE5 cel-look. Contact checks exclude adjacent shared-vertex pairs; open sheet intentionally not closed. Source registration/trace uncertainty remains.",
+      "Base has no tips or thickness; side contour regresses substantially, eye mask changes. Root pigment test is in memory only.",
+      "No adoption. No dynamics/UE5, binary transfer or remote full code verification."
+    ],
+    "next": "Keep source eyelid extraction, do not adopt incomplete base. Resolve root pigment continuity and free protruding main ribbon as separate geometric roles before tip addition. Do not return to old lash vertex deformation."
   }
 }
