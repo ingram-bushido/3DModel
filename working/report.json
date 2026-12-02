@@ -9174,5 +9174,167 @@
     "comparison_sha256": "87a7ff9ffef2976da002df7b030c31a29caace5c0e79730e5ad7eae37e57ca15",
     "local_full_report_sha256": "10061a20607c56b94365039cbd41a7e3536e46dcbd4fd30d3598e57dfc3bfc51",
     "limitations": "CPU unlit 4x raster; 45/90 each one eye sample lost relative to hidden-lash baseline. SAT excluding shared-index pairs. .08px front separation intentionally selected to prevent coplanarity; final root connection, thickness, extension, free strands, full 38-angle sweep, dynamics and UE5 not verified. GLB/PNG binary not transferred through connector (create_blob accepts string only; baseline exceeds standard GitHub 100MB file limit). Exact replay code transferred."
+  },
+  "latest_incremental_central_band": {
+    "status": "Central skin-following main band intermediate retained; stage01 incomplete",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "previous_checkpoint_sha256": "7ae8fab68e1a6230a16a9a23d421fbb1698629086a0ecf4c5c1c476dbc39ca60",
+    "checkpoint_sha256": "b69cf3eaa529cc2c1ac51c302d265ef4950d05651712b26a3eea8fbc0ee9f1b3",
+    "checkpoint_bytes": 130503680,
+    "source_mesh": 0,
+    "source_primitives": [
+      1,
+      2
+    ],
+    "source_vertex_ranges": [
+      [
+        14,
+        26
+      ],
+      [
+        94,
+        106
+      ],
+      [
+        174,
+        186
+      ],
+      [
+        254,
+        266
+      ]
+    ],
+    "source_quad_ranges": [
+      [
+        14,
+        25
+      ],
+      [
+        94,
+        105
+      ],
+      [
+        174,
+        185
+      ]
+    ],
+    "per_side": {
+      "vertices": 52,
+      "quads": 36,
+      "triangles": 72,
+      "added_quads": 24,
+      "intentional_boundary_edges": 30,
+      "contact_pairs": 0,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 0
+    },
+    "root_preserved": "First 26 vertex arrays, two morph targets and all root triangle index rows exact. First verification assumed triangles were contiguous; corrected to select triangles with all indices <26, since original face ordering interleaves rows.",
+    "protected": "Original and baseline BIN prefix, all existing mesh/image/skin/animation records exact. No eye visible ID gain/loss or new background at 0/45/90 degrees vs previous checkpoint.",
+    "source_registration": "Legacy fixed source registration. Reference files SHA verified. Fourfold CPU unlit depth raster. Source dark R<115, G<80, B<90, R>B within fixed central native-pixel rectangles front [55,10,73,31], side [43,9,50,25]. Model mask is visible incremental patch ID, not color. Red source only, cyan patch only, dark overlap; gray ROI. No oblique source.",
+    "metrics_columns": [
+      "sign",
+      "view",
+      "target_area_px2",
+      "before_patch_area_px2",
+      "after_patch_area_px2",
+      "before_overlap_px2",
+      "after_overlap_px2",
+      "before_iou",
+      "after_iou",
+      "before_top_mae_px",
+      "after_top_mae_px",
+      "after_missing_px2",
+      "after_excess_px2",
+      "before_comparable_columns",
+      "after_comparable_columns"
+    ],
+    "metrics": [
+      [
+        -1,
+        0,
+        196.625,
+        27.3125,
+        174.25,
+        27.1875,
+        170.1875,
+        0.13818297331639137,
+        0.8480224229212083,
+        8.847222222222221,
+        0.78125,
+        26.4375,
+        4.0625,
+        72,
+        72
+      ],
+      [
+        -1,
+        90,
+        89.5625,
+        0,
+        49.6875,
+        0,
+        37.75,
+        0,
+        0.37192118226600984,
+        null,
+        7.401785714285714,
+        51.8125,
+        11.9375,
+        0,
+        28
+      ],
+      [
+        1,
+        0,
+        150.0625,
+        26.9375,
+        168.25,
+        3.6875,
+        125.8125,
+        0.02127659574468085,
+        0.6535714285714286,
+        9.180555555555555,
+        1.3298611111111112,
+        24.25,
+        42.4375,
+        72,
+        72
+      ],
+      [
+        1,
+        90,
+        89.5625,
+        3.25,
+        56.5625,
+        0.125,
+        44.625,
+        0.0013486176668914363,
+        0.4396551724137931,
+        13.880952380952381,
+        6.419642857142857,
+        44.9375,
+        11.9375,
+        21,
+        28
+      ]
+    ],
+    "comparison_sha256": "8ff7edf14541fb45c9e87a9edf95159835218ff875ba6d0ced995a0a04a3d9b5",
+    "local_report_sha256": "87db12de9fe11dcb4ddc14ad4402152bb920fc6598e88285a889ab8efc27ac93",
+    "replay": {
+      "command": "OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT --central-band",
+      "script_sha256": "e7beef25227fbf4a2d0fcf456f270b70029f457d13b21a12a8c52b64c4677601",
+      "script_git_blob": "31c7cd7781c6c1fb7279666b9b0e91d7ebfb7fe1",
+      "local_repeated_exact_glb_sha": true,
+      "requires": "Exact baseline diagnostic_202612021717.glb, SHA above."
+    },
+    "local_verification": {
+      "script": "scripts/verify_incremental_lash.py",
+      "sha256": "8c410a7e8ee825dcf7d02e9d68b2da6c89ab4106762290328c2519c638f24abd",
+      "helper": "scripts/lash_attachment_audit.py",
+      "helper_git_blob": "a32f5a29c61573b5e7f822f25cacb1e133034916",
+      "remote_transferred": false,
+      "command": "Generate root checkpoint with no flag in working/diagnostic.glb, generate band candidate with --central-band --output TEMP_GLB, then OPENBLAS_NUM_THREADS=1 python scripts/verify_incremental_lash.py INPUT_ROOT TEMP_GLB; do not overwrite band checkpoint except in a separate temporary reproduction directory."
+    },
+    "limitations": "Provisional rectangular ROI not whole source segmentation, side includes other unbuilt sections, missing top columns excluded from mean; not full contour or pass. +1 front excess 42.4375px² requires local refinement before later stage01 approval. Thin sheet only, intentional 0.08px separation; thickness, tips, entire attachment, 38 directions, dynamic and UE5 unverified. Actual GLB/PNG and verification helpers not remotely transferred; exact generator transferred. Baseline binary still required."
   }
 }

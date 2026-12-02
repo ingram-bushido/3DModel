@@ -1,11 +1,11 @@
 # 3DModel — 作業引き継ぎ
 
 ## 現在の引き継ぎ（固定更新欄）
-- 2026-12-02 JST：工程01-B、左右中央の根元だけを中間採用・保存済み。工程01全体未合格。現行基準GLB 3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290 は不変。
-- 作業用GLB working/diagnostic.glb（ローカル130496896 bytes、SHA-256 7ae8fab68e1a6230a16a9a23d421fbb1698629086a0ecf4c5c1c476dbc39ca60）。実皮膚メッシュ0のprimitive1/2から四角形14〜25を直接複製。各26頂点/12四角形/24三角形。元UV・法線・ウェイト・2モーフを厳密コピー、正面方向0.08原画pxの微小離隔。旧まつ毛80/81はシーンのみ非表示・元データ保持、新規82/83。元BIN・既存メッシュ・画像・リグ・アニメーション完全保持。
-- 再読込実測：左右とも新規接触・縮退・非多様体0、意図した片面境界26辺。正面・45度・側面を描画し新規背景露出0、旧まつ毛非表示基準に対し眼球可視減少は正面0、45/90度各1サンプル。離隔は溶接・完全付着を意味しない。厚み、主帯、毛束、全38方向、動的/UE5未検証。
-- 再開コマンド: `OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT`。INPUT_ROOTに上記SHA一致の diagnostic_202612021717.glb を置く。ローカル2回生成で出力SHA完全一致。コードのGit blob d45e2172662a9a6dc28b63fc7861223dd541693b はローカルと一致。GLB・PNG実体はリモート未転送。元GLBがなければ復元不能。
-- 次の一作業：中央根元を保持したままその上縁から中央主帯だけを追加。目頭・目尻・厚み・毛束をまだ要求しない。結果は working/design.json incremental_checkpoint、working/report.json latest_incremental_central_root。画像はチャット内直接表示。比較PNG SHA 87a7ff9ffef2976da002df7b030c31a29caace5c0e79730e5ad7eae37e57ca15、詳細ローカルreport SHA 10061a20607c56b94365039cbd41a7e3536e46dcbd4fd30d3598e57dfc3bfc51。
+- 2026-12-02 JST：工程01-B、中央根元を保持し中央主帯2列を追加・中間保存。工程01全体未合格。現行基準GLB 3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290 は不変。
+- 作業用GLB working/diagnostic.glb（ローカル130503680 bytes、SHA-256 b69cf3eaa529cc2c1ac51c302d265ef4950d05651712b26a3eea8fbc0ee9f1b3）。実皮膚mesh0 primitive1/2の頂点14〜26、94〜106、174〜186、254〜266を複製、各52頂点/36四角形/72三角形（24四角形追加）。前回26頂点・属性・モーフ・根元三角形は完全一致。旧まつ毛非表示、元BIN/画像/リグ等保持。
+- 4倍CPU固定登録の原画重ね合わせを実施。正面中央上縁平均絶対誤差 −1側8.847→0.781px、＋1側9.181→1.330px。側面は−1側比較不可→7.402px、＋1側13.881→6.420px（比較可能列数異なる）。中央限定IoU正面13.82→84.80%/2.13→65.36%、側面0→37.19%/0.13→43.97%。＋1正面過剰42.4375px²、側面不足51.8125/44.9375px²。赤=原画のみ、水色=作業面のみ、暗色=重なり。局所ROI・暫定色閾値の診断、全輪郭評価ではない。実際の交差・縮退・非多様体0、0/45/90度で眼球可視増減・新規背景0。微小離隔0.08px、片面境界30辺、厚み・毛束・38方向・動的/UE5未検証。
+- 再開コマンド: `OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT --central-band`。INPUT_ROOTに基準 diagnostic_202612021717.glb を置く。ローカル2回生成で出力SHA完全一致。生成コードのGit blob 31c7cd7781c6c1fb7279666b9b0e91d7ebfb7fe1 はローカル一致。比較PNG 8ff7edf14541fb45c9e87a9edf95159835218ff875ba6d0ced995a0a04a3d9b5、詳細report 87db12de9fe11dcb4ddc14ad4402152bb920fc6598e88285a889ab8efc27ac93。ローカル検証コード 8c410a7e8ee825dcf7d02e9d68b2da6c89ab4106762290328c2519c638f24abd。GLB・PNG実体と検証補助コードのリモート転送は未完了。基準GLBなしでは再生成不可。
+- 次の一作業：中央を保持し目頭側主帯のみを連続追加し、原画との重ね合わせ・誤差を局所確認。中央＋1側過剰と側面不足は後の局所形状/厚み調整で解消、全体を作り直さない。詳細 working/design.json incremental_checkpoint、working/report.json latest_incremental_central_band。
 
 更新日：2026-12-01（JST）
 状態：工程00維持、工程01未合格。01-B皮膚描画・側面由来四角形帯・組合せ試験は全て不採用、現行GLB維持。
