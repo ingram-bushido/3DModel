@@ -1,5 +1,5 @@
 {
-  "status": "Stage01-B not qualified; all section and normal extrusion trials rejected; baseline unchanged",
+  "status": "Stage01-B incomplete; sampled visibility envelope and rooted convex-section retopology rejected; baseline unchanged",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "previous_baseline_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
   "candidate_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
@@ -3423,7 +3423,7 @@
     ],
     "next": "Do not retry tip relocation or simple projected skin paths. Use sampled compatible corridors to design attachment locus jointly with eyelid patch and free tips; verify local registration/drawing discrepancies and preserve immutable body, current opening and iris. If side target remains incompatible, document residual rather than force crossing. Continue stage01."
   },
-  "latest_diagnostic_comparison_sha256": "0472e9052f60d23ae86f7775cb79207ae1df4cc59cfb24e411e5c971018ebb0c",
+  "latest_diagnostic_comparison_sha256": "e8efdb10894633feff5054fed425e5be9f95bed490754e1aa059ed71dc347183",
   "latest_lower_skin_refinement": {
     "status": "Stage01 provisional lower-skin depth refinement; NOT qualified",
     "previous_baseline_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
@@ -8825,5 +8825,176 @@
       "Full local report and script delivered in conversation, remote audit summary only; binary transfer incomplete."
     ],
     "next": "End projected depth/height row fitting and simple normal extrusion. Establish a genuinely skin-attached free-edge topology with defined tapered ends and geometry-specific source targets, distinguish main strip and fine free tips; do not repeat parameter changes. Retain baseline; Stage01-B unqualified."
+  },
+  "latest_volumetric_envelope_audit": {
+    "status": "Stage01-B incomplete; sampled visibility envelope and rooted convex-section retopology rejected; baseline unchanged",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "original_prefix_exact": true,
+    "comparison_sha256": "e8efdb10894633feff5054fed425e5be9f95bed490754e1aa059ed71dc347183",
+    "local_report_sha256": "a375ad1b1db678aad33b54288316f2b7450706d08e3de71912d2d411641cccb4",
+    "local_design_sha256": "96c3db63221d0e6849d864eb82c5edcd5c60aee7d0dcc15a129898f9ef078e25",
+    "local_script_sha256": "38d2ec14a075767188fdf3494abbe4eed9004d159ec33933dea1413c538358d6",
+    "plan": [
+      "Separate core source pigment from narrow strands",
+      "Construct sampled multiview visibility envelope with actual skin and eye occlusion",
+      "Extract diagnostic quad surface; retopologize into a single rooted low-density strip",
+      "Compare actual front, side and oblique meshes; reject regressions"
+    ],
+    "method": "0.75 native-px lattice, actual no-lash front and side raster depth. Require exterior margin .32px in at least one view, occluded by .15px or target-visible in each, current eye ID excluded. Restrict to within 10px of sampled upper skin vertices, retain largest 6-connected component. Smoothed signed occupancy field sigma .55 grid units, one dual vertex per mixed cell and quads across sign-changing lattice edges. Core target is source pigment intersected with manual belt, binary opening 3 samples; full is pigment intersected with dilated manual belt and strand union. Retopology: 47 x stations from previously reconstructed rim-derived root, compatible volume samples within 1.15px of section, include prior upper and root points, convex cross-section, 8 radial vertices, longitudinal smoothing sigma .65, 3 quads per cap. Not an exact physical attachment or visibility proof.",
+    "columns": [
+      "sign",
+      "mode",
+      "vertices",
+      "quads",
+      "nonmanifold_edges",
+      "contacts",
+      "tested_pairs",
+      "front_upper_iou_pct",
+      "side_upper_iou_pct",
+      "front_eye_delta",
+      "side_eye_delta",
+      "front_regressions",
+      "side_regressions"
+    ],
+    "trials": [
+      [
+        -1,
+        "core",
+        7623,
+        7624,
+        3,
+        null,
+        null,
+        61.421,
+        59.676,
+        108,
+        38,
+        14,
+        7
+      ],
+      [
+        1,
+        "core",
+        7510,
+        7510,
+        2,
+        null,
+        null,
+        70.474,
+        59.272,
+        128,
+        37,
+        13,
+        9
+      ],
+      [
+        -1,
+        "full",
+        8178,
+        8182,
+        6,
+        0,
+        41185,
+        65.473,
+        63.593,
+        103,
+        38,
+        14,
+        7
+      ],
+      [
+        1,
+        "full",
+        8281,
+        8282,
+        3,
+        12,
+        48851,
+        73.778,
+        64.502,
+        128,
+        37,
+        12,
+        7
+      ],
+      [
+        -1,
+        "retopology",
+        376,
+        374,
+        0,
+        129,
+        6545,
+        84.885,
+        47.281,
+        100,
+        36,
+        5,
+        8
+      ],
+      [
+        1,
+        "retopology",
+        376,
+        374,
+        0,
+        134,
+        7051,
+        80.974,
+        50.209,
+        126,
+        34,
+        5,
+        8
+      ]
+    ],
+    "baseline_upper_iou_pct": [
+      [
+        74.582,
+        57.667
+      ],
+      [
+        72.16,
+        59.974
+      ]
+    ],
+    "full_envelope_component_nodes": [
+      14042,
+      15045
+    ],
+    "full_envelope_contact_types": [
+      {},
+      {
+        "2": 12
+      }
+    ],
+    "retopology_contact_types": [
+      {
+        "1": 110,
+        "3": 18,
+        "7": 1
+      },
+      {
+        "2": 116,
+        "5": 18
+      }
+    ],
+    "all_boundary_edges_zero": true,
+    "all_degenerate_faces_zero": true,
+    "replay": {
+      "mode": "--audit-volumetric-envelope-stage01",
+      "integrated_local_executed": true,
+      "all_six_trial_records_and_comparison_sha_equal": true,
+      "initial_argument_error_corrected": true,
+      "direct_git": "DNS resolution failed",
+      "remote_full_code_and_binaries_transferred": false
+    },
+    "limitations": [
+      "All trials rejected and retained in memory only. No trial serialization, weights, morphs, 38-view sweep or UE5. Core contact inspection not performed. Shared vertex pairs excluded. Actual front/side and oblique CPU base-color renders, provisional source masks and fixed registration.",
+      "Sampled skin vertex distance is not true attachment. Envelope is a design diagnostic, not a final lash, and convex section reconstruction does not preserve its admissible region."
+    ],
+    "decision": "Do not adopt either diagnostic hull or convex closed strip. No baseline overwrite. Full envelope improves profile but produces floating roots, nonmanifold edges and plus-side skin intersections. Convex retopology reduces complexity and improves front but loses profile outline and intersects skin/white.",
+    "next": "Do not use convex closed sections or further visual-hull parameter tuning. Separate attached root from protruding free surface with an independently specified root-to-tip cross-section and thin surface rather than a closed hull."
   }
 }
