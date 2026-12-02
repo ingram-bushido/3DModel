@@ -1,5 +1,5 @@
 {
-  "status": "Stage01 incomplete; exclusive provisional source labels established; both path and section trials rejected; model unchanged",
+  "status": "Stage01 incomplete; all surface proxy and iris placement/support trials rejected; current GLB unchanged",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "previous_baseline_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
   "candidate_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
@@ -3423,7 +3423,7 @@
     ],
     "next": "Do not retry tip relocation or simple projected skin paths. Use sampled compatible corridors to design attachment locus jointly with eyelid patch and free tips; verify local registration/drawing discrepancies and preserve immutable body, current opening and iris. If side target remains incompatible, document residual rather than force crossing. Continue stage01."
   },
-  "latest_diagnostic_comparison_sha256": "31d8e2f005342912bd337d04cb68dc27acde6c364d46c255f5408cae756862dc",
+  "latest_diagnostic_comparison_sha256": "a86dc05f5c153b571bdf9b3c01bb8926941427a96ff11f2a8dca5d865a386bcb",
   "latest_lower_skin_refinement": {
     "status": "Stage01 provisional lower-skin depth refinement; NOT qualified",
     "previous_baseline_sha256": "df1e78914e8e1e8a9ea6f5d36e94885447a15ba0704987a6602fbacc8b1cf06c",
@@ -6571,5 +6571,343 @@
       "No accepted geometry; original and baseline bytes unchanged; trial full contact, 38 directions, save/reload, motion/UE5 not performed.",
       "Remote replay only; full local script delivered. GLB/PNG actual binary transfer incomplete."
     ]
+  },
+  "latest_registration_structure_audit": {
+    "status": "Stage01 incomplete; all surface proxy and iris placement/support trials rejected; current GLB unchanged",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "baseline_bytes": 130485244,
+    "original_prefix_exact": true,
+    "diagnostic_comparison_sha256": "a86dc05f5c153b571bdf9b3c01bb8926941427a96ff11f2a8dca5d865a386bcb",
+    "local_report_sha256": "89ca8c631d1f0933b8cb8e5f7f252d98932d0cd2480b165e11287749a657a73f",
+    "local_script_sha256": "bafb72b0b8787bf5f82823150ec1669f3ddf53de11665944f42c963087568d2d",
+    "plan": [
+      "Independent non-eye body-only registration with contiguous holdout groups, compare physical shared scale and vertical translation; no eye target fitting.",
+      "Test surface pigment proxy separately from geometric lashes, retaining body.",
+      "Test common iris translation with actual support gap; if side regresses, test coupled support depth field once.",
+      "Reject any worse region metrics or obvious visible regression; no serialization of rejected shapes.",
+      "Return to structural cause and explicit compatible target intervals rather than repeat proxy or translation trials."
+    ],
+    "registration": {
+      "groups_y": [
+        [
+          180,
+          260
+        ],
+        [
+          260,
+          340
+        ],
+        [
+          340,
+          390
+        ],
+        [
+          490,
+          540
+        ],
+        [
+          540,
+          590
+        ]
+      ],
+      "sampling": "4px source rows +.5; model triangle edges intersect rows .25px; largest source foreground component, outline extremes; robust soft_l1 fit",
+      "independent": {
+        "front_plus": {
+          "params": [
+            0.9911066777582898,
+            -0.42720158321347423,
+            1.071322560882691
+          ],
+          "mean_before_after": [
+            2.5800762565611466,
+            1.3431188175179125
+          ],
+          "holdout_before": [
+            4.14488359,
+            1.53658133,
+            1.71255222,
+            3.25187424,
+            1.97378321
+          ],
+          "holdout_after": [
+            1.46146294,
+            0.49849356,
+            0.49300018,
+            4.00375591,
+            2.84025688
+          ]
+        },
+        "profile": {
+          "params": [
+            1.009479413758523,
+            -0.2583910695981623,
+            2.8067592440868054
+          ],
+          "mean_before_after": [
+            2.8122771171070777,
+            1.9280669041766205
+          ],
+          "holdout_before": [
+            0.81229649,
+            1.98411698,
+            2.23348825,
+            6.3198361,
+            4.23449279
+          ],
+          "holdout_after": [
+            3.47760513,
+            0.78417727,
+            1.51918274,
+            6.22892417,
+            2.72918207
+          ]
+        }
+      },
+      "joint": {
+        "params": [
+          1.0003741666766985,
+          1.4265005028594893,
+          -0.3246713311550005,
+          -0.23316168376144664
+        ],
+        "parameter_order": "scale, shared vertical, front horizontal, profile horizontal",
+        "front_mean": [
+          2.5800762565611466,
+          2.440000219682581
+        ],
+        "profile_mean": [
+          2.8122771171070777,
+          2.8508877260175414
+        ],
+        "fold_params": [
+          [
+            1.00493318,
+            -1.56300876,
+            -0.47073443,
+            -0.12105342
+          ],
+          [
+            0.99968697,
+            1.42781773,
+            -0.4102574,
+            -0.20311472
+          ],
+          [
+            1.00057926,
+            1.48059802,
+            -0.34073098,
+            -0.54716079
+          ],
+          [
+            0.99796113,
+            0.56041778,
+            -0.3029057,
+            -0.04768379
+          ],
+          [
+            1.00164699,
+            2.16338607,
+            -0.31232063,
+            -0.15611375
+          ]
+        ],
+        "front_holdout_after": [
+          6.85315705,
+          1.27896748,
+          2.02297507,
+          3.20216924,
+          3.98597093
+        ],
+        "profile_holdout_after": [
+          2.91196615,
+          2.3313151,
+          2.02310311,
+          6.47350878,
+          3.40738614
+        ]
+      },
+      "decision": "Retain fixed registration as working reference; neither joint nor independent fit is independently qualified. Distinguish actual shape mismatch and registration uncertainty."
+    },
+    "surface_proxy": {
+      "method": "On actual visible body/near-skin triangles, clip a connected side target patch to the original triangle, subdivide into 3 quads per clipped triangle, offset .04px in side depth. Protect current eye; require front hidden or definite lash region. In-memory prototype only, not a final texture or attached structure.",
+      "robust_counts": [
+        {
+          "sign": -1,
+          "missing": 1367,
+          "allowed": 99,
+          "quads": 378,
+          "vertices": 538
+        },
+        {
+          "sign": 1,
+          "missing": 1293,
+          "allowed": 105,
+          "quads": 375,
+          "vertices": 528
+        }
+      ],
+      "fixed_only_counts": [
+        {
+          "sign": -1,
+          "missing": 1645,
+          "allowed": 104,
+          "quads": 399,
+          "vertices": 575
+        },
+        {
+          "sign": 1,
+          "missing": 1568,
+          "allowed": 109,
+          "quads": 393,
+          "vertices": 560
+        }
+      ],
+      "fixed_upper_iou": [
+        {
+          "sign": -1,
+          "front": [
+            0.7458248033617068,
+            0.7454770622442386
+          ],
+          "side": [
+            0.5766738660907127,
+            0.5851331893448524
+          ]
+        },
+        {
+          "sign": 1,
+          "front": [
+            0.7215950989846276,
+            0.7214220911771376
+          ],
+          "side": [
+            0.5997423629002576,
+            0.6090357011409643
+          ]
+        }
+      ],
+      "regression_counts": [
+        14,
+        14
+      ],
+      "decision": "Rejected: small side improvement, front regression; excessive patch complexity for small gain; no final topology, skin or morph data."
+    },
+    "iris_translation": {
+      "method": "Translate both projected iris disks vertically upward, interpolate new depth from frontmost actual white triangle at each vertex, preserve original per-vertex depth gap. Dimensions unchanged in projection.",
+      "tested_px": [
+        0.75,
+        1.25
+      ],
+      "support_missing_vertices": 0,
+      "regression_counts": [
+        20,
+        23
+      ],
+      "decision": "Both rejected for profile iris/white regression; no opening difference."
+    },
+    "coupled": {
+      "method": "Start from common .75px upward placement. Derive common side iris row residual on y30..60, apply to white support with nose-edge advance restricted, fixed 40 rim vertices, actual overlapping triangle depth order, face normal and edge constraints; transport to iris via barycentric weights.",
+      "residual_mean": [
+        0.09375,
+        0.32395833
+      ],
+      "support_target_movable": [
+        373,
+        376
+      ],
+      "depth_shift_bounds": [
+        [
+          -0.24651386477360324,
+          0.46472952135614615
+        ],
+        [
+          -0.24840294520993902,
+          0.47447984255761283
+        ]
+      ],
+      "fixed": [
+        {
+          "sign": -1,
+          "front_iris": [
+            0.9146751218588803,
+            0.9177925239891154
+          ],
+          "front_white": [
+            0.8278937042981986,
+            0.8364552040996642
+          ],
+          "side_iris": [
+            0.8081932773109244,
+            0.8171173089205876
+          ],
+          "side_white": [
+            0.6910509272887843,
+            0.6964049889948642
+          ],
+          "front_white_max": [
+            19.697715603592208,
+            20.076416512913852
+          ],
+          "side_white_max": [
+            9.25,
+            9.617692030835672
+          ]
+        },
+        {
+          "sign": 1,
+          "front_iris": [
+            0.8988821611551001,
+            0.9153798932804458
+          ],
+          "front_white": [
+            0.7875071306332002,
+            0.8220858895705522
+          ],
+          "side_iris": [
+            0.8362523739185482,
+            0.8470588235294118
+          ],
+          "side_white": [
+            0.734875983061101,
+            0.7410593028519692
+          ],
+          "front_white_max": [
+            18.66815470259447,
+            18.99012901483294
+          ],
+          "side_white_max": [
+            7.75,
+            8
+          ]
+        }
+      ],
+      "independent_profile_iris": [
+        [
+          0.5233923252146486,
+          0.5156579873328642
+        ],
+        [
+          0.5504053577722947,
+          0.5443441317047265
+        ]
+      ],
+      "regressions": 17,
+      "decision": "Rejected for white max/mean error and independent fit profile regression despite fixed IoU improvement."
+    },
+    "joint_trial_regressions": 7,
+    "replay": {
+      "local_mode": "--registration-stage01",
+      "local_integrated_script_executed": true,
+      "remote_mode": "--audit-head-registration-stage01",
+      "remote_scope": "Independent and shared-scale body-only registration + holdout diagnostic; full patch/iris trial and comparison in local script",
+      "remote_wrapper_executed": false,
+      "binary_transfer": "git ls-remote failed DNS resolution"
+    },
+    "limitations": [
+      "No accepted mesh; trials only in memory; no full 3D contact, 38-view sweep, save/reload of rejected candidates, motion or UE5.",
+      "Prior independent source labels are provisional, especially fine strands, nasal sclera and brow/crease. Registration cannot be fully validated from differing drawn silhouettes; current body protected.",
+      "Local full code differs from remote registration-only replay. GLB/PNG actual binary transfer incomplete."
+    ],
+    "next_gate": "No further surface-overlay accumulation or iris vertical-shift trials. Before next reconstruction, derive a compatible target envelope from source-only contour uncertainty and the fixed/holdout camera range; separate attached pigment from free tips and identify actual 3D attachment cross-sections, while keeping body and eye aperture protected. Reconstruct a continuous main ribbon with defined root and free edges, only accept if meaningful visible improvement and no regressions. Stage01 remains incomplete."
   }
 }
