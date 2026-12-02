@@ -10219,5 +10219,113 @@
       "full_chain_not_executed": true
     },
     "limitations": "The new lip remains visibly thin/pointed; substantial primary band deficit persists, and +1 frontal excess 46px² unchanged. Provisional annotations and 4x CPU samples are not full geometry qualification. Same comparable column count does not ensure same column IDs. SAT excludes shared-index face pairs. Existing microscopic eye loss vs early checkpoint unresolved. No full 38 angles, final attachment, thickness, free strands, morph/UE5 qualification. Full solver/verification scripts and GLB/PNG binary not remotely transferred; exact replay code stored; baseline binary required."
+  },
+  "latest_incremental_central_return_shell": {
+    "status": "+1 central curved return shell intermediate saved; stage01 incomplete",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "previous_sha": "276d09c85aea6d17edae5d166739d3537f5d3703812628c7b85c13912a6c8b0a",
+    "checkpoint_sha": "f0804abbde373d0b7261c66e1eff6f28680059e5154234113cb77210d4179677",
+    "bytes": 130608828,
+    "method": "Only +1 stations17..21. Extend free edge backward to form two connected rows (crown/return), no additional anterior extent. 10 vertices and 8 quads. Taper .25/.8/1/.8/.25, backward offsets .55/1.1 native px times taper; crown rises by local front source gap minus .12px times taper and chosen height fraction; return rises 35% of crown. Trial fractions .65 and 1.0. Existing positions/indices kept. New normal/UV/weight/morph values cloned from lip, not final shading or dynamic validation. Open sheet, not closed thickness.",
+    "metrics": {
+      "fixed_roi": "same +1 front [48,10,72,31], profile [51,10,66,25], 4x CPU unlit, provisional role polygon and color threshold; comparable column count does not guarantee same indices",
+      "front_before": {
+        "iou": 0.7331319234642497,
+        "missing": 20.25,
+        "excess": 46,
+        "mae": 0.7838541666666666,
+        "columns": 96
+      },
+      "side_before": {
+        "iou": 0.23817925194071984,
+        "missing": 132.0625,
+        "excess": 2.875,
+        "mae": 6.661290322580645,
+        "columns": 31,
+        "missing_columns": 26
+      },
+      "trial_065": {
+        "front": {
+          "iou": 0.750503524672709,
+          "missing": 15.9375,
+          "excess": 46,
+          "mae": 0.6041666666666666
+        },
+        "side": {
+          "iou": 0.25052928722653495,
+          "missing": 129.875,
+          "excess": 2.875,
+          "mae": 6.379032258064516
+        },
+        "contacts": 0,
+        "degenerate": 0
+      },
+      "trial_100_selected": {
+        "front": {
+          "iou": 0.7525075225677031,
+          "missing": 14.6875,
+          "excess": 47,
+          "mae": 0.59375
+        },
+        "side": {
+          "iou": 0.2575864502470007,
+          "missing": 128.625,
+          "excess": 2.875,
+          "mae": 6.048387096774194
+        },
+        "contacts": 0,
+        "degenerate": 0
+      }
+    },
+    "profile_correspondence": {
+      "method": "Actual skin triangle ray hit for each missing side pixel, maximum depth residual 1.58e-14px. Project hit to front; nearest 4x raster sample and .35px depth tolerance approximate visibility, source threshold only, not exact front polygon. Areas in profile plane, not front or mesh surface.",
+      "before_skin_missing_px2": 132.0625,
+      "after_skin_missing_px2": 128.625,
+      "front_visible_dark_target_px2": 13.4375,
+      "front_visible_not_dark_px2": 115.1875,
+      "front_occluded_px2": 0,
+      "outside_front_crop_px2": 0,
+      "interpretation": "Most missing side pigment projects onto light front target. Simple skin recoloring or thickening is not sufficient; inspect corresponding cross-view boundary, occlusion and registration."
+    },
+    "saved_checks": {
+      "plus": {
+        "vertices": 166,
+        "quads": 123,
+        "triangles": 246,
+        "boundary": 84,
+        "nonmanifold": 0,
+        "duplicate_triangles": 0,
+        "contacts": 0
+      },
+      "minus": {
+        "vertices": 151,
+        "quads": 111,
+        "triangles": 222,
+        "boundary": 78,
+        "nonmanifold": 0,
+        "duplicate_triangles": 0,
+        "mesh_unchanged": true
+      },
+      "plus_eye_visibility_and_background_zero_0_45_90": true,
+      "predecessor_BIN_prefix_exact": true,
+      "previous_positions_and_triangle_indices_exact": true,
+      "source_four_sha_verified": true
+    },
+    "comparison_sha": "e4b5d2d0c10a8d258de8431ba756017ecb96178dc713fa61b47099c250b6e588",
+    "local_report_sha": "dd8faf549a5b254f206b4e9c4540fff83646de49c08c51bc56a727864f26c7f2",
+    "local_scripts": {
+      "solver": "75ef0459f05f23d36b25dfde1d1f45598fc780750a402d17f2451495eb482b6a",
+      "visibility_audit": "1883a5cca7a7bdabf9a75b7b9a6b6ff2f19eb2e3060e975f3ca3e6f71381465f"
+    },
+    "replay": {
+      "command": "OPENBLAS_NUM_THREADS=1 python scripts/replay_lash_return_shell.py PRIOR_GLB OUTPUT_GLB",
+      "requires": "PRIOR_GLB 276d09c85aea6d17edae5d166739d3537f5d3703812628c7b85c13912a6c8b0a",
+      "script_sha256": "e4e809b1ec399f7eeeb6f2798da349c16242ce001f391519a0fe0d63b3e38645",
+      "script_blob": "4ddb143aca06a0ea33b6c69ecc0e93d0f87835d6",
+      "reverse_predecessor_sha_verified": true,
+      "local_replay_byte_exact": true,
+      "full_chain_unexecuted": true
+    },
+    "limitations": "Selected trial improves small region only; front excess +1px² accepted as provisional cap, substantial side deficit remains. New normals inherited, unlit CPU, no final thickness/attachment, morph, 38-view or UE5; minus render not repeated. SAT shared-index exclusions. Previous eye loss unresolved. Remote GLB/PNG and full diagnostic scripts not transferred; direct Git DNS resolution failed again; exact replay script stored; predecessor/baseline binary required."
   }
 }
