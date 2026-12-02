@@ -8679,7 +8679,7 @@
       "fixed_path": "working/diagnostic.glb",
       "local_sha256": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
       "bytes": 130654784,
-      "remote_binary_verified": false,
+      "remote_binary_verified": true,
       "remote_replay_code": "scripts/replay_lash_detail.py",
       "remote_replay_blob": "613a37f34b7d74ada08db73f07d7b8478198f1c4"
     },
@@ -8816,7 +8816,8 @@
         "reference/ph3_00084_.png": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
         "reference/ph3_00084_1.png": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
         "reference/ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
-      }
+      },
+      "remote_verification": "Fresh GitHub clone of 330ead92da43745ea153fd43c6119fd1506948ad; all nine model/image artifacts in files matched SHA-256, including the four LFS payloads."
     }
   },
   "codex_blender_handoff_dimensions": {

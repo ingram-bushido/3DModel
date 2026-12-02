@@ -2,7 +2,7 @@
 
 ## 現在の引き継ぎ（Blender・工程01）
 
-＋側上まつ毛の目頭寄り第1毛束と主帯の接続辺を編集した中間状態。編集正本は `working/character.blend`（SHA-256 `e780fcdbdc11ef8c7fa3d57a1df622e9848738e34790bf3c059e02fe2748307a`）。入力 `working/diagnostic.glb`（`c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b`）は初回インポート時の状態。従来のGLB履歴は下に保存。
+＋側上まつ毛の目頭寄り第1毛束と主帯の接続辺を編集した中間状態。編集正本は `working/character.blend`（SHA-256 `e780fcdbdc11ef8c7fa3d57a1df622e9848738e34790bf3c059e02fe2748307a`）。入力 `working/diagnostic.glb`（`c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b`）は初回インポート時の状態。GitHubの330ead9を別フォルダーにcloneし、モデル4点・原画4点・比較画像のSHA-256一致を確認。下記は以前のGLB工程の記録。
 
 Blender 5.1.2でBLENDを開くと `Incremental_LashRoot_+1` が選択される。正面・両側・背面はDrawing camerasコレクションの背景原画付き正投影カメラで確認できる。背面と全身の基準点登録は暫定。表示単位mm。
 
