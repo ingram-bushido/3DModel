@@ -1,6 +1,22 @@
 # 3DModel — 作業引き継ぎ
 
-## 現在の引き継ぎ（Blender・工程01）
+## 現在の引き継ぎ（工程01・両側の静止目元）
+
+編集正本は `working/character.blend`（SHA-256 `0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb8b0e54f65020`）。工程01未合格。左右の開口縁、非球面白目、共通虹彩、主帯、局所厚みと各毛束、実まぶたへの付着まで反映。左右虹彩は共通UVと中央瞳孔を維持し、元の画像を保持したセル調確認用の共通材質を適用。原画登録・スケール固定。入力GLB `working/diagnostic.glb` は `c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b`。基準BLENDは ef6b685 の `e780fcdbdc11ef8c7fa3d57a1df622e9848738e34790bf3c059e02fe2748307a`。
+
+**静止検証**　左右主帯は各1030四角面。開口・虹彩・主帯の輪郭平均距離（原画px、＋正面）0.542 / 0.889 / 1.032、＋側面0.660 / 0.447 / 2.691、−正面0.582 / 0.578 / 0.960、−側面0.953 / 0.517 / 2.879。登録済み原画トレースと4倍正投影の材質IDを比較。正面・側面4クロップの原画開口内の背景露出0。38視点の静止サンプル、真横の遠側眼球0。付着部以外のまつ毛対身体・白目・虹彩交差0、白目対虹彩・身体対眼球交差0、検査対象内の非隣接面自己交差0。接続用フランジの接触を別集計。身体の保護プリミティブ、UV・法線・ウェイト、67骨、元のパック画像の保護を再読込で確認。UE5・動作は未検証。
+
+**未解決と再開点**　側面原画の目尻側先端で、固定登録と保護顔面の断面が両立しない。原画cropの同じ高さ y=18、側面 x=16 の濃色を身体の外側に置く条件は正面の＋側 x≥122.30、−側 x≥123.97。その高さの正面の濃色外縁は各96、100px。側面原画に合わせた側方毛束も実装・描画したが、正面は肌色部分に突起、斜めは折れ状突出になり不採用。目の外でも＋側面のフル画像 y=493 における原画の鼻外縁 x=1465 に対して保護身体は x=1440.7。次は登録の扱い、または目尻外側の皮膚の編集可能範囲について設計判断を行い、同じ正面・側面・斜めで再判定する。現行登録および保護対象を変更する前の状態を保存。
+
+**再開と検証**　`blender working/character.blend` で編集再開。WindowsのBlender 5.1.2でリポジトリ直下から実行。`py` にNumPy、Pillow、SciPy、Shapelyが必要。基準BLENDの取得は `git lfs fetch origin ef6b685`。再現手順は次の通り。
+
+1. `blender -b --python-exit-code 1 -P scripts/refine_static_eyes.py` は前回の正本をGit LFS実体から読み、候補を `%TEMP%/eye-stage01-dec03/edited.blend` に生成する。基準BLENDを引数で指定する場合は `-- --input PATH`。不採用形状の比較を再現する場合だけ `-- --profile-trial` を追加。
+2. `blender -b --python-exit-code 1 -P scripts/check_static_eyes.py` は固定正本を再読込し、基準との差、位相、交差、付着、身体断面を検査する。
+3. `blender -b BASELINE.blend -P scripts/render_static_passes.py -- before` と `blender -b working/character.blend -P scripts/render_static_passes.py -- final` で実メッシュを描画。不採用例の再現を含めてから `py scripts/compare_static_eyes.py` で固定比較画像を作成。
+
+`working/comparison.png` は `3ace8dc02796f00400f8ca7c57dbdf84899b919134af4fc411996359abd2da5c`。数値・不足過剰領域・検査条件・試行の採否は `working/report.json` の `static_eye_checkpoint`（ファイルSHA-256 `e6acaa495b9670d074c8583881ec8b287fcbb02d385d6cc803231f8cf378c8c8`）。`working/design.json` の `incremental_checkpoint.blender_checkpoint` を同期。
+
+## 以前の引き継ぎ（第1毛束のチェックポイント）
 
 **操作方式：Computer Useは任意。** Blender 5.1（`D:\Program Files\Blender Foundation\Blender 5.1\blender.exe`）のbpy、バックグラウンド実行、実レンダリング、画像解析、GUIを効率に応じて選択する。Computer UseやGUI操作を実装・作業継続の前提としない。編集正本は既存 `working/character.blend`。MCP不要。工程01全体の完成目標・原画適合・データ保護条件は変更しない。
 

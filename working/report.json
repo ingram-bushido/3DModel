@@ -1,5 +1,5 @@
 {
-  "status": "Stage01-B incomplete; sampled visibility envelope and rooted convex-section retopology rejected; baseline unchanged",
+  "status": "Stage 01 bilateral Blender checkpoint; not qualified. Current stage and measurements in static_eye_checkpoint; previous GLB test records are historical.",
   "source_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
   "previous_baseline_sha256": "a33a4b701040582f9a98a079eee6e30b52edbc43e59e4aebd9155a5fb86e9f56",
   "candidate_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
@@ -10525,5 +10525,559 @@
     },
     "method": "Fixed registered native crops. 4x orthographic Workbench TEXTURE/FLAT. Front ROI x[12,23), y[32,39); normalized profiles x[60,68), y[32,39). Dark proxy red <165 reference, <125 mesh. MAE upper edges in mutually covered subcolumns only. Area includes adjacent dark features. No oblique source. Back approximate. Source and pre-edit model separate.",
     "limits": "Sheet edges and adjacency are intentional for the open band; full eye topology, landmark alignment beyond the eye, UE5, motions and integrated shape acceptance pending."
+  },
+  "static_eye_checkpoint": {
+    "stage": "01 static eyes",
+    "status": "Intermediate; fixed profile silhouette and protected temple cross-section conflict at the temporal lash wing",
+    "path": "working/character.blend",
+    "sha256": "0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb8b0e54f65020",
+    "predecessor_commit": "ef6b685",
+    "predecessor_blend_sha256": "e780fcdbdc11ef8c7fa3d57a1df622e9848738e34790bf3c059e02fe2748307a",
+    "glb_input": "working/diagnostic.glb",
+    "glb_sha256": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
+    "comparison_sha256": "3ace8dc02796f00400f8ca7c57dbdf84899b919134af4fc411996359abd2da5c",
+    "result": "Bilateral eyelid rims and white support edited as one opening; shared tilted iris reprojected onto the white and centered; independent quad upper bands, thin returns, tapered front and profile strands and skin attachment flanges.",
+    "next": "Resolve the registered profile temporal wing versus the protected temple cross-section at native row 18. Recheck the non-eye registration using nose and cranium landmarks before changing a drawing transform or the extent of editable facial skin. Keep the current fixed registration until that design decision.",
+    "resume": "Open working/character.blend. Validation and reproduction commands in README.",
+    "blender_rest_audit": {
+      "predecessor": "e780fcdbdc11ef8c7fa3d57a1df622e9848738e34790bf3c059e02fe2748307a",
+      "candidate": "0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb8b0e54f65020",
+      "protection": {
+        "original_body_vertices": true,
+        "original_body_evaluated": true,
+        "original_body_faces": true,
+        "body_uv": true,
+        "body_normals": true,
+        "protected_shape_keys": true,
+        "body_weights": true,
+        "bones": true,
+        "bone_count": true,
+        "actions": true,
+        "packed_images": true
+      },
+      "bone_count": 67,
+      "original_packed_image_count": 16,
+      "views": {
+        "-1": [
+          {
+            "profile_d": 14.0,
+            "height_row": 18.0,
+            "minimum_front_x": 125.3682644354956,
+            "max_protected_occluder_depth": 13.999999999999995
+          },
+          {
+            "profile_d": 16.0,
+            "height_row": 18.0,
+            "minimum_front_x": 123.97429886365671,
+            "max_protected_occluder_depth": 15.999999999999991
+          },
+          {
+            "profile_d": 18.0,
+            "height_row": 18.0,
+            "minimum_front_x": 122.58033329181781,
+            "max_protected_occluder_depth": 18.000000000000007
+          }
+        ],
+        "1": [
+          {
+            "profile_d": 14.0,
+            "height_row": 18.0,
+            "minimum_front_x": 123.57565233311898,
+            "max_protected_occluder_depth": 13.999999999999996
+          },
+          {
+            "profile_d": 16.0,
+            "height_row": 18.0,
+            "minimum_front_x": 122.30361178030356,
+            "max_protected_occluder_depth": 15.999999999999996
+          },
+          {
+            "profile_d": 18.0,
+            "height_row": 18.0,
+            "minimum_front_x": 121.03157122748813,
+            "max_protected_occluder_depth": 17.999999999999996
+          }
+        ]
+      },
+      "sides": {
+        "-1": {
+          "upper_lash_quads": 1030,
+          "skin_quads": 455,
+          "white_quads": 800,
+          "iris_original_fan": 8064,
+          "iris_xy_extent_px": [
+            46.13728189268486,
+            43.599942312949906
+          ],
+          "pupil_uv_center_vs_bbox_center_px": [
+            2.9274720674266064e-06,
+            -9.367910627133824e-05
+          ],
+          "seam_max_mm": 0.0002997412188334978,
+          "flange_contacts": 80,
+          "other_lash_skin_contacts": 0,
+          "eye_contacts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "self_disjoint_faces": {
+            "lash": 0,
+            "white": 0,
+            "iris": 0,
+            "lid": 0
+          },
+          "open_lash_sheet_edges": 286,
+          "edges_with_more_than_two_faces": 0,
+          "zero_area_faces": 0,
+          "inconsistent_shared_edge_winding": 0,
+          "opposed_triangle_normals_within_quads": 0
+        },
+        "1": {
+          "upper_lash_quads": 1030,
+          "skin_quads": 456,
+          "white_quads": 800,
+          "iris_original_fan": 8064,
+          "iris_xy_extent_px": [
+            46.13733458718215,
+            43.599942312949906
+          ],
+          "pupil_uv_center_vs_bbox_center_px": [
+            -4.098460902923762e-05,
+            9.367910627133824e-05
+          ],
+          "seam_max_mm": 0.0002997412188334978,
+          "flange_contacts": 73,
+          "other_lash_skin_contacts": 0,
+          "eye_contacts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "self_disjoint_faces": {
+            "lash": 0,
+            "white": 0,
+            "iris": 0,
+            "lid": 0
+          },
+          "open_lash_sheet_edges": 286,
+          "edges_with_more_than_two_faces": 0,
+          "zero_area_faces": 0,
+          "inconsistent_shared_edge_winding": 0,
+          "opposed_triangle_normals_within_quads": 0
+        }
+      },
+      "extents_mm": [
+        681.15234375,
+        167.48046875,
+        999.5120239257812
+      ],
+      "protected_nose_outline_full_image_px": {
+        "440": 1427.8876127073536,
+        "460": 1425.983592266114,
+        "475": 1428.2991624351703,
+        "480": 1430.9082026994172,
+        "485": 1434.6581413908136,
+        "490": 1438.4081334121988,
+        "493": 1440.6580704716148,
+        "495": 1442.1580285112254,
+        "500": 1448.5994680089086,
+        "510": 1450.8353674992468,
+        "525": 1429.6960037137956,
+        "540": 1422.4858170975936
+      }
+    },
+    "registered_renders": {
+      "method": "Contours of mutually registered source annotation versus visible material-ID mask at 4x. Symmetric nearest silhouette-pixel distance converted to native px. Missing/excess = source-native px2. Annotations approximate and used for design. Sweep in 256x160 eye crops at 5-degree intervals.",
+      "metrics": {
+        "EyeFront": {
+          "before": {
+            "opening": {
+              "contour_mae_px": 1.027,
+              "p95_px": 2.693,
+              "missing_px2": 76.5,
+              "excess_px2": 109.3125
+            },
+            "iris": {
+              "contour_mae_px": 1.5,
+              "p95_px": 3.536,
+              "missing_px2": 110.5625,
+              "excess_px2": 98.0625
+            },
+            "belt": {
+              "contour_mae_px": 2.512,
+              "p95_px": 10.113,
+              "missing_px2": 386.3125,
+              "excess_px2": 8.1875
+            },
+            "background_px_in_reference_opening": 0.0
+          },
+          "final": {
+            "opening": {
+              "contour_mae_px": 0.542,
+              "p95_px": 2.121,
+              "missing_px2": 5.3125,
+              "excess_px2": 92.75
+            },
+            "iris": {
+              "contour_mae_px": 0.889,
+              "p95_px": 2.0,
+              "missing_px2": 48.875,
+              "excess_px2": 77.3125
+            },
+            "belt": {
+              "contour_mae_px": 1.032,
+              "p95_px": 3.506,
+              "missing_px2": 146.0,
+              "excess_px2": 107.6875
+            },
+            "background_px_in_reference_opening": 0.0
+          }
+        },
+        "FrontMinus": {
+          "before": {
+            "opening": {
+              "contour_mae_px": 0.627,
+              "p95_px": 1.581,
+              "missing_px2": 5.3125,
+              "excess_px2": 109.1875
+            },
+            "iris": {
+              "contour_mae_px": 1.063,
+              "p95_px": 4.324,
+              "missing_px2": 73.4375,
+              "excess_px2": 65.25
+            },
+            "belt": {
+              "contour_mae_px": 2.368,
+              "p95_px": 8.779,
+              "missing_px2": 381.625,
+              "excess_px2": 1.3125
+            },
+            "background_px_in_reference_opening": 0.0
+          },
+          "final": {
+            "opening": {
+              "contour_mae_px": 0.582,
+              "p95_px": 1.953,
+              "missing_px2": 8.375,
+              "excess_px2": 97.1875
+            },
+            "iris": {
+              "contour_mae_px": 0.578,
+              "p95_px": 1.75,
+              "missing_px2": 28.1875,
+              "excess_px2": 52.625
+            },
+            "belt": {
+              "contour_mae_px": 0.96,
+              "p95_px": 3.25,
+              "missing_px2": 127.25,
+              "excess_px2": 92.9375
+            },
+            "background_px_in_reference_opening": 0.0
+          }
+        },
+        "EyePlus": {
+          "before": {
+            "opening": {
+              "contour_mae_px": 1.512,
+              "p95_px": 4.1,
+              "missing_px2": 55.625,
+              "excess_px2": 96.5
+            },
+            "iris": {
+              "contour_mae_px": 0.54,
+              "p95_px": 2.268,
+              "missing_px2": 26.375,
+              "excess_px2": 21.8125
+            },
+            "belt": {
+              "contour_mae_px": 5.47,
+              "p95_px": 13.426,
+              "missing_px2": 428.5625,
+              "excess_px2": 118.625
+            },
+            "background_px_in_reference_opening": 0.0
+          },
+          "final": {
+            "opening": {
+              "contour_mae_px": 0.66,
+              "p95_px": 1.75,
+              "missing_px2": 38.0625,
+              "excess_px2": 27.125
+            },
+            "iris": {
+              "contour_mae_px": 0.447,
+              "p95_px": 1.828,
+              "missing_px2": 33.0625,
+              "excess_px2": 6.125
+            },
+            "belt": {
+              "contour_mae_px": 2.691,
+              "p95_px": 9.913,
+              "missing_px2": 155.25,
+              "excess_px2": 171.8125
+            },
+            "background_px_in_reference_opening": 0.0
+          }
+        },
+        "EyeMinus": {
+          "before": {
+            "opening": {
+              "contour_mae_px": 1.8,
+              "p95_px": 4.031,
+              "missing_px2": 72.125,
+              "excess_px2": 106.0625
+            },
+            "iris": {
+              "contour_mae_px": 0.695,
+              "p95_px": 3.25,
+              "missing_px2": 33.0,
+              "excess_px2": 27.875
+            },
+            "belt": {
+              "contour_mae_px": 6.023,
+              "p95_px": 13.152,
+              "missing_px2": 444.875,
+              "excess_px2": 130.875
+            },
+            "background_px_in_reference_opening": 0.0
+          },
+          "final": {
+            "opening": {
+              "contour_mae_px": 0.953,
+              "p95_px": 3.0,
+              "missing_px2": 56.3125,
+              "excess_px2": 36.75
+            },
+            "iris": {
+              "contour_mae_px": 0.517,
+              "p95_px": 2.926,
+              "missing_px2": 35.375,
+              "excess_px2": 9.5625
+            },
+            "belt": {
+              "contour_mae_px": 2.879,
+              "p95_px": 10.032,
+              "missing_px2": 159.5625,
+              "excess_px2": 198.3125
+            },
+            "background_px_in_reference_opening": 0.0
+          }
+        }
+      },
+      "sweep": {
+        "-1": {
+          "0": {
+            "near_eye_px": 7606,
+            "far_eye_px": 2
+          },
+          "5": {
+            "near_eye_px": 7765,
+            "far_eye_px": 2
+          },
+          "10": {
+            "near_eye_px": 7859,
+            "far_eye_px": 4
+          },
+          "15": {
+            "near_eye_px": 7894,
+            "far_eye_px": 2
+          },
+          "20": {
+            "near_eye_px": 7876,
+            "far_eye_px": 3
+          },
+          "25": {
+            "near_eye_px": 7790,
+            "far_eye_px": 2
+          },
+          "30": {
+            "near_eye_px": 7647,
+            "far_eye_px": 2
+          },
+          "35": {
+            "near_eye_px": 7445,
+            "far_eye_px": 2
+          },
+          "40": {
+            "near_eye_px": 7193,
+            "far_eye_px": 2
+          },
+          "45": {
+            "near_eye_px": 6871,
+            "far_eye_px": 3
+          },
+          "50": {
+            "near_eye_px": 6513,
+            "far_eye_px": 3
+          },
+          "55": {
+            "near_eye_px": 6102,
+            "far_eye_px": 3
+          },
+          "60": {
+            "near_eye_px": 5639,
+            "far_eye_px": 2
+          },
+          "65": {
+            "near_eye_px": 5137,
+            "far_eye_px": 167
+          },
+          "70": {
+            "near_eye_px": 4598,
+            "far_eye_px": 0
+          },
+          "75": {
+            "near_eye_px": 4020,
+            "far_eye_px": 0
+          },
+          "80": {
+            "near_eye_px": 3404,
+            "far_eye_px": 0
+          },
+          "85": {
+            "near_eye_px": 2772,
+            "far_eye_px": 0
+          },
+          "90": {
+            "near_eye_px": 2114,
+            "far_eye_px": 0
+          }
+        },
+        "1": {
+          "0": {
+            "near_eye_px": 7711,
+            "far_eye_px": 0
+          },
+          "5": {
+            "near_eye_px": 7873,
+            "far_eye_px": 0
+          },
+          "10": {
+            "near_eye_px": 7969,
+            "far_eye_px": 0
+          },
+          "15": {
+            "near_eye_px": 8000,
+            "far_eye_px": 0
+          },
+          "20": {
+            "near_eye_px": 7976,
+            "far_eye_px": 0
+          },
+          "25": {
+            "near_eye_px": 7888,
+            "far_eye_px": 0
+          },
+          "30": {
+            "near_eye_px": 7753,
+            "far_eye_px": 0
+          },
+          "35": {
+            "near_eye_px": 7542,
+            "far_eye_px": 0
+          },
+          "40": {
+            "near_eye_px": 7276,
+            "far_eye_px": 0
+          },
+          "45": {
+            "near_eye_px": 6963,
+            "far_eye_px": 0
+          },
+          "50": {
+            "near_eye_px": 6597,
+            "far_eye_px": 0
+          },
+          "55": {
+            "near_eye_px": 6181,
+            "far_eye_px": 0
+          },
+          "60": {
+            "near_eye_px": 5714,
+            "far_eye_px": 0
+          },
+          "65": {
+            "near_eye_px": 5208,
+            "far_eye_px": 76
+          },
+          "70": {
+            "near_eye_px": 4652,
+            "far_eye_px": 0
+          },
+          "75": {
+            "near_eye_px": 4065,
+            "far_eye_px": 0
+          },
+          "80": {
+            "near_eye_px": 3449,
+            "far_eye_px": 0
+          },
+          "85": {
+            "near_eye_px": 2803,
+            "far_eye_px": 0
+          },
+          "90": {
+            "near_eye_px": 2148,
+            "far_eye_px": 0
+          }
+        }
+      },
+      "drawing_witnesses": {
+        "-1": {
+          "rightmost_dark_x_at_row18": 100,
+          "skin_rgb_at_x123_y18": [
+            249,
+            226,
+            218
+          ],
+          "side_dark_rgb_at_x16_y18": [
+            59,
+            14,
+            17
+          ]
+        },
+        "1": {
+          "rightmost_dark_x_at_row18": 96,
+          "skin_rgb_at_x123_y18": [
+            253,
+            232,
+            220
+          ],
+          "side_dark_rgb_at_x16_y18": [
+            59,
+            14,
+            17
+          ]
+        }
+      },
+      "nose_drawing_x_by_full_y": {
+        "440": 1429,
+        "460": 1431,
+        "475": 1443,
+        "480": 1449,
+        "485": 1455,
+        "490": 1463,
+        "493": 1465,
+        "495": 1464,
+        "500": 1460,
+        "510": 1445,
+        "525": 1431,
+        "540": 1431
+      }
+    },
+    "tests_and_disposition": [
+      "Changed both lower and upper lid rims and carried the white with the actual edited skin. Moving the lid alone exposed the white outside the opening and was rejected.",
+      "Restored explicit edit quads from the pinned GLB topology and restored the saved Blender shape-key coordinates. Full normal-offset shell near tapered ends produced overlaps; open sheet and localized rounded return retained. Intended attachment edge shares rest positions with upper lid and is independently skinned.",
+      "Frontward sweep of the upper free margin and shared profile depth sections treat the wing, nasal white and iris contour separately. Preserved the original packed iris image and added one shared preview derived from it.",
+      "Body section at row 18: opaque geometry visible at side d=16 must be at front x>=122.30 (+) or 123.97 (-). The last dark front pixels on that row are 96 and 100. A separate swept side-facing wing built to the side target produced a visible spur on the front and a folded flag in oblique. Rejected (bottom row). Non-eye holdout also shows that the protected nose profile differs by ~24 px at image row 493. No modification of the fixed registration.",
+      "Static Workbench renders only. Sweep samples visible material IDs, not animation or continuous-angle certification. Protected action audit compares names and key counts; GLB input remains byte exact. Stage 02 and UE5 not qualified. Source tracing uncertainty and color/style differences remain."
+    ]
   }
 }
