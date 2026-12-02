@@ -1,6 +1,26 @@
 """Rebuild incremental lash checkpoint: root, --central-band, --nasal-band (append without changing central vertices)."""
 import sys, json, struct, hashlib, copy
 from pathlib import Path
+# Exact replay of verified local nasal refinement; old --outer-band flag is historical.
+if '--nasal-refine' in sys.argv[2:]:
+ import base64,zlib,subprocess,tempfile
+ root=Path(sys.argv[1]);dest=Path(sys.argv[sys.argv.index('--output')+1]) if '--output' in sys.argv else root/'working/diagnostic.glb'
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ with tempfile.TemporaryDirectory() as t:
+  prior=Path(t)/'prior.glb'
+  subprocess.run([sys.executable,__file__,str(root),'--outer-band','--output',str(prior)],check=True)
+  old=prior.read_bytes()
+ assert sha(old)=='82aa88a574a6c3999a9c3a8448ed50db07bec831882b9e526938f400d80245f4'
+ n=struct.unpack_from('<I',old,12)[0];g=json.loads(old[20:20+n]);cb=bytearray(old[28+n:])
+ patch=zlib.decompress(base64.b64decode('eJwNz3tMzWEYwHG2dCIUqlPkPmoTQ8jl9bwluYxQyK2acXRPrlnDUe62KLkuc8rEsTIyt+I8z+FwUMvZqfdXq5hqWLNqy2Virs+fn/++33t6my64q07sKe2NunUKnrCf5jhFus4FPeIV1LBD9Q6RucoVL29S0MgeXVUtJkzviy2JCj6wAy69FHcfuWPqCgXdbN+s5yKydCAGLVDwmx0e91SYZg3Gf8EK3HxtOtNEq7gQ4YP+QxV4sdd1oJjR7Ic93XUwin04t07oF7ngPruCIPaqbKewV7jivVoFM9m3zzvE7CF9sb1VwXx2lrlahPzsj3+/K1jBntxkF5ExHthlURDL9qy0iQivweh7S0ESu9rNKu5u8UZ7voJd7I4wizC5+2FZmoJs9lbDY5He2x97whXkso9XKeFzxA3ztmtwkR0IdSLQ2x0zDmtQwj42rFa4Hh2AAUUalLONf18L6TUEzbUaWNjbCp+JN1O8MTNBg1fs+wlPhPGKHhMjNdDY9kUWMTV/KC4frkErOz2lQlTlD0d9u4JO9p+mB2LSoZFYWcm9I2y65RHxcufCZjJ05VA2O6ggRu4e+4Gi+12hXPbrJctkgc9ncjgf0kV2giNKmoq6qbDBTCXsyR83SKfhPS3OPEjl7JA8gywoq6fppyeSha1fkyHtDeUU/eD63FfstL2pMq/mJAXPOQUau70tWZYakZakBEEre0p8vLxGSMUbb1An2+a+WvaJqyFTPzv9YJe0RshnsW3U+PUTuYzkHwQZM7CHMq0d5MkONa6Ub1M66dfKa+TPrt8RJ9fPa6ERfkYKZL/YnySLrQ460NWG09jjizJkY66Z7lx2gVD2v7FpMtn+kM59GgRL2W6bY2VL1RnKOtpAa9n7B0XJCscNepfzhQzs3TBNkuUNFdZ7Wrexr5pDZI1HM10dM8C6jx0eNleOUt+o1/MvdJwddnu1HLe3hfp0lNFZ9oHoDXLXpTb6CCeomG0LTpQXztbTrBAn3mSnWhKl/7EmGvaiv+U/zcOTfQ=='))
+ assert len(patch)==54*16
+ for offset in range(0,len(patch),16):
+  o=struct.unpack_from('<I',patch,offset)[0];cb[o:o+12]=patch[offset+4:offset+16]
+ for i,x in {"1345":{"min":[0.022320741787552834,-0.03894346207380295,0.40834999084472656],"max":[0.031424324959516525,-0.014294236898422241,0.41566202044487]},"1346":{"min":[0.6814312934875488,-0.48705819249153137,-0.6452695727348328],"max":[0.9640685319900513,-0.046026259660720825,0.4053124487400055]}}.items():g['accessors'][int(i)].update(x)
+ j=json.dumps(g,separators=(',',':')).encode();j+=b' '*(-len(j)%4)
+ payload=struct.pack('<4sII',b'glTF',2,28+len(j)+len(cb))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(cb),b'BIN\0')+cb
+ assert sha(payload)=='680ae2f5d5f1574864b11dc386bd6b610382aa1a725687300e0aef5a9868f393'
+ dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(payload);assert sha(dest.read_bytes())==sha(payload);print(sha(payload),len(payload));sys.exit(0)
 import numpy as np
 from scipy.spatial.transform import Rotation
 root=Path(sys.argv[1]); src=root/'diagnostic_202612021717.glb'; dest=Path(sys.argv[sys.argv.index('--output')+1]) if '--output' in sys.argv else root/'working/diagnostic.glb'
