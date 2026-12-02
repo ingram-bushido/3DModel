@@ -1482,7 +1482,7 @@
         "maximum_shift": 3.119910433069685,
         "target_sum": 630.5670054217229,
         "achieved_sum": 245.68759423549665,
-        "max_violation": 1.9708731591183692e-8,
+        "max_violation": 1.9708731591183692e-08,
         "overlap_constraints": {
           "1-0": 2598,
           "1-3": 6829,
@@ -1501,7 +1501,7 @@
         "maximum_shift": 2.8613406591086186,
         "target_sum": 572.527526303553,
         "achieved_sum": 230.6602373024861,
-        "max_violation": 4.396906361225916e-8,
+        "max_violation": 4.396906361225916e-08,
         "overlap_constraints": {
           "2-0": 2623,
           "2-5": 6665,
@@ -1562,7 +1562,7 @@
         169,
         172
       ],
-      "contact_threshold_native_px": 0.00001,
+      "contact_threshold_native_px": 1e-05,
       "excluded": "shared-vertex self pairs; intentional seam contact preserved"
     },
     "angle_sweep": {
@@ -1930,7 +1930,7 @@
       "triangle_candidate_pairs": 15905,
       "new_strict_crossings": 0,
       "new_near_touch_pairs": 0,
-      "contact_threshold_native_px": 0.00001,
+      "contact_threshold_native_px": 1e-05,
       "shared_vertex_self_pairs_excluded": true,
       "angle_sweep_views": 38,
       "angle_sweep": "Both signs, 0..90 at 5 degree steps; true side at 90",
@@ -2095,7 +2095,7 @@
         0,
         0
       ],
-      "contact_threshold_native_px": 0.00001,
+      "contact_threshold_native_px": 1e-05,
       "shared_vertex_self_pairs_excluded": true,
       "angle_sweep_views": 38,
       "new_background_pixels": 0,
@@ -3176,7 +3176,7 @@
         0
       ],
       "invalid_projections": 0,
-      "contact_threshold_native_px": 0.00001,
+      "contact_threshold_native_px": 1e-05,
       "shared_vertex_self_pairs_excluded": true,
       "rim_fixed_vertices_each": 40,
       "angle_sweep_views": 38,
@@ -3191,8 +3191,8 @@
         0.03114061137093671
       ],
       "iris_support_vertex_gap_max_delta": [
-        0.000005532108488637277,
-        0.000005393625563954174
+        5.532108488637277e-06,
+        5.393625563954174e-06
       ],
       "iris_dimensions_after": [
         [
@@ -4300,7 +4300,7 @@
       ],
       "new_contacts": 0,
       "invalid_projection": 0,
-      "rigid_strand_delta_error_px_max": 0.000005017280727770412,
+      "rigid_strand_delta_error_px_max": 5.017280727770412e-06,
       "original_BIN_prefix_exact": true,
       "all_non_target_bufferViews_exact": true,
       "all_non_target_json_except_accessor_bounds_exact": true,
@@ -8045,8 +8045,8 @@
         74
       ],
       "max_reload_error_px": [
-        0.00004605060528776363,
-        0.00004662998008419995
+        4.605060528776363e-05,
+        4.662998008419995e-05
       ]
     },
     "angles": {
@@ -8258,7 +8258,7 @@
         "contacts": 0,
         "candidate_pairs": 5307,
         "invalid_projections": 0,
-        "position_error_native_px": 0.000046750097323402075,
+        "position_error_native_px": 4.6750097323402075e-05,
         "degenerate": 0,
         "nonmanifold": 0,
         "boundary_edges": 74
@@ -8271,7 +8271,7 @@
         "contacts": 0,
         "candidate_pairs": 5349,
         "invalid_projections": 0,
-        "position_error_native_px": 0.000046774600107957294,
+        "position_error_native_px": 4.6774600107957294e-05,
         "degenerate": 0,
         "nonmanifold": 0,
         "boundary_edges": 74
@@ -9116,7 +9116,7 @@
       "degenerate_triangles": 0,
       "contact_pairs": 0,
       "front_clearance_px": 0.079998026986,
-      "position_error_px": 0.000001973014
+      "position_error_px": 1.973014e-06
     },
     "views": {
       "minus": {
@@ -10426,5 +10426,104 @@
       "requires": "Exact f0804abb... predecessor; baseline required for preceding chain."
     },
     "limitations": "Thickness is local open return, not full solidification. Strand remains provisional; extra dark pixels in both front and side and +1 IoU regression. Side top MAE increases on changed comparable column sets. Do not adopt as final appearance. Normals/UV/weights/morphs copied from corresponding existing vertices; motion, final thickness, 38-direction and UE5 not verified. Baseline binary and GLB/PNG/full build script not transferred; exact replay saved."
+  },
+  "blender_checkpoint": {
+    "path": "working/character.blend",
+    "sha256": "e780fcdbdc11ef8c7fa3d57a1df622e9848738e34790bf3c059e02fe2748307a",
+    "source": "working/diagnostic.glb",
+    "scope": "Stage 01, plus-side medial first strand and band edge. Intermediate.",
+    "edited_vertices": [
+      96,
+      97,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171
+    ],
+    "resume": "Open working/character.blend in Blender 5.1.2. Select Incremental_LashRoot_+1.",
+    "next": "Shape the adjacent short band end at vertices 94/95 against the lower medial spike trace before extruding its strand.",
+    "files": {
+      "working/character.blend": "e780fcdbdc11ef8c7fa3d57a1df622e9848738e34790bf3c059e02fe2748307a",
+      "working/diagnostic.glb": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
+      "working/comparison.png": "434e86cc7dd92cec08c69776b8d6a2b9a075c3e2586ae8bd126e97570bcea955",
+      "original/model.glb": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+      "reference/diagnostic_202612021717.glb": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+      "reference/ph3_00078_.png": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+      "reference/ph3_00084_.png": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
+      "reference/ph3_00084_1.png": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+      "reference/ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
+    },
+    "validation": {
+      "vertices": 172,
+      "quad_count": 126,
+      "strand_quads": 3,
+      "body_strand_overlap_pairs": 0,
+      "degenerate_faces": 0,
+      "edges_more_than_two": 0,
+      "open_sheet_edges": 90,
+      "active_meshes": [
+        "b3009adc_9469_426a_a5c4_db407b27e1d3",
+        "V52_fixed_curve_and_iris_1",
+        "V52_fixed_curve_and_iris_2",
+        "Incremental_LashRoot_-1",
+        "Incremental_LashRoot_+1"
+      ],
+      "extent_mm": [
+        681.15237,
+        167.48046,
+        999.51204
+      ],
+      "rig_bones": [
+        67
+      ],
+      "shape_keys": [
+        "Basis",
+        "OpenContour_R",
+        "OpenContour_L"
+      ],
+      "other_mesh_coordinate_and_shape_key_hashes_match": true
+    },
+    "metrics": {
+      "EyeFront_before": {
+        "excess_px2": 0.125,
+        "missing_px2": 15.4375,
+        "upper_edge_mae_px": 2.2045454545454546,
+        "overlapping_columns_4x": 22
+      },
+      "EyeFront_after": {
+        "excess_px2": 0.125,
+        "missing_px2": 15.625,
+        "upper_edge_mae_px": 1.9852941176470589,
+        "overlapping_columns_4x": 17
+      },
+      "EyePlus_before": {
+        "excess_px2": 0.125,
+        "missing_px2": 17.3125,
+        "upper_edge_mae_px": 4.25,
+        "overlapping_columns_4x": 1
+      },
+      "EyePlus_after": {
+        "excess_px2": 1.75,
+        "missing_px2": 17.25,
+        "upper_edge_mae_px": 2.4375,
+        "overlapping_columns_4x": 12
+      },
+      "EyeMinus_before": {
+        "excess_px2": 0.5625,
+        "missing_px2": 17.3125,
+        "upper_edge_mae_px": 4.3125,
+        "overlapping_columns_4x": 4
+      },
+      "EyeMinus_after": {
+        "excess_px2": 0.5625,
+        "missing_px2": 17.3125,
+        "upper_edge_mae_px": 4.3125,
+        "overlapping_columns_4x": 4
+      }
+    },
+    "method": "Fixed registered native crops. 4x orthographic Workbench TEXTURE/FLAT. Front ROI x[12,23), y[32,39); normalized profiles x[60,68), y[32,39). Dark proxy red <165 reference, <125 mesh. MAE upper edges in mutually covered subcolumns only. Area includes adjacent dark features. No oblique source. Back approximate. Source and pre-edit model separate.",
+    "limits": "Sheet edges and adjacency are intentional for the open band; full eye topology, landmark alignment beyond the eye, UE5, motions and integrated shape acceptance pending."
   }
 }

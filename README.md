@@ -1,5 +1,15 @@
 # 3DModel — 作業引き継ぎ
 
+## 現在の引き継ぎ（Blender・工程01）
+
+＋側上まつ毛の目頭寄り第1毛束と主帯の接続辺を編集した中間状態。編集正本は `working/character.blend`（SHA-256 `e780fcdbdc11ef8c7fa3d57a1df622e9848738e34790bf3c059e02fe2748307a`）。入力 `working/diagnostic.glb`（`c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b`）は初回インポート時の状態。従来のGLB履歴は下に保存。
+
+Blender 5.1.2でBLENDを開くと `Incremental_LashRoot_+1` が選択される。正面・両側・背面はDrawing camerasコレクションの背景原画付き正投影カメラで確認できる。背面と全身の基準点登録は暫定。表示単位mm。
+
+8頂点を局所移動、対象172頂点126四角面、毛束3面。再読込後の毛束と身体のBVH交差0、対象の縮退0。原画との比較条件と不足・過剰面積は `working/report.json` の `blender_checkpoint` に記録。正面と側面とも輪郭差が残る。全体合格・動作・UE5未確認。次は同じ主帯先端の辺94/95を原画下側の線に合わせ、次の毛束の根元を整える。
+
+再開は `blender working/character.blend`。入力からの再構築はリポジトリ直下で `blender -b --python-exit-code 1 -P scripts/build_eye_checkpoint.py`、再読込検査は同様に `scripts/check_eye_blend.py`、比較は `py scripts/compare_eye_blend.py`。再構築は固定BLENDを更新する。入力・比較画像のSHA-256はdesign.jsonのincremental_checkpoint.blender_checkpoint.filesを参照。
+
 ## Codex / Blender 引き継ぎ：寸法・原画登録の固定基準
 - 最新作業GLB SHA-256 `c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b`。実シーンのデフォルトモーフ・スキン適用済み頂点（アニメーション未再生）で全高999.51189mm、全幅681.15245mm、全奥行き167.48048mm。glTF単位m。設定上の身長未確定、現行スケール維持、勝手に身長変更・Transform適用しない。
 - 身体node69のローカル座標はX前方・Y左右・Z上方、glTFワールドはX左右・Y上方・Z前方。均一スケール0.99951171875。Blenderインポート後は座標系変換を確認し、元の行列・リグを保護する。Unit System Metric / Unit Scale 1.0 を表示・測定基準とし、モデル拡縮の指示ではない。
