@@ -9761,5 +9761,217 @@
       "requires": "Exact baseline diagnostic_202612021717.glb"
     },
     "limitations": "+1 remains unchanged, two failed variants; stop same local vertex-ray correction there, use actual continuous triangle overlap and isolate contact locations. -1 height remains incomplete; previous micro eye loss not restored; only no new loss. Side ROI includes other unfinished areas, not anatomical correspondence. No thickness, strands, whole-stage qualification, 38-view, dynamic/UE5. Full local solver and PNG/GLB not transferred, exact patch code stored. Prior baseline binary required."
+  },
+  "latest_incremental_local_tapered_append": {
+    "status": "+1 local tapered four-quad append retained as intermediate; stage01 incomplete",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "previous_sha": "680ae2f5d5f1574864b11dc386bd6b610382aa1a725687300e0aef5a9868f393",
+    "checkpoint_sha": "c827a33546855cf6e7f0a02586b181d5632fbe93cae5a7942a63cce1478187fd",
+    "bytes": 130546388,
+    "contact_diagnosis": {
+      "reproduced_half_lift": {
+        "skin": 9,
+        "white": 2,
+        "lash_faces": [
+          99,
+          204
+        ],
+        "source_stations": [
+          29,
+          30
+        ],
+        "skin_pairs": [
+          [
+            99,
+            188
+          ],
+          [
+            99,
+            269
+          ],
+          [
+            99,
+            588
+          ],
+          [
+            99,
+            589
+          ],
+          [
+            204,
+            268
+          ],
+          [
+            204,
+            269
+          ],
+          [
+            204,
+            588
+          ],
+          [
+            204,
+            668
+          ],
+          [
+            204,
+            669
+          ]
+        ],
+        "white_pairs": [
+          [
+            204,
+            1068
+          ],
+          [
+            204,
+            1469
+          ]
+        ]
+      },
+      "continuous_front_overlap_constraints": {
+        "body": 266,
+        "skin": 834,
+        "white": 908,
+        "lp": "infeasible with tested sign/margin/regularization/bounds, not general impossibility"
+      },
+      "partition": {
+        "fixed_stations_through": 31,
+        "active_stations": [
+          32,
+          33,
+          34,
+          35
+        ],
+        "contact_pairs": 0,
+        "front_iou": 0.5043040100776821,
+        "side_iou": 0.21556283052127928,
+        "decision": "rejected front regression"
+      },
+      "decision": "stop lifting existing rows; add adjacent source surface locally"
+    },
+    "append": {
+      "source_vertices": [
+        347,
+        348,
+        349,
+        350,
+        351
+      ],
+      "source_quads": [
+        [
+          267,
+          268,
+          348,
+          347
+        ],
+        [
+          268,
+          269,
+          349,
+          348
+        ],
+        [
+          269,
+          270,
+          350,
+          349
+        ],
+        [
+          270,
+          271,
+          351,
+          350
+        ]
+      ],
+      "fractions": [
+        0.15,
+        0.55,
+        0.75,
+        0.35,
+        0.15
+      ],
+      "front_offset_px": 0.08,
+      "method": "add 5 vertices from actual source row4; interpolate world position along corresponding row3→4 edge; taper only new vertices; copied row4 UV/normal/skin/morph values provisional, not interpolated or dynamically checked; all prior vertices/indices/attributes exact",
+      "rejected_full_width": {
+        "front_iou": 0.6116177636796194,
+        "side_iou": 0.3555611474584801,
+        "front_excess_px2": 28.6875,
+        "reason": "obvious angular spike and front excess"
+      },
+      "first_face_selection_error": "extra triangle at boundary corrected by selecting triangles within the four source quads, before valid trials"
+    },
+    "metrics": {
+      "registration": "previous fixed legacy ROI and threshold, 4x CPU unlit, no oblique source",
+      "front": {
+        "before": {
+          "iou": 0.5156282777428152,
+          "top_mae": 4.410112359550562,
+          "columns": 89,
+          "missing": 132.9375,
+          "excess": 11.375
+        },
+        "after": {
+          "iou": 0.5919094529448753,
+          "top_mae": 3.3623595505617976,
+          "columns": 89,
+          "missing": 110.0625,
+          "excess": 11.625
+        }
+      },
+      "side": {
+        "before": {
+          "iou": 0.21102996726265424,
+          "top_mae": 7.281914893617022,
+          "columns": 47,
+          "missing": 180.625,
+          "excess": 15.1875
+        },
+        "after": {
+          "iou": 0.2707126668345505,
+          "top_mae": 6.00531914893617,
+          "columns": 47,
+          "missing": 165.8125,
+          "excess": 15.1875
+        }
+      }
+    },
+    "saved_checks": {
+      "minus": {
+        "vertices": 144,
+        "quads": 105,
+        "triangles": 210
+      },
+      "plus": {
+        "vertices": 149,
+        "quads": 109,
+        "triangles": 218,
+        "intentional_boundary": 78,
+        "nonmanifold": 0,
+        "duplicate_faces": 0
+      },
+      "both_contact_and_degenerate_zero": true,
+      "eye_id_gain_loss_new_background_zero_6_views": true,
+      "prior_BIN_prefix_and_original_BIN_prefix_exact": true,
+      "prior_all_vertex_attributes_and_triangles_quads_exact": true,
+      "other_meshes_nodes_skins_animations_images_materials_textures_scenes_exact": true,
+      "source_four_hashes_verified": true
+    },
+    "replay": {
+      "preceding": "OPENBLAS_NUM_THREADS=1 python scripts/incremental_lash.py INPUT_ROOT --nasal-refine --output PRIOR_GLB",
+      "append": "OPENBLAS_NUM_THREADS=1 python scripts/replay_lash_local_append.py PRIOR_GLB OUTPUT_GLB",
+      "script_sha256": "2c94a02517e22f67302a8b594f5b40fa74ca263ee1aba7a2f05564e86a176dd3",
+      "script_blob": "7872ce455a80d70bac9ad6ad1c22a44e06a2c966",
+      "local_append_executed_exact": true,
+      "prior_reconstructed_from_prefix_sha_verified": true,
+      "remote_combined_chain_unexecuted": true
+    },
+    "comparison_sha": "4c15dc19894f9795642063e01b030058578859a7693d2279db3027aa2d13b6e4",
+    "local_report_sha": "9c5e50543ea0f35c4c3f78596b673b51ae53ad282e4660f9e66991f6b828a047",
+    "local_solvers": {
+      "contact_partition": "6424dccf7eb306107c10a221b5eb8975a5da27db38f671b73850f217cba2031b",
+      "taper_append": "29480ef009210ba73eab81c98753b88cbe87842f5bcbdbfbb25296e30a926957"
+    },
+    "limitations": "Partial surface, residual stepped upper contour and major profile deficit; fixed counts of comparable columns do not imply identical column identities. +1 front excess +.25px². UV/weights/morph inherited from row4 rather than interpolated to new positions; dynamic attachment unverified. Previous micro eye loss not restored. No full 38-view, thickness, strands, UE5. Actual GLB/PNG and full solver scripts not remotely transferred; exact replay stored, requires baseline binary."
   }
 }
