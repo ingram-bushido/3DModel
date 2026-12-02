@@ -8996,5 +8996,90 @@
     ],
     "decision": "Do not adopt either diagnostic hull or convex closed strip. No baseline overwrite. Full envelope improves profile but produces floating roots, nonmanifold edges and plus-side skin intersections. Convex retopology reduces complexity and improves front but loses profile outline and intersects skin/white.",
     "next": "Do not use convex closed sections or further visual-hull parameter tuning. Separate attached root from protruding free surface with an independently specified root-to-tip cross-section and thin surface rather than a closed hull."
+  },
+  "latest_true_attachment_audit": {
+    "status": "Stage01-B incomplete; baseline verified and retained; diagnostic attachment-strip rejected",
+    "baseline_sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+    "original_bin_prefix_exact": true,
+    "original_4k_sha256": "82dcb1d90e44718d3ad76c898004eab825d399a05393f76e69992da6a6a8113e",
+    "joints": 67,
+    "animations": 6,
+    "reference_original_four_sha_match": true,
+    "method": "70 lower-rail stations per side; true nearest point on all triangles of corresponding new eyelid patch. Candidate connection strip adds quads only between consecutive stations with distance >.15 and <2 native px and nearest point not below lower edge by >.15 px. Root offset 2% toward lash edge to avoid exact coplanarity. Existing free edge unchanged. Diagnostic, not a prescribed attachment line or proven gap. CPU unlit raster nearest texture 4x; new independent dark threshold R<115 G<80 B<90, y<40 native px; 45 deg approximate crop. SAT triangle contact 1e-6 native px tolerance, shared-index pairs excluded.",
+    "columns": [
+      "sign",
+      "root_min_px",
+      "median_px",
+      "max_px",
+      "stations_gt_1px",
+      "stations_gt_2px",
+      "connection_quads",
+      "new_contacts",
+      "new_degenerate_triangles",
+      "front_dark_iou_before",
+      "front_dark_iou_trial",
+      "side_dark_iou_before",
+      "side_dark_iou_trial",
+      "new_lash_samples_front_45_side"
+    ],
+    "trials": [
+      [
+        -1,
+        0.049523,
+        0.154378,
+        5.641377,
+        8,
+        2,
+        28,
+        20,
+        0,
+        0.646971,
+        0.647015,
+        0.598856,
+        0.596397,
+        [
+          7,
+          10,
+          73
+        ]
+      ],
+      [
+        1,
+        0.016396,
+        0.223453,
+        5.224054,
+        4,
+        2,
+        48,
+        16,
+        0,
+        0.706662,
+        0.706662,
+        0.610464,
+        0.608329,
+        [
+          0,
+          1,
+          78
+        ]
+      ]
+    ],
+    "contact_breakdown": [
+      {
+        "skin": 18,
+        "old_lash": 2
+      },
+      {
+        "skin": 15,
+        "old_lash": 1
+      }
+    ],
+    "eye_visible_delta_zero_all_six_views": true,
+    "comparison_sha256": "4cc6421e0de304fd6ef2fe549a1f95ce3576dc0b8d7581a4de2493672e7f6d51",
+    "local_report_sha256": "4de780a47e7e83fb0a756ae1b2f8a7f8e422c7c5cc99ba06eec9ae7665929cca",
+    "local_script_sha256": "78852b2e9aee3b35800141ce3fb42226f6b8e0e8a7d59a5cd58806d5d33442c0",
+    "local_replay": "OPENBLAS_NUM_THREADS=1 python scripts/lash_attachment_audit.py INPUT_ROOT; executed twice with exact report/PNG SHA match; initial Numba array construction corrected",
+    "limitations": "No trial GLB serialization, 38 angles, dynamics or UE5. Full local code/PNG/GLB not transferred: direct Git DNS failed. Existing remote reproduction script and accepted model records unchanged. New threshold differs from previous fixed upper mask IoU. Nearest distance is unsigned and includes deliberately free ends.",
+    "decision": "Reject connection-only strip. True nearest-surface distances in lower rail are generally small; adding near-root material alone produces negligible front change, side regression and contacts. Do not equate nearest distance with missing attachment. Separate attached pigment, external outline and free tip roles; establish which portions should attach before reconstructing. Do not repeat connector-strip or closed convex trials."
   }
 }
