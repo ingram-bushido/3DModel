@@ -8638,5 +8638,54 @@
     ],
     "stop_rule": "Do not compare unfinished part to full reference mask for adoption or require per-intermediate full-mask non-regression. Still require structural and role-specific visual gate before next substep. No more than two failed trials with same mechanism: isolate cause in skin, registration, geometry or shader, then change design. Full composite must preserve prior accepted appearance; no threshold relaxation to pass. No whole-body remesh, fixed numerical thickness from tutorial or automatic spherical eye adoption. No final texture before stage04.",
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
+  },
+  "incremental_checkpoint": {
+    "status": "planning only; no new geometry checkpoint yet",
+    "stage": "01-A/01-B restart; stage01 overall incomplete",
+    "baseline": {
+      "sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+      "bytes": 130485244,
+      "local": "/mnt/data/diagnostic_202612021717.glb",
+      "remote_planned": "working/diagnostic.glb",
+      "remote_binary_verified": false
+    },
+    "original": {
+      "local": "/mnt/data/model.glb",
+      "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+      "bytes": 117284996
+    },
+    "references": {
+      "ph3_00078_.png": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+      "ph3_00084_.png": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
+      "ph3_00084_1.png": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+      "ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
+    },
+    "completed": [
+      "existing baseline and source files hash verified this turn",
+      "previous eyelid extraction recorded; new direct face duplication not yet executed"
+    ],
+    "next": "Extract actual upper eyelid faces and verify adjacency and root mapping; duplicate only selected faces in place as the first separate patch. Save intermediate state with source indices, quad connectivity, weights/UV correspondence and reload validation. Do not build the full band or strands in this first unit.",
+    "sequence": [
+      "root patch",
+      "main band central section",
+      "extend toward nasal corner",
+      "extend toward outer corner",
+      "local thickness by section",
+      "each tapered strand independently",
+      "whole-eye integration",
+      "static qualification"
+    ],
+    "working_checkpoint": {
+      "fixed_path": "working/diagnostic.glb (current in-progress model when available)",
+      "editing_data": "working/design.json incremental_checkpoint or one fixed reproducible delta/script as needed",
+      "current_new_geometry": false
+    },
+    "last_local_artifacts": {
+      "working/comparison.png": "4cc6421e0de304fd6ef2fe549a1f95ce3576dc0b8d7581a4de2493672e7f6d51",
+      "working/report.json": "4de780a47e7e83fb0a756ae1b2f8a7f8e422c7c5cc99ba06eec9ae7665929cca",
+      "scripts/lash_attachment_audit.py": "78852b2e9aee3b35800141ce3fb42226f6b8e0e8a7d59a5cd58806d5d33442c0"
+    },
+    "resume": "Verify source and baseline hashes first; prior audit replay only: OPENBLAS_NUM_THREADS=1 python scripts/lash_attachment_audit.py /mnt/data ; next new construction script not yet implemented.",
+    "blockers": "Direct git ls-remote reproduced Could not resolve host: github.com; GitHub connector text updates work. GLB and comparison PNG actual remote transfer remains unverified; no new intermediate geometry has been created in this turn. Do not assume local files survive a new chat."
   }
 }
