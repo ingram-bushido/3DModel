@@ -1,0 +1,701 @@
+{
+ "task_id": "STAGE00-REBASE-001",
+ "revision": 1,
+ "model": "original/model.glb",
+ "model_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+ "model_size_bytes": 117284996,
+ "inspection": {
+  "1": {
+   "summary": "Scene/object inventory of original/model.glb on Blender 5.1.2 import (--disable-autoexec, factory startup).",
+   "counts": {
+    "objects_total": 23,
+    "mesh_count": 10,
+    "verts_total": 68467,
+    "polys_total": 74159
+   },
+   "armatures": 1,
+   "empties": 12,
+   "cameras": 0,
+   "objects": [
+    {
+     "name": "Node_0",
+     "type": "EMPTY",
+     "visible": true
+    },
+    {
+     "name": "node_0",
+     "type": "EMPTY",
+     "visible": true
+    },
+    {
+     "name": "RootNode",
+     "type": "EMPTY",
+     "visible": true
+    },
+    {
+     "name": "Armature",
+     "type": "ARMATURE",
+     "visible": true
+    },
+    {
+     "name": "b3009adc_9469_426a_a5c4_db407b27e1d3",
+     "type": "MESH",
+     "visible": true
+    },
+    {
+     "name": "V52_fixed_curve_and_iris_1",
+     "type": "MESH",
+     "visible": true
+    },
+    {
+     "name": "V52_fixed_curve_and_iris_2",
+     "type": "MESH",
+     "visible": true
+    },
+    {
+     "name": "b3009adc_9469_426a_a5c4_db407b27e1d3.001",
+     "type": "EMPTY",
+     "visible": true
+    },
+    {
+     "name": "V52_CurveEye_R",
+     "type": "EMPTY",
+     "visible": true
+    },
+    {
+     "name": "V52_CurveEye_L",
+     "type": "EMPTY",
+     "visible": true
+    },
+    {
+     "name": "Stylized_upper_lash_0",
+     "type": "MESH",
+     "visible": false
+    },
+    {
+     "name": "Stylized_upper_lash_1",
+     "type": "MESH",
+     "visible": false
+    },
+    {
+     "name": "Eyelid_R_upper",
+     "type": "MESH",
+     "visible": false
+    },
+    {
+     "name": "Eyelid_R_lower",
+     "type": "MESH",
+     "visible": false
+    },
+    {
+     "name": "Eyelid_L_upper",
+     "type": "MESH",
+     "visible": false
+    },
+    {
+     "name": "Eyelid_L_lower",
+     "type": "MESH",
+     "visible": false
+    },
+    {
+     "name": "Stylized_upper_lash_0.001",
+     "type": "EMPTY",
+     "visible": false
+    },
+    {
+     "name": "Stylized_upper_lash_1.001",
+     "type": "EMPTY",
+     "visible": false
+    },
+    {
+     "name": "Eyelid_R_upper.001",
+     "type": "EMPTY",
+     "visible": false
+    },
+    {
+     "name": "Eyelid_R_lower.001",
+     "type": "EMPTY",
+     "visible": false
+    },
+    {
+     "name": "Eyelid_L_upper.001",
+     "type": "EMPTY",
+     "visible": false
+    },
+    {
+     "name": "Eyelid_L_lower.001",
+     "type": "EMPTY",
+     "visible": false
+    },
+    {
+     "name": "Icosphere",
+     "type": "MESH",
+     "visible": false
+    }
+   ],
+   "hidden_meshes": [
+    "Stylized_upper_lash_0",
+    "Stylized_upper_lash_1",
+    "Eyelid_R_upper",
+    "Eyelid_R_lower",
+    "Eyelid_L_upper",
+    "Eyelid_L_lower",
+    "Icosphere"
+   ],
+   "visible_meshes": [
+    "b3009adc_9469_426a_a5c4_db407b27e1d3 (main body)",
+    "V52_fixed_curve_and_iris_1",
+    "V52_fixed_curve_and_iris_2"
+   ],
+   "note": "Only the main body and the two iris meshes are visible by default. All eyelid and stylized-lash geometry is hidden, and an unrelated Icosphere (r=1, at origin) is present but hidden. Hierarchy: RootNode/Node_0 empties + Armature; meshes carry Armature modifiers."
+  },
+  "2": {
+   "summary": "Mesh geometry per object (raw mesh data; evaluated centres/dims in metres).",
+   "per_mesh": {
+    "b3009adc_9469_426a_a5c4_db407b27e1d3": {
+     "verts": 43281,
+     "polys": 25767,
+     "loop_triangles": 25767,
+     "nonmanifold_edges": 40573,
+     "loose_verts": 0,
+     "degenerate_faces": 2
+    },
+    "V52_fixed_curve_and_iris_1": {
+     "verts": 7170,
+     "polys": 14112,
+     "loop_triangles": 14112,
+     "nonmanifold_edges": 224,
+     "loose_verts": 0,
+     "degenerate_faces": 0
+    },
+    "V52_fixed_curve_and_iris_2": {
+     "verts": 7170,
+     "polys": 14112,
+     "loop_triangles": 14112,
+     "nonmanifold_edges": 224,
+     "loose_verts": 0,
+     "degenerate_faces": 0
+    },
+    "Stylized_upper_lash_0": {
+     "verts": 552,
+     "polys": 828,
+     "loop_triangles": 828,
+     "nonmanifold_edges": 270,
+     "loose_verts": 0,
+     "degenerate_faces": 0
+    },
+    "Stylized_upper_lash_1": {
+     "verts": 552,
+     "polys": 828,
+     "loop_triangles": 828,
+     "nonmanifold_edges": 270,
+     "loose_verts": 0,
+     "degenerate_faces": 0
+    },
+    "Eyelid_R_upper": {
+     "verts": 2425,
+     "polys": 4608,
+     "loop_triangles": 4608,
+     "nonmanifold_edges": 240,
+     "loose_verts": 0,
+     "degenerate_faces": 0
+    },
+    "Eyelid_R_lower": {
+     "verts": 2425,
+     "polys": 4608,
+     "loop_triangles": 4608,
+     "nonmanifold_edges": 240,
+     "loose_verts": 0,
+     "degenerate_faces": 0
+    },
+    "Eyelid_L_upper": {
+     "verts": 2425,
+     "polys": 4608,
+     "loop_triangles": 4608,
+     "nonmanifold_edges": 240,
+     "loose_verts": 0,
+     "degenerate_faces": 0
+    },
+    "Eyelid_L_lower": {
+     "verts": 2425,
+     "polys": 4608,
+     "loop_triangles": 4608,
+     "nonmanifold_edges": 240,
+     "loose_verts": 0,
+     "degenerate_faces": 0
+    },
+    "Icosphere": {
+     "verts": 42,
+     "polys": 80,
+     "loop_triangles": 80,
+     "nonmanifold_edges": 0,
+     "loose_verts": 0,
+     "degenerate_faces": 0
+    }
+   },
+   "note": "All faces are triangles. Vertices are split per face (triangle-soup style): the main body has 43,281 verts for 25,767 triangles and 40,573 non-manifold edges by index, i.e. it is NOT welded quad edit topology. No loose vertices anywhere. Main body has 2 degenerate (zero-area) faces. Iris/eyelid shells are open surfaces (208-270 non-manifold boundary edges each), consistent with curved-shell eye design rather than closed solids."
+  },
+  "3": {
+   "summary": "Materials and textures of original/model.glb. All textures are embedded/packed; no missing textures.",
+   "materials": {
+    "Stylized_lash_brown": {
+     "base_color_rgba": [
+      0.065,
+      0.026,
+      0.017,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "images": []
+    },
+    "V43_skin_0": {
+     "base_color_rgba": [
+      0.8,
+      0.8,
+      0.8,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "images": [
+      {
+       "name": "V62_side_skin_20",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": true
+      }
+     ]
+    },
+    "V43_skin_6": {
+     "base_color_rgba": [
+      0.8,
+      0.8,
+      0.8,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "images": [
+      {
+       "name": "V62_side_skin_22",
+       "size": [
+        384,
+        128
+       ],
+       "packed": true
+      }
+     ]
+    },
+    "V43_skin_7": {
+     "base_color_rgba": [
+      0.8,
+      0.8,
+      0.8,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "images": [
+      {
+       "name": "V62_side_skin_23",
+       "size": [
+        384,
+        128
+       ],
+       "packed": true
+      }
+     ]
+    },
+    "V43_skin_8": {
+     "base_color_rgba": [
+      0.8,
+      0.8,
+      0.8,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "images": [
+      {
+       "name": "V62_side_skin_24",
+       "size": [
+        384,
+        128
+       ],
+       "packed": true
+      }
+     ]
+    },
+    "V43_skin_9": {
+     "base_color_rgba": [
+      0.8,
+      0.8,
+      0.8,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "images": [
+      {
+       "name": "V62_side_skin_25",
+       "size": [
+        384,
+        128
+       ],
+       "packed": true
+      }
+     ]
+    },
+    "V52_curve_1": {
+     "base_color_rgba": [
+      0.8,
+      0.8,
+      0.8,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "images": [
+      {
+       "name": "V23_complete_iris_3",
+       "size": [
+        768,
+        768
+       ],
+       "packed": true
+      }
+     ]
+    },
+    "V52_curve_2": {
+     "base_color_rgba": [
+      0.8,
+      0.8,
+      0.8,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "images": [
+      {
+       "name": "V23_complete_iris_4",
+       "size": [
+        768,
+        768
+       ],
+       "packed": true
+      }
+     ]
+    },
+    "V53_shared_iris": {
+     "base_color_rgba": [
+      0.8,
+      0.8,
+      0.8,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "images": [
+      {
+       "name": "V54_shared_iris_centered_pupil",
+       "size": [
+        1024,
+        1024
+       ],
+       "packed": true
+      }
+     ]
+    },
+    "V65_ContinuousSkin_0": {
+     "base_color_rgba": [
+      0.8,
+      0.8,
+      0.8,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "images": [
+      {
+       "name": "V65_StaticSkin_0",
+       "size": [
+        659,
+        565
+       ],
+       "packed": true
+      }
+     ]
+    },
+    "V65_ContinuousSkin_1": {
+     "base_color_rgba": [
+      0.8,
+      0.8,
+      0.8,
+      1.0
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "images": [
+      {
+       "name": "V65_StaticSkin_1",
+       "size": [
+        659,
+        565
+       ],
+       "packed": true
+      }
+     ]
+    }
+   },
+   "note": "11 materials, 10 images, all packed. Skin is texture-driven (Principled base colour is the default 0.8 grey, metallic 0.0, roughness 0.9). Main skin texture V62_side_skin_20 is 4096x4096. Iris uses V23_complete_iris (768x768) + shared V54_shared_iris_centered_pupil (1024x1024). Stylized_lash_brown is an untextured dark brown (roughness 0.85). These are plain PBR materials: no toon/cel shader, no outline setup."
+  },
+  "4": {
+   "summary": "Rig and animation of original/model.glb.",
+   "armature": "Armature",
+   "bone_count": 67,
+   "bone_names": [
+    "mixamorig:Hips",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftToeBase",
+    "mixamorig:LeftToe_End",
+    "mixamorig:RightUpLeg",
+    "mixamorig:RightLeg",
+    "mixamorig:RightFoot",
+    "mixamorig:RightToeBase",
+    "mixamorig:RightToe_End",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2",
+    "mixamorig:LeftShoulder",
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand",
+    "mixamorig:LeftHandIndex1",
+    "mixamorig:LeftHandIndex2",
+    "mixamorig:LeftHandIndex3",
+    "mixamorig:LeftHandIndex4",
+    "mixamorig:LeftHandMiddle1",
+    "mixamorig:LeftHandMiddle2",
+    "mixamorig:LeftHandMiddle3",
+    "mixamorig:LeftHandMiddle4",
+    "mixamorig:LeftHandPinky1",
+    "mixamorig:LeftHandPinky2",
+    "mixamorig:LeftHandPinky3",
+    "mixamorig:LeftHandPinky4",
+    "mixamorig:LeftHandRing1",
+    "mixamorig:LeftHandRing2",
+    "mixamorig:LeftHandRing3",
+    "mixamorig:LeftHandRing4",
+    "mixamorig:LeftHandThumb1",
+    "mixamorig:LeftHandThumb2",
+    "mixamorig:LeftHandThumb3",
+    "mixamorig:LeftHandThumb4",
+    "mixamorig:Neck",
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "Eye_R",
+    "Eye_L",
+    "mixamorig:RightShoulder",
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand",
+    "mixamorig:RightHandIndex1",
+    "mixamorig:RightHandIndex2",
+    "mixamorig:RightHandIndex3",
+    "mixamorig:RightHandIndex4",
+    "mixamorig:RightHandMiddle1",
+    "mixamorig:RightHandMiddle2",
+    "mixamorig:RightHandMiddle3",
+    "mixamorig:RightHandMiddle4",
+    "mixamorig:RightHandPinky1",
+    "mixamorig:RightHandPinky2",
+    "mixamorig:RightHandPinky3",
+    "mixamorig:RightHandPinky4",
+    "mixamorig:RightHandRing1",
+    "mixamorig:RightHandRing2",
+    "mixamorig:RightHandRing3",
+    "mixamorig:RightHandRing4",
+    "mixamorig:RightHandThumb1",
+    "mixamorig:RightHandThumb2",
+    "mixamorig:RightHandThumb3",
+    "mixamorig:RightHandThumb4"
+   ],
+   "vertex_groups_per_mesh": "67 (one per bone) on every character mesh; 0 on Icosphere",
+   "shape_keys": {
+    "main_body": [
+     "Basis",
+     "OpenContour_R",
+     "OpenContour_L"
+    ],
+    "iris_each": "33 keys: Basis, Yneg/Ypos/Zneg/Zpos + 4 combined, plus dir0-dir7 fraction25/50/75 gaze keys",
+    "eyelids_and_stylized_lash_each": [
+     "Basis",
+     "Blink",
+     "BlinkMid",
+     "OpenContour"
+    ]
+   },
+   "actions": [
+    {
+     "name": "Blink_Test",
+     "frame_range": [
+      0.0,
+      11.519999504089355
+     ]
+    },
+    {
+     "name": "EyeDiagonal_Curve_Test",
+     "frame_range": [
+      0.0,
+      96.0
+     ]
+    },
+    {
+     "name": "EyePitch_Test",
+     "frame_range": [
+      0.0,
+      96.0
+     ]
+    },
+    {
+     "name": "EyeYaw_Test",
+     "frame_range": [
+      0.0,
+      96.0
+     ]
+    },
+    {
+     "name": "Wink_L_Test",
+     "frame_range": [
+      0.0,
+      11.519999504089355
+     ]
+    },
+    {
+     "name": "Wink_R_Test",
+     "frame_range": [
+      0.0,
+      11.519999504089355
+     ]
+    }
+   ],
+   "note": "Existing facial functionality is present in the baseline itself: Eye_R/Eye_L bones, iris gaze shape-key system (33 keys per iris), eyelid Blink/BlinkMid/OpenContour keys, main-body OpenContour_L/R keys, and 6 test actions (Blink_Test, Wink_L_Test, Wink_R_Test frames 0-11.52; EyeYaw/EyePitch/EyeDiagonal_Curve_Test frames 0-96). These were recorded as data presence; dynamic playback in a target engine was not tested."
+  },
+  "5": {
+   "summary": "Scale and units.",
+   "unit_system": "METRIC",
+   "unit_scale": 1.0,
+   "main_body_bbox_m": {
+    "centre": [
+     0.0,
+     0.0,
+     0.49976
+    ],
+    "dims_xyz": [
+     0.68115,
+     0.16748,
+     0.99951
+    ]
+   },
+   "note": "Main body: width X 0.68115 m, depth Y 0.16748 m, height Z 0.99951 m (z from 0.0 to ~1.0), origin at ground centre between the feet, front facing -Y. Total height is normalised to 1.0 m, so real-world scale must be set by a later stage if needed. Rest pose is an A-pose matching the reference front view."
+  },
+  "6": {
+   "summary": "Face and eyes (evaluated centres/dims, metres).",
+   "iris_R": {
+    "centre": [
+     -0.02708,
+     -0.01929,
+     0.90734
+    ],
+    "dims": [
+     0.0307,
+     0.01531,
+     0.02204
+    ]
+   },
+   "iris_L": {
+    "centre": [
+     0.02708,
+     -0.01928,
+     0.90734
+    ],
+    "dims": [
+     0.0307,
+     0.0153,
+     0.02204
+    ]
+   },
+   "note": "Iris pair is symmetric: centres x = -0.02708 / +0.02708, z = 0.90734 both, dims equal (0.0307 x 0.0153 x 0.0220). Eyelids (hidden) are NOT symmetric in depth: Eyelid_R_upper centre y=-0.02160 vs Eyelid_L_upper y=-0.02757 (~6 mm difference), and their Y dims differ (0.02013 vs 0.01039). Stylized lashes (hidden) are also asymmetric: _0 centre x=-0.03038 width 0.02829 vs _1 centre x=+0.02620 width 0.03247. In the default render the visible eyelash band and eyelid crease come from the main-body skin texture/patches, not from the hidden lash/eyelid geometry. No hair geometry exists (bald), matching the reference drawings."
+  },
+  "7": {
+   "summary": "Comparison with the old models (all four files verified by size + SHA-256 before inspection; all match task.md).",
+   "old_models": {
+    "working/character.blend": {
+     "counts": {
+      "objects_total": 37,
+      "mesh_count": 14,
+      "verts_total": 63729,
+      "polys_total": 60716
+     },
+     "images": 17,
+     "materials": 14,
+     "note": "Edit master of the old pipeline: same replaced eye region as diagnostic.glb (main body 39,909 v / 19,576 polys with source_body_eye_residue_cleanup + new_source_skin_-1/1 materials; iris 4,938 v / 8,864 polys with IrisCelPreview material), grown Incremental_LashRoot pair (1,174 v each, visible), 10 authoring cameras, and the 4 reference images packed. 37 objects total."
+    },
+    "working/diagnostic.glb": {
+     "counts": {
+      "objects_total": 27,
+      "mesh_count": 14,
+      "verts_total": 61720,
+      "polys_total": 61663
+     },
+     "images": 12,
+     "materials": 13,
+     "note": "GLB export of the old work: main body 39,909 v / 20,487 tris (eye-region skin replaced), iris 4,938 v / 9,664 tris positioned ~4.6 mm forward of baseline (centre y -0.02391 vs -0.01929) and larger; adds visible Incremental_LashRoot pair (167 v / 172 v - asymmetric counts) and hidden SourceDesign_UpperLash pair."
+    },
+    "reference/diagnostic_202612021717.glb": {
+     "counts": {
+      "objects_total": 25,
+      "mesh_count": 12,
+      "verts_total": 61381,
+      "polys_total": 61167
+     },
+     "images": 12,
+     "materials": 13,
+     "note": "Same geometry/materials as working/diagnostic.glb except: no Incremental_LashRoot pair (verts total 61,381 = diagnostic 61,720 - 339) and the SourceDesign_UpperLash pair is VISIBLE instead of hidden."
+    }
+   },
+   "common_to_all": "Identical 67-bone armature (same bone names, incl. Eye_R/Eye_L), identical 6 facial test actions, identical main-body bounding box (0.68115 x 0.16748 x 0.99951 m) and the same hidden Stylized_upper_lash/Eyelid parts with identical geometry. Differences are confined to the eye region: baseline keeps the original V43/V52/V65 skin+iris set (main body 43,281 v / 25,767 tris; iris 7,170 v / 14,112 tris), old models replace it with the new_source_skin/SourceDesign set."
+  },
+  "8": {
+   "summary": "Comparison with the reference images (visually inspected all four).",
+   "reference_contents_actual": {
+    "reference/ph3_00078_.png": "FRONT view, A-pose",
+    "reference/ph3_00084_.png": "SIDE view (facing left)",
+    "reference/ph3_00084_1.png": "SIDE view (facing right)",
+    "reference/ph3_00087_.png": "BACK view"
+   },
+   "note": "task.md labels all four reference images incorrectly (it calls ph3_00078_ a side view, ph3_00084_/ph3_00084_1 front views, and ph3_00087_ a side view). Agreements: bald head, white bra/panties, A-pose, body proportions, blue irises, thin eyebrows, small nose/mouth all match the baseline. Differences are listed in discrepancies."
+  }
+ },
+ "discrepancies": [
+  "Reference-image labels in working/task.md (and AGENTS.md) are wrong for all four files: ph3_00078_.png is actually the FRONT view, ph3_00084_.png a LEFT side view, ph3_00084_1.png a RIGHT side view, and ph3_00087_.png the BACK view. Using the documented labels for registration would misalign every comparison.",
+  "6 of the 10 meshes in original/model.glb are hidden on import (Stylized_upper_lash_0/1 and Eyelid_R/L upper/lower), so the geometric eyelids/lashes are not part of the default visible/rendered state; the rendered lash band comes from skin texture. An unrelated hidden Icosphere is also embedded.",
+  "Hidden eyelid geometry is asymmetric in depth: Eyelid_R_upper centre y=-0.02160 vs Eyelid_L_upper y=-0.02757 (~6 mm), with different Y extents (0.02013 vs 0.01039). Hidden stylized lashes are asymmetric in position and width (centre x -0.03038/width 0.02829 vs +0.02620/0.03247). Iris pair, by contrast, is symmetric.",
+  "Main body topology is split-vertex triangle soup (43,281 verts / 25,767 tris, 40,573 non-manifold edges by index), not welded quad edit topology; it also contains 2 degenerate zero-area faces. It is a display/export mesh, not an edit-ready mesh.",
+  "Render behaviour differs from the reference drawings: the references are cel-shaded with dark outlines and flat shadow bands (strong cheek blush, hard shadow under chin/bust), while the baseline materials are plain PBR (metallic 0.0, roughness 0.9) and a Cycles render gives soft shading with no outline and much weaker blush/shadow. The baseline alone does not reproduce the cel look.",
+  "The baseline mouth in the front render is a short flat neutral line, while the reference front shows a small smiling mouth; expression difference at rest.",
+  "Old models must not be used as the baseline (confirmed by measurement): in working/diagnostic.glb and character.blend the eye-region skin is replaced (rectangular patch seams are visible around the eyes in the front render), the iris meshes are smaller (4,938 v / 9,664 tris vs 7,170 v / 14,112 tris) and sit ~4.6 mm further forward, and extra lash parts (Incremental_LashRoot with asymmetric 167/172 verts, SourceDesign_UpperLash) exist only there.",
+  "Total height is normalised to 1.0 m in all models; no real-world body scale is encoded."
+ ],
+ "render": {
+  "front_png": "working/comparison.png",
+  "resolution": "1024x1024",
+  "blender_version": "5.1.2"
+ },
+ "conclusion": "baseline_needs_fix"
+}
