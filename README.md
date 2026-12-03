@@ -2,7 +2,7 @@
 
 ## GPT / Muse 連携セットアップ（2026-12-03 JST）
 
-GPT は GitHub の AGENTS.md / README.md を取得し、LFSポインタの編集正本・原本の識別情報を確認した。実体は今回未取得。GPT は設計・合否管理、Muse は Blender 実作業。固定指示 `working/task.md`（SETUP-001）を発行。結果は `muse-work` ブランチの `working/muse_result.json` と固定比較画像に返す。接続試験待ち（Muse 認証・実行・結果取得は未検証）。モデル変更なし、工程01未合格。顔全体復元を最優先とする既存の再開点は維持。初回試験は読込・描画のみ、正式データの変更禁止。自動起動・追加有料APIは未設定。
+GPT は GitHub の AGENTS.md / README.md を取得し、LFSポインタの編集正本・原本の識別情報を確認した。実体は今回未取得。GPT は設計・合否管理、Muse は Blender 実作業。固定指示 `working/task.md`（SETUP-001）を発行。結果は `muse-work` ブランチの `working/muse_result.json` と固定比較画像に返す。Muse のブラウザ認証・3ファイル読取は報告済み。CLI/LFS 実体取得、Blender 実行、結果返却は未検証。SETUP-001 revision 2 にて、モデルは読取専用、検証結果の作成・muse-work への限定 push は許可と明記。旧版・チャットとの解釈差は revision 2 で解消する。モデル変更なし、工程01未合格。顔全体復元を最優先とする既存の再開点は維持。初回試験はモデルの読込・解析・描画と検証成果物の作成・限定返却のみ、正式データの変更禁止。自動起動・追加有料APIは未設定。
 
 
 ## 現在の引き継ぎ（工程01・両側の静止目元）
