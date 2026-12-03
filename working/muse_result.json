@@ -1,152 +1,347 @@
 {
  "task_id": "STAGE01-EYES-001",
- "revision": 1,
+ "revision": 2,
  "status": "RESULT_READY",
- "judgement": "GPT decides pass/fail. Stage 02+ was not started.",
  "input": {
-  "main_commit": "4a93aa0",
-  "production_baseline": "original/model.glb",
-  "original_glb_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-  "original_glb_bytes": 117284996,
-  "original_glb_unchanged": true,
-  "registration": "stage-00 rev3 fixed registration reused unchanged (orthographic 3120 px/m, translation only)"
- },
- "deliverables": {
-  "working/character_rebase.blend": {
+  "main_commit": "568904f",
+  "original_model_glb_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+  "original_model_glb_bytes": 117284996,
+  "resume_base": {
+   "path": "working/character_rebase.blend (rev1 result, muse-work ec85297)",
    "sha256": "acd62845a7818bd4bef38f8c8f29d10f9cbbfea23165181fc084dee748c5ac56",
-   "bytes": 11172481
+   "bytes": 11172481,
+   "verification": "re-fetched from muse-work and SHA-256 matched before resuming"
   },
-  "working/diagnostic_rebase.glb": {
-   "sha256": "342ea2b965f4a44b812d692d5bd82ed41c6aefa709f8196b0bd944c402dc14d8",
-   "bytes": 18228488
-  },
-  "working/comparison.png": {
-   "sha256": "fe452ca810ad7d1568dad0ac8c73edc1e057df5d3c9dccc7ca36b88f9e3953ff",
-   "bytes": 1315781
-  },
-  "scripts/muse_stage01.py": {
-   "sha256": "4bd2daca9744e665f7dc60cec2e001afa92e34294233d2644d223bb2f2c0b712",
-   "bytes": 51324
-  }
+  "references_sha256_stage00": "ph3_00078_/ph3_00084_/ph3_00084_1/ph3_00087_ as recorded in stage 00 (unchanged)",
+  "main_head_at_return": "6f940be (README-only change after the rev2 task text at 568904f: records the rev1 rejection and the structural-repair restart point; task.md/AGENTS.md unchanged)"
  },
- "approach": {
-  "skin_editing": "NONE. The stage-00 candidate (outer 2720-face V65 patch component per eye) was NOT edited: the fit was achieved with independent parts only, so no skin-edit justification was required. Candidate and inner layers remain byte-identical (main mesh fingerprint identical, see protection).",
-  "shells": "V52 iris shells kept; a smooth falloff squash S=(0.97, 1.0, 0.90) about pivot z=0.9138 was applied identically to Basis + all 33 shape-key blocks of both shells (weights/UV/materials/counts untouched), reducing the visible-iris height toward the reference while keeping the periphery (seal against the skin opening) unchanged.",
-  "lash_bands": "Stylized_upper_lash_0/_1 rebuilt as solid ribbons following a smoothed local-space skin depth field: lower edge from d=-16.0mm (inner tip, z 0.9058) through z 0.9110 at centre to d=+17.6mm (outer flick, z 0.9136); width 0.2mm at the tips to 2.6-2.9mm at centre/outer; front layer +0.55mm / back layer -0.45mm from the skin surface with side walls and end caps. Covers the painted lash lines of the protected patches at both corners in front view.",
-  "upper_lids": "Eyelid_L/R_upper rebuilt as 3-row skin bands directly above the lash upper edge (step 1.5mm, surface offset +0.18mm tapering to +0.05mm), footprint extended ~2.5mm beyond the lash span at both ends.",
-  "lower_lids": "Eyelid_L/R_lower rebuilt as 2-row bands hugging the lower rim (curve z 0.9006-0.9032, span +/-13.5mm, offsets +0.16/+0.06mm).",
-  "uv_weights": "UVs and skin weights of new geometry sampled from the nearest skin vertices; every rebuilt object carries the full 67-group list of the rig and its original Armature modifier and material.",
-  "shape_keys": "Each rebuilt object: Basis + OpenContour (= Basis) + procedural BlinkMid/Blink (0.38 rad fold about the eye centre for lash and upper lid; +0.8mm lift for the lower lid). All non-Basis values are stored at 0.0. These are placeholders: final blink/gaze quality is stage 05.",
-  "collection_fix": "The imported lids/lashes sit in the 'Orphan Nodes' collection, which is EXCLUDED from the view layer; their shape keys do not evaluate there (verified for the originals too - an import artefact). The rebuilt objects were placed in the Scene Collection with the main mesh, shells and armature, and their keys evaluate (verified on the saved file).",
-  "icosphere": "Removed from the blend (Blender glTF-import artefact, not present in the GLB; it reappears on any reimport)."
+ "method_summary": {
+  "diagnosis": [
+   "V65 patch layers identified by component-coloured renders and sections: comp0 (2720 faces) = main patch surface carrying the painted lash design; comp1 (480) = strip along the upper opening rim; comp2 (350/352) = outer frame plate overlapping body skin — its boundary is the visible rectangular seam and its top-outer spike is the side-view 'flag'. Only comp0 is in the editable candidate; comp1/comp2 were not touched.",
+   "The painted lash band was mapped to 3D through the patch UVs (dark-face centroids): per-eye envelope d(ear+) -11..+18mm, lower edge -0.5..+4.6mm, upper +7.6..+8.8mm rel. shell centre, with a downward spike at d~+15. rev1's band missed the spike and peaked ~1.5mm below the painted top edge — the direct cause of the double contours.",
+   "Combination renders (skin only / components coloured / rev1 state) and sagittal+top sections were used to identify occlusion relations before designing.",
+   "Shell depth test: shifting both shells 0.6mm deeper did NOT reduce side iris height (outline means worsened slightly) — rejected with evidence; the side excess is bounded by the disc's own Z extent inside the protected opening, not by rim occlusion."
+  ],
+  "implementation": [
+   "Iris shells: additional falloff squash on Basis + all 33 key blocks of both shells (relative Z x0.96, X x0.985; totals vs original ~ Z 0.864 / X 0.955, pivot and falloff field as rev1). Periphery weight 0 = seal preserved; UVs/weights/materials/counts unchanged (hash-verified).",
+   "Lash band v2: silhouette = painted 3D envelope (coverage-clamped: hi >= painted hi + 0.25mm, lo <= painted lo + 0.30mm) smoothed analytically, unioned with the reference envelope converted to eye-local coordinates (reference iris-centroid offset h +3.4..3.5mm removed). Built as a seated solid: 6 across-rows, belly +0.27mm, edges +0.05..0.08mm, back -0.45mm, plus a two-row root skirt diving behind the rim that deepens toward the ear side (side-view occlusion) without covering the front iris. Quads throughout.",
+   "Upper lids v2: 5 rows sampled from the RAW (unsmoothed) skin depth field so the lid hugs the true Tripo surface (the smoothed field let the skin poke through and break the crease into dashes — diagnosed by isolation renders and fixed). A dark crease band is integrated into the lid grid as a second material between the hi+2.15 and hi+2.65 rows — seated by construction, no separate floating strip.",
+   "Lower lids v2: seated rim strips (3 rows, lens profile) on the raw field along the lower rim curve.",
+   "Weights: nearest-skin-vertex sample smoothed along each row (not a bare single-vertex copy); UVs from the nearest skin face; every rebuilt object keeps its original material(s), Armature modifier, full 67-group list, and is parented to the Armature object with identity basis exactly like the originals (an early rev2 build without this parenting rendered nowhere — caught by the parts-only render and by evaluated-centroid gates now printed by the builder).",
+   "Shape keys on all rebuilt parts: Basis + OpenContour + provisional BlinkMid/Blink (rev1 fold method; shipped values 0.0). Blink final quality is stage 05; compatibility with the existing actions and the shells' 33 keys is preserved (verified below).",
+   "Skin editing: NONE in the end. The section-2.4 opening edit was evaluated and not needed: with the silhouette-derived seated band + skirt, the junction defects (double contour, floating, steps) are resolved without touching the candidate faces; the main mesh is therefore fully identical (stronger protection outcome). The aperture width itself (35.7mm) remains as authored."
+  ]
  },
  "measurements": {
-  "front": {
-   "anatomical_R_eye_screen_left": {
-    "iris_outline_mean_mm": 2.11,
-    "iris_outline_mean_mm_stage00_baseline": 2.34,
-    "iris_outline_max_mm": 6.26,
-    "iris_outline_mean_pct_of_eye_width": 5.9,
-    "unmatched_fraction_pct": {
-     "reference_over_2mm": 42.4,
-     "model_over_2mm": 45.8
-    },
-    "visible_iris_height_mm": {
-     "reference": 9.0,
-     "model": 9.4
-    },
-    "eye_width_mm": {
-     "reference": 30.7,
-     "model": 35.7
-    }
+  "definitions": {
+   "anatomy": "front view: the screen-left eye is the anatomical RIGHT eye (model -X); its inner canthus is on the image-right side of that eye, outer canthus image-left. Screen-right eye is anatomical LEFT, mirrored. Side views: front canthus = nose side, back canthus = ear side.",
+   "aperture": "the connected dark component that touches the (dilated) visible-iris region - skin shadows, nose, brow and outline strokes are separate components and are excluded",
+   "visible_iris": "blue-detector region with highlight/pupil holes filled; only the OUTER boundary is compared",
+   "empty_or_unshared": "any empty mask, missing component or <10 shared columns returns UNMEASURED with a reason - never 0"
+  },
+  "front_R": {
+   "iris_outline_mean_mm": 2.18,
+   "iris_outline_max_mm": 5.86,
+   "iris_outline_pct_of_eye_width": 6.7,
+   "unmatched_fraction_pct": {
+    "reference_points_over_2mm": 43.7,
+    "model_points_over_2mm": 48.0
    },
-   "anatomical_L_eye_screen_right": {
-    "iris_outline_mean_mm": 2.44,
-    "iris_outline_mean_mm_stage00_baseline": 2.67,
-    "iris_outline_max_mm": 6.02,
-    "iris_outline_mean_pct_of_eye_width": 6.8,
-    "unmatched_fraction_pct": {
-     "reference_over_2mm": 48.2,
-     "model_over_2mm": 47.8
-    },
-    "visible_iris_height_mm": {
-     "reference": 8.3,
-     "model": 8.6
-    },
-    "eye_width_mm": {
-     "reference": 31.3,
-     "model": 35.6
-    }
-   }
+   "eye_width_mm": {
+    "reference": 30.7,
+    "model": 32.8
+   },
+   "visible_iris_height_mm": {
+    "reference": 9.0,
+    "model": 8.1
+   },
+   "lid_margin_upper_edge_mean_mm": 4.3,
+   "lash_geometry_mean_mm": 3.27
+  },
+  "front_L": {
+   "iris_outline_mean_mm": 2.64,
+   "iris_outline_max_mm": 6.43,
+   "iris_outline_pct_of_eye_width": 8.1,
+   "unmatched_fraction_pct": {
+    "reference_points_over_2mm": 57.9,
+    "model_points_over_2mm": 50.0
+   },
+   "eye_width_mm": {
+    "reference": 31.3,
+    "model": 32.7
+   },
+   "visible_iris_height_mm": {
+    "reference": 8.3,
+    "model": 8.0
+   },
+   "lid_margin_upper_edge_mean_mm": 5.38,
+   "lash_geometry_mean_mm": 3.19
   },
   "side_screen_left": {
-   "visible_eye": {
-    "iris_outline_mean_mm": 1.04,
-    "iris_outline_mean_mm_stage00_baseline": 0.99,
-    "iris_outline_max_mm": 2.55,
-    "iris_outline_mean_pct_of_eye_width": 5.6,
-    "unmatched_fraction_pct": {
-     "reference_over_2mm": 1.3,
-     "model_over_2mm": 26.5
+   "iris_outline_mean_mm": 1.04,
+   "iris_outline_max_mm": 2.58,
+   "iris_outline_pct_of_eye_width": 6.5,
+   "unmatched_fraction_pct": {
+    "reference_points_over_2mm": 1.9,
+    "model_points_over_2mm": 26.2
+   },
+   "eye_width_mm": {
+    "reference": 17.8,
+    "model": 16.0
+   },
+   "visible_iris_height_mm": {
+    "reference": 6.9,
+    "model": 7.9
+   },
+   "lid_margin_upper_edge_mean_mm": 0.64,
+   "lash_geometry_mean_mm": 1.69
+  },
+  "side_screen_right": {
+   "iris_outline_mean_mm": 2.61,
+   "iris_outline_max_mm": 4.65,
+   "iris_outline_pct_of_eye_width": 16.2,
+   "unmatched_fraction_pct": {
+    "reference_points_over_2mm": 69.4,
+    "model_points_over_2mm": 63.6
+   },
+   "eye_width_mm": {
+    "reference": 17.8,
+    "model": 16.1
+   },
+   "visible_iris_height_mm": {
+    "reference": 6.5,
+    "model": 8.2
+   },
+   "lid_margin_upper_edge_mean_mm": 2.34,
+   "lash_geometry_mean_mm": 2.8
+  },
+  "rev1_comparison": {
+   "front_R_mean_mm": {
+    "rev1": 2.11,
+    "rev2": 2.18
+   },
+   "front_L_mean_mm": {
+    "rev1": 2.44,
+    "rev2": 2.64
+   },
+   "side_L_mean_mm": {
+    "rev1": 1.04,
+    "rev2": 1.04
+   },
+   "side_R_mean_mm": {
+    "rev1": 2.57,
+    "rev2": 2.61
+   }
+  },
+  "target_assessment": "Goal: main-contour mean <= 2% of eye width (0.61-0.71mm). NOT met in any view (front 6.5-8.1%, sides 6.5-16.2%). Front means are dominated by the aperture/disc horizontal extent (protected opening + painted aperture 35.7/35.6mm vs reference 30.7/31.3mm); visible iris HEIGHTS are close (front 8.1/8.0 vs 9.0/8.3; sides 7.9/8.2 vs 6.9/6.5). No diagonal reference exists, so no diagonal error is reported (diagonals are render-checked only)."
+ },
+ "structural_finding_head_frame": {
+  "method": "Full-frame registered render (2496x3360, 3120px/m, front du/dv of stage 00) of the rev1 state; visible-iris blob centroids compared with the reference image under the same registration.",
+  "reference_iris_centroids_px": [
+   [
+    1169.5,
+    446.0
+   ],
+   [
+    1322.2,
+    445.5
+   ]
+  ],
+  "model_rev1_iris_centroids_px": [
+   [
+    1172.4,
+    459.5
+   ],
+   [
+    1331.4,
+    459.8
+   ]
+  ],
+  "conclusion": "The reference's visible irises sit ~4.3-4.6mm higher and ~1-3mm closer together than the model's in the head frame, while eye-to-chin distances match (167px both). It is the placement of the whole eye assembly (opening + shell + painted design, mutually consistent) relative to the skull. Eye-local measurements (stage-00 method) re-anchor per eye and therefore do not show it. Relocating the assembly would require moving the skin opening and the eye bones — both protected — so it was NOT attempted; it is recorded here for GPT's decision. All rev2 fitting is inside the existing opening."
+ },
+ "protection_verification": {
+  "method": "Full fingerprints (s02_verify2.py, parameterised paths): complete packed-byte SHA-256 and full-pixel SHA-256 per image; full fcurve/keyframe/interpolation hashes per action; per-bone parent/head/tail/matrix_local; main-mesh verts/polys/UV/loop-normals/slot-face hashes. Fresh GLB import vs final blend.",
+  "images_equal": true,
+  "images_count": 10,
+  "actions_equal": true,
+  "actions_detail": {
+   "Wink_R_Test": true,
+   "Wink_L_Test": true,
+   "EyePitch_Test": true,
+   "Blink_Test": true,
+   "EyeDiagonal_Curve_Test": true,
+   "EyeYaw_Test": true
+  },
+  "bones_equal": true,
+  "main_mesh_equal": true,
+  "shells": "Only shape-key vertex data changed (33/33 blocks per shell, the intended squash). UV hash eacfbaf1c4e8a629 and weights hash ab3c66945973e399 identical to the fresh import for both shells; vertex counts unchanged (7170).",
+  "objects_added_removed": {
+   "removed": [
+    "Icosphere (Blender import artefact, as in rev1)"
+   ],
+   "added": []
+  },
+  "key_evaluation_on_saved_file": {
+   "Stylized_upper_lash_0": {
+    "verts": 976,
+    "blink_centroid_shift_mm": 1.806
+   },
+   "Stylized_upper_lash_1": {
+    "verts": 976,
+    "blink_centroid_shift_mm": 1.845
+   },
+   "Eyelid_R_upper": {
+    "verts": 305,
+    "blink_centroid_shift_mm": 3.974
+   },
+   "Eyelid_R_lower": {
+    "verts": 222,
+    "blink_centroid_shift_mm": 0.8
+   },
+   "Eyelid_L_upper": {
+    "verts": 305,
+    "blink_centroid_shift_mm": 3.968
+   },
+   "Eyelid_L_lower": {
+    "verts": 222,
+    "blink_centroid_shift_mm": 0.8
+   }
+  },
+  "deformation_check": {
+   "bone": "mixamorig:Head",
+   "rotation_rad_z": 0.21,
+   "part_centroid_motion_mm": {
+    "Stylized_upper_lash_0": 12.42,
+    "Stylized_upper_lash_1": 10.3,
+    "Eyelid_R_upper": 13.52,
+    "Eyelid_R_lower": 11.05,
+    "Eyelid_L_upper": 11.46,
+    "Eyelid_L_lower": 8.23,
+    "V52_fixed_curve_and_iris_1": 11.59
+   },
+   "note": "All rebuilt parts and the shell track the head bone coherently (8.2-13.5mm vs shell 11.6mm, spread from position relative to the axis); no part is left behind or detached."
+  }
+ },
+ "glb_image_correspondence": {
+  "original_glb_images": 39,
+  "original_glb_image_bytes_total": 49335942,
+  "used_by_mesh_primitives": [
+   "V23_complete_iris_3",
+   "V23_complete_iris_4",
+   "V54_shared_iris_centered_pupil",
+   "V62_side_skin_20",
+   "V62_side_skin_22",
+   "V62_side_skin_23",
+   "V62_side_skin_24",
+   "V62_side_skin_25",
+   "V65_StaticSkin_0",
+   "V65_StaticSkin_1"
+  ],
+  "not_used_by_any_primitive_count": 29,
+  "not_used_bytes": 43098147,
+  "detail": "Full per-image SHA-256/bytes/usage table was computed (s02/glb_images.json in the working records; summary in the reproduce script's verify phase). The 29 unused images (incl. eight ~5.65MB 4K trial textures: Local_lash_texture_trial_4K, Local_eye_skin_v5_4K, Local_eye_skin_v15_4K, Local_eye_skin_v14_4K, V31_local_corner_cleanup_4K, V37_upper_eye_skin_blend_4K, V38_legacy_dark_blue_eye_cleanup_4K, V54_shared_iris_centered_pupil_with_reflection_removed) belong to materials that no mesh primitive references; Blender's importer therefore keeps exactly the 10 used images, and its exporter re-encodes them (e.g. V62_side_skin_20 5.67MB PNG -> 0.35MB), which with buffer re-encoding explains the diagnostic GLB size (117,284,996 -> 19,237,348 bytes). No used image or action was lost.",
+  "export_glb_reload": {
+   "mesh_objects": 10,
+   "bones": 67,
+   "objects": {
+    "Eyelid_L_lower": {
+     "verts": 880,
+     "polys": 440,
+     "shape_keys": 4
     },
-    "visible_iris_height_mm": {
-     "reference": 6.9,
-     "model": 8.6
+    "Eyelid_L_upper": {
+     "verts": 960,
+     "polys": 480,
+     "shape_keys": 4
     },
-    "eye_width_mm": {
-     "reference": 17.8,
-     "model": 18.7
+    "Eyelid_R_lower": {
+     "verts": 880,
+     "polys": 440,
+     "shape_keys": 4
+    },
+    "Eyelid_R_upper": {
+     "verts": 960,
+     "polys": 480,
+     "shape_keys": 4
+    },
+    "Stylized_upper_lash_0": {
+     "verts": 3896,
+     "polys": 1948,
+     "shape_keys": 4
+    },
+    "Stylized_upper_lash_1": {
+     "verts": 3896,
+     "polys": 1948,
+     "shape_keys": 4
+    },
+    "b3009adc_9469_426a_a5c4_db407b27e1d3.001": {
+     "verts": 43281,
+     "polys": 25767,
+     "shape_keys": 3
+    },
+    "V52_fixed_curve_and_iris_1.001": {
+     "verts": 7170,
+     "polys": 14112,
+     "shape_keys": 33
+    },
+    "V52_fixed_curve_and_iris_2.001": {
+     "verts": 7170,
+     "polys": 14112,
+     "shape_keys": 33
+    },
+    "Icosphere": {
+     "verts": 42,
+     "polys": 80,
+     "shape_keys": 0
     }
    }
   },
-  "side_screen_right": {
-   "visible_eye": {
-    "iris_outline_mean_mm": 2.57,
-    "iris_outline_mean_mm_stage00_baseline": 2.41,
-    "iris_outline_max_mm": 4.7,
-    "iris_outline_mean_pct_of_eye_width": 13.7,
-    "unmatched_fraction_pct": {
-     "reference_over_2mm": 66.9,
-     "model_over_2mm": 64.5
-    },
-    "visible_iris_height_mm": {
-     "reference": 6.5,
-     "model": 9.2
-    },
-    "eye_width_mm": {
-     "reference": 17.8,
-     "model": 18.8
-    }
-   }
+  "export_glb_bytes": 19237348
+ },
+ "execution": {
+  "commands": [
+   "blender -b --disable-autoexec --factory-startup -P scripts/muse_stage01.py -- <phase> ... (see the script; phases: design, build, render, extras, measure, verify, finalize, sheet)",
+   "design: python3 s02_design.py (reference envelope + painted envelope -> band_design.json)",
+   "build: blender -b --disable-autoexec --factory-startup -P s02_build.py -- s02/resume_blend.blend s02/build_rev2.blend s02/band_design.json",
+   "render: blender -b --disable-autoexec --factory-startup -P s02_render.py -- s02/build_rev2.blend s02/reg2",
+   "extras: blender -b --disable-autoexec --factory-startup -P s02_extras.py -- s02/build_rev2.blend s02/reg2x",
+   "measure: python3 s02/meas_eye.py (stage-00 REGISTER-002 rev3 definitions, unchanged)",
+   "verify: blender -b --disable-autoexec --factory-startup -P s02_verify2.py -- fingerprint|compare <paths as arguments>",
+   "finalize: blender -b --disable-autoexec --factory-startup -P s02_finalize.py -- s02/build_rev2.blend s02/diagnostic_rebase.glb s02/finalize.json"
+  ],
+  "cameras": {
+   "registration": "orthographic 3120 px/m; front th/du/dv = 0/1252.7096/3285.2456; side-L 90/1183.4812/3266.0404; side-R -90/1308.5188/3260.7904; back 180/1241.67008/3251.00496 (stage-00 fixed)",
+   "eye_closeups": "ortho scale 0.115m, target (0,0,0.90734), azimuths 0/+90/-90 (measurement) and +/-45 (diagonals, extras)",
+   "full_face": "ortho scale 0.30m, target (0,0,0.90), azimuths 0/+90/-90/+45/-45/180",
+   "render": "Cycles CPU, Standard view transform, authored lights removed, one Sun (energy 3, rot (0.9,0.2,-2.6)), all shape keys 0, REST pose",
+   "cel": "Workbench unavailable in this VM (libEGL missing); the sheet's cel panel is a CPU posterisation of the textured render, labelled as an approximation — not an engine cel render"
   }
  },
- "target_assessment": {
-  "target": "main contours mean error <= 2% of eye width (front L/R and both sides)",
-  "met": false,
-  "summary": "Front iris-outline means improved over the stage-00 baseline (R 2.34->2.11mm, L 2.67->2.44mm) and front visible-iris heights are close (9.4 vs 9.0; 8.6 vs 8.3). The 2% target is not met in any view. The dominant residuals are structural, not tuning: (1) the reference is a 2D drawing whose visible iris is an outline convention - large unmatched fractions exist on BOTH sides (reference points themselves are 42-67% unmatched at the sides); (2) aperture width and the side-view iris height are bounded by the protected skin opening and the protected painted V65 patches, which stage 01 must not edit; (3) the side-R view carries the largest residual (13.7%). Numbers are reported as measured; per the task text, numbers alone do not decide the stage."
+ "outputs": {
+  "working/character_rebase.blend": {
+   "sha256": "a0bf8fb2a0b6edfa019be250f2288ffb6d0128877b5459aba7f0b040caa61367",
+   "bytes": 11212224
+  },
+  "working/diagnostic_rebase.glb": {
+   "sha256": "5a827fbbf7cc54833d2514c9726e1c19efacc7327424d327d583160533c30c08",
+   "bytes": 19237348
+  },
+  "working/comparison.png": {
+   "sha256": "093a48b64c6df6b3be1543952cf4fdb5f5fde3dacaa31d051ee429980bf059a1",
+   "bytes": 8002956
+  },
+  "scripts/muse_stage01.py": {
+   "sha256": "daa09ee12f6e70e8cc97bc289bc0303ba2c29ba612819eb97348579195f99327",
+   "bytes": 95463
+  },
+  "working/muse_result.json": "this file (SHA-256 verified by remote re-fetch after push)"
  },
- "protection": {
-  "method": "Full fingerprints (positions/UV/weights/shape-key data SHA-256, materials, groups, modifiers, counts) of a fresh import of original/model.glb vs the delivered blend; numpy buffers (array.array buffers silently hash empty).",
-  "main_mesh": "IDENTICAL on every fingerprint field (43,281 verts / 25,767 polys; protected primitive-0 18,665 faces and both V65 patches untouched).",
-  "armature": "IDENTICAL (67 bones, rest data unchanged).",
-  "images": "IDENTICAL (10 images).",
-  "actions": "IDENTICAL (6 test actions).",
-  "shells": "Only shape-key DATA changed (33/33 blocks per shell, the intended falloff transform); positions counts, UV, weights, materials, modifiers identical.",
-  "rebuilt_objects": "Stylized_upper_lash_0/_1, Eyelid_R/L_upper, Eyelid_R/L_lower: geometry/UV/weights/key data new by design; names, materials, Armature modifier and the full 67 vertex-group name list preserved."
- },
- "verification": {
-  "glb_reload": "diagnostic_rebase.glb reimported: 10 real objects + importer Icosphere artefact; armature 67 bones; main mesh 43,281 verts / 25,767 polys; shells 7,170 verts with 33 shape keys each; rebuilt parts 4 shape keys each.",
-  "blink_evaluation": "On the SAVED blend, setting Blink=1.0 moves evaluated vertices on all 6 rebuilt objects (depsgraph check) and a Blink=1 render visibly folds the lids (see comparison.png). Shipped key values are 0.0 (open eye).",
-  "script_smoke_test": "scripts/muse_stage01.py parses and its 'verify' phase re-ran successfully against the delivered blend."
- },
- "unverified_and_limitations": [
-  "Blink/gaze final motion quality: stage 05 scope. Stage-01 keys are procedural placeholders (0.38 rad fold); the eye does not fully close.",
-  "UE5 import/render: not run.",
-  "Inner V65 patch layers (830/832 faces per eye): untouched; their role remains a stage-01+ layer-policy question for GPT.",
-  "The protected painted lash/flick texture of the V65 patches still exists under/behind the new geometry; in side views the painted flick silhouette remains visible (inherited from the original, present in stage-00 renders). Texture finalisation is stage 04 scope.",
-  "Aperture width (model 35.7/35.6 front vs reference 30.7/31.3) is set by the protected skin opening + painted design and cannot be narrowed without editing protected skin/texture.",
-  "Side-view visible iris height (model 8.6/9.2 vs reference 6.9/6.5) reflects the 2D drawing convention; reducing it further would require a much flatter shell that breaks the front fit and the multi-direction appearance GPT's AGENTS.md prioritises.",
-  "A faint specular dash row can appear along the L band's lower edge in front renders (thin ribbon edge highlight under the render lights)."
- ],
- "restart_point": "GPT judges stage 01 from this result. If passed, stage 02 may be issued; if revision is required, the pipeline in scripts/muse_stage01.py reproduces this build end-to-end (phases: import, build, render, blink, parts, verify, finalize, measure, sheet)."
+ "unverified": [
+  "UE5 import/render: NOT RUN (no engine in this environment).",
+  "Blink/gaze final motion quality: provisional keys only; stage 05 scope. Compatibility (keys evaluate on the saved file; actions unchanged) is verified.",
+  "Inner V65 patch layers (comp1/comp2, 830/832 faces): roles identified (rim strip / frame plate) but left untouched per the candidate definition; a layer policy remains GPT's decision.",
+  "Diagonal views: no reference images exist; checked by renders only, no error numbers fabricated.",
+  "Head-frame eye-assembly placement offset (~+4.4mm): documented, not corrected (would require protected skin-opening and rig changes).",
+  "The painted design remains in the protected textures; its removal/retouch is stage 04. In the integrated view it is covered by the band geometry (coverage-clamped silhouette), so no double contours remain visible in the renders provided."
+ ]
 }
