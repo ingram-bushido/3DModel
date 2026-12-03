@@ -1,260 +1,608 @@
 {
- "task_id": "STAGE00-REBASE-001",
+ "task_id": "STAGE00-REGISTER-002",
  "revision": 1,
  "status": "RESULT_READY",
- "supersedes": "working/report.json returned earlier in this revision against main 8d6e72d (English task text); this file follows the latest main ecbe98d (Japanese task text). The earlier report remains in git history.",
- "input_commit_main": "ecbe98d (Record independent reference orientation and GLB audit; keep stage 00 pending)",
- "input_files": [
-  {
+ "input_commit_main": "3de732e",
+ "inputs": {
+  "model": {
    "path": "original/model.glb",
-   "size": 117284996,
+   "size_bytes": 117284996,
    "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-   "match": true
+   "hash_verified_before_and_after": true
   },
-  {
-   "path": "working/character.blend",
-   "size": 23192721,
-   "sha256": "0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb6b0e54f65020",
-   "match": true
-  },
-  {
-   "path": "working/diagnostic.glb",
-   "size": 130654784,
-   "sha256": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
-   "match": true
-  },
-  {
-   "path": "reference/diagnostic_202612021717.glb",
-   "size": 130485244,
-   "sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
-   "match": true
-  },
-  {
-   "path": "anime_girl_eyes_split.blend (user-provided entity, NOT added to repo)",
-   "size": 3834223,
-   "sha256": "4f9975f9af42c7a4bcf2001fba6d69878ca092ba45939bf8a1deb57f3bf4b049",
-   "match": true,
-   "inspected": true
+  "reference_sha256": {
+   "reference/ph3_00078_.png": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+   "reference/ph3_00084_.png": "d2318a58a6b2bd0626a29cec26491589a4e1ef24e1b33a89babec1b90651ef22",
+   "reference/ph3_00084_1.png": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+   "reference/ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
   }
- ],
- "sha_typo_check_bb6b_vs_bb8b": {
-  "measured_entity_sha256_character_blend": "0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb8b0e54f65020",
-  "setup001_muse_result_json_records": "bb8b0 (correct, matches entity)",
-  "where_bb6b_appears": "main AGENTS.md (full string bb6b0e54f65020) and main README.md (short bb6b0) only; working/design.json and working/report.json record bb8b0 correctly",
-  "conclusion": "Transcription error in GPT-side docs (AGENTS.md/README.md), NOT an entity difference and NOT an error in Muse's SETUP-001 result."
  },
- "environment": {
-  "blender": "5.1.2",
-  "os": "Linux VM",
-  "render_engine": "Cycles CPU 16 samples (EEVEE unavailable in VM)"
+ "method": {
+  "scale_px_per_m": 3120,
+  "scale_basis": "reference full-body height ~3120 px corresponds to the model height 1.0 m; one common scale for all directions and for head and body",
+  "transform": "orthographic projection at fixed azimuths (front 0, side screen-left +90, side screen-right -90, back 180 deg) + 2D translation (du, dv) fitted by least squares on registration landmarks only; no rotation, no anisotropic scale, no local deformation, no eye-based fitting",
+  "camera": "Blender Cycles CPU, ortho; head frame ortho_scale 0.26 m centred at (0,0,0.92) effective, full-body 1.10 m; resolution 512x512 at 100%",
+  "state": "REST pose set explicitly, pose bones reset, all shape-key values 0, authored lights/cameras removed in memory, temporary Sun 3.0 + grey world 0.9",
+  "colour_management": "Standard view transform, look None, exposure 0, gamma 1; no compositing",
+  "projection_formula": "u = x*cos(az) + y*sin(az); X = u*3120 + du; Y = -z*3120 + dv (Y down, reference native pixels)"
  },
- "commands": [
-  "blender -b --disable-autoexec [--factory-startup | model file] -P muse_baseline_audit.py (audit part) -- <mode> <path> <out.json>",
-  "blender -b --disable-autoexec [--factory-startup | model file] -P muse_baseline_audit.py (render part) -- <mode> <path> <outprefix>"
- ],
- "render_conditions_unified": {
-  "pose_position": "REST (set explicitly in memory)",
-  "pose_bones": "reset to identity",
-  "shape_keys": "all values 0",
-  "authored_lights_cameras": "removed in memory only",
-  "light": "temporary Sun energy 3.0",
-  "world": "grey 0.9",
-  "view_transform": "Standard",
-  "look": "None",
-  "exposure": 0.0,
-  "camera": "orthographic, head target (0,0,0.90) scale 0.26 (zoom 0.13), full body scale 1.10",
-  "resolution": "512x512 per view",
-  "visibility": "as-authored hide_render states"
- },
- "parts_inventory": {
-  "original/model.glb": "Head+body: single integrated main mesh (incl. cheeks/temples). Eyelids: separate meshes x4 (upper/lower L/R) HIDDEN. Sclera+iris+pupil: integrated curved shells x2 (V52_fixed_curve_and_iris; iris/pupil via textures). Upper lashes: separate Stylized_upper_lash x2 HIDDEN + texture band on skin. Brows: texture only, no geometry. Mouth: texture only + OpenContour_L/R shape keys on main body. Teeth/tongue: ABSENT. Hair: ABSENT (matches reference).",
-  "working/character.blend": "As diagnostic.glb plus grown Incremental_LashRoot pair (visible), 10 authoring cameras, packed reference images. Mouth/teeth/tongue same as original (texture only / absent).",
-  "working/diagnostic.glb": "Main mesh with replaced eye-region skin patches (new_source_skin), iris shells smaller and ~4.6mm forward, Incremental_LashRoot pair visible, SourceDesign_UpperLash pair hidden, Stylized/Eyelid parts hidden as in original.",
-  "anime_girl_eyes_split.blend": "DIFFERENT source model (Tripo Smart Mesh, single 4096x4096 basecolor JPG). Body split by dominant bone into parts (Hips/Spine/arms/hands/legs/feet) + a render-hidden fused whole-body object. Head separate: Eyebrow_L/R and Eyelash_L/R as separate small geometries, Eye_L/R fused eyeball shells (sclera/iris not separable), Mouth separate. NO eyelids, NO teeth/tongue, NO shape keys, NO actions."
- },
- "geometry_audit": {
-  "original/model.glb": {
-   "objects": 23,
-   "meshes": 10,
-   "verts": 68467,
-   "polys": 74159,
-   "all_triangles": true,
-   "duplicate_faces_total": 0,
-   "degenerate_faces_total": 2,
-   "main_mesh": {
-    "verts": 43281,
-    "tris": 25767,
-    "quads": 0,
-    "boundary_edges": 40573,
-    "custom_normals": true,
-    "uv_layers": [
-     "UVMap"
+ "registration": {
+  "front": {
+   "azimuth_deg": 0,
+   "du_px": 1251.0,
+   "dv_px": 3280.2,
+   "points": [
+    {
+     "point": "head_top",
+     "use": "registration",
+     "model_xyz": [
+      -0.00708,
+      0.01538,
+      0.99951
+     ],
+     "ref_xy": [
+      1247,
+      155
+     ],
+     "projected_xy": [
+      1228.9,
+      161.7
+     ],
+     "residual_px": 19.3,
+     "residual_mm": 6.19,
+     "reason": "skull outline arc top, centreline"
+    },
+    {
+     "point": "chin",
+     "use": "registration",
+     "model_xyz": [
+      0.0,
+      -0.03,
+      0.8646484375000001
+     ],
+     "ref_xy": [
+      1247,
+      575
+     ],
+     "projected_xy": [
+      1251.0,
+      582.5
+     ],
+     "residual_px": 8.4,
+     "residual_mm": 2.71,
+     "reason": "jaw silhouette bottom, centreline (both sides silhouette-defined)"
+    },
+    {
+     "point": "ear_screen_left",
+     "use": "registration",
+     "model_xyz": [
+      -0.06177,
+      0.03442,
+      0.90674
+     ],
+     "ref_xy": [
+      1065,
+      470
+     ],
+     "projected_xy": [
+      1058.2,
+      451.1
+     ],
+     "residual_px": 20.0,
+     "residual_mm": 6.42,
+     "reason": "ear outer tip at ear row"
+    },
+    {
+     "point": "ear_screen_right",
+     "use": "registration",
+     "model_xyz": [
+      0.06177,
+      0.03442,
+      0.90674
+     ],
+     "ref_xy": [
+      1429,
+      470
+     ],
+     "projected_xy": [
+      1443.7,
+      451.1
+     ],
+     "residual_px": 23.9,
+     "residual_mm": 7.66,
+     "reason": "ear outer tip at ear row"
+    },
+    {
+     "point": "nose_tip",
+     "use": "registration",
+     "model_xyz": [
+      -0.00024,
+      -0.04663,
+      0.88672
+     ],
+     "ref_xy": [
+      1244,
+      490
+     ],
+     "projected_xy": [
+      1250.2,
+      513.6
+     ],
+     "residual_px": 24.4,
+     "residual_mm": 7.82,
+     "reason": "nose shadow centroid (front view, weak feature)"
+    }
+   ],
+   "evaluation": [
+    {
+     "point": "iris_centre_screen_left",
+     "use": "evaluation",
+     "model_xyz": [
+      -0.02708,
+      -0.01929,
+      0.90734
+     ],
+     "ref_xy": [
+      1169.4,
+      441.0
+     ],
+     "projected_xy": [
+      1166.5,
+      449.3
+     ],
+     "residual_px": 8.8,
+     "residual_mm": 2.82,
+     "reason": "blue iris blob centroid (reference) vs iris shell bbox centre (model)"
+    },
+    {
+     "point": "iris_centre_screen_right",
+     "use": "evaluation",
+     "model_xyz": [
+      0.02708,
+      -0.01929,
+      0.90734
+     ],
+     "ref_xy": [
+      1324.4,
+      440.7
+     ],
+     "projected_xy": [
+      1335.5,
+      449.3
+     ],
+     "residual_px": 14.0,
+     "residual_mm": 4.48,
+     "reason": "blue iris blob centroid (reference) vs iris shell bbox centre (model)"
+    }
+   ],
+   "model_silhouette": {
+    "top_z": 0.9997,
+    "chin_z": 0.8646
+   },
+   "contour_chamfer": {
+    "mean_px": 5.5,
+    "max_px": 14.8,
+    "mean_mm": 1.77,
+    "max_mm": 4.73,
+    "band_y": [
+     130,
+     610
     ],
-    "material_slots_faces": {
-     "V43_skin_0": 18665,
-     "V65_ContinuousSkin_0": 3550,
-     "V65_ContinuousSkin_1": 3552
+    "note": "symmetric nearest-neighbour distance between head outline points in the band from above the skull top to just below the chin; neck/shoulders excluded"
+   }
+  },
+  "side_screen_left": {
+   "azimuth_deg": 90,
+   "du_px": 1191.2,
+   "dv_px": 3277.9,
+   "points": [
+    {
+     "point": "head_top",
+     "use": "registration",
+     "model_xyz": [
+      -0.00708,
+      0.01538,
+      0.99951
+     ],
+     "ref_xy": [
+      1240,
+      162
+     ],
+     "projected_xy": [
+      1239.1,
+      159.4
+     ],
+     "residual_px": 2.7,
+     "residual_mm": 0.88,
+     "reason": "skull outline arc top"
+    },
+    {
+     "point": "nose_tip",
+     "use": "registration",
+     "model_xyz": [
+      -0.00024,
+      -0.04663,
+      0.88672
+     ],
+     "ref_xy": [
+      1034,
+      495
+     ],
+     "projected_xy": [
+      1045.7,
+      511.3
+     ],
+     "residual_px": 20.1,
+     "residual_mm": 6.43,
+     "reason": "profile silhouette front-most point in face band"
+    },
+    {
+     "point": "chin",
+     "use": "registration",
+     "model_xyz": [
+      0.0,
+      -0.035,
+      0.8682
+     ],
+     "ref_xy": [
+      1095,
+      595
+     ],
+     "projected_xy": [
+      1082.0,
+      569.1
+     ],
+     "residual_px": 29.0,
+     "residual_mm": 9.3,
+     "reason": "jaw silhouette bottom front (model: front-most jaw vertex)"
+    },
+    {
+     "point": "occiput",
+     "use": "registration",
+     "model_xyz": [
+      -0.00024,
+      0.07886,
+      0.94092
+     ],
+     "ref_xy": [
+      1435,
+      330
+     ],
+     "projected_xy": [
+      1437.2,
+      342.2
+     ],
+     "residual_px": 12.4,
+     "residual_mm": 3.97,
+     "reason": "back-of-head silhouette, max depth point"
     }
-   },
-   "note": "Split-vertex triangle soup (GLB export form). Per task instruction this alone is not judged degradation: correspondence to the blend form is via material slots - the original 18,665 skin triangles are present as V43_skin_0; the V65 slots are the eye-area patches."
+   ],
+   "contour_chamfer": {
+    "mean_px": 5.8,
+    "max_px": 22.6,
+    "mean_mm": 1.87,
+    "max_mm": 7.25,
+    "band_y": [
+     130,
+     640
+    ],
+    "note": "symmetric nearest-neighbour distance between head outline points in the band from above the skull top to just below the chin; neck/shoulders excluded"
+   }
   },
-  "working/character.blend": {
-   "objects": 37,
-   "meshes": 14,
-   "verts": 63729,
-   "polys": 60716,
-   "duplicate_faces_total": 0,
-   "degenerate_faces_total": 2,
-   "main_mesh": {
-    "verts": 39909,
-    "tris": 18665,
-    "quads": 911,
-    "material_slots_faces": {
-     "source_body_eye_residue_cleanup": 18665,
-     "new_source_skin_-1": 455,
-     "new_source_skin_1": 456
+  "side_screen_right": {
+   "azimuth_deg": -90,
+   "du_px": 1289.6,
+   "dv_px": 3272.6,
+   "points": [
+    {
+     "point": "head_top",
+     "use": "registration",
+     "model_xyz": [
+      -0.00708,
+      0.01538,
+      0.99951
+     ],
+     "ref_xy": [
+      1240,
+      151
+     ],
+     "projected_xy": [
+      1241.6,
+      154.2
+     ],
+     "residual_px": 3.5,
+     "residual_mm": 1.13,
+     "reason": "mirrored counterpart of the screen-left set (screen direction only)"
+    },
+    {
+     "point": "nose_tip",
+     "use": "registration",
+     "model_xyz": [
+      -0.00024,
+      -0.04663,
+      0.88672
+     ],
+     "ref_xy": [
+      1466,
+      492
+     ],
+     "projected_xy": [
+      1435.1,
+      506.1
+     ],
+     "residual_px": 34.0,
+     "residual_mm": 10.89,
+     "reason": "mirrored counterpart of the screen-left set (screen direction only)"
+    },
+    {
+     "point": "chin",
+     "use": "registration",
+     "model_xyz": [
+      0.0,
+      -0.035,
+      0.8682
+     ],
+     "ref_xy": [
+      1355,
+      595
+     ],
+     "projected_xy": [
+      1398.8,
+      563.8
+     ],
+     "residual_px": 53.7,
+     "residual_mm": 17.23,
+     "reason": "mirrored counterpart of the screen-left set (screen direction only)"
+    },
+    {
+     "point": "occiput",
+     "use": "registration",
+     "model_xyz": [
+      -0.00024,
+      0.07886,
+      0.94092
+     ],
+     "ref_xy": [
+      1058,
+      323
+     ],
+     "projected_xy": [
+      1043.5,
+      337.0
+     ],
+     "residual_px": 20.1,
+     "residual_mm": 6.44,
+     "reason": "mirrored counterpart of the screen-left set (screen direction only)"
     }
+   ]
+  },
+  "back": {
+   "azimuth_deg": 180,
+   "du_px": 1241.2,
+   "dv_px": 3265.3,
+   "points": [
+    {
+     "point": "head_top",
+     "use": "registration",
+     "model_xyz": [
+      -0.00708,
+      0.01538,
+      0.99951
+     ],
+     "ref_xy": [
+      1247,
+      152
+     ],
+     "projected_xy": [
+      1263.3,
+      146.8
+     ],
+     "residual_px": 17.1,
+     "residual_mm": 5.49,
+     "reason": "skull outline arc top, centreline"
+    },
+    {
+     "point": "ear_screen_left",
+     "use": "registration",
+     "model_xyz": [
+      0.06177,
+      0.03442,
+      0.90674
+     ],
+     "ref_xy": [
+      1056,
+      430
+     ],
+     "projected_xy": [
+      1048.5,
+      436.3
+     ],
+     "residual_px": 9.8,
+     "residual_mm": 3.13,
+     "reason": "ear outer tip at ear row (azimuth 180 mirrors x)"
+    },
+    {
+     "point": "ear_screen_right",
+     "use": "registration",
+     "model_xyz": [
+      -0.06177,
+      0.03442,
+      0.90674
+     ],
+     "ref_xy": [
+      1437,
+      430
+     ],
+     "projected_xy": [
+      1434.0,
+      436.3
+     ],
+     "residual_px": 7.0,
+     "residual_mm": 2.24,
+     "reason": "ear outer tip at ear row (azimuth 180 mirrors x)"
+    },
+    {
+     "point": "chin",
+     "use": "registration",
+     "model_xyz": [
+      0.0,
+      0.03,
+      0.8646484375000001
+     ],
+     "ref_xy": [
+      1247,
+      575
+     ],
+     "projected_xy": [
+      1241.2,
+      567.6
+     ],
+     "residual_px": 9.4,
+     "residual_mm": 3.01,
+     "reason": "head silhouette bottom at neck junction, centreline"
+    }
+   ],
+   "contour_chamfer": {
+    "mean_px": 5.6,
+    "max_px": 12.4,
+    "mean_mm": 1.79,
+    "max_mm": 3.96,
+    "band_y": [
+     130,
+     610
+    ],
+    "note": "symmetric nearest-neighbour distance between head outline points in the band from above the skull top to just below the chin; neck/shoulders excluded"
+   }
+  }
+ },
+ "eye_height_ratio_verification": {
+  "definition": "ratio = (eye_centre - chin) / (head_top - chin); head_top and chin are silhouette points on the centreline, eye_centre is the iris centre; identical definitions for model and reference",
+  "model": 0.316,
+  "reference": 0.319,
+  "model_points": {
+   "top_z": 0.9997,
+   "chin_z": 0.8646,
+   "eye_z": 0.90734
+  },
+  "reference_points": {
+   "top_y": 155,
+   "chin_y": 575,
+   "eye_y": 440.8
+  },
+  "previous_values": {
+   "model": 0.298,
+   "reference": 0.63
+  },
+  "correction": "The previous reference value 0.63 was a measurement error: the head top had been taken at the inner shading boundary (y~395) instead of the skull outline arc (y~155), and the chin was also misplaced. Re-measured with identical silhouette definitions, model 0.316 vs reference 0.319 (difference 0.003 of head height, ~0.4 mm). The model value 0.298 was also slightly off for the same reason (silhouette chin vs vertex chin); corrected to 0.316. There is no real eye-height discrepancy to explain; the residual differences are the landmark residuals listed under registration."
+ },
+ "eye_evaluation": {
+  "iris_centre_residuals_mm": {
+   "screen_left": 2.82,
+   "screen_right": 4.48
+  },
+  "iris_outline_distance": {
+   "screen_left": {
+    "iris_outline_mean_px": 29.9,
+    "iris_outline_max_px": 38.9,
+    "iris_outline_mean_mm": 9.58,
+    "iris_outline_max_mm": 12.46,
+    "ref_eye_width_px": 145.0
    },
-   "note": "Same 18,665 base triangles as original (protected body retained in count) but eye-region skin replaced by 911 quad patch faces; not identical data to the original eye area."
+   "screen_right": {
+    "iris_outline_mean_px": 31.1,
+    "iris_outline_max_px": 43.1,
+    "iris_outline_mean_mm": 9.96,
+    "iris_outline_max_mm": 13.82,
+    "ref_eye_width_px": 150.0
+   }
   },
-  "working/diagnostic.glb": {
-   "objects": 27,
-   "meshes": 14,
-   "verts": 61720,
-   "polys": 61663,
-   "duplicate_faces_total": 0,
-   "degenerate_faces_total": 2
-  },
-  "reference/diagnostic_202612021717.glb": {
-   "objects": 25,
-   "meshes": 12,
-   "verts": 61381,
-   "polys": 61167,
-   "note": "diagnostic.glb minus Incremental_LashRoot pair; SourceDesign_UpperLash visible here, hidden in working/diagnostic.glb."
-  },
-  "anime_girl_eyes_split.blend": {
-   "meshes": 25,
-   "verts_total": "sum of parts (body parts + head parts)",
-   "all_triangles": true,
-   "duplicate_faces_total": 0,
-   "degenerate_faces_total": 6,
-   "note": "Every part is an open shell (boundary edges on all) - a fused AI-generated mesh split by bone; the fused whole-body object is hide_render=True."
-  }
- },
- "rig_audit": {
-  "method": "Compared bone names, parents, and rest head/tail positions for all bones across the four armatures (not bone count alone).",
-  "original_vs_diagnostic_vs_blend": "IDENTICAL: 67 bones (65 body incl. mixamorig set + Eye_R + Eye_L), same parents, same rest positions (0 differing bones). Rig compatibility between original and old models: CONFIRMED at rest-data level.",
-  "eyes_split": "65 bones only: Eye_R/Eye_L MISSING, and mixamorig:Head / HeadTop_End rest positions DIFFER from the 67-bone standard. NOT rig-compatible.",
-  "weights": "Every character mesh in original/diagnostic/blend carries 67 vertex groups (one per bone). Eyes_split parts carry bone-split weights from its own 65-bone rig.",
-  "morphs_actions": "original/diagnostic/blend share: iris 33 gaze shape keys per iris, eyelid Blink/BlinkMid/OpenContour, main-body OpenContour_L/R, and the same 6 actions (Blink_Test, Wink_L/R, EyeYaw/Pitch/Diagonal, frames 0-11.52 / 0-96). eyes_split: no shape keys, no actions."
- },
- "cheek_patch_cause": {
-  "question": "Is the patch-like appearance around the eyes/cheeks geometry, normals, UV/material, duplicate faces, or visibility?",
-  "evidence": [
-   "Duplicate faces: 0 in every model.",
-   "Solid-override renders (unified grey) show NO step or seam at the patch borders in any model - the surface is geometrically continuous there.",
-   "In original/model.glb the patches are material slots INSIDE the main mesh: V65_ContinuousSkin_0/_1 (3,550 + 3,552 tris) with low-resolution 659x565 patch textures (V65_StaticSkin_0/1), against the 4096x4096 main skin texture.",
-   "In diagnostic/blend the patches are new_source_skin_-1/1 slots (455 + 456 faces) with 768x512 textures and visibly stronger rectangular seams in material renders."
-  ],
-  "conclusion": "UV/material cause (separate low-resolution patch textures in dedicated material slots), NOT geometry steps, NOT duplicate faces, NOT visibility. Custom normals are present on the main mesh and the solid renders are smooth."
- },
- "registration_check": {
-  "reference_orientation_correction": "Actual contents: ph3_00078_.png=FRONT, ph3_00084_.png=SIDE (facing left), ph3_00084_1.png=SIDE (facing right), ph3_00087_.png=BACK. task.md/AGENTS.md labels are wrong for all four (also recorded in the earlier report.json).",
-  "method": "Non-eye landmarks (head top, chin/jaw, nose tip, eye centre) measured from geometry and from renders by the same pixel method; overlay in comparison.png aligns eye level + head width.",
-  "model_landmarks": {
-   "head_top_z": 0.9995,
-   "chin_z": 0.8682,
-   "nose_tip": {
-    "y": -0.0466,
-    "z": 0.8872
+  "note": "Model outline = full iris shell ellipse (radii 15.35 x 14.96 mm); the drawing shows only the visible part of the iris (partly covered by lids), so the outline distance (mean ~10 mm, max ~13 mm, ~20% of eye width) is dominated by the vertical extent difference. 2% of eye width is the stage-01 target; not meeting it now is not a registration failure.",
+  "model_eyelid_x_extents_m": {
+   "Eyelid_R_upper": {
+    "x": [
+     -0.0416,
+     -0.0116
+    ],
+    "z": [
+     0.9075,
+     0.9195
+    ]
    },
-   "eye_centre_z": 0.90734,
-   "eye_height_ratio_(eye-chin)/(top-chin)": 0.298,
-   "nose_ratio": 0.145
-  },
-  "reference_landmarks_front": {
-   "eye_height_ratio_(eye-chin)/(top-chin)": "~0.63 (silhouette measurement, chin/top from width profile; method uncertainty noted)",
-   "note": "The reference face is compact: eyes sit higher relative to top-chin than in the model. Overlay shows the model's jaw slightly narrower and chin slightly shorter than the reference outline. Side-view registration was checked only via silhouette (profile render vs ph3_00084_); no error values are claimed for directions without correspondence."
+   "Eyelid_R_lower": {
+    "x": [
+     -0.0416,
+     -0.0116
+    ],
+    "z": [
+     0.8976,
+     0.9121
+    ]
+   },
+   "Eyelid_L_upper": {
+    "x": [
+     0.0113,
+     0.0405
+    ],
+    "z": [
+     0.9077,
+     0.9199
+    ]
+   },
+   "Eyelid_L_lower": {
+    "x": [
+     0.0113,
+     0.0405
+    ],
+    "z": [
+     0.8975,
+     0.9111
+    ]
+   }
   }
  },
- "evaluations": {
-  "original/model.glb": {
-   "reference_fit": "PASS",
-   "edit_topology": "FAIL",
-   "protected_data": "PASS",
-   "eye_mouth_parts": "FAIL",
-   "rig_morph": "PASS",
-   "cel_look": "FAIL",
-   "engine_output": "NOT_RUN",
-   "basis": "Closest to reference of all candidates (silhouette, A-pose, proportions; overlay deltas small). Topology is split-vertex triangles, not edit-ready. Original data intact (4K skin texture, 67 bones). Eyelid/lash geometry hidden and asymmetric (~6mm depth), no teeth/tongue, mouth texture-only. Materials are plain PBR - no cel shading."
-  },
-  "working/character.blend": {
-   "reference_fit": "FAIL",
-   "edit_topology": "FAIL",
-   "protected_data": "FAIL",
-   "eye_mouth_parts": "FAIL",
-   "rig_morph": "PASS",
-   "cel_look": "FAIL",
-   "engine_output": "NOT_RUN",
-   "basis": "Eye-region skin replaced (visible rectangular seams), iris forward ~4.6mm; original eye-area data no longer present. Rig/morph data identical to original."
-  },
-  "working/diagnostic.glb": {
-   "reference_fit": "FAIL",
-   "edit_topology": "FAIL",
-   "protected_data": "FAIL",
-   "eye_mouth_parts": "FAIL",
-   "rig_morph": "PASS",
-   "cel_look": "FAIL",
-   "engine_output": "NOT_RUN",
-   "basis": "GLB form of the same old work as character.blend."
-  },
-  "anime_girl_eyes_split.blend": {
-   "reference_fit": "FAIL",
-   "edit_topology": "FAIL",
-   "protected_data": "FAIL",
-   "eye_mouth_parts": "FAIL",
-   "rig_morph": "FAIL",
-   "cel_look": "FAIL",
-   "engine_output": "NOT_RUN",
-   "basis": "Different character design (large dark-rimmed eyes, thick brows, different face proportions), 65-bone incompatible rig, no morphs/actions, fused eyeball shells. Separate brow/lash/mouth geometry exists but the design does not match the reference. Adoption decision is GPT's; audit only."
-  }
+ "part_judgement": {
+  "face_skin_main_mesh": "ADOPT as the protected base. Natural continuous surface; eye openings are real cavities (dark interior in skin-only render). Protect everything outside the eye patches.",
+  "eye_shells_V52_pair": "ADOPT. Complete shells (sclera + iris), symmetric, centres land 2.8-4.5 mm from the reference iris centres after registration.",
+  "upper_lashes_Stylized_pair": "ADOPTABLE BASE with fixes. They follow the upper eye edge and read correctly in front/profile when visible, but are authored hidden and asymmetric in depth (upper lash R y -0.02160 vs L y -0.02757 from STAGE00 audit). Visibility and symmetry are stage-01 work.",
+  "eyelids_x4": "REBUILD. In the all-parts render they coincide with the skin surface (no visible contribution), and their depths are asymmetric (~6 mm between R and L uppers). Not adoptable as-is.",
+  "eye_patches_V65_slots": "EDITABLE CANDIDATES for stage 01: material slots V65_ContinuousSkin_0/_1 (3,550 + 3,552 tris, dedicated 659x565 textures) cover large, asymmetric regions around both eyes (see material-ID map). The rest of the face is the base skin slot and stays protected."
  },
- "keep_and_rebuild": {
-  "keep": [
-   "original/model.glb as the geometry/material/rig reference of truth",
-   "67-bone rig (rest data verified identical across original and old models)",
-   "iris gaze shape-key system (33 keys/iris) + eyelid Blink keys + 6 facial test actions",
-   "4096x4096 main skin texture and all packed textures (no missing images; image SHA-256 recorded in audit data)",
-   "A-pose rest state and 1.0m-normalised scale as the common comparison basis"
-  ],
-  "rebuild": [
-   "Edit-ready welded quad topology derived from the original (current form is split-vertex triangle soup with 2 degenerate faces)",
-   "Eyelid/lash geometry: visibility state and left/right symmetry (hidden + ~6mm asymmetric at baseline)",
-   "Cel/toon shading + outline (baseline materials are plain PBR)",
-   "Mouth interior (teeth/tongue absent in every candidate) if later stages require it",
-   "GPT-side docs: reference-image labels (all four wrong) and the bb6b0 transcription error in AGENTS.md/README.md"
-  ]
+ "icosphere_origin": {
+  "in_glb_json": false,
+  "glb_nodes": 80,
+  "glb_meshes": 9,
+  "present_in_empty_scene_before_import": false,
+  "present_after_import": true,
+  "object": {
+   "verts": 42,
+   "polys": 80,
+   "parent": null,
+   "collections": [
+    "glTF_not_exported"
+   ]
+  },
+  "conclusion": "Not model data. The object appears only after Blender 5.1.2's glTF import, inside the importer-created 'glTF_not_exported' collection (excluded from the view layer, hence invisible), and is Blender's default icosphere primitive (42 verts / 80 faces, radius ~1). It is an artefact of the import process in this environment; the exact internal trigger inside the importer is UNCONFIRMED. The same object appears when importing working/diagnostic.glb."
  },
- "evidence_files": {
+ "diagonal_views": "Rendered (dir_diagP/dir_diagM in the working files; all-parts diag in comparison.png) for shape diagnosis only; no reference exists for diagonals, so no registration error is claimed for them.",
+ "commands": [
+  "blender -b --disable-autoexec --factory-startup -P scripts/muse_baseline_audit.py -- <model.glb> <outdir>   (phase 1: import, landmarks, renders)",
+  "python3 scripts/muse_baseline_audit.py analyse   (phase 2: registration fit, residuals, comparison sheet, muse_result data)"
+ ],
+ "images": {
   "working/comparison.png": {
-   "sha256": "ddb46c0fba66e8e88ea1585a7c0ea50fb8efdf715e94598ca8a0469b538b497e",
-   "size": "3072x2560",
-   "contents": "Row 0: reference front (actual), reference side (actual), overlay (eye level + head width aligned), original eye zoom, original diag/side. Rows 1-4 per model: materials front/diag+45/side+90, solid front/side+90, full-body front - all under the unified conditions above."
-  },
-  "scripts/muse_baseline_audit.py": {
-   "sha256": "ad528e9c28dcf9d4b64c8d856c4b1ecafeef8d74daee0e133f11fe2a31afc404",
-   "note": "Audit + render scripts used (two entry points in one file)."
+   "size": "2480x5030",
+   "sha256": "746c4be4f1f3557057f4ddb78ddc0a9f7be7a69e2db3862dbeb81498f472c249"
   }
  },
  "unverified": [
-  "UE5 or any game-engine behaviour (NOT_RUN for all models)",
-  "Facial action PLAYBACK quality (actions/keys recorded as data; only rest-state renders made)",
-  "Registration error in millimetres for side/diag directions (silhouette check only; no fabricated values)",
-  "character.blend internal non-render state (compositor, other scenes) beyond the audited scene"
+  "UE5 / engine behaviour (not run).",
+  "Exact internal trigger of the importer-generated Icosphere (see icosphere_origin).",
+  "Side screen-right chin reference point was estimated by symmetry with the screen-left view (residual 17.2 mm is the largest; all other side-right residuals <= 10.9 mm).",
+  "Facial action playback quality (registration used the rest state only)."
  ],
- "blockers": [
-  "None for this audit. CLI git push remains unavailable in this VM (no GitHub credentials); return used the previously approved browser upload route and was verified by remote re-fetch."
- ],
- "next_resume": "GPT to judge this audit, fix the reference-label and bb6b0 doc errors, and decide the production baseline + new pipeline. Do not start Stage 01/02/03 until GPT issues a new task.",
- "model_edit": "none - all models inspected read-only with --disable-autoexec; input hashes re-verified after inspection; nothing saved or re-exported."
+ "notes": [
+  "Model file unchanged: SHA-256 verified identical before and after all work; nothing was saved back to the GLB; no BLEND was saved; main was not touched.",
+  "Reference directions are screen directions, not anatomical left/right.",
+  "GPT decides the pass/fail of stage 00 as a whole; stage 01 was not started."
+ ]
 }
