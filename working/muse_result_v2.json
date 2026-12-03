@@ -1,0 +1,260 @@
+{
+ "task_id": "STAGE00-REBASE-001",
+ "revision": 1,
+ "status": "RESULT_READY",
+ "supersedes": "working/report.json returned earlier in this revision against main 8d6e72d (English task text); this file follows the latest main ecbe98d (Japanese task text). The earlier report remains in git history.",
+ "input_commit_main": "ecbe98d (Record independent reference orientation and GLB audit; keep stage 00 pending)",
+ "input_files": [
+  {
+   "path": "original/model.glb",
+   "size": 117284996,
+   "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+   "match": true
+  },
+  {
+   "path": "working/character.blend",
+   "size": 23192721,
+   "sha256": "0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb6b0e54f65020",
+   "match": true
+  },
+  {
+   "path": "working/diagnostic.glb",
+   "size": 130654784,
+   "sha256": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
+   "match": true
+  },
+  {
+   "path": "reference/diagnostic_202612021717.glb",
+   "size": 130485244,
+   "sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
+   "match": true
+  },
+  {
+   "path": "anime_girl_eyes_split.blend (user-provided entity, NOT added to repo)",
+   "size": 3834223,
+   "sha256": "4f9975f9af42c7a4bcf2001fba6d69878ca092ba45939bf8a1deb57f3bf4b049",
+   "match": true,
+   "inspected": true
+  }
+ ],
+ "sha_typo_check_bb6b_vs_bb8b": {
+  "measured_entity_sha256_character_blend": "0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb8b0e54f65020",
+  "setup001_muse_result_json_records": "bb8b0 (correct, matches entity)",
+  "where_bb6b_appears": "main AGENTS.md (full string bb6b0e54f65020) and main README.md (short bb6b0) only; working/design.json and working/report.json record bb8b0 correctly",
+  "conclusion": "Transcription error in GPT-side docs (AGENTS.md/README.md), NOT an entity difference and NOT an error in Muse's SETUP-001 result."
+ },
+ "environment": {
+  "blender": "5.1.2",
+  "os": "Linux VM",
+  "render_engine": "Cycles CPU 16 samples (EEVEE unavailable in VM)"
+ },
+ "commands": [
+  "blender -b --disable-autoexec [--factory-startup | model file] -P muse_baseline_audit.py (audit part) -- <mode> <path> <out.json>",
+  "blender -b --disable-autoexec [--factory-startup | model file] -P muse_baseline_audit.py (render part) -- <mode> <path> <outprefix>"
+ ],
+ "render_conditions_unified": {
+  "pose_position": "REST (set explicitly in memory)",
+  "pose_bones": "reset to identity",
+  "shape_keys": "all values 0",
+  "authored_lights_cameras": "removed in memory only",
+  "light": "temporary Sun energy 3.0",
+  "world": "grey 0.9",
+  "view_transform": "Standard",
+  "look": "None",
+  "exposure": 0.0,
+  "camera": "orthographic, head target (0,0,0.90) scale 0.26 (zoom 0.13), full body scale 1.10",
+  "resolution": "512x512 per view",
+  "visibility": "as-authored hide_render states"
+ },
+ "parts_inventory": {
+  "original/model.glb": "Head+body: single integrated main mesh (incl. cheeks/temples). Eyelids: separate meshes x4 (upper/lower L/R) HIDDEN. Sclera+iris+pupil: integrated curved shells x2 (V52_fixed_curve_and_iris; iris/pupil via textures). Upper lashes: separate Stylized_upper_lash x2 HIDDEN + texture band on skin. Brows: texture only, no geometry. Mouth: texture only + OpenContour_L/R shape keys on main body. Teeth/tongue: ABSENT. Hair: ABSENT (matches reference).",
+  "working/character.blend": "As diagnostic.glb plus grown Incremental_LashRoot pair (visible), 10 authoring cameras, packed reference images. Mouth/teeth/tongue same as original (texture only / absent).",
+  "working/diagnostic.glb": "Main mesh with replaced eye-region skin patches (new_source_skin), iris shells smaller and ~4.6mm forward, Incremental_LashRoot pair visible, SourceDesign_UpperLash pair hidden, Stylized/Eyelid parts hidden as in original.",
+  "anime_girl_eyes_split.blend": "DIFFERENT source model (Tripo Smart Mesh, single 4096x4096 basecolor JPG). Body split by dominant bone into parts (Hips/Spine/arms/hands/legs/feet) + a render-hidden fused whole-body object. Head separate: Eyebrow_L/R and Eyelash_L/R as separate small geometries, Eye_L/R fused eyeball shells (sclera/iris not separable), Mouth separate. NO eyelids, NO teeth/tongue, NO shape keys, NO actions."
+ },
+ "geometry_audit": {
+  "original/model.glb": {
+   "objects": 23,
+   "meshes": 10,
+   "verts": 68467,
+   "polys": 74159,
+   "all_triangles": true,
+   "duplicate_faces_total": 0,
+   "degenerate_faces_total": 2,
+   "main_mesh": {
+    "verts": 43281,
+    "tris": 25767,
+    "quads": 0,
+    "boundary_edges": 40573,
+    "custom_normals": true,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "material_slots_faces": {
+     "V43_skin_0": 18665,
+     "V65_ContinuousSkin_0": 3550,
+     "V65_ContinuousSkin_1": 3552
+    }
+   },
+   "note": "Split-vertex triangle soup (GLB export form). Per task instruction this alone is not judged degradation: correspondence to the blend form is via material slots - the original 18,665 skin triangles are present as V43_skin_0; the V65 slots are the eye-area patches."
+  },
+  "working/character.blend": {
+   "objects": 37,
+   "meshes": 14,
+   "verts": 63729,
+   "polys": 60716,
+   "duplicate_faces_total": 0,
+   "degenerate_faces_total": 2,
+   "main_mesh": {
+    "verts": 39909,
+    "tris": 18665,
+    "quads": 911,
+    "material_slots_faces": {
+     "source_body_eye_residue_cleanup": 18665,
+     "new_source_skin_-1": 455,
+     "new_source_skin_1": 456
+    }
+   },
+   "note": "Same 18,665 base triangles as original (protected body retained in count) but eye-region skin replaced by 911 quad patch faces; not identical data to the original eye area."
+  },
+  "working/diagnostic.glb": {
+   "objects": 27,
+   "meshes": 14,
+   "verts": 61720,
+   "polys": 61663,
+   "duplicate_faces_total": 0,
+   "degenerate_faces_total": 2
+  },
+  "reference/diagnostic_202612021717.glb": {
+   "objects": 25,
+   "meshes": 12,
+   "verts": 61381,
+   "polys": 61167,
+   "note": "diagnostic.glb minus Incremental_LashRoot pair; SourceDesign_UpperLash visible here, hidden in working/diagnostic.glb."
+  },
+  "anime_girl_eyes_split.blend": {
+   "meshes": 25,
+   "verts_total": "sum of parts (body parts + head parts)",
+   "all_triangles": true,
+   "duplicate_faces_total": 0,
+   "degenerate_faces_total": 6,
+   "note": "Every part is an open shell (boundary edges on all) - a fused AI-generated mesh split by bone; the fused whole-body object is hide_render=True."
+  }
+ },
+ "rig_audit": {
+  "method": "Compared bone names, parents, and rest head/tail positions for all bones across the four armatures (not bone count alone).",
+  "original_vs_diagnostic_vs_blend": "IDENTICAL: 67 bones (65 body incl. mixamorig set + Eye_R + Eye_L), same parents, same rest positions (0 differing bones). Rig compatibility between original and old models: CONFIRMED at rest-data level.",
+  "eyes_split": "65 bones only: Eye_R/Eye_L MISSING, and mixamorig:Head / HeadTop_End rest positions DIFFER from the 67-bone standard. NOT rig-compatible.",
+  "weights": "Every character mesh in original/diagnostic/blend carries 67 vertex groups (one per bone). Eyes_split parts carry bone-split weights from its own 65-bone rig.",
+  "morphs_actions": "original/diagnostic/blend share: iris 33 gaze shape keys per iris, eyelid Blink/BlinkMid/OpenContour, main-body OpenContour_L/R, and the same 6 actions (Blink_Test, Wink_L/R, EyeYaw/Pitch/Diagonal, frames 0-11.52 / 0-96). eyes_split: no shape keys, no actions."
+ },
+ "cheek_patch_cause": {
+  "question": "Is the patch-like appearance around the eyes/cheeks geometry, normals, UV/material, duplicate faces, or visibility?",
+  "evidence": [
+   "Duplicate faces: 0 in every model.",
+   "Solid-override renders (unified grey) show NO step or seam at the patch borders in any model - the surface is geometrically continuous there.",
+   "In original/model.glb the patches are material slots INSIDE the main mesh: V65_ContinuousSkin_0/_1 (3,550 + 3,552 tris) with low-resolution 659x565 patch textures (V65_StaticSkin_0/1), against the 4096x4096 main skin texture.",
+   "In diagnostic/blend the patches are new_source_skin_-1/1 slots (455 + 456 faces) with 768x512 textures and visibly stronger rectangular seams in material renders."
+  ],
+  "conclusion": "UV/material cause (separate low-resolution patch textures in dedicated material slots), NOT geometry steps, NOT duplicate faces, NOT visibility. Custom normals are present on the main mesh and the solid renders are smooth."
+ },
+ "registration_check": {
+  "reference_orientation_correction": "Actual contents: ph3_00078_.png=FRONT, ph3_00084_.png=SIDE (facing left), ph3_00084_1.png=SIDE (facing right), ph3_00087_.png=BACK. task.md/AGENTS.md labels are wrong for all four (also recorded in the earlier report.json).",
+  "method": "Non-eye landmarks (head top, chin/jaw, nose tip, eye centre) measured from geometry and from renders by the same pixel method; overlay in comparison.png aligns eye level + head width.",
+  "model_landmarks": {
+   "head_top_z": 0.9995,
+   "chin_z": 0.8682,
+   "nose_tip": {
+    "y": -0.0466,
+    "z": 0.8872
+   },
+   "eye_centre_z": 0.90734,
+   "eye_height_ratio_(eye-chin)/(top-chin)": 0.298,
+   "nose_ratio": 0.145
+  },
+  "reference_landmarks_front": {
+   "eye_height_ratio_(eye-chin)/(top-chin)": "~0.63 (silhouette measurement, chin/top from width profile; method uncertainty noted)",
+   "note": "The reference face is compact: eyes sit higher relative to top-chin than in the model. Overlay shows the model's jaw slightly narrower and chin slightly shorter than the reference outline. Side-view registration was checked only via silhouette (profile render vs ph3_00084_); no error values are claimed for directions without correspondence."
+  }
+ },
+ "evaluations": {
+  "original/model.glb": {
+   "reference_fit": "PASS",
+   "edit_topology": "FAIL",
+   "protected_data": "PASS",
+   "eye_mouth_parts": "FAIL",
+   "rig_morph": "PASS",
+   "cel_look": "FAIL",
+   "engine_output": "NOT_RUN",
+   "basis": "Closest to reference of all candidates (silhouette, A-pose, proportions; overlay deltas small). Topology is split-vertex triangles, not edit-ready. Original data intact (4K skin texture, 67 bones). Eyelid/lash geometry hidden and asymmetric (~6mm depth), no teeth/tongue, mouth texture-only. Materials are plain PBR - no cel shading."
+  },
+  "working/character.blend": {
+   "reference_fit": "FAIL",
+   "edit_topology": "FAIL",
+   "protected_data": "FAIL",
+   "eye_mouth_parts": "FAIL",
+   "rig_morph": "PASS",
+   "cel_look": "FAIL",
+   "engine_output": "NOT_RUN",
+   "basis": "Eye-region skin replaced (visible rectangular seams), iris forward ~4.6mm; original eye-area data no longer present. Rig/morph data identical to original."
+  },
+  "working/diagnostic.glb": {
+   "reference_fit": "FAIL",
+   "edit_topology": "FAIL",
+   "protected_data": "FAIL",
+   "eye_mouth_parts": "FAIL",
+   "rig_morph": "PASS",
+   "cel_look": "FAIL",
+   "engine_output": "NOT_RUN",
+   "basis": "GLB form of the same old work as character.blend."
+  },
+  "anime_girl_eyes_split.blend": {
+   "reference_fit": "FAIL",
+   "edit_topology": "FAIL",
+   "protected_data": "FAIL",
+   "eye_mouth_parts": "FAIL",
+   "rig_morph": "FAIL",
+   "cel_look": "FAIL",
+   "engine_output": "NOT_RUN",
+   "basis": "Different character design (large dark-rimmed eyes, thick brows, different face proportions), 65-bone incompatible rig, no morphs/actions, fused eyeball shells. Separate brow/lash/mouth geometry exists but the design does not match the reference. Adoption decision is GPT's; audit only."
+  }
+ },
+ "keep_and_rebuild": {
+  "keep": [
+   "original/model.glb as the geometry/material/rig reference of truth",
+   "67-bone rig (rest data verified identical across original and old models)",
+   "iris gaze shape-key system (33 keys/iris) + eyelid Blink keys + 6 facial test actions",
+   "4096x4096 main skin texture and all packed textures (no missing images; image SHA-256 recorded in audit data)",
+   "A-pose rest state and 1.0m-normalised scale as the common comparison basis"
+  ],
+  "rebuild": [
+   "Edit-ready welded quad topology derived from the original (current form is split-vertex triangle soup with 2 degenerate faces)",
+   "Eyelid/lash geometry: visibility state and left/right symmetry (hidden + ~6mm asymmetric at baseline)",
+   "Cel/toon shading + outline (baseline materials are plain PBR)",
+   "Mouth interior (teeth/tongue absent in every candidate) if later stages require it",
+   "GPT-side docs: reference-image labels (all four wrong) and the bb6b0 transcription error in AGENTS.md/README.md"
+  ]
+ },
+ "evidence_files": {
+  "working/comparison.png": {
+   "sha256": "ddb46c0fba66e8e88ea1585a7c0ea50fb8efdf715e94598ca8a0469b538b497e",
+   "size": "3072x2560",
+   "contents": "Row 0: reference front (actual), reference side (actual), overlay (eye level + head width aligned), original eye zoom, original diag/side. Rows 1-4 per model: materials front/diag+45/side+90, solid front/side+90, full-body front - all under the unified conditions above."
+  },
+  "scripts/muse_baseline_audit.py": {
+   "sha256": "ad528e9c28dcf9d4b64c8d856c4b1ecafeef8d74daee0e133f11fe2a31afc404",
+   "note": "Audit + render scripts used (two entry points in one file)."
+  }
+ },
+ "unverified": [
+  "UE5 or any game-engine behaviour (NOT_RUN for all models)",
+  "Facial action PLAYBACK quality (actions/keys recorded as data; only rest-state renders made)",
+  "Registration error in millimetres for side/diag directions (silhouette check only; no fabricated values)",
+  "character.blend internal non-render state (compositor, other scenes) beyond the audited scene"
+ ],
+ "blockers": [
+  "None for this audit. CLI git push remains unavailable in this VM (no GitHub credentials); return used the previously approved browser upload route and was verified by remote re-fetch."
+ ],
+ "next_resume": "GPT to judge this audit, fix the reference-label and bb6b0 doc errors, and decide the production baseline + new pipeline. Do not start Stage 01/02/03 until GPT issues a new task.",
+ "model_edit": "none - all models inspected read-only with --disable-autoexec; input hashes re-verified after inspection; nothing saved or re-exported."
+}
