@@ -1,20 +1,22 @@
 # 3DModel — 現在の引き継ぎ
 
 ## 現況（2026-12-03 JST）
-- **工程00未合格。モデル編集・工程01開始禁止。** GPTは設計・指示・独立合否判定、MuseはBlender実装・描画・検証・返却。恒久仕様はAGENTS.md、現行指示はworking/task.md。
-- 現行タスク: STAGE00-REGISTER-002 revision 2 / READY（指示コミット9670c6f）。rev1（muse-work 4388aac15da943849a759ff286c26cd98af688ee）は審査済み・不合格。制作基準の再選定・全候補再監査は不要。
-- 制作基準: original/model.glb（117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da）。旧working/character.blend、working/diagnostic.glb、reference/diagnostic_202612021717.glbおよび別添eyes_splitは不採用比較資料。原本・原画・旧モデルは変更しない。旧BLENDの正しいSHA-256は0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb8b0e54f65020（LFSポインタ・Muse実測報告）。
+- **工程00未合格。モデル編集・工程01開始禁止。** GPTは設計・指示・独立合否判定、MuseはBlender実装・描画・検証・返却。恒久仕様AGENTS.md、現行指示working/task.md。
+- 現行タスク: STAGE00-REGISTER-002 revision 3 / READY（指示コミットd992134）。rev2は審査済み。制作基準の再選定・全候補再監査は不要。
+- 制作基準: original/model.glb（117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da）。旧working/character.blend、working/diagnostic.glb、reference/diagnostic_202612021717.glb、別添eyes_splitは不採用比較資料。原本・原画・旧モデルは変更しない。旧BLEND SHA-256 0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb8b0e54f65020（LFSポインタ・Muse実測報告）。
 
-## 確定事項・確認範囲
-- GPTは添付原本と原画4枚のSHA-256を独立照合済み。原本GLBは9メッシュ・67ジョイント・39画像・6 weightsアニメーション。IcosphereはGLBに存在せずBlender内の発生条件は未確認。リグの存在は全行列・ウェイト・動作の健全性を保証しない。
-- 原画: ph3_00078_.png=正面、ph3_00084_.png=画面左向き側面、ph3_00084_1.png=画面右向き側面、ph3_00087_.png=背面。各SHAは現行task.md参照。改名・反転・変形禁止。
-- 共通3120 px/m、正投影、方向別平行移動、目元非依存登録を採用。原画非白領域高さ3124/3127/3127/3119px（RGB和<715、近似）。原本皮膚を採用し、眼球殻・まつ毛・まぶたは暫定。頬パッチのUV/材質原因説は未確定。旧加工形状を無条件に継承しない。V65材質パッチ全域の編集は禁止。
+## 確定事項・検証範囲
+- GPTは今回も添付原本GLB・原画4枚のSHA-256一致を独立確認。GLBは9メッシュ・67ジョイント・39画像・6 weightsアニメーション。Icosphereは原本に存在せずBlender内部発生条件の追加調査不要。動的健全性未検証。
+- 原画: ph3_00078_.png=正面、ph3_00084_.png=左向き側面、ph3_00084_1.png=右向き側面、ph3_00087_.png=背面。各SHAはtask.md。改名・反転・変形禁止。y595側面顎外縁x1095/1400をGPT再実測。
+- 共通3120px/m・正投影・方向別平行移動・目元非依存登録方針を採用。rev2は4方向登録計算、頭部/全身比較の生成コード、高解像度目元描画追加。JSON頭部平均/最大mm: 正面2.49/6.12、左1.78/4.76、右2.27/5.17、背面3.45/11.58。原本皮膚採用、他の部品は暫定。最終登録確定前。原本・モデルは無編集とのMuse報告。
 
-## 未合格項目と再開点
-- 右側面y595の顎外縁x1400と報告x1355に45px差。正面y575は首幅代理点で顎先はy606〜610。y608で原画目高さ比約0.369、モデル側は同一定義未計測。0.316対0.319で形状差なしとは確定できない。
-- 右側面登録計算欠落、sheet欠落キー参照、phase分岐不完全、全身比較・可視開口/目頭/目尻/上縁評価不足、虹彩の比較定義不一致。実カメラ・描画状態を明示し同一計算からJSON/PNG生成。左右側面・斜めの部品証拠を補う。
-- Museはmainのworking/task.md revision 2を実行。有効なrev1証拠を条件照合して再利用し残件だけ修正。返却先はmuse-workのworking/muse_result.json、working/comparison.png、scripts/muse_baseline_audit.py。保存後再取得・SHA照合。GPTが独立審査するまで工程00は未合格。
+## 残件・再開点
+- モデル顎・虹彩中心・目高さ比の頭頂等がコード固定値。実形状から抽出し原画と同じ特徴で根拠付ける。目高さ比0.370/0.369は未確定。
+- 暗色領域両端は開口/目頭/目尻とは限らない。可視虹彩外周・開口・上まつ毛を分け、両側面の目頭/目尻の対応と左右ラベルを明示。空領域を誤差0としない。既存レンダー再利用可。
+- V65矩形内面数3536/3550、3454/3552は局所編集範囲の証拠にならない。開口接続・距離・奥行き・保護境界で最小候補面を特定し全顔/局所図示。V65全面編集禁止。
+- 最終muse_result.jsonを再現スクリプトで自動生成し、カメラ実行列と投影、入力/出力ハッシュを記録。全候補監査・全描画の無条件再実行不要。Museはrevision 3の限定残件を固定3パスへ返却。GPT独立合格まで工程01禁止。
 
-## 直近の返却識別・制約
-- rev1 JSON blob 4c46abf403d184debafb1224a3c639a0a93ca5da、コード blob 628678e36c0d2f2d9eb89cc3d1139f38da4d9b42 はGPT取得済み。比較PNG blob 06cc2fba6eadcb7bd215fafaa4eeff4517364756（3959089 bytes、メタデータ確認）。報告SHA-256 746c4be4f1f3557057f4ddb78ddc0a9f7be7a69e2db3862dbeb81498f472c249 は実体未照合（RPCエラー）。比較PNG独立視覚検証・GPT側Blender再実行・動的検証・UE5・CLI/LFS pushは未確認。モデル変更なし。
-- 過去の詳細ログはGit履歴（整理前: 1c90ed8b721da2acf7be6b690a2a72edb917bd1b のREADME.md）に保持。現在のREADMEには過去ログを追記しない。今回の整理は文書のみで、現行タスク・モデル・成果物・合否は変更しない。
+## 返却識別・制約
+- rev2: muse-work 9185f9a53315322d6d742db05bb0bbe52921e7a8 / 入力main aa92172afdfc6c0eb6d7de1d5292c2da0c26b6dd。JSON blob 0db2afe343d0a7b7f926446d722918f812425fe2、script blob b422e1f861a3b57a012bfa870dd2cce0bbe4f0f2 はGPT取得・審査済み。比較PNG commit 6cf2d58、2270×3446はMuse報告。
+- GPT環境のGitHub直接接続はDNS不可、従来PNG取得RPCエラー。rev2プレビューは文字列のみで画像実体なし。PNG実体・独立視覚検証・Blender再実行は未確認。Museは比較PNGの縮小画像をチャットに直接添付（追加リポジトリファイル不要）。
+- 動的検証・UE5は未実施。過去の記録はGit履歴のみ。今回のmain変更は指示・現況文書のみ。
