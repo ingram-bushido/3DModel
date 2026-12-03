@@ -12,7 +12,7 @@
 - GPT は original/model.glb（117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da）を制作基準として採用。旧 working/character.blend、working/diagnostic.glb、reference/diagnostic_202612021717.glb は不採用の比較資料、anime_girl_eyes_split.blend も不採用（65骨・旧眼球骨なし、設計/モーフ差）。既存原本・旧編集正本を上書きしない。
 - 原画方向は ph3_00078_.png=正面、ph3_00084_.png=画面左向き側面、ph3_00084_1.png=画面右向き側面、ph3_00087_.png=背面。画面方向と解剖学的左右、カメラ座標を区別する。原画改名・反転・局所変形禁止。
 - working/character.blend の正しい SHA-256 は 0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb8b0e54f65020（LFSポインタ照合、Muse実測報告）。旧誤記は現行識別子として使用しない。
-- STAGE00-REBASE-001・STAGE00-REGISTER-002 rev3は工程00の基準設計として採用。原本・4原画・3120px/mの目元非依存正投影登録を固定。工程01の静止形状実装を許可する。固定指示working/task.md（STAGE01-EYES-001）を実行し、工程02以降はGPT合格まで禁止。採用基準rev3はmuse-work 05b5bb7で参照。画像プレビューはGPT視覚確認済み、元PNGの独立SHA・Blender独立再実行は未検証。候補面は左右2720面を上限とし、全面編集許可ではない。原本からの新規BLENDをworking/character_rebase.blend、必要なGLBをworking/diagnostic_rebase.glbとし、旧固定パスを上書きしない。以下の旧工程01復元指示・旧寸法登録と衝突する場合は本節と現行task.mdを優先する。
+- STAGE00-REBASE-001・STAGE00-REGISTER-002 rev3は工程00の基準設計として採用。原本・4原画・3120px/mの目元非依存正投影登録を固定。工程01の静止形状実装を許可する。固定指示working/task.md（STAGE01-EYES-001）を実行し、工程02以降はGPT合格まで禁止。採用基準rev3はmuse-work 05b5bb7で参照。画像プレビューはGPT視覚確認済み、元PNGの独立SHA・Blender独立再実行は未検証。工程01 rev4では原本の左右主面2720面の必要最小範囲に加え、実際の開口境界A/BとBに座標一致する縁ストリップの最小連続範囲を編集候補とする（P1限定承認）。境界C・身体本体・非対象皮膚・リグは保護。外枠comp2の形状変更は診断試作のみ許可し、最終正本への反映は保留（P2）。この限定設計判断は旧486境界全固定に優先し、全面編集・保護身体の変更許可ではない。原本からの新規BLENDをworking/character_rebase.blend、必要なGLBをworking/diagnostic_rebase.glbとし、旧固定パスを上書きしない。以下の旧工程01復元指示・旧寸法登録と衝突する場合は本節と現行task.mdを優先する。
 - 原本の身体・顔の非編集部位、65身体骨+旧眼球2骨、ウェイト・逆バインド行列・4K原本画像を保護。原画適合、全身四角面化、モーフ健全性、セルルック、エンジン出力を合格扱いしない。必要範囲のみ再構築し、旧モデルの顔パッチ修復を新モデルへ無条件に継承しない。
 
 ## GPT / Muse 分業運用（2026-12-03）
