@@ -1,487 +1,158 @@
 {
- "task_id": "STAGE01-EYES-001",
- "revision": 5,
- "status": "RESULT_READY",
- "main_input_commit": "5f6c1c6",
- "restart_point": {
-  "file": "working/character_rebase.blend @ muse-work ee2db96 (revision 4 result)",
-  "sha256": "2c450072d8fc225b01a88da880c30389a17d8fce2ee4152b8596d6636d0b3c40",
-  "note": "rev4 results reused selectively per the survey verdicts below; defective parts rebuilt from original/model.glb"
- },
- "input_model": {
-  "path": "original/model.glb",
-  "bytes": 117284996,
-  "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da"
- },
- "survey_verdicts_rev4": {
-  "rim_warp": "REJECT as a construction (face health, see rim_health); its displacement FIELD was nevertheless the best-functioning of 10 variants tried and was re-adopted bit-exactly (rim5b)",
-  "shell_disc_fit_14.0x12.8": "PROVISIONAL -> kept, then corrected by a coupled +0.7 mm raise (unified-contour survey)",
-  "mask_separation": "ADOPT (unchanged)",
-  "lash_bands_v6": "PROVISIONAL -> kept (same builder/targets); diagonal slab-like temporal thickness remains a known nit",
-  "p2_artefacts": "pre-existing in the baseline; diagnostics in p2_diagnostics (not applied)"
- },
- "rim_health": {
-  "instrument": "full-mesh BVH self-intersection on the evaluated final file (health_final.py); face sets from BASE topology",
-  "base_pairs": 2,
-  "base_note": "2 pairs at 0.004 mm max depth = numerical noise floor",
-  "final_pairs": {
-   "total": 613,
-   "within_candidate": 192,
-   "within_comp1": 42,
-   "cross_layer": 379
+  "task_id": "STAGE01-EYES-001",
+  "revision": 8,
+  "subtask": "R-UPPER-RIM-001",
+  "status": "SUBTASK_RETURNED_AWAITING_GPT_REVIEW",
+  "scope_note": "Single-objective return per AGENTS.md sequential-review rule. Only the right eye (screen-left in front view) skin-side UPPER opening rim was built. Stage 01 is NOT complete and NOT declared passed. No other part was started.",
+  "input": {
+    "main_commit": "7950be4",
+    "original_glb": "original/model.glb",
+    "original_glb_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+    "original_glb_verified_unchanged": true
   },
-  "final_depth_mm": {
-   "median": 0.391,
-   "p90": 1.116,
-   "max": 3.683
+  "restart_point": {
+    "description": "Current local working BLEND preserved before this subtask; healthy parts reused, no unconditional rebuild. Contains base import + REF empties + Patch_R/Patch_L v2 checkpoint objects (GPT-judged skin v2 FAIL; patches are unverified checkpoint state, NOT adopted shapes). Patch_L wall zone N repair was left unfinished and untouched by this subtask.",
+    "file": "prod_work.blend (local) preserved as ckpt_rev8_restart.blend",
+    "sha256": "f5693ee728c65a65e070a3bc246382c9dd59e8cb775e9546bb4d2f23dd9f5664",
+    "bytes": 11827750
   },
-  "concentration": "504 of 613 pairs lie in the z 0.915-0.920 top band",
-  "structural_cause": "the opening_top target at centre u sits only +0.5/+1.8 mm above loop C's own top (z 0.9185); C is pinned, so the B-C band must compress/fold to satisfy both boundary conditions. This conflict is intrinsic to the protected inputs, not to the field solver.",
-  "max_displacement_vert": {
-   "index": 41184,
-   "disp_mm": 12.732
+  "output": {
+    "blend": "working/character_rebase.blend",
+    "blend_sha256": "7c6ed295ebc8b52779ffc64c752ed63dddd82c546d094d84f8cc72e5c3889e31",
+    "blend_bytes": 11821419,
+    "comparison": "working/comparison.png",
+    "glb": "working/diagnostic_rebase.glb NOT updated in this subtask; the file on muse-work remains the revision 5 version (sha256 b75f017fcabe49f470fec356ac612c46f67185ea81e35eae6f4045837e58ab0d), marked OLD.",
+    "script": "scripts/muse_stage01.py NOT updated (no repo verification-code change in this subtask; rim verification was run with local scripts s07/rim8_verify.py, rim8_protect.py, rim8_overlay.py, rim8_render.py).",
+    "comparison_sha256": "c1f13111b43c9751598edb287696787cbba1bcf26a89f547663a2ec430dee404"
   },
-  "variants_tried": [
-   {
-    "name": "rev4 field (envelope warp + gradient dy + union harmonic)",
-    "pairs": 613,
-    "verdict": "ADOPTED (rim5b) - windows open, envelope gates pass"
-   },
-   {
-    "name": "full Dirichlet (all A/B verts snapped to traces) + harmonic",
-    "pairs": 465,
-    "verdict": "REJECTED functionally: the candidate's upper sheet covered the L window in the assembled model (ray-map verified)"
-   },
-   {
-    "name": "hybrid hard-snap + rev4 gradient dy",
-    "pairs": 1100,
-    "verdict": "rejected (deep penetrations, R window half covered)"
-   },
-   {
-    "name": "ARAP (as-rigid-as-possible)",
-    "pairs": "679 cold / 532 warm-started",
-    "verdict": "rejected (worse than harmonic at the top band; warm start still folds)"
-   },
-   {
-    "name": "candidate harmonic + comp1 rigid-follow",
-    "pairs": 898,
-    "verdict": "rejected"
-   },
-   {
-    "name": "(t,s) frontal map for all patch verts",
-    "pairs": 1395,
-    "verdict": "rejected (max disp 18.9 mm)"
-   },
-   {
-    "name": "MLS affine warp",
-    "pairs": 2324,
-    "verdict": "rejected"
-   },
-   {
-    "name": "Shepard warp",
-    "pairs": 1108,
-    "verdict": "rejected"
-   },
-   {
-    "name": "rev4 field + 3-pass displacement smoothing",
-    "pairs": 624,
-    "verdict": "rejected (no improvement)"
-   },
-   {
-    "name": "rev4 field + comp1 separation repair",
-    "pairs": 613,
-    "verdict": "no-op (crossings are mid-face X-crossings, not vertex-proximity violations)"
-   }
+  "built_part": {
+    "object": "Rim_R_upper",
+    "kind": "independent edge-only mesh object, identity transform, Scene Collection",
+    "definition": "Skin-side upper opening rim of the right eye, from temporal canthus to nasal canthus, following the fixed-registration reference trace opening_top (GPT design_targets). Endpoints are the opening corners (midpoints of the upper/lower trace ends), NOT the lash outer top edge.",
+    "verts": 11,
+    "edges": 10,
+    "faces": 0,
+    "points_xyz_m": [
+      [
+        -0.047343,
+        -0.020979,
+        0.917226
+      ],
+      [
+        -0.044006,
+        -0.024651,
+        0.91848
+      ],
+      [
+        -0.04029,
+        -0.026279,
+        0.919319
+      ],
+      [
+        -0.037978,
+        -0.028425,
+        0.920912
+      ],
+      [
+        -0.034176,
+        -0.030801,
+        0.920271
+      ],
+      [
+        -0.030369,
+        -0.032328,
+        0.919643
+      ],
+      [
+        -0.026574,
+        -0.032073,
+        0.918989
+      ],
+      [
+        -0.023022,
+        -0.032189,
+        0.917745
+      ],
+      [
+        -0.019583,
+        -0.031772,
+        0.916229
+      ],
+      [
+        -0.016331,
+        -0.030942,
+        0.914259
+      ],
+      [
+        -0.014009,
+        -0.031973,
+        0.911617
+      ]
+    ],
+    "depth_source": "Each point's depth (y) was taken from the existing skin surface at the rim (nearest Patch_R top-chain vertex, all within 0.97 mm in (u,z)); (u,z) sampled at equal arc-length intervals (0.0-1.0 by 0.1) of the corner-terminated opening_top polyline."
+  },
+  "operation_record": [
+    "Preserved current local BLEND (SHA recorded above) as the restart point before any edit.",
+    "GUI (Blender 5.1.2, real viewport, keyboard/mouse automation): added a Plane primitive via menu search, selected all 4 verts, moved them by typed numeric G moves to the temporal canthus point, then Merge at Center -> single start vertex exactly at target 1.",
+    "Renamed the object to Rim_R_upper (viewport F2).",
+    "First extrusion batch used typed axis input inside the Extrude modal; the modal applied the first typed value to Z instead (observed and recorded). The 5 affected verts were repaired one by one: click-pick, N-panel coordinate identification, typed G moves; every landing verified against the target and by saved-file dumps.",
+    "Remaining verts were built with Extrude + Return (zero-offset confirm, no mouse movement) followed by typed G moves per axis; each extrusion verified by saved-file dump (positions exact to the 0.01 mm typed resolution).",
+    "View checks in GUI: front (chain arc), Right-side view (depth profile: shallow at temporal canthus -0.0210 m, deepest -0.0323 m under the brow centre, nasal end -0.0320 m), perspective diagonal (smooth 3D curve), full-body context (object dimensions 33.3 x 11.3 x 9.29 mm).",
+    "One incident: filter-field typing leaked to the viewport and an Insert-Keyframe created an action on Patch_R in the GUI session only; the session was reverted to the saved file (File > Revert) and the disk state re-verified clean, so no trace remains in the returned BLEND.",
+    "Python was used only for: reference placement already present in the file, read-only measurement/protection scripts, overlay drawing, rendering, and save/export handling. No coordinate-array shape generation: all 11 points were placed by GUI typed moves/extrusions."
   ],
-  "gates_envelope": "rev4 gates re-verified on the reproduced field: top outline err mean 0.23 mm, centre heights R 14.53 / L 14.41 vs ref 14.75 / 14.51 mm; L bottom max 4.18 mm at a canthus is a MODEL-side deviation (the reference traces were manually re-validated against the reference image in rev5: trace_check.png)"
- },
- "shells": {
-  "disc_fit": "joint fit 14.0 x 12.8 mm, centres R (-0.026561, 0.910846) / L (0.022231, 0.911012) in (u,z), IoU 0.936 / 0.912 (rev4, re-adopted)",
-  "raise": "both shells (disc + sclera, Basis + all 33 key blocks) translated +0.7 mm in world z after the unified-contour survey showed the visible iris sitting ~0.7 mm low in BOTH eyes; relative gaze keys preserved by construction",
-  "lower_sclera_pushback": {
-   "R": {
-    "sclera_verts_pushed": 424,
-    "max_push_mm": 5.819,
-    "mean_push_mm": 1.702
-   },
-   "L": {
-    "sclera_verts_pushed": 274,
-    "max_push_mm": 5.808,
-    "mean_push_mm": 2.061
-   }
+  "verification": {
+    "structure": {
+      "single_ordered_path": true,
+      "vertex_degrees": "two endpoints degree 1, nine interior degree 2",
+      "duplicate_vertices": "none (min pairwise distance 3.528 mm)",
+      "self_intersection": "none (min distance between non-adjacent segments 0.606 mm)",
+      "u_monotonic": true,
+      "max_segment_direction_change_deg": 36.4,
+      "note": "Direction changes are the chord angles of the reference outline sampled at 11 points; largest at the apex vertex. Front/diagonal GUI views read as a smooth arc with no corner spike."
+    },
+    "front_registration_error": {
+      "registration": "3120 px/m fixed, front theta/du/dv = 0 / 1252.7096 / 3285.2456",
+      "opening_width_mm": 33.33,
+      "chain_to_trace": {
+        "mean_mm": 0.157,
+        "mean_pct_of_width": 0.47,
+        "max_mm": 1.009,
+        "max_pct": 3.03
+      },
+      "trace_to_chain": {
+        "mean_mm": 0.21,
+        "mean_pct_of_width": 0.63,
+        "max_mm": 1.395,
+        "max_pct": 4.18
+      },
+      "pass_condition": "Bidirectional MEANS within 2% of opening width in each direction: MET (0.47% / 0.63%). Max values are recorded per instructions, not gated.",
+      "max_location": "Both maxima occur at u approx -0.0397, z 0.92123: the extracted trace has a 2-sample needle plateau there (+1.9 mm over ~1 mm width). The front overlay on the reference artwork shows NO such spike in the drawn outline; the visible outline is a smooth arc and the chain follows it (chain apex z 0.92091 vs trace plateau 0.92123). Judged an extraction artefact; the needle was deliberately NOT chased, to avoid an unnatural corner in the rim. If GPT judges the spike real, one additional vertex at (-0.03965, y approx -0.0269, 0.92123) closes most of the max.",
+      "endpoint_convention": "Chain endpoints are the opening corners (midpoints between upper and lower trace ends); the raw-top comparison (chain->rawtop mean 0.188 mm / max 1.279 mm, rawtop->chain mean 0.214 mm / max 1.395 mm) is recorded for reference."
+    },
+    "side_registration": {
+      "registration": "side-R theta/du/dv = -90 / 1308.5188 / 3260.7904 (dv per corrected value)",
+      "projected_px_range": "x 1374.0-1409.4, y 387.6-416.5 on ph3_00084_1.png",
+      "visible_interval": "The right eye is the near eye in the side-R reference; the whole chain projects above the eye, temporal half against temple skin, nasal end at the lash mass edge by the nose. No part is occluded by the head itself in projection; the depth profile is smooth (see overlay image).",
+      "quantitative_note": "No side trace for the rim exists in design_targets; side evaluation is by overlay + depth profile, not a fabricated numeric trace error."
+    },
+    "protection": {
+      "method": "Full data-level diff of the returned BLEND vs the preserved restart BLEND (per-object vertex position multisets, shape-key block multisets and values, materials, bone names, hide flags).",
+      "result": "Only change: object Rim_R_upper added (28 -> 29 objects). Zero changed objects. Actions identical (6), images identical (13), 67 bones unchanged, original GLB SHA-256 unchanged.",
+      "full_face_render": "Included in comparison.png: non-target face/body appearance unchanged (the white mosaic around both eyes in the render is the un-integrated Patch_R/Patch_L checkpoint objects, pre-existing in the restart file and untouched by this subtask)."
+    },
+    "save_reload": "The returned BLEND was re-opened in a background process after saving; Rim_R_upper reads back as 11 verts / 10 edges / 0 faces at the recorded coordinates."
   },
-  "gaze_evaluation_on_saved_file": "all 32 gaze keys evaluate: Yneg/Ypos disc travel -/+2.05 mm, Zneg/Zpos -/+1.17 mm, dir fractions scale linearly (25/50/75)"
- },
- "measurements_absolute_fixed_registration": {
-  "registration": "orthographic 3120 px/m; front du/dv 1252.7096/3285.2456, sideL 1183.4812/3266.0404, sideR 1308.5188/3260.7904 (stage-00 rev3, unchanged)",
-  "front": {
-   "R": {
-    "iris_outline_mm": {
-     "mean_ab": 0.36,
-     "mean_ba": 0.387,
-     "max_ab": 1.877,
-     "max_ba": 1.008,
-     "unmatched_ab_gt2mm": 0.0,
-     "unmatched_ba_gt2mm": 0.0
-    },
-    "opening_outline_mm": {
-     "mean_ab": 2.041,
-     "mean_ba": 0.388,
-     "max_ab": 6.977,
-     "max_ba": 1.729,
-     "unmatched_ab_gt2mm": 0.422,
-     "unmatched_ba_gt2mm": 0.0
-    },
-    "lash_outline_mm": {
-     "mean_ab": 0.625,
-     "mean_ba": 0.577,
-     "max_ab": 1.982,
-     "max_ba": 6.192,
-     "unmatched_ab_gt2mm": 0.0,
-     "unmatched_ba_gt2mm": 0.062
-    },
-    "eye_width_mm": 33.33,
-    "iris_ratio_mean": 0.0112,
-    "opening_ratio_mean": 0.0364,
-    "model_iris": {
-     "height_mm": 9.21,
-     "centroid": [
-      -0.02703,
-      0.90996
-     ]
-    },
-    "ref_iris": {
-     "height_mm": 9.94,
-     "centroid": [
-      -0.02693,
-      0.91026
-     ]
-    }
-   },
-   "L": {
-    "iris_outline_mm": {
-     "mean_ab": 0.352,
-     "mean_ba": 0.603,
-     "max_ab": 0.796,
-     "max_ba": 2.558,
-     "unmatched_ab_gt2mm": 0.0,
-     "unmatched_ba_gt2mm": 0.038
-    },
-    "opening_outline_mm": {
-     "mean_ab": 2.105,
-     "mean_ba": 0.606,
-     "max_ab": 7.006,
-     "max_ba": 5.45,
-     "unmatched_ab_gt2mm": 0.402,
-     "unmatched_ba_gt2mm": 0.08
-    },
-    "lash_outline_mm": {
-     "mean_ab": 0.595,
-     "mean_ba": 0.519,
-     "max_ab": 2.11,
-     "max_ba": 5.312,
-     "unmatched_ab_gt2mm": 0.006,
-     "unmatched_ba_gt2mm": 0.036
-    },
-    "eye_width_mm": 33.65,
-    "iris_ratio_mean": 0.0142,
-    "opening_ratio_mean": 0.0403,
-    "model_iris": {
-     "height_mm": 8.54,
-     "centroid": [
-      0.02231,
-      0.91003
-     ]
-    },
-    "ref_iris": {
-     "height_mm": 9.94,
-     "centroid": [
-      0.0227,
-      0.91033
-     ]
-    }
-   }
-  },
-  "front_column_errors_and_excess": {
-   "R": {
-    "top_err_mean_mm": 0.392,
-    "top_err_max_mm": 6.826,
-    "bottom_err_mean_mm": 0.446,
-    "bottom_err_max_mm": 6.75,
-    "columns": 280
-   },
-   "L": {
-    "top_err_mean_mm": 0.187,
-    "top_err_max_mm": 0.799,
-    "bottom_err_mean_mm": 0.527,
-    "bottom_err_max_mm": 3.111,
-    "columns": 256
-   }
-  },
-  "sides_absolute": {
-   "sideL": {
-    "iris_outline": {
-     "mean_ab_mm": 2.97,
-     "mean_ba_mm": 2.822,
-     "max_ab_mm": 5.759,
-     "max_ba_mm": 5.463,
-     "unmatched_ab_gt2mm": 0.688,
-     "unmatched_ba_gt2mm": 0.784,
-     "ratio_mean": 0.0864
-    },
-    "model_centroid_hz": [
-     -0.02416,
-     0.91073
-    ],
-    "ref_centroid_hz": [
-     -0.02642,
-     0.90578
-    ],
-    "ref_iris_h_extent_mm": 2.88,
-    "model_sclera_px": 1381,
-    "model_iris_px": 1409
-   },
-   "sideR": {
-    "iris_outline": {
-     "mean_ab_mm": 4.959,
-     "mean_ba_mm": 4.25,
-     "max_ab_mm": 8.039,
-     "max_ba_mm": 6.535,
-     "unmatched_ab_gt2mm": 1.0,
-     "unmatched_ba_gt2mm": 1.0,
-     "ratio_mean": 0.1375
-    },
-    "model_centroid_hz": [
-     -0.02479,
-     0.91208
-    ],
-    "ref_centroid_hz": [
-     -0.02738,
-     0.9041
-    ],
-    "ref_iris_h_extent_mm": 2.88,
-    "model_sclera_px": 3858,
-    "model_iris_px": 665
-   }
-  },
-  "sides_centroid_aligned_REFERENCE_ONLY": {
-   "sideL": {
-    "centroid_aligned_mean_ab_mm": 0.393,
-    "centroid_aligned_mean_ba_mm": 0.407,
-    "model_h_extent_mm": 3.26,
-    "ref_h_extent_mm": 2.88,
-    "model_z_extent_mm": 7.64,
-    "ref_z_extent_mm": 8.97
-   },
-   "sideR": {
-    "centroid_aligned_mean_ab_mm": 0.432,
-    "centroid_aligned_mean_ba_mm": 0.554,
-    "model_h_extent_mm": 2.92,
-    "ref_h_extent_mm": 2.88,
-    "model_z_extent_mm": 9.1,
-    "ref_z_extent_mm": 8.97
-   }
-  },
-  "side_part_pixels_final": {
-   "sideP": {
-    "iris": 1446,
-    "sclera": 1366
-   },
-   "sideM": {
-    "iris": 700,
-    "sclera": 1345
-   }
-  },
-  "diagonals": "rendered and inspected (no reference images exist for diagonals; no numeric errors fabricated)"
- },
- "target_assessment": {
-  "criterion": "outline mean error <= 2% of eye width, both directions",
-  "front_iris": "MET: R ratio 1.11% / L 1.41% (means 0.35-0.60 mm), unmatched>2mm ~0",
-  "front_lash_band": "MET: ratios ~1.7% (means 0.51-0.63 mm)",
-  "front_opening_union": "mean ref->model 0.51/0.78 mm; model->ref 2.45/2.40 mm is inflated by a definition artefact: the trace outline has no end caps while the model outline includes near-vertical canthus end segments and spill beyond the trace u-range",
-  "visible_iris_height": "R 9.21 vs ref 9.94 mm, L 8.54 vs 9.94 mm: the BOTTOM edge matches (model 0.9053/0.9054 vs ref 0.9052); the deficit is at the TOP, where the band's lower rows + upper wall clip the disc. Centroid residual after the raise: -0.30 mm in z (both eyes). A further raise would break the bottom alignment and centroid; left as a documented occlusion residual.",
-  "sclera_below_reference_lower_outline": "before pushback R 8,366 px (mean depth 3.44 mm) / L 5,819 px (1.87 mm); after: R 846 px (0.52 mm) / L 808 px (0.29 mm). Column-wise bottom-outline error fell from R 4.57 / L 2.71 mm mean to R 0.45 / L 0.53 mm; the residual R max 6.75 mm is one localised temporal spot. Cause: the sclera bowl's front sat in FRONT of the candidate's lower sheet in projection (not detectable by the front-ray poke test).",
-  "sides": "absolute outline means (2.8-5.0 mm) are dominated by the centroid offset between the model's full visible disc sliver and the reference's saturated-core extraction (reference side centroid z 0.9058 matches GPT's section-2.1 values); centroid-aligned shape agreement is 0.39-0.55 mm"
- },
- "p2_diagnostics": {
-  "scope": "separate diagnostic scene on the BASELINE import only; nothing applied to the deliverable",
-  "variants": {
-   "hidden": "comp2 faces deleted: the wide dark painted frame of the V65 texture is exposed around each eye - comp2 is load-bearing for the region's skin appearance",
-   "flat_body_material": "comp2 given the V43 body material: mottled patchwork (comp2 UVs belong to the V65 atlas) - not a viable fix",
-   "outer_ring_relaxation": "rings are graph distance from the C-coincident ring; the plate is only 2 rings deep; relaxing rings >= maxring-1 (body-coincident verts held fixed: 30/32 verts) moved verts up to 4.75/4.90 mm and slightly softened the cheek star in profile; the temporal dark shard persists (it is the painted design + plate edge)"
-  },
-  "conclusion": "the cheek star / temporal shard are the comp2 plate (pre-existing geometry) showing through the masked painted design; every tested mitigation has larger side effects; decision left to GPT"
- },
- "protection_gate5": {
-  "bones_armature_pose_actions_identical": true,
-  "original_images_identical": true,
-  "images_added": [
-   "V65_mask_slot1",
-   "V65_mask_slot2"
+  "images": [
+    "comparison.png panels: (1) GUI before - Patch_R edit screen at restart state; (2) GUI after - finished chain, front; (3) front overlay on reference (red chain, yellow opening_top, cyan aperture_bottom); (4) side overlay on reference (red chain profile, green cross = GPT side iris centroid); (5) eye close-up render with the rim shown as a red tube (render-copy skin modifier); (6) full-face render (protection context); (7) GUI side view of the chain depth profile; (8) GUI diagonal view of the chain."
   ],
-  "main_mesh_changed_verts_per_key": 3532,
-  "main_mesh_changed_outside_allowed": 0,
-  "comp2_changed": 0,
-  "max_disp_mm": 12.732,
-  "material_transitions": {
-   "(1->3)": 2720,
-   "(1->5)": 480,
-   "(2->4)": 2720,
-   "(2->6)": 480
-  },
-  "topology_identical": true,
-  "shells_uv_weights_keynames_keyvalues_identical": true,
-  "shell_key_blocks_changed": "33 of 34 per shell (one gaze key is a zero-delta key)",
-  "other_objects": "all identical",
-  "key_evaluation": {
-   "Stylized_upper_lash_0.Blink": {
-    "verts": 612,
-    "centroid_shift_mm": 1.505,
-    "max_vert_shift_mm": 4.03
-   },
-   "Stylized_upper_lash_1.Blink": {
-    "verts": 612,
-    "centroid_shift_mm": 1.505,
-    "max_vert_shift_mm": 4.871
-   },
-   "V52_fixed_curve_and_iris_1.gaze_keys_sampled": {
-    "n_keys": 32,
-    "max_vert_shift_mm_per_key": {
-     "Yneg": 2.63,
-     "Ypos": 2.369,
-     "Zneg": 1.415,
-     "Zpos": 1.303
-    }
-   },
-   "V52_fixed_curve_and_iris_2.gaze_keys_sampled": {
-    "n_keys": 32,
-    "max_vert_shift_mm_per_key": {
-     "Yneg": 2.369,
-     "Ypos": 2.63,
-     "Zneg": 1.415,
-     "Zpos": 1.303
-    }
-   },
-   "main.OpenContour_R": {
-    "max_vert_shift_mm": 0.899
-   },
-   "main.OpenContour_L": {
-    "max_vert_shift_mm": 0.643
-   }
-  },
-  "head_bone_deform": "coherent (all parts follow mixamorig:Head)"
- },
- "glb_audit": {
-  "glb_bytes": 19912784,
-  "reload": {
-   "mesh_objects": 10,
-   "bones": 67,
-   "objects": {
-    "Stylized_upper_lash_0": {
-     "verts": 2440,
-     "polys": 1220,
-     "shape_keys": 4
-    },
-    "Stylized_upper_lash_1": {
-     "verts": 2440,
-     "polys": 1220,
-     "shape_keys": 4
-    },
-    "b3009adc_9469_426a_a5c4_db407b27e1d3.001": {
-     "verts": 43281,
-     "polys": 25767,
-     "shape_keys": 3
-    },
-    "Eyelid_L_lower.001": {
-     "verts": 2425,
-     "polys": 4608,
-     "shape_keys": 4
-    },
-    "Eyelid_L_upper.001": {
-     "verts": 2425,
-     "polys": 4608,
-     "shape_keys": 4
-    },
-    "Eyelid_R_lower.001": {
-     "verts": 2425,
-     "polys": 4608,
-     "shape_keys": 4
-    },
-    "Eyelid_R_upper.001": {
-     "verts": 2425,
-     "polys": 4608,
-     "shape_keys": 4
-    },
-    "V52_fixed_curve_and_iris_1.001": {
-     "verts": 7170,
-     "polys": 14112,
-     "shape_keys": 33
-    },
-    "V52_fixed_curve_and_iris_2.001": {
-     "verts": 7170,
-     "polys": 14112,
-     "shape_keys": 33
-    },
-    "Icosphere": {
-     "verts": 42,
-     "polys": 80,
-     "shape_keys": 0
-    }
-   }
-  },
-  "images": {
-   "original_total": 39,
-   "used": 10,
-   "unused_dropped": 29,
-   "exported_total": 12,
-   "used_images_pixel_identical": true
-  }
- },
- "render_contract": {
-  "eye_shots": "orthographic 0.115 m at 1024x1024, centre (0, 0, 0.90734), camera at target + (sin az, -cos az, 0.02), rotation (90deg, 0, az); az: front 0, sideP +90, sideM -90, diagP +45, diagM -45",
-  "face_shots": "orthographic 0.26 m at 512x512 (phases/render.py set, 14 shots incl. solid views)",
-  "engine": "Cycles CPU 16 samples, Sun (0.9, 0.2, -2.6) energy 3.0, world (0.92,0.92,0.92), Standard view transform; pose bones zeroed, shape-key values zeroed for renders (authored values restored in the saved deliverable)",
-  "id_renders": "emission part-ID materials assigned per slot index (Blender 5.1 materials.clear() resets all material_index - recorded as a process lesson)"
- },
- "commands_actual": [
-  "blender -b --disable-autoexec --factory-startup -noaudio --python <phase>.py -- <args> for every Blender phase (full chain embedded in scripts/muse_stage01.py)",
-  "python3 muse_stage01.py <workdir> <repo_dir> <blender> (driver; full-process reproduction below)"
- ],
- "reproduction": {
-  "driver": "scripts/muse_stage01.py (rev5) run end-to-end in a scratch workdir from original/model.glb",
-  "exit": "STAGE01 REV5 DRIVER DONE",
-  "blend_key_data_identical_to_deliverable": true,
-  "objects_compared": 10,
-  "glb_sha256_reproduced": "see deliverables",
-  "gate5_reproduced": {
-   "bones_identical": true,
-   "changed_verts": 3532,
-   "outside_allowed": 0,
-   "comp2_changed": 0
-  }
- },
- "unverified": [
-  "UE5 import / in-engine behaviour: not checked",
-  "Blink and gaze were verified by evaluation inside Blender on the saved file; not verified in any external engine",
-  "diagonal-direction numeric outline errors: not measurable (no diagonal reference images)",
-  "the <=2% target is met for the front iris and lash contours; it is NOT claimed for the opening-union contour (definition artefact above) or the absolute side outlines (centroid-offset dominated)"
- ],
- "deliverables": {
-  "working/character_rebase.blend": {
-   "bytes": 11895657,
-   "sha256": "4d3ccbf780be1a832564acd9d0bb57c1252abec6d3cab42d2dccdd08c880094c"
-  },
-  "working/diagnostic_rebase.glb": {
-   "bytes": 19912784,
-   "sha256": "b75f017fcabe49f470fec356ac612c46f67185ea81e35eae6f4045837e58ab0d"
-  },
-  "working/comparison.png": {
-   "bytes": 2604298,
-   "sha256": "797d1f10d4df27e93a8ee5021360abf72ff987d1eb8b6a0de70354752999306d"
-  },
-  "scripts/muse_stage01.py": {
-   "bytes": 94929,
-   "sha256": "94e344884b26879a98c2e98e4de028a2c1d7e2ac736b7d7901fbe55cca7b3f32"
-  }
- }
+  "unverified_and_out_of_scope": [
+    "Faces / inner wall hanging from this rim: NOT built (next subtask by GPT instruction). Canthus face connections: NOT built.",
+    "Left eye, lower rim, perimeter patch, sclera, iris, lashes: NOT edited in this subtask.",
+    "Patch_R / Patch_L v2 objects remain unverified checkpoint state (skin v2 judged FAIL by GPT); they were not modified, adopted, or hidden in the returned file.",
+    "diagnostic_rebase.glb is the OLD revision 5 file, not updated.",
+    "Blink / gaze behaviour and UE5 display: not applicable to an edge chain at this step and not verified.",
+    "The trace needle artefact judgement (see front_registration_error.max_location) awaits GPT's independent review."
+  ],
+  "next_step": "STOP. Awaiting GPT partial review of R-UPPER-RIM-001. No further part will be started without the next instruction."
 }
