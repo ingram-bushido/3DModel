@@ -132,3 +132,360 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# =====================================================================
+# STAGE01-EYES-001 revision 9 (R-UPPER-RIM-001 correction)
+# Local measurement / verification code added in rev9.
+# READ-ONLY with respect to the model: reference-image trace extraction,
+# target sampling, depth sampling on the unmodified original surface,
+# verification and overlay drawing. No shaping code.
+# All verification code from earlier revisions above is preserved as history.
+# =====================================================================
+
+# ----- begin trace9_scan2.py -----
+import json
+from PIL import Image, ImageDraw
+import numpy as np
+from collections import deque
+
+# ---------- FRONT v2: walk down from the band top; band = brown-black (B-R < 45) ----------
+img = Image.open('/home/hatch/workspace/3dmodel_setup/repo/reference/ph3_00078_.png').convert('RGB')
+A = np.asarray(img).astype(int)
+def band_dark(x, y):
+    r, g, b = A[y, x]
+    return r < 130 and g < 112 and b < 132 and (b - r) < 45 and (max(r, g, b) - min(r, g, b)) < 78
+top_pts, bot_pts = [], []
+for x in range(1090, 1226):
+    # find band top: first dark pixel scanning down from 400
+    y = 400
+    while y < 470 and not band_dark(x, y): y += 1
+    if y >= 470: continue
+    top = y
+    while y < 480 and band_dark(x, y): y += 1
+    bot = y - 1
+    if bot - top < 2: continue
+    top_pts.append((x, top - 0.5)); bot_pts.append((x, bot + 0.5))
+def med3(pts):
+    return [(x, sorted(pts[j][1] for j in (i - 1, i, i + 1) if 0 <= j < len(pts))[min(1, len([j for j in (i-1,i,i+1) if 0 <= j < len(pts)]) - 1)]) if False else (x, sorted([pts[j][1] for j in (i - 1, i, i + 1) if 0 <= j < len(pts)])[len([pts[j][1] for j in (i - 1, i, i + 1) if 0 <= j < len(pts)]) // 2]) for i, (x, y) in enumerate(pts)]
+top_s, bot_s = med3(top_pts), med3(bot_pts)
+def f2uz(x, y): return ((x - 1252.7096) / 3120.0, (3285.2456 - y) / 3120.0)
+front = {'lash_outer_top_px': top_s, 'opening_upper_px': bot_s,
+         'lash_outer_top_uz': [f2uz(x, y) for x, y in top_s],
+         'opening_upper_uz': [f2uz(x, y) for x, y in bot_s]}
+json.dump(front, open('/home/hatch/workspace/3dmodel_setup/s07/trace9/front_trace.json', 'w'), indent=1)
+print('front v2: cols %d, u %.5f..%.5f' % (len(bot_s), front['opening_upper_uz'][0][0], front['opening_upper_uz'][-1][0]))
+for i in range(0, len(bot_s), 12):
+    u_, z_ = front['opening_upper_uz'][i]
+    print(f"  x {bot_s[i][0]} bot_y {bot_s[i][1]:.1f} -> (u {u_:.5f}, z {z_:.5f})")
+crop = (1040, 340, 1300, 540); S = 4
+sub = img.crop(crop).resize((1040, 800), Image.LANCZOS)
+d = ImageDraw.Draw(sub)
+d.line([((x - crop[0]) * S, (y - crop[1]) * S) for x, y in top_s], fill=(255, 200, 0), width=2)
+d.line([((x - crop[0]) * S, (y - crop[1]) * S) for x, y in bot_s], fill=(255, 0, 255), width=3)
+sub.save('/home/hatch/workspace/3dmodel_setup/s07/trace9/front_trace_check.png')
+
+# ---------- SIDE v2: top boundary of the visible opening region (white + blue), flood-connected ----------
+img2 = Image.open('/home/hatch/workspace/3dmodel_setup/repo/reference/ph3_00084_1.png').convert('RGB')
+B = np.asarray(img2).astype(int)
+R, G, Bl = B[:, :, 0], B[:, :, 1], B[:, :, 2]
+white = (R > 205) & (G > 195) & (Bl > 185) & ((np.maximum(np.maximum(R, G), Bl) - np.minimum(np.minimum(R, G), Bl)) < 45)
+blue = (Bl > 100) & (Bl > R + 25)
+region = white | blue
+seen = np.zeros(region.shape, bool)
+dq = deque([(439, 1393)]); seen[439, 1393] = True
+while dq:
+    y, x = dq.popleft()
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        ny, nx = y + dy, x + dx
+        if 0 <= ny < region.shape[0] and 0 <= nx < region.shape[1] and region[ny, nx] and not seen[ny, nx]:
+            seen[ny, nx] = True; dq.append((ny, nx))
+top_by_col = {}
+ys, xs = np.nonzero(seen)
+for x, y in zip(xs, ys):
+    if 1340 <= x <= 1430 and 395 <= y <= 480:
+        if x not in top_by_col or y < top_by_col[x]: top_by_col[x] = y
+cols = sorted(top_by_col)
+side_open = [(x, top_by_col[x] - 0.5) for x in cols]
+def s2yz(x, y): return ((x - 1308.5188) / 3120.0, (3260.7904 - y) / 3120.0)
+side = {'opening_upper_visible_px': side_open,
+        'opening_upper_visible_yz': [s2yz(x, y) for x, y in side_open]}
+json.dump(side, open('/home/hatch/workspace/3dmodel_setup/s07/trace9/side_trace.json', 'w'), indent=1)
+print('side v2: visible cols %d, px x %d..%d' % (len(cols), cols[0], cols[-1]))
+for i in range(0, len(side_open), 6):
+    dep, z_ = side['opening_upper_visible_yz'][i]
+    print(f"  x {side_open[i][0]} top_y {side_open[i][1]:.1f} -> (depth {dep:.5f}, z {z_:.5f})")
+crop2 = (1280, 300, 1520, 560)
+sub2 = img2.crop(crop2).resize((960, 1040), Image.LANCZOS)
+d2 = ImageDraw.Draw(sub2)
+if len(side_open) > 1:
+    d2.line([((x - crop2[0]) * 4, (y - crop2[1]) * 4) for x, y in side_open], fill=(255, 0, 255), width=3)
+sub2.save('/home/hatch/workspace/3dmodel_setup/s07/trace9/side_trace_check.png')
+print('checks saved')
+
+# ----- end trace9_scan2.py -----
+
+# ----- begin trace9_side4.py -----
+import json
+from PIL import Image, ImageDraw
+import numpy as np
+img2 = Image.open('/home/hatch/workspace/3dmodel_setup/repo/reference/ph3_00084_1.png').convert('RGB')
+B = np.asarray(img2).astype(int)
+def is_dark(x, y):
+    r, g, b = B[y, x]
+    return r < 125 and g < 108 and b < 128 and (max(r, g, b) - min(r, g, b)) < 75
+rows = []
+for x in range(1340, 1425):
+    runs = []
+    y = 390
+    while y < 480:
+        if is_dark(x, y):
+            y0 = y
+            while y < 480 and is_dark(x, y): y += 1
+            runs.append((y0, y - 1))
+        else:
+            y += 1
+    if not runs: continue
+    band = max(runs, key=lambda r: r[1] - r[0])
+    if band[1] - band[0] < 3: continue
+    rows.append((x, band[1] + 0.5))
+def med3(pts):
+    out = []
+    for i, (x, y) in enumerate(pts):
+        ys = sorted(pts[j][1] for j in (i - 1, i, i + 1) if 0 <= j < len(pts))
+        out.append((x, ys[len(ys) // 2]))
+    return out
+rows_s = med3(rows)
+vis = [(x, y) for x, y in rows_s if 1363 <= x <= 1399]
+def s2yz(x, y): return ((x - 1308.5188) / 3120.0, (3260.7904 - y) / 3120.0)
+side = {'band_bottom_all_px': rows_s,
+        'opening_upper_visible_px': vis,
+        'opening_upper_visible_yz': [s2yz(x, y) for x, y in vis],
+        'visible_interval_note': 'px x 1363..1399: columns where the visible eye opening (pale wedge or blue iris) lies directly below the dark mass lower edge. Outside: temporal spike zone (x<1363) and nasal fringe/skin zone (x>1399), where the mass lower edge is not the opening upper boundary.'}
+json.dump(side, open('/home/hatch/workspace/3dmodel_setup/s07/trace9/side_trace.json', 'w'), indent=1)
+print('side v4: visible cols %d' % len(vis))
+for i in range(0, len(vis), 4):
+    dep, z_ = side['opening_upper_visible_yz'][i]
+    print(f"  x {vis[i][0]} bot_y {vis[i][1]:.1f} -> (depth {dep:.5f}, z {z_:.5f})")
+crop2 = (1280, 300, 1520, 560)
+sub2 = img2.crop(crop2).resize((960, 1040), Image.LANCZOS)
+d2 = ImageDraw.Draw(sub2)
+d2.line([((x - crop2[0]) * 4, (y - crop2[1]) * 4) for x, y in rows_s], fill=(255, 200, 0), width=2)
+d2.line([((x - crop2[0]) * 4, (y - crop2[1]) * 4) for x, y in vis], fill=(255, 0, 255), width=3)
+sub2.save('/home/hatch/workspace/3dmodel_setup/s07/trace9/side_trace_check.png')
+print('check saved')
+
+# ----- end trace9_side4.py -----
+
+# ----- begin rim9_targets2.py -----
+import json, math
+front = json.load(open('trace9/front_trace.json'))
+uz = [tuple(p) for p in front['opening_upper_uz']]
+cornerT = (-0.047343, 0.917226)
+cornerN = (-0.014009, 0.911617)
+pts = [p for p in uz if p[0] >= cornerT[0] + 0.0005]
+def med(pts, w):
+    h = w // 2
+    return [(u, sorted(pts[j][1] for j in range(max(0, i - h), min(len(pts), i + h + 1)))[(min(len(pts), i + h + 1) - max(0, i - h)) // 2]) for i, (u, z) in enumerate(pts)]
+sm = med(pts, 9)
+sm = med(sm, 5)
+# 3-tap average
+sm2 = []
+for i, (u, z) in enumerate(sm):
+    zs = [sm[j][1] for j in (i - 1, i, i + 1) if 0 <= j < len(sm)]
+    sm2.append((u, sum(zs) / len(zs)))
+poly = [cornerT] + sm2 + [cornerN]
+seg = [math.dist(poly[i], poly[i + 1]) for i in range(len(poly) - 1)]
+tot = sum(seg)
+targets = []
+acc = 0.0; j = 0
+for k in range(11):
+    s = tot * k / 10
+    while j < len(seg) - 1 and acc + seg[j] < s:
+        acc += seg[j]; j += 1
+    f = 0.0 if seg[j] == 0 else (s - acc) / seg[j]
+    targets.append({'u': poly[j][0] + (poly[j + 1][0] - poly[j][0]) * f,
+                    'z': poly[j][1] + (poly[j + 1][1] - poly[j][1]) * f})
+json.dump({'polyline_raw': [cornerT] + pts + [cornerN], 'polyline_smoothed': poly, 'targets_uz': targets},
+          open('trace9/rim9_targets_uz.json', 'w'), indent=1)
+print('arc %.2f mm' % (tot * 1000))
+prev = None
+for i, t in enumerate(targets):
+    dz = '' if prev is None else ' dz %+0.2f mm' % ((t['z'] - prev) * 1000)
+    print(i, 'u %.5f z %.5f%s' % (t['u'], t['z'], dz)); prev = t['z']
+
+# ----- end rim9_targets2.py -----
+
+# ----- begin rim9_depth2.py -----
+import bpy, json
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s07/ckpt_rev9_restart.blend')
+main = max((o for o in bpy.data.objects if o.type == 'MESH'), key=lambda o: len(o.data.vertices))
+me = main.data
+kb = me.shape_keys.key_blocks['Basis']
+n = len(me.vertices)
+co = np.empty(n * 3, dtype=np.float64)
+kb.data.foreach_get('co', co)
+verts = [Vector(co[i * 3:(i + 1) * 3]) for i in range(n)]
+polys = [tuple(p.vertices) for p in me.polygons]
+bvh = BVHTree.FromPolygons(verts, polys)
+Minv = main.matrix_world.inverted(); M = main.matrix_world
+dir_local = (Minv.to_3x3() @ Vector((0, 1, 0))).normalized()
+tg = json.load(open('/home/hatch/workspace/3dmodel_setup/s07/trace9/rim9_targets_uz.json'))['targets_uz']
+near = {t['u']: t for t in json.load(open('/home/hatch/workspace/3dmodel_setup/s07/trace9/rim9_targets.json'))}
+out = []
+for t in tg:
+    u, z = t['u'], t['z']
+    origin = Minv @ Vector((u, -0.08, z))
+    loc, nrm, idx, dist = bvh.ray_cast(origin, dir_local, 0.2)
+    if loc is None:
+        print('target (u %.5f, z %.5f): NO HIT' % (u, z)); continue
+    w = M @ loc
+    fn = near[round(u, 5)] if round(u, 5) in near else None
+    print('target (u %.5f, z %.5f): ray first hit (%.5f, %.5f, %.5f)' % (u, z, w.x, w.y, w.z))
+    out.append({'u': u, 'z': z, 'y_ray': w.y})
+json.dump(out, open('/home/hatch/workspace/3dmodel_setup/s07/trace9/rim9_ray.json', 'w'), indent=1)
+print('saved')
+
+# ----- end rim9_depth2.py -----
+
+# ----- begin rim9_verify.py -----
+import bpy, json, math
+from mathutils import Vector
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s07/prod_work.blend')
+ob = bpy.data.objects['Rim_R_upper']
+me = ob.data
+V = [tuple(v.co) for v in me.vertices]
+E = [tuple(e.vertices) for e in me.edges]
+print('verts', len(V), 'edges', len(E), 'polys', len(me.polygons))
+adj = {}
+for a, b in E:
+    adj.setdefault(a, []).append(b); adj.setdefault(b, []).append(a)
+print('degrees ok:', sorted(len(v) for v in adj.values()) == [1, 1] + [2] * 9)
+order = [0]; prev, cur = -1, 0
+while len(order) < len(V):
+    nxt = [n for n in adj[cur] if n != prev][0]
+    order.append(nxt); prev, cur = cur, nxt
+P = [V[i] for i in order]
+print('chain order:', order)
+mind = min(math.dist(P[i], P[j]) for i in range(len(P)) for j in range(i + 1, len(P)))
+print('min pairwise vert distance: %.3f mm' % (mind * 1000))
+def seg_seg(p1, p2, p3, p4):
+    d1 = Vector(p2) - Vector(p1); d2 = Vector(p4) - Vector(p3); r = Vector(p1) - Vector(p3)
+    a, e, f = d1.dot(d1), d2.dot(d2), d2.dot(r)
+    c, b = d1.dot(r), d1.dot(d2)
+    den = a * e - b * b
+    s = max(0.0, min(1.0, (b * f - c * e) / den)) if den > 1e-12 else 0.0
+    t = (b * s + f) / e if e > 1e-12 else 0.0
+    t = max(0.0, min(1.0, t)); s = max(0.0, min(1.0, (b * t - c) / a)) if a > 1e-12 else 0.0
+    t = (b * s + f) / e if e > 1e-12 else 0.0
+    return ((Vector(p1) + d1 * s) - (Vector(p3) + d2 * t)).length
+worst = min(seg_seg(P[i], P[i + 1], P[j], P[j + 1]) for i in range(len(P) - 1) for j in range(i + 2, len(P) - 1))
+print('min non-adjacent segment distance: %.3f mm' % (worst * 1000))
+angs = []
+for i in range(1, len(P) - 1):
+    a = Vector(P[i]) - Vector(P[i - 1]); b = Vector(P[i + 1]) - Vector(P[i])
+    angs.append(math.degrees(a.angle(b)))
+print('direction changes (deg):', [round(a, 1) for a in angs])
+# ---- bidirectional helpers (2D) ----
+def sample(poly, step=0.0002):
+    out = []
+    for i in range(len(poly) - 1):
+        a, b = poly[i], poly[i + 1]; L = math.dist(a, b); n = max(1, int(L / step))
+        for k in range(n): out.append((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
+    out.append(poly[-1]); return out
+def d2seg(pt, a, b):
+    ax, ay = a; bx, by = b; px, py = pt
+    dx, dy = bx - ax, by - ay; L2 = dx * dx + dy * dy
+    t = 0 if L2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+def bidir(polyA, polyB):
+    return [min(d2seg(pt, polyB[i], polyB[i + 1]) for i in range(len(polyB) - 1)) for pt in sample(polyA)]
+W = 0.033334
+# FRONT vs new manual trace (raw polyline, corner to corner)
+tj = json.load(open('/home/hatch/workspace/3dmodel_setup/s07/trace9/rim9_targets_uz.json'))
+trace = [tuple(p) for p in tj['polyline_raw']]
+chain2 = [(p[0], p[2]) for p in P]
+for name, ds in (('chain->frontrrace', bidir(chain2, trace)), ('frontrrace->chain', bidir(trace, chain2))):
+    m = sum(ds) / len(ds) * 1000; mx = max(ds) * 1000
+    print('FRONT %s: mean %.3f mm (%.2f%%), max %.3f mm (%.2f%%)' % (name, m, m / (W * 1000) * 100, mx, mx / (W * 1000) * 100))
+# SIDE vs side trace over its visible interval; chain clipped to the trace depth range
+sj = json.load(open('/home/hatch/workspace/3dmodel_setup/s07/trace9/side_trace.json'))
+strace = [tuple(p) for p in sj['opening_upper_visible_yz']]  # (depth, z)
+chainS = [(-p[1], p[2]) for p in P]
+dmin, dmax = strace[0][0], strace[-1][0]
+def clip(poly):
+    out = []
+    for i in range(len(poly) - 1):
+        a, b = poly[i], poly[i + 1]
+        for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+            q = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+            if dmin - 1e-9 <= q[0] <= dmax + 1e-9: out.append(q)
+    return out
+cvis = clip(chainS)
+print('side: chain points inside visible depth interval: %d samples, depth %.5f..%.5f' % (len(cvis), dmin, dmax))
+for name, ds in (('chain->sidetrace', bidir(cvis, strace)), ('sidetrace->chain(all)', bidir(strace, chainS))):
+    m = sum(ds) / len(ds) * 1000; mx = max(ds) * 1000
+    print('SIDE %s: mean %.3f mm (%.2f%%), max %.3f mm (%.2f%%)' % (name, m, m / (W * 1000) * 100, mx, mx / (W * 1000) * 100))
+# systematic z offset at matched depths
+offs = []
+for dep, z in strace[::6]:
+    # chain z at this depth (interpolate chainS by depth; depth not monotonic -> use nearest sample)
+    cs = min(chainS, key=lambda q: abs(q[0] - dep))
+    offs.append((cs[1] - z) * 1000)
+print('side z offset (chain minus trace, at trace depths): mean %+.2f mm, min %+.2f, max %+.2f' % (
+    sum(offs) / len(offs), min(offs), max(offs)))
+
+# ----- end rim9_verify.py -----
+
+# ----- begin rim9_overlay.py -----
+import json
+from PIL import Image, ImageDraw
+T = '/home/hatch/workspace/3dmodel_setup/s07/trace9/'
+# ---------- FRONT ----------
+img = Image.open('/home/hatch/workspace/3dmodel_setup/repo/reference/ph3_00078_.png').convert('RGB')
+crop = (1020, 340, 1300, 540); S = 4
+sub = img.crop(crop).resize(((crop[2] - crop[0]) * S, (crop[3] - crop[1]) * S), Image.LANCZOS)
+d = ImageDraw.Draw(sub)
+def fp(u, z): return ((3120 * u + 1252.7096 - crop[0]) * S, (-3120 * z + 3285.2456 - crop[1]) * S)
+fr = json.load(open(T + 'front_trace.json'))
+top = [tuple(p) for p in fr['lash_outer_top_uz']]
+tj = json.load(open(T + 'rim9_targets_uz.json'))
+raw = [tuple(p) for p in tj['polyline_raw']]
+new = [(t['u'], t['z']) for t in json.load(open(T + 'rim9_targets.json'))]
+old = [(t['old'][0], t['old'][2]) for t in json.load(open(T + 'rim9_targets.json'))]
+d.line([fp(u, z) for u, z in top], fill=(255, 190, 0), width=2)
+d.line([fp(u, z) for u, z in raw], fill=(255, 0, 255), width=2)
+d.line([fp(o[0], o[1]) for o in old], fill=(150, 150, 150), width=2)
+for o in old:
+    x, y = fp(o[0], o[1]); d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(150, 150, 150))
+d.line([fp(u, z) for u, z in new], fill=(255, 30, 30), width=3)
+for u, z in new:
+    x, y = fp(u, z); d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(255, 30, 30))
+sub.save(T + 'rim9_overlay_front.png')
+# ---------- SIDE ----------
+img2 = Image.open('/home/hatch/workspace/3dmodel_setup/repo/reference/ph3_00084_1.png').convert('RGB')
+crop2 = (1300, 320, 1500, 500)
+sub2 = img2.crop(crop2).resize(((crop2[2] - crop2[0]) * S, (crop2[3] - crop2[1]) * S), Image.LANCZOS)
+d2 = ImageDraw.Draw(sub2)
+def sp(depth, z): return ((3120 * depth + 1308.5188 - crop2[0]) * S, (-3120 * z + 3260.7904 - crop2[1]) * S)
+sj = json.load(open(T + 'side_trace.json'))
+strace = [tuple(p) for p in sj['opening_upper_visible_yz']]
+full = json.load(open(T + 'rim9_targets.json'))
+newS = [(-t['y'], t['z']) for t in full]
+oldS = [(-t['old'][1], t['old'][2]) for t in full]
+d2.line([sp(dep, z) for dep, z in strace], fill=(255, 0, 255), width=3)
+d2.line([sp(dep, z) for dep, z in oldS], fill=(150, 150, 150), width=2)
+d2.line([sp(dep, z) for dep, z in newS], fill=(255, 30, 30), width=3)
+for dep, z in newS:
+    x, y = sp(dep, z); d2.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(255, 30, 30))
+cx, cy = sp((1393.07 - 1308.5188) / 3120, (3260.7904 - 439.15) / 3120)
+d2.line([cx - 12, cy, cx + 12, cy], fill=(0, 200, 0), width=3); d2.line([cx, cy - 12, cx, cy + 12], fill=(0, 200, 0), width=3)
+sub2.save(T + 'rim9_overlay_side.png')
+print('overlays saved')
+
+# ----- end rim9_overlay.py -----
