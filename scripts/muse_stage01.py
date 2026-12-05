@@ -1125,3 +1125,393 @@ json.dump(results, open(D + 'chamfer.json', 'w'), indent=1)
 print(json.dumps(results, indent=1))
 
 # ----- end diag11/composite11.py -----
+
+# ================= STAGE01 rev12 (R-UPPER-RIM-001, adopted registration) =================
+
+# ----- diag12/design12.py (rev12) -----
+import json, math
+S = 3120.0
+DVN_F, DVN_S = 3273.2382, 3273.2382
+# ---- traces in artwork px (unchanged), converted to the NEW registration ----
+ft = json.load(open('/home/hatch/workspace/3dmodel_setup/s07/trace9/front_trace.json'))
+trF_px = ft['opening_upper_px']                     # (px, py) temporal -> nasal
+trF = [((px - 1252.7096) / S, (DVN_F - py) / S) for px, py in trF_px]
+rows = json.load(open('/home/hatch/workspace/3dmodel_setup/s07/diag10/side_class.json'))
+trS = [((r['x'] - 1308.5188) / S, (DVN_S - r['bot']) / S) for r in rows if 1380 <= r['x'] <= 1399]  # (depth, z)
+print('front trace z range (new): %.5f..%.5f  u %.5f..%.5f' % (min(z for _, z in trF), max(z for _, z in trF), trF[0][0], trF[-1][0]))
+print('side clean z range (new): %.5f..%.5f  depth %.5f..%.5f' % (min(z for _, z in trS), max(z for _, z in trS), trS[0][0], trS[-1][0]))
+def interp(poly, x):
+    for i in range(len(poly) - 1):
+        if poly[i][0] <= x <= poly[i + 1][0]:
+            a, b = poly[i], poly[i + 1]
+            t = 0 if b[0] == a[0] else (x - a[0]) / (b[0] - a[0])
+            return a[1] + (b[1] - a[1]) * t
+    return None
+OLD = [(-0.04734, -0.01789, 0.91723), (-0.04418, -0.02124, 0.91532), (-0.04086, -0.02429, 0.91446), (-0.03798, -0.02714, 0.91594), (-0.03472, -0.02860, 0.91552), (-0.03167, -0.02960, 0.91530), (-0.02794, -0.03028, 0.91530), (-0.02446, -0.03000, 0.91437), (-0.02113, -0.02937, 0.91281), (-0.01756, -0.03043, 0.91273), (-0.01401, -0.03191, 0.91162)]
+print('--- trace height diff at OLD verts (front_z(x) - side_z(-y)), new registration, mm ---')
+for i, (x, y, z) in enumerate(OLD):
+    fz = interp(trF, x); sz = interp(trS, -y)
+    if fz is not None and sz is not None:
+        print('v%d: front %.5f side %.5f diff %+.2f mm' % (i, fz, sz, (fz - sz) * 1000))
+    else:
+        print('v%d: front %s side %s (outside a trace range)' % (i, fz, sz))
+json.dump({'front_trace_new': trF, 'side_clean_new': trS}, open('/home/hatch/workspace/3dmodel_setup/s07/diag12/traces_new.json', 'w'), indent=1)
+print('traces saved')
+
+# ----- end diag12/design12.py -----
+
+# ----- diag12/eval12.py (rev12) -----
+import json, math, sys
+def sample(poly, step=0.0002):
+    out = []
+    for i in range(len(poly) - 1):
+        a, b = poly[i], poly[i + 1]; L = math.dist(a, b); n = max(1, int(L / step))
+        for k in range(n): out.append((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
+    out.append(poly[-1]); return out
+def d2seg(pt, a, b):
+    ax, ay = a; bx, by = b; px, py = pt
+    dx, dy = bx - ax, by - ay; L2 = dx * dx + dy * dy
+    t = 0 if L2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+def bidir(A, B): return [min(d2seg(pt, B[i], B[i + 1]) for i in range(len(B) - 1)) for pt in sample(A)]
+def clip(poly, d0, d1):
+    out = []
+    for i in range(len(poly) - 1):
+        a, b = poly[i], poly[i + 1]
+        for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+            q = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+            if d0 - 1e-9 <= q[0] <= d1 + 1e-9: out.append(q)
+    return out
+W = 33.334
+tn = json.load(open('traces_new.json'))
+trS = [tuple(p) for p in tn['side_clean_new']]
+trF = [tuple(p) for p in tn['front_trace_new']]
+def evaluate(chain, label):
+    chF = [(c[0], c[2]) for c in chain]
+    a = bidir(chF, trF); b = bidir(trF, chF)
+    f = (sum(a) / len(a) * 1000, sum(b) / len(b) * 1000)
+    chS = [(-c[1], c[2]) for c in chain]
+    cv = clip(chS, trS[0][0], trS[-1][0])
+    a = bidir(cv, trS); b = bidir(trS, chS)
+    s = (sum(a) / len(a) * 1000, sum(b) / len(b) * 1000)
+    print('%s FRONT %.3f/%.3f mm (%.2f%%/%.2f%%) | SIDE %.3f/%.3f mm (%.2f%%/%.2f%%)' % (
+        label, f[0], f[1], f[0] / W * 100, f[1] / W * 100, s[0], s[1], s[0] / W * 100, s[1] / W * 100))
+    return f, s
+if __name__ == '__main__':
+    XS = [-0.04734, -0.04418, -0.04086, -0.03798, -0.03472, -0.03167, -0.02794, -0.02446, -0.02113, -0.01756, -0.01401]
+    ZS = [-0.04734, -0.04418, -0.04086, -0.03798, -0.03472, -0.03167, -0.02794, -0.02446, -0.02113, -0.01756, -0.01401]
+    sm = [(u, z - (3285.2456 - 3273.2382) / 3120.0) for u, z in tj['polyline_smoothed']]
+    def interp(poly, x):
+        for i in range(len(poly) - 1):
+            if poly[i][0] <= x <= poly[i + 1][0]:
+                a, b = poly[i], poly[i + 1]; t = 0 if b[0] == a[0] else (x - a[0]) / (b[0] - a[0])
+                return a[1] + (b[1] - a[1]) * t
+    Z = [interp(sm, x) for x in XS]
+    D = [0.02000, 0.02307, 0.02298, 0.02692, 0.02742, 0.02732, 0.02732, 0.02884, 0.02896, 0.02897, 0.03200]
+    chain = [(XS[i], -D[i], Z[i]) for i in range(11)]
+    evaluate(chain, 'Profile A (roots+trend):')
+    json.dump(chain, open('profileA.json', 'w'), indent=1)
+
+# ----- end diag12/eval12.py -----
+
+# ----- diag12/final_chain.py (rev12) -----
+import bpy, json
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s07/prod_work.blend')
+rim = bpy.data.objects['Rim_R_upper']
+chain = [[v.co.x, v.co.y, v.co.z] for v in rim.data.vertices]
+edges = [[e.vertices[0], e.vertices[1]] for e in rim.data.edges]
+json.dump({'chain': chain, 'edges': edges}, open('/home/hatch/workspace/3dmodel_setup/s07/diag12/final_chain.json', 'w'), indent=1)
+print('CHAIN', json.dumps(chain))
+
+# ----- end diag12/final_chain.py -----
+
+# ----- diag12/final_eval.py (rev12) -----
+import json, math, sys
+sys.path.insert(0, '/home/hatch/workspace/3dmodel_setup/s07/diag12')
+from eval12 import sample, d2seg, bidir, clip, trF, trS, W
+
+def full(chain):
+    chF = [(c[0], c[2]) for c in chain]
+    a = bidir(chF, trF); b = bidir(trF, chF)
+    F = dict(c2t_mean=sum(a)/len(a)*1000, t2c_mean=sum(b)/len(b)*1000,
+             c2t_max=max(a)*1000, t2c_max=max(b)*1000)
+    chS = [(-c[1], c[2]) for c in chain]
+    cv = clip(chS, trS[0][0], trS[-1][0])
+    a = bidir(cv, trS); b = bidir(trS, chS)
+    S = dict(c2t_mean=sum(a)/len(a)*1000, t2c_mean=sum(b)/len(b)*1000,
+             c2t_max=max(a)*1000, t2c_max=max(b)*1000,
+             clipped_pts=len(cv))
+    return F, S
+
+def structure(chain):
+    P = [tuple(c) for c in chain]
+    def segdist(p, a, b):
+        import numpy as np
+        p, a, b = np.array(p), np.array(a), np.array(b)
+        d = b - a; L2 = float(d @ d)
+        t = 0 if L2 == 0 else max(0.0, min(1.0, float((p - a) @ d) / L2))
+        return float(np.linalg.norm(p - (a + t * d)))
+    mind = 1e9
+    for i in range(len(P) - 1):
+        for j in range(i + 2, len(P) - 1):
+            # distance between segments i and j via sampled endpoints-to-segment
+            for p in (P[i], P[i + 1]):
+                mind = min(mind, segdist(p, P[j], P[j + 1]))
+            for p in (P[j], P[j + 1]):
+                mind = min(mind, segdist(p, P[i], P[i + 1]))
+    maxang = 0.0
+    import numpy as np
+    for i in range(1, len(P) - 1):
+        v1 = np.array(P[i]) - np.array(P[i - 1]); v2 = np.array(P[i + 1]) - np.array(P[i])
+        c = float(v1 @ v2) / (np.linalg.norm(v1) * np.linalg.norm(v2))
+        ang = math.degrees(math.acos(max(-1.0, min(1.0, c))))
+        maxang = max(maxang, ang)
+    return dict(min_nonadj_seg_mm=mind * 1000, max_dir_change_deg=maxang)
+
+rev9 = [[-0.04734, -0.01789, 0.91723], [-0.04418, -0.02124, 0.91532], [-0.04086, -0.02429, 0.91446],
+        [-0.03798, -0.02714, 0.91594], [-0.03472, -0.02860, 0.91552], [-0.03167, -0.02960, 0.91530],
+        [-0.02794, -0.03028, 0.91530], [-0.02446, -0.03000, 0.91437], [-0.02113, -0.02937, 0.91281],
+        [-0.01756, -0.03043, 0.91273], [-0.01401, -0.03191, 0.91162]]
+fin = json.load(open('/home/hatch/workspace/3dmodel_setup/s07/diag12/final_chain.json'))['chain']
+out = {}
+for label, ch in (('before_rev9', rev9), ('after_rev12', fin)):
+    F, S = full(ch)
+    for d in (F, S):
+        for k in ('c2t_mean', 't2c_mean'):
+            d[k + '_pct'] = d[k] / W * 100
+    out[label] = dict(front=F, side=S, structure=structure(ch))
+    print(label)
+    print('  FRONT c2t %.3f mm (%.2f%%) max %.3f | t2c %.3f mm (%.2f%%) max %.3f' % (
+        F['c2t_mean'], F['c2t_mean']/W*100, F['c2t_max'], F['t2c_mean'], F['t2c_mean']/W*100, F['t2c_max']))
+    print('  SIDE  c2t %.3f mm (%.2f%%) max %.3f | t2c %.3f mm (%.2f%%) max %.3f (clipped pts %d)' % (
+        S['c2t_mean'], S['c2t_mean']/W*100, S['c2t_max'], S['t2c_mean'], S['t2c_mean']/W*100, S['t2c_max'], S['clipped_pts']))
+    print('  STRUCT', out[label]['structure'])
+json.dump(out, open('/home/hatch/workspace/3dmodel_setup/s07/diag12/final_eval.json', 'w'), indent=1)
+print('saved final_eval.json')
+
+# ----- end diag12/final_eval.py -----
+
+# ----- diag12/audit12_final.py (rev12) -----
+import bpy, json
+import numpy as np
+from mathutils.bvhtree import BVHTree
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s04/base.blend')
+ob = bpy.data.objects['b3009adc_9469_426a_a5c4_db407b27e1d3']
+me = ob.data
+kb = me.shape_keys.key_blocks['Basis']
+V = np.empty(len(me.vertices) * 3); kb.data.foreach_get('co', V); V = V.reshape(-1, 3)
+MW = np.array(ob.matrix_world); W = (MW[:3, :3] @ V.T).T + MW[:3, 3]
+F = [tuple(p.vertices) for p in me.polygons]
+bvh = BVHTree.FromPolygons(W.tolist(), F, all_triangles=True)
+chain = json.load(open('/home/hatch/workspace/3dmodel_setup/s07/diag12/final_chain.json'))['chain']
+for i, (x, y, z) in enumerate(chain):
+    loc, nrm, idx, dist = bvh.find_nearest((x, y, z))
+    sgn = float(np.dot(np.array([x, y, z]) - np.array(loc), np.array(nrm)))
+    print('v%d dist %.3f mm signed %+.3f mm (hit slot %d)' % (i, dist * 1000, sgn * 1000, me.polygons[idx].material_index))
+
+# ----- end diag12/audit12_final.py -----
+
+# ----- diag12/protect12.py (rev12) -----
+import bpy, json, sys, hashlib
+import numpy as np
+
+def fingerprint(path):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.wm.open_mainfile(filepath=path)
+    out = {'objects': {}, 'actions': {}, 'images': {}}
+    for ob in bpy.data.objects:
+        d = {'type': ob.type, 'parent': ob.parent.name if ob.parent else None,
+             'loc': [round(v, 6) for v in ob.location], 'rot': [round(v, 6) for v in ob.rotation_euler],
+             'scale': [round(v, 6) for v in ob.scale],
+             'hide_viewport': ob.hide_viewport, 'hide_render': ob.hide_render, 'hide_select': ob.hide_select,
+             'collections': sorted(c.name for c in ob.users_collection)}
+        if ob.type == 'MESH':
+            me = ob.data
+            V = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get('co', V)
+            Vr = np.round(V.reshape(-1, 3), 5)
+            ms = sorted(map(tuple, Vr.tolist()))
+            d['nverts'] = len(me.vertices); d['nedges'] = len(me.edges); d['npolys'] = len(me.polygons)
+            d['vert_multiset_sha'] = hashlib.sha256(np.array(ms, dtype=np.float64).tobytes()).hexdigest()[:16]
+            d['ordered_sha'] = hashlib.sha256(np.ascontiguousarray(Vr, dtype=np.float64).tobytes()).hexdigest()[:16]
+            d['materials'] = [m.name if m else None for m in me.materials]
+            if me.shape_keys:
+                d['shape_keys'] = {kb.name: round(kb.value, 6) for kb in me.shape_keys.key_blocks}
+            d['vgroups'] = [g.name for g in ob.vertex_groups]
+        out['objects'][ob.name] = d
+    for a in bpy.data.actions:
+        out['actions'][a.name] = {'fcurves': len(a.fcurves) if hasattr(a, 'fcurves') else None}
+    for im in bpy.data.images:
+        out['images'][im.name] = list(im.size)
+    return out
+
+res = {}
+for tag, path in (('restart', '/home/hatch/workspace/3dmodel_setup/s07/ckpt_rev12_restart.blend'),
+                  ('final', '/home/hatch/workspace/3dmodel_setup/s07/prod_work.blend')):
+    res[tag] = fingerprint(path)
+    json.dump(res[tag], open('/home/hatch/workspace/3dmodel_setup/s07/diag12/fingerprint_%s.json' % tag, 'w'), indent=1, sort_keys=True)
+    print('fingerprinted', tag)
+a, b = res['restart'], res['final']
+names = sorted(set(a['objects']) | set(b['objects']))
+for n in names:
+    oa, ob = a['objects'].get(n), b['objects'].get(n)
+    if oa != ob:
+        print('DIFF object', n)
+        if oa and ob:
+            for k in sorted(set(oa) | set(ob)):
+                if oa.get(k) != ob.get(k):
+                    print('   ', k, ':', oa.get(k), '->', ob.get(k))
+        else:
+            print('    only in', 'restart' if ob is None else 'final')
+for sect in ('actions', 'images'):
+    if a[sect] != b[sect]:
+        print('DIFF', sect)
+        for k in sorted(set(a[sect]) | set(b[sect])):
+            if a[sect].get(k) != b[sect].get(k): print('   ', k, a[sect].get(k), '->', b[sect].get(k))
+print('PROTECT-DIFF DONE')
+
+# ----- end diag12/protect12.py -----
+
+# ----- diag12/overlay12.py (rev12) -----
+import json
+from PIL import Image, ImageDraw
+D = '/home/hatch/workspace/3dmodel_setup/s07/diag12/'
+REF = '/home/hatch/workspace/3dmodel_setup/repo/reference/'
+tn = json.load(open(D + 'traces_new.json'))
+trF = [tuple(p) for p in tn['front_trace_new']]          # cleaned (u, z)
+trS = [tuple(p) for p in tn['side_clean_new']]           # cleaned (depth, z)
+fin = json.load(open(D + 'final_chain.json'))['chain']
+rev9 = [[-0.04734, -0.01789, 0.91723], [-0.04418, -0.02124, 0.91532], [-0.04086, -0.02429, 0.91446],
+        [-0.03798, -0.02714, 0.91594], [-0.03472, -0.02860, 0.91552], [-0.03167, -0.02960, 0.91530],
+        [-0.02794, -0.03028, 0.91530], [-0.02446, -0.03000, 0.91437], [-0.02113, -0.02937, 0.91281],
+        [-0.01756, -0.03043, 0.91273], [-0.01401, -0.03191, 0.91162]]
+SHIFT = (3273.2382 - 3285.2456) / 3120.0
+tj = json.load(open('/home/hatch/workspace/3dmodel_setup/s07/trace9/rim9_targets_uz.json'))
+rawF = [(u, z + SHIFT) for u, z in tj['polyline_raw']]   # raw front trace (new reg), incl. dive
+S = 4
+# ---------- FRONT ----------
+img = Image.open(REF + 'ph3_00078_.png').convert('RGB')
+crop = (1020, 340, 1300, 540)
+sub = img.crop(crop).resize(((crop[2]-crop[0])*S, (crop[3]-crop[1])*S), Image.LANCZOS)
+d = ImageDraw.Draw(sub)
+def fp(u, z): return ((3120*u + 1252.7096 - crop[0])*S, (-3120*z + 3273.2382 - crop[1])*S)
+d.line([fp(u, z) for u, z in rawF], fill=(0, 180, 220), width=2)          # raw trace incl. dive (cyan)
+d.line([fp(u, z) for u, z in trF], fill=(255, 0, 255), width=2)          # cleaned trace (magenta)
+old = [(c[0], c[2]) for c in rev9]; new = [(c[0], c[2]) for c in fin]
+d.line([fp(u, z) for u, z in old], fill=(160, 160, 160), width=2)
+for u, z in old: x, y = fp(u, z); d.ellipse([x-3, y-3, x+3, y+3], fill=(160, 160, 160))
+d.line([fp(u, z) for u, z in new], fill=(255, 30, 30), width=3)
+for u, z in new: x, y = fp(u, z); d.ellipse([x-4, y-4, x+4, y+4], fill=(255, 30, 30))
+sub.save(D + 'overlay12_front.png')
+# ---------- SIDE ----------
+img2 = Image.open(REF + 'ph3_00084_1.png').convert('RGB')
+crop2 = (1300, 320, 1500, 500)
+sub2 = img2.crop(crop2).resize(((crop2[2]-crop2[0])*S, (crop2[3]-crop2[1])*S), Image.LANCZOS)
+d2 = ImageDraw.Draw(sub2)
+def sp(dep, z): return ((3120*dep + 1308.5188 - crop2[0])*S, (-3120*z + 3273.2382 - crop2[1])*S)
+rows = json.load(open('/home/hatch/workspace/3dmodel_setup/s07/diag10/side_class.json'))
+rawS = [((r['x'] - 1308.5188)/3120.0, (3273.2382 - r['bot'])/3120.0) for r in rows if 1380 <= r['x'] <= 1399]
+d2.line([sp(a, b) for a, b in rawS], fill=(0, 180, 220), width=2)        # raw incl. excluded cols (cyan)
+d2.line([sp(a, b) for a, b in trS], fill=(255, 0, 255), width=3)         # clean trace (magenta)
+d0, d1 = trS[0][0], trS[-1][0]
+def clipdraw(chain, colour, wdt, dots):
+    pts = [(-c[1], c[2]) for c in chain]
+    seg = [p for p in pts if d0 - 1e-9 <= p[0] <= d1 + 1e-9]
+    d2.line([sp(a, b) for a, b in seg], fill=colour, width=wdt)
+    if dots:
+        for a, b in seg: x, y = sp(a, b); d2.ellipse([x-4, y-4, x+4, y+4], fill=colour)
+    return seg
+clipdraw(rev9, (160, 160, 160), 2, False)
+clipdraw(fin, (255, 30, 30), 3, True)
+sub2.save(D + 'overlay12_side.png')
+# ---------- SECTION (temporal end, (depth, z) profile) ----------
+Wpx, Hpx = 900, 700
+sec = Image.new('RGB', (Wpx, Hpx), (28, 28, 30))
+ds = ImageDraw.Draw(sec)
+pts = json.load(open(D + 'sect_points.json'))   # (depth, z) surface verts near v0/v1 x-span
+def mp(dep, z): return (60 + (dep - 0.008) * 42000, Hpx - 60 - (z - 0.898) * 24000)
+for dep, z in pts:
+    x, y = mp(dep, z); ds.ellipse([x-2, y-2, x+2, y+2], fill=(150, 150, 160))
+seg = [(-c[1], c[2]) for c in fin[:3]]
+ds.line([mp(a, b) for a, b in seg], fill=(255, 30, 30), width=3)
+for i, (a, b) in enumerate(seg):
+    x, y = mp(a, b); ds.ellipse([x-5, y-5, x+5, y+5], fill=(255, 30, 30))
+    ds.text((x + 8, y - 6), 'v%d' % i, fill=(255, 120, 120))
+x, y = mp(0.01845, 0.91078)   # loop-A temporal end
+ds.ellipse([x-5, y-5, x+5, y+5], outline=(0, 220, 120), width=2)
+ds.text((x + 8, y - 6), 'loop-A temporal end', fill=(0, 220, 120))
+ds.text((60, 20), 'Temporal-end section: surface verts (grey, x in [-0.0486,-0.0428]) vs chain v0-v2 (red)', fill=(230, 230, 230))
+ds.text((60, 44), 'axes: horizontal = depth -y [m], vertical = z [m]; v0 has NO surface beneath (independent edge)', fill=(230, 230, 230))
+sec.save(D + 'section12.png')
+print('overlays + section saved')
+
+# ----- end diag12/overlay12.py -----
+
+# ----- diag12/tube12.py (rev12) -----
+import bpy, math, sys
+from mathutils import Vector
+argv = sys.argv[sys.argv.index('--') + 1:]
+SRC, PREFIX = argv[0], argv[1]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath=SRC)
+sc = bpy.context.scene
+for ob in bpy.data.objects:
+    if ob.type == 'MESH' and ob.data.shape_keys:
+        for kb in ob.data.shape_keys.key_blocks: kb.value = 0.0
+arm = bpy.data.objects.get('Armature')
+if arm:
+    for pb in arm.pose.bones:
+        pb.rotation_euler = (0, 0, 0); pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0); pb.scale = (1, 1, 1)
+rim = bpy.data.objects['Rim_R_upper']
+P = [Vector(v.co) for v in rim.data.vertices]
+R, N = 0.00045, 8
+verts, faces = [], []
+for i, p in enumerate(P):
+    if i == 0: d = (P[1] - P[0]).normalized()
+    elif i == len(P) - 1: d = (P[-1] - P[-2]).normalized()
+    else: d = (P[i + 1] - P[i - 1]).normalized()
+    up = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((0, 1, 0))
+    t = d.cross(up).normalized(); b = d.cross(t).normalized()
+    for k in range(N):
+        a = 2 * math.pi * k / N
+        verts.append(tuple(p + Vector((0, -0.0012, 0)) + (t * math.cos(a) + b * math.sin(a)) * R))
+for i in range(len(P) - 1):
+    for k in range(N):
+        k2 = (k + 1) % N
+        faces.append((i * N + k, i * N + k2, (i + 1) * N + k2, (i + 1) * N + k))
+me = bpy.data.meshes.new('RimTube'); me.from_pydata(verts, [], faces); me.update()
+tube = bpy.data.objects.new('RimTube', me); sc.collection.objects.link(tube)
+mat = bpy.data.materials.new('rim_red'); mat.use_nodes = True
+bs = mat.node_tree.nodes['Principled BSDF']
+bs.inputs['Base Color'].default_value = (1, 0.03, 0.03, 1)
+bs.inputs['Emission Color'].default_value = (1, 0.02, 0.02, 1); bs.inputs['Emission Strength'].default_value = 0.8
+me.materials.append(mat)
+rim.hide_render = True
+for e in ('REF_front', 'REF_sideL', 'REF_sideR'):
+    if e in bpy.data.objects: bpy.data.objects[e].hide_render = True
+w = sc.world if sc.world else bpy.data.worlds.new('W')
+sc.world = w
+w.use_nodes = True
+w.node_tree.nodes['Background'].inputs[0].default_value = (0.92, 0.92, 0.92, 1)
+sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
+sc.collection.objects.link(sun); sun.data.energy = 3.0; sun.rotation_euler = (0.9, 0.2, -2.6)
+cam = bpy.data.objects.new('Cam', bpy.data.cameras.new('Cam'))
+sc.collection.objects.link(cam); sc.camera = cam; cam.data.type = 'ORTHO'
+sc.render.engine = 'CYCLES'; sc.cycles.samples = 16; sc.cycles.device = 'CPU'
+sc.view_settings.view_transform = 'Standard'
+OUT = '/home/hatch/workspace/3dmodel_setup/s07/diag12/'
+def shot(name, tx, ty, tz, ortho, az_deg, res):
+    az = math.radians(az_deg)
+    cam.location = (tx + math.sin(az) * 0.5, ty - math.cos(az) * 0.5, tz + 0.02)
+    cam.rotation_euler = (math.radians(90), 0, az)
+    cam.data.ortho_scale = ortho
+    sc.render.resolution_x = res; sc.render.resolution_y = res
+    sc.render.filepath = OUT + name
+    bpy.ops.render.render(write_still=True)
+    print('rendered', name)
+shot(PREFIX + '_eye_front.png', -0.0307, -0.02, 0.9116, 0.10, 0, 1024)
+shot(PREFIX + '_eye_side.png', -0.0307, -0.02, 0.9116, 0.10, -90, 1024)
+shot(PREFIX + '_face.png', 0.0, -0.02, 0.90, 0.26, 0, 768)
+
+# ----- end diag12/tube12.py -----
