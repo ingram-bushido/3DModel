@@ -1515,3 +1515,580 @@ shot(PREFIX + '_eye_side.png', -0.0307, -0.02, 0.9116, 0.10, -90, 1024)
 shot(PREFIX + '_face.png', 0.0, -0.02, 0.90, 0.26, 0, 768)
 
 # ----- end diag12/tube12.py -----
+
+# ================= STAGE01 rev13 (R-UPPER-RIM-001, local curvature + side visibility) =================
+
+# ----- diag13/occ13.py (rev13) -----
+import bpy, json
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+D = '/home/hatch/workspace/3dmodel_setup/s07/diag13/'
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s07/ckpt_rev13_restart.blend')
+rim = bpy.data.objects['Rim_R_upper']
+P = [Vector(v.co) for v in rim.data.vertices]
+OCCLUDERS = ['b3009adc_9469_426a_a5c4_db407b27e1d3', 'V52_fixed_curve_and_iris_1',
+             'Stylized_upper_lash_0', 'Eyelid_R_upper', 'Eyelid_R_lower']
+def world_bvh(ob):
+    me = ob.data
+    n = len(me.vertices)
+    co = np.empty(n * 3)
+    if me.shape_keys:
+        kb = me.shape_keys.key_blocks
+        basis = np.empty(n * 3); kb['Basis'].data.foreach_get('co', basis)
+        acc = basis.copy()
+        for k in kb:
+            if k.name == 'Basis' or k.value == 0.0: continue
+            kd = np.empty(n * 3); k.data.foreach_get('co', kd)
+            acc += k.value * (kd - basis)
+        co = acc
+    else:
+        me.vertices.foreach_get('co', co)
+    V = co.reshape(n, 3)
+    mw = np.array(ob.matrix_world)
+    W = (mw[:3, :3] @ V.T).T + mw[:3, 3]
+    polys = []
+    for p in me.polygons:
+        vs = list(p.vertices)
+        for i in range(1, len(vs) - 1):
+            polys.append((vs[0], vs[i], vs[i + 1]))
+    tree = BVHTree.FromPolygons([tuple(w) for w in W], polys, all_triangles=True)
+    return tree
+trees = {name: world_bvh(bpy.data.objects[name]) for name in OCCLUDERS}
+def ray_occluded(pt, direction):
+    out = {}
+    o = Vector(pt); d = Vector(direction)
+    for name, tree in trees.items():
+        loc, nrm, idx, dist = tree.ray_cast(o, d)
+        if loc is not None: out[name] = float(dist)
+    return out
+report = {'vertices': [], 'edges': []}
+for i, p in enumerate(P):
+    side = ray_occluded(p + Vector((-0.5, 0, 0)), (1, 0, 0))
+    occ = {k.split('_')[0][:18]: round(0.5 - v, 5) for k, v in side.items() if v < 0.5 - 0.0003}
+    report['vertices'].append({'v': i, 'co': [round(c, 5) for c in p], 'side_occluded_by': occ})
+    print('v%d' % i, [round(c, 5) for c in p], 'side occluded by:', occ or 'NOTHING (visible)')
+for e in range(10):
+    a, b = P[e], P[e + 1]
+    worst = {}
+    for t in np.linspace(0, 1, 21):
+        pt = a.lerp(b, float(t))
+        side = ray_occluded(pt + Vector((-0.5, 0, 0)), (1, 0, 0))
+        for k, v in side.items():
+            if v < 0.5 - 0.0003:
+                gap = round(0.5 - v, 5)
+                kk = k.split('_')[0][:18]
+                if kk not in worst or gap > worst[kk]: worst[kk] = gap
+    report['edges'].append({'edge': e, 'side_occluded_by': worst})
+    print('edge', e, 'occluded by:', worst or 'nothing')
+json.dump(report, open(D + 'occlusion13.json', 'w'), indent=1)
+
+# ----- end diag13/occ13.py -----
+
+# ----- diag13/design13b.py (rev13) -----
+import json, math, itertools
+import numpy as np
+S07 = '/home/hatch/workspace/3dmodel_setup/s07/'
+D = S07 + 'diag13/'
+tn = json.load(open(S07 + 'diag12/traces_new.json'))
+W = 33.334
+def sample(pts, step=0.0002):
+    out = []
+    for i in range(len(pts) - 1):
+        a, b = np.array(pts[i]), np.array(pts[i+1])
+        L = np.linalg.norm(b - a); n = max(1, int(L / step))
+        for k in range(n): out.append(a + (b - a) * (k / n))
+    out.append(np.array(pts[-1])); return out
+def bidir(chain2, trace2):
+    cs, ts = sample(chain2), sample(trace2)
+    def mm(P, Q):
+        ds = [min(np.linalg.norm(p - q) for q in Q) for p in P]
+        return float(np.mean(ds)) * 1000, float(np.max(ds)) * 1000
+    return mm(cs, ts), mm(ts, cs)
+def clip(chain2, lo, hi):
+    out = []
+    for i in range(len(chain2) - 1):
+        a, b = chain2[i], chain2[i+1]
+        for t in np.linspace(0, 1, 41):
+            p = (a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t)
+            if lo - 1e-9 <= p[0] <= hi + 1e-9: out.append(p)
+    return out
+front_all = [(s[0], s[1]) for s in tn['front_trace_new']]
+front_full = [p for p in front_all if not (-0.0347 <= p[0] <= -0.0337)]          # rev12 exclusion
+front_visX = [p for p in front_all if -0.03904 <= p[0] <= -0.01592
+              and not (-0.0347 <= p[0] <= -0.0332)]                              # rev13: visible + extended exclusion
+side_ext = [tuple(p) for p in json.load(open(D + 'traces13.json'))['side_extended']]
+side_old = [(s[0], s[1]) for s in tn['side_clean_new']]
+BASE = [(-0.04734,-0.02000,0.91317),(-0.04418,-0.02230,0.91326),(-0.04086,-0.02460,0.91283),
+        (-0.03798,-0.02602,0.91310),(-0.03472,-0.02731,0.91288),(-0.03167,-0.02926,0.91280),
+        (-0.02794,-0.03084,0.91280),(-0.02446,-0.03230,0.91051),(-0.02113,-0.03317,0.90896),
+        (-0.01756,-0.03332,0.90888),(-0.01401,-0.03360,0.90777)]
+TZ = {3: 0.91210, 4: 0.91220, 5: 0.91145, 6: 0.91111}
+def evaluate(chain):
+    ch_f = [(c[0], c[2]) for c in chain]; ch_s = [(-c[1], c[2]) for c in chain]
+    r = {}
+    r['fv'] = bidir(clip(ch_f, -0.03904, -0.01592), front_visX)
+    r['ff'] = bidir(ch_f, front_full)
+    r['se'] = bidir(clip(ch_s, side_ext[0][0], side_ext[-1][0]), side_ext)
+    r['so'] = bidir(clip(ch_s, side_old[0][0], side_old[-1][0]), side_old)
+    ang = []
+    for i in range(1, 10):
+        a = np.array(chain[i]) - np.array(chain[i-1]); b = np.array(chain[i+1]) - np.array(chain[i])
+        ang.append(round(math.degrees(math.acos(max(-1, min(1, float(a @ b / np.linalg.norm(a) / np.linalg.norm(b)))))), 1))
+    r['ang'] = ang
+    return r
+best = None
+for L3, L4, L5, L6 in itertools.product((0.4, 0.6, 0.8, 1.0), (0.3, 0.5, 0.68), (0.5, 0.8, 1.05, 1.35), (0.6, 0.9, 1.2, 1.69)):
+    C = [list(c) for c in BASE]
+    for i, L in ((3, L3), (4, L4), (5, L5), (6, L6)):
+        C[i][2] = TZ[i] + L / 1000.0
+    r = evaluate([tuple(c) for c in C])
+    fv = max(r['fv'][0][0], r['fv'][1][0]); se = max(r['se'][0][0], r['se'][1][0])
+    score = max(fv, se)
+    if best is None or score < best[0]:
+        best = (score, (L3, L4, L5, L6), r, C)
+score, lifts, r, C = best
+print('best lifts v3..v6 (mm):', lifts, 'score %.3f' % score)
+for k in ('fv', 'ff', 'se', 'so'):
+    (cm, cx), (tm, tx) = r[k]
+    print('  %s c2t %.3f (%.2f%%) max %.3f | t2c %.3f (%.2f%%) max %.3f' % (k, cm, cm/W*100, cx, tm, tm/W*100, tx))
+print('  angles:', r['ang'])
+json.dump({'E15_final': C, 'lifts': lifts}, open(D + 'design_final13.json', 'w'), indent=1)
+print('chain:')
+for i, c in enumerate(C): print('  v%d (%.5f, %.5f, %.5f)' % (i, c[0], c[1], c[2]))
+
+# ----- end diag13/design13b.py -----
+
+# ----- diag13/final_eval13.py (rev13) -----
+import json, math
+import numpy as np
+S07 = '/home/hatch/workspace/3dmodel_setup/s07/'
+D = S07 + 'diag13/'
+tn = json.load(open(S07 + 'diag12/traces_new.json'))
+W = 33.334
+def sample(pts, step=0.0002):
+    out = []
+    for i in range(len(pts) - 1):
+        a, b = np.array(pts[i]), np.array(pts[i+1])
+        L = np.linalg.norm(b - a); n = max(1, int(L / step))
+        for k in range(n): out.append(a + (b - a) * (k / n))
+    out.append(np.array(pts[-1])); return out
+def bidir(chain2, trace2):
+    cs, ts = sample(chain2), sample(trace2)
+    def mm(P, Q):
+        ds = [min(np.linalg.norm(p - q) for q in Q) for p in P]
+        return [round(float(np.mean(ds)) * 1000, 3), round(float(np.max(ds)) * 1000, 3)]
+    return {'chain_to_trace_mm': mm(cs, ts), 'trace_to_chain_mm': mm(ts, cs)}
+def clip(chain2, lo, hi):
+    out = []
+    for i in range(len(chain2) - 1):
+        a, b = chain2[i], chain2[i+1]
+        for t in np.linspace(0, 1, 41):
+            p = (a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t)
+            if lo - 1e-9 <= p[0] <= hi + 1e-9: out.append(p)
+    return out
+front_all = [(s[0], s[1]) for s in tn['front_trace_new']]
+TR = {
+ 'front_rev12def_cleaned': [p for p in front_all if not (-0.0347 <= p[0] <= -0.0337)],
+ 'front_rev13_visible': [p for p in front_all if -0.03904 <= p[0] <= -0.01592 and not (-0.0347 <= p[0] <= -0.0332)],
+ 'side_rev12def_clean': [(s[0], s[1]) for s in tn['side_clean_new']],
+ 'side_rev13_extended': [tuple(p) for p in json.load(open(D + 'traces13.json'))['side_extended']],
+}
+OLD = [(-0.04734,-0.02000,0.91338),(-0.04418,-0.02307,0.91147),(-0.04086,-0.02371,0.91081),
+       (-0.03798,-0.02602,0.91310),(-0.03472,-0.02731,0.91288),(-0.03167,-0.02846,0.91280),
+       (-0.02794,-0.02924,0.91280),(-0.02446,-0.02884,0.91051),(-0.02113,-0.02896,0.90896),
+       (-0.01756,-0.02997,0.90888),(-0.01401,-0.03200,0.90777)]
+NEW = [tuple(c) for c in json.load(open(D + 'design_final13.json'))['E15_final']]
+def ev(chain):
+    ch_f = [(c[0], c[2]) for c in chain]; ch_s = [(-c[1], c[2]) for c in chain]
+    r = {}
+    r['front_rev12def_cleaned'] = bidir(ch_f, TR['front_rev12def_cleaned'])
+    r['front_rev13_visible'] = bidir(clip(ch_f, -0.03904, -0.01592), TR['front_rev13_visible'])
+    so = TR['side_rev12def_clean']; r['side_rev12def_clean'] = bidir(clip(ch_s, so[0][0], so[-1][0]), so)
+    se = TR['side_rev13_extended']; r['side_rev13_extended'] = bidir(clip(ch_s, se[0][0], se[-1][0]), se)
+    ang = []
+    for i in range(1, 10):
+        a = np.array(chain[i]) - np.array(chain[i-1]); b = np.array(chain[i+1]) - np.array(chain[i])
+        ang.append(round(math.degrees(math.acos(max(-1, min(1, float(a @ b / np.linalg.norm(a) / np.linalg.norm(b)))))), 1))
+    r['angles_deg_v1_to_v9'] = ang
+    # min non-adjacent segment distance
+    def seg_dist(p1, p2, p3, p4):
+        d1 = p2 - p1; d2 = p4 - p3; r_ = p1 - p3
+        a = d1 @ d1; e = d2 @ d2; f = d2 @ r_
+        if a <= 1e-12 and e <= 1e-12: return np.linalg.norm(r_)
+        if a <= 1e-12: s = 0.0; t = max(0.0, min(1.0, f / e))
+        elif e <= 1e-12: c_ = d1 @ r_; s = max(0.0, min(1.0, -c_ / a)); t = 0.0
+        else:
+            b_ = d1 @ d2; c_ = d1 @ r_; den = a * e - b_ * b_
+            s = max(0.0, min(1.0, (b_ * f - c_ * e) / den)) if den > 1e-12 else 0.0
+            t = (b_ * s + f) / e
+            if t < 0: t = 0.0; s = max(0.0, min(1.0, -c_ / a))
+            elif t > 1: t = 1.0; s = max(0.0, min(1.0, (b_ - c_) / a))
+        return np.linalg.norm((p1 + d1 * s) - (p3 + d2 * t))
+    P = [np.array(c) for c in chain]; md = 1e9
+    for i in range(10):
+        for j in range(i + 2, 10):
+            md = min(md, seg_dist(P[i], P[i+1], P[j], P[j+1]))
+    r['min_nonadjacent_segment_mm'] = round(float(md) * 1000, 3)
+    return r
+out = {'before_rev12': ev(OLD), 'after_rev13': ev(NEW)}
+json.dump(out, open(D + 'final_eval13.json', 'w'), indent=1)
+for tag, r in out.items():
+    print('==', tag)
+    for k in ('front_rev13_visible', 'side_rev13_extended', 'front_rev12def_cleaned', 'side_rev12def_clean'):
+        v = r[k]
+        print('  %-24s c2t %.3f (%.2f%%) max %.3f | t2c %.3f (%.2f%%) max %.3f' %
+              (k, v['chain_to_trace_mm'][0], v['chain_to_trace_mm'][0]/W*100, v['chain_to_trace_mm'][1],
+               v['trace_to_chain_mm'][0], v['trace_to_chain_mm'][0]/W*100, v['trace_to_chain_mm'][1]))
+    print('  angles:', r['angles_deg_v1_to_v9'], 'min nonadj seg %.3fmm' % r['min_nonadjacent_segment_mm'])
+
+# ----- end diag13/final_eval13.py -----
+
+# ----- diag13/audit13.py (rev13) -----
+import bpy, json, sys
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+D = '/home/hatch/workspace/3dmodel_setup/s07/diag13/'
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s07/ckpt_rev13_restart.blend')
+CAND = [tuple(c) for c in json.load(open(D + 'design_final13.json'))['E15_final']]
+def world_tris(ob):
+    me = ob.data; n = len(me.vertices)
+    if me.shape_keys:
+        kb = me.shape_keys.key_blocks
+        basis = np.empty(n * 3); kb['Basis'].data.foreach_get('co', basis)
+        acc = basis.copy()
+        for k in kb:
+            if k.name == 'Basis' or k.value == 0.0: continue
+            kd = np.empty(n * 3); k.data.foreach_get('co', kd)
+            acc += k.value * (kd - basis)
+        V = acc.reshape(n, 3)
+    else:
+        co = np.empty(n * 3); me.vertices.foreach_get('co', co); V = co.reshape(n, 3)
+    mw = np.array(ob.matrix_world)
+    W = (mw[:3, :3] @ V.T).T + mw[:3, 3]
+    tris = []
+    for p in me.polygons:
+        vs = list(p.vertices)
+        for i in range(1, len(vs) - 1): tris.append((vs[0], vs[i], vs[i + 1]))
+    return W, np.array(tris)
+main = bpy.data.objects['b3009adc_9469_426a_a5c4_db407b27e1d3']
+W, T = world_tris(main)
+TRI = W[T]  # (ntri, 3, 3)
+tree = BVHTree.FromPolygons([tuple(w) for w in W], [tuple(t) for t in T], all_triangles=True)
+def seg_tri_intersect(p, q, a, b, c):
+    # Moller-Trumbore for segment p->q vs triangle a,b,c; returns t or None
+    d = q - p; e1 = b - a; e2 = c - a
+    h = np.cross(d, e2); det = float(e1 @ h)
+    if abs(det) < 1e-12: return None
+    inv = 1.0 / det; s = p - a
+    u = inv * float(s @ h)
+    if u < -1e-9 or u > 1 + 1e-9: return None
+    r = np.cross(s, e1)
+    v = inv * float(d @ r)
+    if v < -1e-9 or u + v > 1 + 1e-9: return None
+    t = inv * float(e2 @ r)
+    if 0 - 1e-9 <= t <= 1 + 1e-9: return t
+    return None
+def seg_tri_dist(p, q, a, b, c):
+    # dense-sample lower bound + vertex/edge candidates: use 21 samples point-tri distance via BVH-free barycentric closest
+    def pt_tri_dist(pt, a, b, c):
+        # Ericson closest point on triangle
+        ab = b - a; ac = c - a; ap = pt - a
+        d1 = ab @ ap; d2 = ac @ ap
+        if d1 <= 0 and d2 <= 0: return np.linalg.norm(ap)
+        bp = pt - b; d3 = ab @ bp; d4 = ac @ bp
+        if d3 >= 0 and d4 <= d3: return np.linalg.norm(bp)
+        vc = d1 * d4 - d3 * d2
+        if vc <= 0 and d1 >= 0 and d3 <= 0:
+            return np.linalg.norm(ap - ab * (d1 / (d1 - d3)))
+        cp = pt - c; d5 = ab @ cp; d6 = ac @ cp
+        if d6 >= 0 and d5 <= d6: return np.linalg.norm(cp)
+        vb = d5 * d2 - d1 * d6
+        if vb <= 0 and d2 >= 0 and d6 <= 0:
+            return np.linalg.norm(ap - ac * (d2 / (d2 - d6)))
+        va = d3 * d6 - d5 * d4
+        if va <= 0 and (d4 - d3) >= 0 and (d5 - d6) >= 0:
+            return np.linalg.norm(bp - (c - b) * ((d4 - d3) / ((d4 - d3) + (d5 - d6))))
+        n = np.cross(ab, ac); n = n / np.linalg.norm(n)
+        return abs(float(ap @ n))
+    best = 1e9
+    for t in np.linspace(0, 1, 21):
+        best = min(best, pt_tri_dist(p + (q - p) * t, a, b, c))
+    return best
+report = {'vertices': [], 'edges': [], 'sections': {}}
+P = [np.array(c) for c in CAND]
+for i, p in enumerate(P):
+    loc, nrm, idx, dist = tree.find_nearest(Vector(p))
+    sgn = float(np.array(nrm) @ (p - np.array(loc)))
+    report['vertices'].append({'v': i, 'dist_mm': round(float(dist) * 1000, 3),
+                               'signed_mm': round(sgn * 1000, 3), 'slot': int(main.data.polygons[idx].material_index)})
+    print('v%d dist %.3fmm signed %+.3f slot %d' % (i, dist * 1000, sgn * 1000, main.data.polygons[idx].material_index))
+for e in range(10):
+    p, q = P[e], P[e + 1]
+    lo = np.minimum(p, q) - 0.0015; hi = np.maximum(p, q) + 0.0015
+    cand = np.where((TRI.max(axis=1) >= lo).all(axis=1) & (TRI.min(axis=1) <= hi).all(axis=1))[0]
+    inter = []
+    dmin = 1e9
+    for ti in cand:
+        a, b, c = TRI[ti]
+        t = seg_tri_intersect(p, q, a, b, c)
+        if t is not None: inter.append((int(ti), round(float(t), 3)))
+        dmin = min(dmin, seg_tri_dist(p, q, a, b, c))
+    report['edges'].append({'edge': e, 'candidates': int(len(cand)), 'intersections': inter,
+                            'min_dist_mm': round(float(dmin) * 1000, 3)})
+    print('edge %d: %d cand tris, intersections %s, min dist %.3fmm' % (e, len(cand), inter, dmin * 1000))
+# sections: planes x = const through v0, v5, v10 stations
+for name, xv in (('temporal_v0', CAND[0][0]), ('central_v5', CAND[5][0]), ('nasal_v10', CAND[10][0])):
+    segs = []
+    for tri in TRI:
+        xs = tri[:, 0] - xv
+        pts = []
+        for i in range(3):
+            a, b = tri[i], tri[(i + 1) % 3]
+            if xs[i] == 0: pts.append(a)
+            if xs[i] * xs[(i + 1) % 3] < 0:
+                t = xs[i] / (xs[i] - xs[(i + 1) % 3])
+                pts.append(a + (b - a) * t)
+        if len(pts) >= 2: segs.append([pts[0].tolist(), pts[1].tolist()])
+    report['sections'][name] = {'x': xv, 'segments': segs}
+    print(name, 'x=%.5f segments=%d' % (xv, len(segs)))
+json.dump(report, open(D + 'audit13.json', 'w'), indent=1)
+print('audit saved')
+
+# ----- end diag13/audit13.py -----
+
+# ----- diag13/overlay13.py (rev13) -----
+import json
+from PIL import Image, ImageDraw
+S07 = '/home/hatch/workspace/3dmodel_setup/s07/'
+D = S07 + 'diag13/'
+REF = '/home/hatch/workspace/3dmodel_setup/repo/reference/'
+tn = json.load(open(S07 + 'diag12/traces_new.json'))
+tg = json.load(open('/home/hatch/workspace/3dmodel_setup/s04/design_targets.json'))['R']
+OLD = [(-0.04734,-0.02000,0.91338),(-0.04418,-0.02307,0.91147),(-0.04086,-0.02371,0.91081),
+       (-0.03798,-0.02602,0.91310),(-0.03472,-0.02731,0.91288),(-0.03167,-0.02846,0.91280),
+       (-0.02794,-0.02924,0.91280),(-0.02446,-0.02884,0.91051),(-0.02113,-0.02896,0.90896),
+       (-0.01756,-0.02997,0.90888),(-0.01401,-0.03200,0.90777)]
+NEW = [tuple(c) for c in json.load(open(D + 'design_final13.json'))['E15_final']]
+VIS = (-0.03904, -0.01592)
+# ---------- FRONT ----------
+img = Image.open(REF + 'ph3_00078_.png').convert('RGB')
+crop = (1020, 340, 1300, 540); S = 4
+sub = img.crop(crop).resize(((crop[2]-crop[0])*S, (crop[3]-crop[1])*S), Image.LANCZOS)
+dr = ImageDraw.Draw(sub)
+def PF(u, z): return ((3120*u + 1252.7096 - crop[0]) * S, (-3120*z + 3273.2382 - crop[1]) * S)
+dr.line([PF(u, z) for u, z in tg['lash_top']], fill=(255, 170, 0), width=2)   # lash outline amber
+ftr = tn['front_trace_new']
+vis = [p for p in ftr if VIS[0] <= p[0] <= VIS[1] and not (-0.0347 <= p[0] <= -0.0332)]
+hid = [p for p in ftr if not (VIS[0] <= p[0] <= VIS[1])]
+dr.line([PF(p[0], p[1]) for p in hid], fill=(170, 170, 170), width=2)          # hidden-interval trace grey
+dr.line([PF(p[0], p[1]) for p in vis], fill=(255, 0, 255), width=2)            # visible trace magenta
+for p in ftr:                                                                  # excluded dive samples X
+    if -0.0347 <= p[0] <= -0.0332:
+        x, y = PF(p[0], p[1]); dr.line([(x-5, y-5), (x+5, y+5)], fill=(0, 220, 255), width=2); dr.line([(x-5, y+5), (x+5, y-5)], fill=(0, 220, 255), width=2)
+dr.line([PF(c[0], c[2]) for c in OLD], fill=(120, 120, 120), width=2)          # rev12 chain grey
+for i in range(10):                                                            # rev13 chain: hidden orange / visible red
+    a, b = NEW[i], NEW[i+1]; mid = (a[0] + b[0]) / 2
+    col = (255, 0, 0) if VIS[0] <= mid <= VIS[1] else (255, 110, 0)
+    dr.line([PF(a[0], a[2]), PF(b[0], b[2])], fill=col, width=3)
+for i, c in enumerate(NEW):
+    x, y = PF(c[0], c[2]); dr.ellipse([x-3, y-3, x+3, y+3], outline=(255, 255, 0), width=2)
+    if i in (0, 2, 3, 6, 10): dr.text((x+4, y-5), 'v%d' % i, fill=(255, 255, 0))
+sub.save(D + 'overlay13_front.png')
+# ---------- SIDE ----------
+img2 = Image.open(REF + 'ph3_00084_1.png').convert('RGB')
+crop2 = (1300, 320, 1500, 500)
+sub2 = img2.crop(crop2).resize(((crop2[2]-crop2[0])*S, (crop2[3]-crop2[1])*S), Image.LANCZOS)
+dr2 = ImageDraw.Draw(sub2)
+def PS(depth, z): return ((3120*depth + 1308.5188 - crop2[0]) * S, (-3120*z + 3273.2382 - crop2[1]) * S)
+sc = {r['x']: r for r in json.load(open(S07 + 'diag10/side_class.json'))}
+def znew(py): return (3273.2382 - py) / 3120.0
+raw = [((x - 1308.5188) / 3120.0, znew(sc[x]['bot'])) for x in range(1380, 1413)]
+acc = [p for x, p in zip(range(1380, 1413), raw) if x not in (1380, 1393, 1394, 1399, 1400)]
+for x, p in zip(range(1380, 1413), raw):                                       # excluded columns X
+    if x in (1380, 1393, 1394, 1399, 1400):
+        X, Y = PS(p[0], p[1]); dr2.line([(X-5, Y-5), (X+5, Y+5)], fill=(0, 220, 255), width=2); dr2.line([(X-5, Y+5), (X+5, Y-5)], fill=(0, 220, 255), width=2)
+dr2.line([PS(p[0], p[1]) for p in acc], fill=(255, 0, 255), width=2)           # accepted side trace
+dr2.line([PS(-c[1], c[2]) for c in OLD], fill=(120, 120, 120), width=2)        # rev12 chain grey
+for i in (7, 8):                                                               # old v7/v8 projections (on-iris)
+    X, Y = PS(-OLD[i][1], OLD[i][2]); dr2.ellipse([X-6, Y-6, X+6, Y+6], outline=(200, 200, 200), width=2)
+dr2.line([PS(-c[1], c[2]) for c in NEW], fill=(255, 0, 0), width=3)            # rev13 chain red
+for i, c in enumerate(NEW):
+    X, Y = PS(-c[1], c[2]); dr2.ellipse([X-3, Y-3, X+3, Y+3], outline=(255, 255, 0), width=2)
+    if i in (0, 3, 6, 7, 8, 10): dr2.text((X+4, Y-5), 'v%d' % i, fill=(255, 255, 0))
+sub2.save(D + 'overlay13_side.png')
+print('overlays saved')
+
+# ----- end diag13/overlay13.py -----
+
+# ----- diag13/sections13.py (rev13) -----
+import json
+from PIL import Image, ImageDraw
+D = '/home/hatch/workspace/3dmodel_setup/s07/diag13/'
+rep = json.load(open(D + 'audit13.json'))
+NEW = [tuple(c) for c in json.load(open(D + 'design_final13.json'))['E15_final']]
+W, H = 560, 460
+panels = []
+titles = {'temporal_v0': 'TEMPORAL section x=v0 -0.04734', 'central_v5': 'CENTRAL section x=v5 -0.03167', 'nasal_v10': 'NASAL section x=v10 -0.01401'}
+for key in ('temporal_v0', 'central_v5', 'nasal_v10'):
+    sec = rep['sections'][key]; xv = sec['x']
+    im = Image.new('RGB', (W, H), (18, 18, 22)); dr = ImageDraw.Draw(im)
+    # axes: depth -y in [0.005, 0.045], z in [0.885, 0.935]
+    def M(d, z): return (30 + (d - 0.005) / 0.040 * (W - 50), H - 30 - (z - 0.885) / 0.050 * (H - 60))
+    for gd in (0.01, 0.02, 0.03, 0.04):
+        x, _ = M(gd, 0.885); dr.line([(x, 10), (x, H - 30)], fill=(45, 45, 52)); dr.text((x - 8, H - 24), '%.0f' % (gd * 1000), fill=(150, 150, 150))
+    for gz in (0.89, 0.90, 0.91, 0.92, 0.93):
+        _, y = M(0.005, gz); dr.line([(30, y), (W - 20, y)], fill=(45, 45, 52)); dr.text((2, y - 5), '%.0f' % (gz * 1000), fill=(150, 150, 150))
+    for a, b in sec['segments']:
+        dr.line([M(-a[1], a[2]), M(-b[1], b[2])], fill=(170, 170, 170), width=1)
+    for i, c in enumerate(NEW):
+        if abs(c[0] - xv) <= 0.0035:
+            x, y = M(-c[1], c[2])
+            dr.ellipse([x-4, y-4, x+4, y+4], fill=(255, 60, 60))
+            dr.text((x + 6, y - 5), 'v%d' % i, fill=(255, 120, 120))
+    dr.text((30, 12), titles[key], fill=(255, 255, 120))
+    dr.text((30, H - 24 + 14), '', fill=(150, 150, 150))
+    panels.append(im)
+sheet = Image.new('RGB', (W * 3 + 16, H + 18), (10, 10, 12))
+for i, p in enumerate(panels): sheet.paste(p, (8 + i * (W + 4), 8))
+sheet.save(D + 'sections13.png')
+print('sections saved; segment counts:', {k: len(rep['sections'][k]['segments']) for k in rep['sections']})
+
+# ----- end diag13/sections13.py -----
+
+# ----- diag13/render13.py (rev13) -----
+import bpy, math, sys
+from mathutils import Vector
+argv = sys.argv[sys.argv.index('--') + 1:]
+SRC, PREFIX, MODE = argv[0], argv[1], argv[2]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath=SRC)
+sc = bpy.context.scene
+if MODE == 'A':
+    for ob in bpy.data.objects:
+        if ob.type == 'MESH' and ob.data.shape_keys:
+            for kb in ob.data.shape_keys.key_blocks: kb.value = 0.0
+    arm = bpy.data.objects.get('Armature')
+    if arm:
+        for pb in arm.pose.bones:
+            pb.rotation_euler = (0, 0, 0); pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0); pb.scale = (1, 1, 1)
+rim = bpy.data.objects['Rim_R_upper']
+P = [Vector(v.co) for v in rim.data.vertices]
+R, N = (0.00045, 8) if MODE == 'A' else (0.0003, 8)
+OFF = Vector((0, -0.0012, 0)) if MODE == 'A' else Vector((0, 0, 0))
+verts, faces = [], []
+for i, p in enumerate(P):
+    if i == 0: d = (P[1] - P[0]).normalized()
+    elif i == len(P) - 1: d = (P[-1] - P[-2]).normalized()
+    else: d = (P[i + 1] - P[i - 1]).normalized()
+    up = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((0, 1, 0))
+    t = d.cross(up).normalized(); b = d.cross(t).normalized()
+    for k in range(N):
+        a = 2 * math.pi * k / N
+        verts.append(tuple(p + OFF + (t * math.cos(a) + b * math.sin(a)) * R))
+for i in range(len(P) - 1):
+    for k in range(N):
+        k2 = (k + 1) % N
+        faces.append((i * N + k, i * N + k2, (i + 1) * N + k2, (i + 1) * N + k))
+me = bpy.data.meshes.new('RimTube'); me.from_pydata(verts, [], faces); me.update()
+tube = bpy.data.objects.new('RimTube', me); sc.collection.objects.link(tube)
+mat = bpy.data.materials.new('rim_red'); mat.use_nodes = True
+bs = mat.node_tree.nodes['Principled BSDF']
+bs.inputs['Base Color'].default_value = (1, 0.03, 0.03, 1)
+bs.inputs['Emission Color'].default_value = (1, 0.02, 0.02, 1); bs.inputs['Emission Strength'].default_value = 0.8
+me.materials.append(mat)
+rim.hide_render = True
+for e in ('REF_front', 'REF_sideL', 'REF_sideR'):
+    if e in bpy.data.objects: bpy.data.objects[e].hide_render = True
+if MODE == 'B':
+    for nm in ('Patch_R', 'Patch_L'):
+        if nm in bpy.data.objects: bpy.data.objects[nm].hide_render = True
+w = sc.world if sc.world else bpy.data.worlds.new('W')
+sc.world = w; w.use_nodes = True
+w.node_tree.nodes['Background'].inputs[0].default_value = (0.92, 0.92, 0.92, 1)
+sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
+sc.collection.objects.link(sun); sun.data.energy = 3.0; sun.rotation_euler = (0.9, 0.2, -2.6)
+cam = bpy.data.objects.new('Cam', bpy.data.cameras.new('Cam'))
+sc.collection.objects.link(cam); sc.camera = cam; cam.data.type = 'ORTHO'
+sc.render.engine = 'CYCLES'; sc.cycles.samples = 16; sc.cycles.device = 'CPU'
+sc.view_settings.view_transform = 'Standard'
+OUT = '/home/hatch/workspace/3dmodel_setup/s07/diag13/'
+def shot(name, tx, ty, tz, ortho, az_deg, res):
+    az = math.radians(az_deg)
+    cam.location = (tx + math.sin(az) * 0.5, ty - math.cos(az) * 0.5, tz + 0.02)
+    cam.rotation_euler = (math.radians(90), 0, az)
+    cam.data.ortho_scale = ortho
+    sc.render.resolution_x = res; sc.render.resolution_y = res
+    sc.render.filepath = OUT + name
+    bpy.ops.render.render(write_still=True)
+    print('rendered', name)
+if MODE == 'A':
+    shot(PREFIX + '_eye_front.png', -0.0307, -0.02, 0.9116, 0.10, 0, 1024)
+    shot(PREFIX + '_eye_side.png', -0.0307, -0.02, 0.9116, 0.10, -90, 1024)
+    shot(PREFIX + '_face.png', 0.0, -0.02, 0.90, 0.26, 0, 768)
+else:
+    shot(PREFIX + '_occ_side.png', -0.0307, -0.02, 0.9116, 0.10, -90, 1024)
+
+# ----- end diag13/render13.py -----
+
+# ----- diag13/protect13.py (rev13) -----
+import bpy, json, sys, hashlib
+import numpy as np
+
+def fingerprint(path):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.wm.open_mainfile(filepath=path)
+    out = {'objects': {}, 'actions': {}, 'images': {}}
+    for ob in bpy.data.objects:
+        d = {'type': ob.type, 'parent': ob.parent.name if ob.parent else None,
+             'loc': [round(v, 6) for v in ob.location], 'rot': [round(v, 6) for v in ob.rotation_euler],
+             'scale': [round(v, 6) for v in ob.scale],
+             'hide_viewport': ob.hide_viewport, 'hide_render': ob.hide_render, 'hide_select': ob.hide_select,
+             'collections': sorted(c.name for c in ob.users_collection)}
+        if ob.type == 'MESH':
+            me = ob.data
+            V = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get('co', V)
+            Vr = np.round(V.reshape(-1, 3), 5)
+            ms = sorted(map(tuple, Vr.tolist()))
+            d['nverts'] = len(me.vertices); d['nedges'] = len(me.edges); d['npolys'] = len(me.polygons)
+            d['vert_multiset_sha'] = hashlib.sha256(np.array(ms, dtype=np.float64).tobytes()).hexdigest()[:16]
+            d['ordered_sha'] = hashlib.sha256(np.ascontiguousarray(Vr, dtype=np.float64).tobytes()).hexdigest()[:16]
+            d['materials'] = [m.name if m else None for m in me.materials]
+            if me.shape_keys:
+                d['shape_keys'] = {kb.name: round(kb.value, 6) for kb in me.shape_keys.key_blocks}
+            d['vgroups'] = [g.name for g in ob.vertex_groups]
+        out['objects'][ob.name] = d
+    for a in bpy.data.actions:
+        out['actions'][a.name] = {'fcurves': len(a.fcurves) if hasattr(a, 'fcurves') else None}
+    for im in bpy.data.images:
+        out['images'][im.name] = list(im.size)
+    return out
+
+res = {}
+for tag, path in (('restart', '/home/hatch/workspace/3dmodel_setup/s07/ckpt_rev13_restart.blend'),
+                  ('final', '/home/hatch/workspace/3dmodel_setup/s07/prod_work.blend')):
+    res[tag] = fingerprint(path)
+    json.dump(res[tag], open('/home/hatch/workspace/3dmodel_setup/s07/diag13/fingerprint13_%s.json' % tag, 'w'), indent=1, sort_keys=True)
+    print('fingerprinted', tag)
+a, b = res['restart'], res['final']
+names = sorted(set(a['objects']) | set(b['objects']))
+for n in names:
+    oa, ob = a['objects'].get(n), b['objects'].get(n)
+    if oa != ob:
+        print('DIFF object', n)
+        if oa and ob:
+            for k in sorted(set(oa) | set(ob)):
+                if oa.get(k) != ob.get(k):
+                    print('   ', k, ':', oa.get(k), '->', ob.get(k))
+        else:
+            print('    only in', 'restart' if ob is None else 'final')
+for sect in ('actions', 'images'):
+    if a[sect] != b[sect]:
+        print('DIFF', sect)
+        for k in sorted(set(a[sect]) | set(b[sect])):
+            if a[sect].get(k) != b[sect].get(k): print('   ', k, a[sect].get(k), '->', b[sect].get(k))
+print('PROTECT-DIFF DONE')
+
+# ----- end diag13/protect13.py -----
