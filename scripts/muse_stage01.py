@@ -916,3 +916,212 @@ shot(sc, cam, 'patches_only_front.png', EYE, 0, 0.10, 1024)
 print('done')
 
 # ----- end diag10/diag_render.py -----
+
+
+# =====================================================================
+# STAGE01-EYES-001 revision 11 (height-registration candidate check)
+# Verification code added in rev11. READ-ONLY with respect to the model
+# and the artwork: GPT crown/sole extraction reproduction, model sole/
+# crown measurement, exact-offset registration compositing, filled-
+# silhouette chamfer, and the candidate-dv eye re-evaluation using the
+# rev9/rev10 pipelines verbatim. The candidate was NOT adopted here.
+# =====================================================================
+
+# ----- begin diag11/outline_scan.py -----
+import numpy as np, json
+from PIL import Image, ImageDraw
+R = '/home/hatch/workspace/3dmodel_setup/repo/reference/'
+files = {'front': 'ph3_00078_.png', 'sideL': 'ph3_00084_.png', 'sideR': 'ph3_00084_1.png', 'back': 'ph3_00087_.png'}
+out = {}
+for view, fn in files.items():
+    a = np.asarray(Image.open(R + fn).convert('RGB')).astype(int)
+    sub = a[:, 500:2000]
+    mn = sub.min(axis=2); rg = sub.max(axis=2) - sub.min(axis=2)
+    colmask = (mn < 180) & (rg > 15)
+    rows = np.where(colmask.any(axis=1))[0]
+    top, bot = int(rows.min()), int(rows.max())
+    # what is at the extreme rows: x positions and colours
+    txs = np.where(colmask[top])[0] + 500
+    bxs = np.where(colmask[bot])[0] + 500
+    # my silhouette method (sum<715), same x range
+    nw = (sub.sum(axis=2) < 715)
+    rows2 = np.where(nw.any(axis=1))[0]
+    out[view] = {'gpt_method_top': top, 'gpt_method_bottom': bot,
+                 'top_xs': [int(txs.min()), int(txs.max())], 'bottom_xs': [int(bxs.min()), int(bxs.max())],
+                 'nw_top': int(rows2.min()), 'nw_bottom': int(rows2.max())}
+    print(view, out[view])
+    # marker strip: top rows and bottom rows zoom
+    for tag, y0 in (('top', max(0, top - 25)), ('bot', bot - 30)):
+        im = Image.open(R + fn).convert('RGB').crop((450, y0, 2050, y0 + (60 if tag == 'top' else 65)))
+        im = im.resize((1600, im.height * 2), Image.LANCZOS)
+        d = ImageDraw.Draw(im)
+        yy = (top - y0) * 2 if tag == 'top' else (bot - y0) * 2
+        d.line([0, yy, 1600, yy], fill=(255, 0, 0), width=2)
+        im.save('outline_%s_%s.png' % (view, tag))
+json.dump(out, open('outline_scan.json', 'w'), indent=1)
+print('saved')
+
+# ----- end diag11/outline_scan.py -----
+
+# ----- begin diag11/lm_sole2.py -----
+import bpy, json
+import numpy as np
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s04/base.blend')
+ob = bpy.data.objects['b3009adc_9469_426a_a5c4_db407b27e1d3']
+V = np.empty(len(ob.data.vertices) * 3)
+ob.data.vertices.foreach_get('co', V); V = V.reshape(-1, 3)
+W = (np.array(ob.matrix_world)[:3, :3] @ V.T).T + np.array(ob.matrix_world)[:3, 3]
+i = W[:, 2].argmin(); j = W[:, 2].argmax()
+print('MAIN mesh sole z:', float(W[i, 2]), 'at', [round(float(v), 5) for v in W[i]])
+print('MAIN mesh crown z:', float(W[j, 2]), 'at', [round(float(v), 5) for v in W[j]])
+json.dump({'sole_z': float(W[i, 2]), 'sole_at': [float(v) for v in W[i]], 'crown_z': float(W[j, 2])},
+          open('/home/hatch/workspace/3dmodel_setup/s07/diag11/model_sole.json', 'w'), indent=1)
+
+# ----- end diag11/lm_sole2.py -----
+
+# ----- begin diag11/body_render.py -----
+import bpy, os
+import numpy as np
+from mathutils import Vector
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s04/base.blend')
+sc = bpy.context.scene
+for ob in bpy.data.objects:
+    if ob.type == 'MESH' and ob.data.shape_keys:
+        for kb in ob.data.shape_keys.key_blocks: kb.value = 0.0
+arm = bpy.data.objects.get('Armature')
+if arm:
+    for pb in arm.pose.bones:
+        pb.rotation_quaternion = (1, 0, 0, 0); pb.rotation_euler = (0, 0, 0); pb.location = (0, 0, 0); pb.scale = (1, 1, 1)
+if sc.world is None: sc.world = bpy.data.worlds.new('W')
+sc.world.use_nodes = True
+sc.world.node_tree.nodes['Background'].inputs[0].default_value = (0.92, 0.92, 0.92, 1)
+sc.world.node_tree.nodes['Background'].inputs[1].default_value = 1.0
+sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
+sc.collection.objects.link(sun); sun.data.energy = 3.0; sun.rotation_euler = (0.9, 0.2, -2.6)
+cam = bpy.data.objects.new('Cam', bpy.data.cameras.new('Cam'))
+sc.collection.objects.link(cam); sc.camera = cam
+cam.data.type = 'ORTHO'; cam.data.ortho_scale = 1.07692
+sc.render.engine = 'CYCLES'; sc.cycles.samples = 16; sc.cycles.device = 'CPU'
+sc.render.resolution_x = 1248; sc.render.resolution_y = 1680; sc.render.resolution_percentage = 100
+sc.render.film_transparent = True
+sc.display_settings.display_device = 'sRGB'; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
+OUT = '/home/hatch/workspace/3dmodel_setup/s07/diag11/'
+views = {'front': (-0.00151, -0.6, 0.5), 'back': (-0.00151, 0.6, 0.5), 'sideL': (0.6, 0.0, 0.5), 'sideR': (-0.6, 0.0, 0.5)}
+for name, pos in views.items():
+    cam.location = pos
+    d = (Vector((pos[0] * 0.1, 0.0, 0.5)) - Vector(pos))
+    cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    sc.render.filepath = OUT + 'body_' + name + '.png'
+    bpy.ops.render.render(write_still=True)
+    print('rendered', name)
+
+# ----- end diag11/body_render.py -----
+
+# ----- begin diag11/cam_axes.py -----
+import bpy
+from mathutils import Vector
+bpy.ops.wm.read_factory_settings(use_empty=True)
+cam = bpy.data.objects.new('Cam', bpy.data.cameras.new('Cam'))
+bpy.context.scene.collection.objects.link(cam)
+views = {'front': (-0.00151, -0.6, 0.5), 'back': (-0.00151, 0.6, 0.5), 'sideL': (0.6, 0.0, 0.5), 'sideR': (-0.6, 0.0, 0.5)}
+for name, pos in views.items():
+    cam.location = pos
+    d = (Vector((pos[0] * 0.1, 0.0, 0.5)) - Vector(pos))
+    cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    bpy.context.view_layer.update()
+    M = cam.matrix_world
+    print(name, 'right', [round(M[i][0], 4) for i in range(3)], 'up', [round(M[i][1], 4) for i in range(3)])
+
+# ----- end diag11/cam_axes.py -----
+
+# ----- begin diag11/composite11.py -----
+import numpy as np, json, math
+from PIL import Image, ImageDraw
+from scipy import ndimage
+D = '/home/hatch/workspace/3dmodel_setup/s07/diag11/'
+R = '/home/hatch/workspace/3dmodel_setup/repo/reference/'
+ART = {'front': 'ph3_00078_.png', 'sideL': 'ph3_00084_.png', 'sideR': 'ph3_00084_1.png', 'back': 'ph3_00087_.png'}
+DU = {'front': 1252.7096, 'sideL': 1183.4812, 'sideR': 1308.5188, 'back': 1241.67008}
+DV_OLD = {'front': 3285.2456, 'sideL': 3266.0404, 'sideR': 3260.7904, 'back': 3251.00496}
+DV_NEW = {'front': 3273.2382, 'sideL': 3273.2382, 'sideR': 3273.2382, 'back': 3264.2382}
+# render frame: 1248x1680, ortho height 1.07692 m, centre z=0.5, centre coord per view:
+CENTRE = {'front': -0.00151, 'back': -0.00151, 'sideL': 0.0, 'sideR': 0.0}
+# horizontal coordinate sign: artwork px = 3120*(s*coord) + du ; render col = (coord - centre)/0.8*1248 + 624 with coord as seen
+SIGN = {'front': 1, 'back': -1, 'sideL': 1, 'sideR': -1}   # coord_h = s * (model axis value)
+CROWN = {'front': -0.00708, 'back': -0.00708, 'sideL': 0.01538, 'sideR': 0.01538}  # horiz coord of crown vertex (x for f/b, y for sides), before sign
+def render_mask(v):
+    a = np.asarray(Image.open(D + 'body_%s.png' % v).convert('RGBA')).astype(int)
+    return a[:, :, 3] > 128, a[:, :, :3]
+def offsets(v, dv):
+    # artwork half-scale px of a model point (coord_h, z): ((3120*coord_h + du)/2, (dv - 3120 z)/2)
+    # render px: col = (coord - CENTRE)/0.8*1248 + 624 ; row = 840 + (0.5 - z)*1560
+    # use crown vertex: coord = CROWN (axis value); coord_h = SIGN*coord
+    ch = SIGN[v] * CROWN[v]
+    ax = (3120 * ch + DU[v]) / 2.0
+    ay = (dv - 3120 * 0.9995120) / 2.0
+    # render crown px: find from mask at runtime (alpha exact) -> passed in
+    return ax, ay
+def outline(mask):
+    er = ndimage.binary_erosion(mask)
+    return mask & ~er
+results = {}
+panels = {}
+for v in ('front', 'sideL', 'sideR', 'back'):
+    mask, rgb = render_mask(v)
+    ys, xs = np.where(mask)
+    rc = ys.min(); cc = xs[ys == rc].mean()
+    art = np.asarray(Image.open(R + ART[v]).convert('RGB')).astype(int)
+    art_h = art[::2, ::2]  # half scale approx (2496x3360 -> 1248x1680)
+    amask = art.sum(axis=2) < 715
+    amask_h = amask[::2, ::2]
+    aout = outline(amask_h)
+    rout = outline(mask)
+    # distance fields (half-scale px; 1 px = 2/3120 m = 0.6410 mm)
+    dt_a = ndimage.distance_transform_edt(~aout)
+    dt_r = ndimage.distance_transform_edt(~rout)
+    # exact offsets from the camera matrices (see cam_axes.py): pure translations
+    CAMLOC = {'front': (-0.00151, -0.6, 0.5), 'back': (-0.00151, 0.6, 0.5), 'sideL': (0.6, 0.0, 0.5), 'sideR': (-0.6, 0.0, 0.5)}
+    RIGHT = {'front': (1.0, -0.0023, 0.0), 'back': (-1.0, -0.0023, 0.0), 'sideL': (0.0, 1.0, 0.0), 'sideR': (0.0, -1.0, 0.0)}
+    cr = sum(CAMLOC[v][i] * RIGHT[v][i] for i in range(3))
+    ox_exact = DU[v] / 2.0 - 624 - cr * 1560
+    for tag, dv in (('old', DV_OLD[v]), ('new', DV_NEW[v])):
+        ox = int(round(ox_exact)); oy = int(round(dv / 2.0 - 1620))
+        # shifted render outline on artwork canvas
+        sh = np.zeros_like(aout)
+        ys2, xs2 = np.where(rout)
+        yy = ys2 + oy; xx = xs2 + ox
+        ok = (yy >= 0) & (yy < sh.shape[0]) & (xx >= 0) & (xx < sh.shape[1])
+        sh[yy[ok], xx[ok]] = True
+        d_r2a = dt_a[sh] * 0.64103
+        d_a2r = dt_r[np.where(aout)] if False else None
+        # artwork->render: sample dt of shifted render outline
+        dt_s = ndimage.distance_transform_edt(~sh)
+        d_a2s = dt_s[aout] * 0.64103
+        # head band: artwork rows 50..350 (half) = py 100..700
+        hb = np.zeros_like(aout); hb[50:350, :] = True
+        results.setdefault(v, {})[tag] = {
+            'full_render_to_art_mm': float(d_r2a.mean()), 'full_art_to_render_mm': float(d_a2s.mean()),
+            'head_render_to_art_mm': float(dt_a[sh & hb][0:0].mean()) if (sh & hb).any() else None}
+        # head band means computed properly:
+        shh = sh & hb; ah = aout & hb
+        results[v][tag]['head_render_to_art_mm'] = float((dt_a[shh] * 0.64103).mean()) if shh.any() else None
+        results[v][tag]['head_art_to_render_mm'] = float((dt_s[ah] * 0.64103).mean()) if ah.any() else None
+        # overlay panel: artwork half + render outline in colour + render filled faint
+        base = Image.fromarray(art_h.astype('uint8')).convert('RGB')
+        ov = np.asarray(base).astype(int)
+        shf = np.zeros_like(mask)
+        ys3, xs3 = np.where(mask); yy = ys3 + oy; xx = xs3 + ox
+        ok = (yy >= 0) & (yy < shf.shape[0]) & (xx >= 0) & (xx < shf.shape[1])
+        shf[yy[ok], xx[ok]] = True
+        col = (255, 40, 40) if tag == 'old' else (30, 90, 255)
+        ov[shf] = (ov[shf] * 0.55 + np.array(col) * 0.45).astype(int)
+        ov[sh] = col
+        panels[(v, tag)] = Image.fromarray(ov.astype('uint8'))
+        panels[(v, tag)].save(D + 'ov_%s_%s.png' % (v, tag))
+    print(v, 'done')
+json.dump(results, open(D + 'chamfer.json', 'w'), indent=1)
+print(json.dumps(results, indent=1))
+
+# ----- end diag11/composite11.py -----
