@@ -489,3 +489,430 @@ sub2.save(T + 'rim9_overlay_side.png')
 print('overlays saved')
 
 # ----- end rim9_overlay.py -----
+
+
+# =====================================================================
+# STAGE01-EYES-001 revision 10 (R-UPPER-RIM-001 projection diagnostic)
+# Diagnostic code added in rev10. READ-ONLY with respect to the model:
+# landmark measurement (artwork + model), side-boundary classification,
+# height/shape decomposition, raycast support audit, diagnostic renders.
+# No shaping code. All earlier code above is preserved as history.
+# =====================================================================
+
+# ----- begin diag10/lm_scan.py -----
+import numpy as np
+from PIL import Image, ImageDraw
+R = '/home/hatch/workspace/3dmodel_setup/repo/reference/'
+def nw(a): return a.sum(axis=2) < 715
+out = {}
+# ---------- FRONT ----------
+a = np.asarray(Image.open(R + 'ph3_00078_.png').convert('RGB')).astype(int)
+m = nw(a)
+# head_top: topmost nw pixel in centre columns 1150..1350
+sub = m[:, 1150:1350]
+ys, xs = np.where(sub)
+out['front_head_top'] = [int(xs[ys.argmin()] + 1150), int(ys.min())]
+# chin: dark line near centreline x 1235..1260, y 580..640 -> lowest dark cluster row band
+dark = (a.sum(axis=2) < 420)
+band = dark[580:640, 1235:1260]
+ys2, xs2 = np.where(band)
+out['front_chin_rows'] = [int(ys2.min() + 580), int(ys2.max() + 580)]
+out['front_chin'] = [1247, int(round((ys2.min() + ys2.max()) / 2 + 580))]
+# ears at row 470
+xsr = np.where(m[470])[0]
+out['front_ear_row470'] = [int(xsr.min()), int(xsr.max()), 470]
+# nose shadow centroid (stage00 eval ref was [1244,490]): dark-ish small feature around (1244,490)
+reg = a[470:515, 1225:1265]
+sh = (reg.sum(axis=2) < 640)
+ys3, xs3 = np.where(sh)
+out['front_nose_shadow'] = [float(xs3.mean() + 1225), float(ys3.mean() + 470), int(sh.sum())]
+# ---------- SIDE R ----------
+b = np.asarray(Image.open(R + 'ph3_00084_1.png').convert('RGB')).astype(int)
+mb = nw(b)
+sub = mb[:, 1150:1350]
+ys, xs = np.where(sub)
+out['sideR_head_top'] = [int(xs[ys.argmin()] + 1150), int(ys.min())]
+# nose tip: front-most (max x) silhouette pixel in face band y 440..560, x>1300
+band = mb[440:560, 1300:1500]
+ys4, xs4 = np.where(band)
+i = xs4.argmax()
+out['sideR_nose_tip'] = [int(xs4[i] + 1300), int(ys4[i] + 440)]
+# chin: jaw outline point - stage00 used [1400,595]; verify: nw pixels near x 1380..1430, y 570..620, take the outline point closest to (1400,595) region: lowest-front jaw point
+band = mb[560:630, 1360:1460]
+ys5, xs5 = np.where(band)
+pts = np.column_stack([xs5 + 1360, ys5 + 560])
+# chin tip = point maximising (x - 0.6*y)?? use stage00-style: report the nw pixel set extent
+out['sideR_chin_candidates'] = {'x_range': [int(pts[:, 0].min()), int(pts[:, 0].max())], 'y_range': [int(pts[:, 1].min()), int(pts[:, 1].max())]}
+# occiput: back-most (min x) silhouette pixel in band y 280..380
+band = mb[280:380, 950:1250]
+ys6, xs6 = np.where(band)
+i = xs6.argmin()
+out['sideR_occiput'] = [int(xs6[i] + 950), int(ys6[i] + 280)]
+import json
+print(json.dumps(out, indent=1))
+# ---------- check images ----------
+for name, pts in (('front', [('head_top', out['front_head_top']), ('chin', out['front_chin']),
+                             ('earL', [out['front_ear_row470'][0], 470]), ('earR', [out['front_ear_row470'][1], 470]),
+                             ('nose_shadow', [int(out['front_nose_shadow'][0]), int(out['front_nose_shadow'][1])])]),
+                  ):
+    im = Image.open(R + 'ph3_00078_.png').convert('RGB').crop((950, 100, 1550, 700)).resize((1200, 1200), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    for lab, (x, y) in pts:
+        X, Y = (x - 950) * 2, (y - 100) * 2
+        d.ellipse([X - 9, Y - 9, X + 9, Y + 9], outline=(255, 0, 0), width=3)
+        d.text((X + 12, Y - 6), lab, fill=(255, 0, 0))
+    im.save('/home/hatch/workspace/3dmodel_setup/s07/diag10/lm_front_check.png')
+im = Image.open(R + 'ph3_00084_1.png').convert('RGB').crop((950, 100, 1550, 700)).resize((1200, 1200), Image.LANCZOS)
+d = ImageDraw.Draw(im)
+for lab, (x, y) in [('head_top', out['sideR_head_top']), ('nose_tip', out['sideR_nose_tip']), ('occiput', out['sideR_occiput'])]:
+    X, Y = (x - 950) * 2, (y - 100) * 2
+    d.ellipse([X - 9, Y - 9, X + 9, Y + 9], outline=(255, 0, 0), width=3)
+    d.text((X + 12, Y - 6), lab, fill=(255, 0, 0))
+im.save('/home/hatch/workspace/3dmodel_setup/s07/diag10/lm_side_check.png')
+print('check images saved')
+
+# ----- end diag10/lm_scan.py -----
+
+# ----- begin diag10/lm_model.py -----
+import bpy, json
+import numpy as np
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s04/base.blend')
+main = None
+for ob in bpy.data.objects:
+    if ob.type == 'MESH' and len(ob.data.vertices) > 40000: main = ob
+M = np.array(main.matrix_world)
+V = np.empty(len(main.data.vertices) * 3)
+main.data.vertices.foreach_get('co', V)
+V = V.reshape(-1, 3)
+W = (M[:3, :3] @ V.T).T + M[:3, 3]
+out = {}
+top = W[W[:, 2].argmax()]; out['head_top'] = [round(float(v), 5) for v in top]
+# chin candidates: centreline |x|<0.004, front lower face
+c = W[(abs(W[:, 0]) < 0.004) & (W[:, 1] < -0.04) & (W[:, 2] < 0.87)]
+a1 = c[c[:, 2].argmin()]
+fwd = c[c[:, 2] > a1[2] - 0.003]
+a2 = fwd[fwd[:, 1].argmin()]
+a3 = c[(c[:, 2] + 0.5 * c[:, 1]).argmin()]
+out['chin_candidates'] = {'min_z': [round(float(v), 5) for v in a1], 'fwd_near_min_z': [round(float(v), 5) for v in a2],
+                          'min_z+0.5y': [round(float(v), 5) for v in a3]}
+# nose tip: most forward in nose region
+n = W[(abs(W[:, 0]) < 0.02) & (W[:, 2] > 0.82) & (W[:, 2] < 0.92)]
+out['nose_tip'] = [round(float(v), 5) for v in n[n[:, 1].argmin()]]
+# occiput: most +y in head region
+o = W[(abs(W[:, 0]) < 0.04) & (W[:, 2] > 0.88)]
+out['occiput'] = [round(float(v), 5) for v in o[o[:, 1].argmax()]]
+# ear tips: extreme |x| in ear band
+e = W[(W[:, 2] > 0.86) & (W[:, 2] < 0.96) & (W[:, 1] > -0.02) & (W[:, 1] < 0.04)]
+out['ear_tip_R'] = [round(float(v), 5) for v in e[e[:, 0].argmin()]]
+out['ear_tip_L'] = [round(float(v), 5) for v in e[e[:, 0].argmax()]]
+# iris disc centres (true 3D): components of the two V52 shells
+import bmesh
+for name in ('V52_fixed_curve_and_iris_1', 'V52_fixed_curve_and_iris_2'):
+    ob = bpy.data.objects[name]
+    me = ob.data
+    vv = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', vv); vv = vv.reshape(-1, 3)
+    MW = np.array(ob.matrix_world)
+    wv = (MW[:3, :3] @ vv.T).T + MW[:3, 3]
+    # disc component = verts whose material faces slot1; approximate via polys
+    disc_idx = set()
+    for p in me.polygons:
+        if p.material_index == 1: disc_idx.update(p.vertices)
+    dc = wv[sorted(disc_idx)]
+    out[name + '_disc_centre'] = [round(float(v), 5) for v in dc.mean(axis=0)]
+    out[name + '_disc_count'] = len(dc)
+print(json.dumps(out, indent=1))
+json.dump(out, open('/home/hatch/workspace/3dmodel_setup/s07/diag10/model_landmarks.json', 'w'), indent=1)
+
+# ----- end diag10/lm_model.py -----
+
+# ----- begin diag10/side_reeval2.py -----
+import numpy as np, json
+from PIL import Image, ImageDraw
+b = np.asarray(Image.open('/home/hatch/workspace/3dmodel_setup/repo/reference/ph3_00084_1.png').convert('RGB')).astype(int)
+def is_dark(px): return px.sum() < 380 and (int(px[2]) - int(px[0])) < 45
+def classify(px):
+    r, g, bl = int(px[0]), int(px[1]), int(px[2])
+    if bl - r > 40 and bl > 90: return 'iris'
+    if px.min() > 168 and (px.max() - px.min()) < 42: return 'wedge'
+    if px.sum() < 380: return 'dark'
+    if r > 150 and r - bl > 18: return 'skin'
+    return 'other'
+rows = []
+for x in range(1320, 1450):
+    col = b[:, x]
+    runs = []; run = 0
+    for y in range(300, 560):
+        if is_dark(col[y]): run += 1
+        elif run: runs.append((y - run, y - 1, run)); run = 0
+    if run: runs.append((559 - run, 559, run))
+    runs = [r for r in runs if r[2] >= 5]
+    if not runs: continue
+    top, bot, thick = max(runs, key=lambda r: r[2])
+    rows.append({'x': x, 'bot': int(bot), 'below': classify(col[min(bot + 4, 559)]),
+                 'depth': round((x - 1308.5188) / 3120, 5), 'z': round((3260.7904 - bot) / 3120, 5)})
+for r in rows:
+    if 1348 <= r['x'] <= 1412:
+        print('x=%d bot=%d z=%.5f depth=%.5f below=%s' % (r['x'], r['bot'], r['z'], r['depth'], r['below']))
+json.dump(rows, open('side_class.json', 'w'), indent=0)
+crop = (1300, 320, 1500, 500); S = 4
+im = Image.open('/home/hatch/workspace/3dmodel_setup/repo/reference/ph3_00084_1.png').convert('RGB').crop(crop).resize((800, 720), Image.LANCZOS)
+d = ImageDraw.Draw(im)
+COL = {'iris': (0, 120, 255), 'wedge': (0, 200, 0), 'skin': (255, 170, 0), 'dark': (255, 0, 0), 'other': (160, 160, 160)}
+for r in rows:
+    X = (r['x'] - crop[0]) * S
+    Y = (r['bot'] - crop[1]) * S
+    d.line([X, Y + 6, X, Y + 20], fill=COL[r['below']], width=3)
+    d.ellipse([X - 2, Y - 2, X + 2, Y + 2], fill=(255, 0, 255))
+im.save('side_class_strip.png')
+print('strip saved, rows:', len(rows))
+
+# ----- end diag10/side_reeval2.py -----
+
+# ----- begin diag10/decomp.py -----
+import json, math
+T = '/home/hatch/workspace/3dmodel_setup/s07/'
+tg = json.load(open(T + 'trace9/rim9_targets.json'))
+chain = [(t['u'], t['y'], t['z']) for t in tg]
+rows = json.load(open('side_class.json'))
+clean = [(r['depth'], r['z']) for r in rows if 1380 <= r['x'] <= 1399]
+old = [tuple(p) for p in json.load(open(T + 'trace9/side_trace.json'))['opening_upper_visible_yz']]
+W = 0.033334
+def sample(poly, step=0.0002):
+    out = []
+    for i in range(len(poly) - 1):
+        a, b = poly[i], poly[i + 1]; L = math.dist(a, b); n = max(1, int(L / step))
+        for k in range(n): out.append((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
+    out.append(poly[-1]); return out
+def d2seg(pt, a, b):
+    ax, ay = a; bx, by = b; px, py = pt
+    dx, dy = bx - ax, by - ay; L2 = dx * dx + dy * dy
+    t = 0 if L2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+def bidir(A, B): return [min(d2seg(pt, B[i], B[i + 1]) for i in range(len(B) - 1)) for pt in sample(A)]
+def clip(poly, d0, d1):
+    out = []
+    for i in range(len(poly) - 1):
+        a, b = poly[i], poly[i + 1]
+        for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+            q = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+            if d0 - 1e-9 <= q[0] <= d1 + 1e-9: out.append(q)
+    return out
+chainS = [(-y, z) for (u, y, z) in chain]
+def report(label, trace, shift=0.0):
+    cs = [(d, z + shift) for (d, z) in chainS]
+    d0, d1 = trace[0][0], trace[-1][0]
+    cv = clip(cs, d0, d1)
+    r = []
+    for name, ds in (('chain->trace', bidir(cv, trace)), ('trace->chain', bidir(trace, cs))):
+        m = sum(ds) / len(ds) * 1000
+        r.append('%s mean %.3f mm (%.2f%%) max %.3f' % (name, m, m / (W * 1000) * 100, max(ds) * 1000))
+    print(label, ' | '.join(r))
+print('--- vs rev9 side trace (with frame-line samples) ---')
+report('fixed registration', old)
+report('diagnostic shift -22.6352px (z -7.255mm)', old, -22.6352 / 3120)
+print('--- vs rev10 clean trace (x1380-1399) ---')
+report('fixed registration', clean)
+report('diagnostic shift -22.6352px (z -7.255mm)', clean, -22.6352 / 3120)
+# optimal uniform shift on the clean trace (minimise chain->trace mean abs z gap at matched depths)
+def zat(trace, dep):
+    for i in range(len(trace) - 1):
+        if trace[i][0] <= dep <= trace[i + 1][0]:
+            a, b = trace[i], trace[i + 1]
+            t = 0 if b[0] == a[0] else (dep - a[0]) / (b[0] - a[0])
+            return a[1] + (b[1] - a[1]) * t
+    return None
+gaps = []
+for (d, z) in chainS:
+    zt = zat(clean, d)
+    if zt is not None: gaps.append(z - zt)
+print('per-vert z gap vs clean trace (verts in interval):', [round(g * 1000, 2) for g in gaps], 'mean %+.2f mm' % (sum(gaps) / len(gaps) * 1000))
+report('optimal shift (mean gap removed)', clean, -sum(gaps) / len(gaps))
+# ---- tolerance-band conflict per vert (front-required z vs side-required z) ----
+tj = json.load(open(T + 'trace9/rim9_targets_uz.json'))
+ftrace = [tuple(p) for p in tj['polyline_raw']]
+def fzat(u):
+    for i in range(len(ftrace) - 1):
+        if ftrace[i][0] <= u <= ftrace[i + 1][0]:
+            a, b = ftrace[i], ftrace[i + 1]
+            t = 0 if b[0] == a[0] else (u - a[0]) / (b[0] - a[0])
+            return a[1] + (b[1] - a[1]) * t
+    return None
+print('--- per-vert conflict (only verts whose depth is in the clean side interval) ---')
+for i, (u, y, z) in enumerate(chain):
+    dep = -y
+    zs = zat(clean, dep); zf = fzat(u)
+    if zs is not None:
+        print('v%d depth %.5f: front-required z %.5f, side-required z %.5f, conflict %+.2f mm (criterion band +/-0.667 mm)' % (i, dep, zf, zs, (zf - zs) * 1000))
+# ---- compromise simulation: z at midpoint of front/side requirements ----
+mid = []
+for (u, y, z) in chain:
+    zs = zat(clean, -y)
+    mid.append((u, y, (fzat(u) + zs) / 2 if zs is not None else z))
+mf = [(u, z) for (u, y, z) in mid]
+cf = [(u, z) for (u, y, z) in chain]
+for name, ds in (('midpoint chain->front trace', bidir(mf, ftrace)),):
+    print('%s: mean %.3f mm (%.2f%%)' % (name, sum(ds) / len(ds) * 1000, sum(ds) / len(ds) / W * 100))
+ms = [(-y, z) for (u, y, z) in mid]
+cv = clip(ms, clean[0][0], clean[-1][0])
+ds = bidir(cv, clean)
+print('midpoint chain->clean side trace: mean %.3f mm (%.2f%%)' % (sum(ds) / len(ds) * 1000, sum(ds) / len(ds) / W * 100))
+
+# ----- end diag10/decomp.py -----
+
+# ----- begin diag10/ray_audit.py -----
+import bpy, json, math
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s04/base.blend')
+main = None
+for ob in bpy.data.objects:
+    if ob.type == 'MESH' and len(ob.data.vertices) > 40000: main = ob
+me = main.data
+MW = main.matrix_world
+V = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', V); V = V.reshape(-1, 3)
+W = (np.array(MW)[:3, :3] @ V.T).T + np.array(MW)[:3, 3]
+mats = np.array([p.material_index for p in me.polygons])
+# connected components of slot>=1 faces (R side: centre x<0)
+import collections
+face_verts = [tuple(p.vertices) for p in me.polygons]
+edge_faces = collections.defaultdict(list)
+for fi, fv in enumerate(face_verts):
+    if mats[fi] == 0: continue
+    for a, b in zip(fv, fv[1:] + fv[:1]): edge_faces[tuple(sorted((a, b)))].append(fi)
+adj = collections.defaultdict(set)
+for fs in edge_faces.values():
+    for f in fs: adj[f].update(g for g in fs if g != f)
+seen = set(); comps = []
+for fi in range(len(me.polygons)):
+    if mats[fi] == 0 or fi in seen: continue
+    stack = [fi]; seen.add(fi); comp = []
+    while stack:
+        f = stack.pop(); comp.append(f)
+        for g in adj[f]:
+            if g not in seen: seen.add(g); stack.append(g)
+    comps.append(comp)
+comp_info = []
+for comp in comps:
+    vs = set()
+    for f in comp: vs.update(face_verts[f])
+    pts = W[sorted(vs)]
+    comp_info.append({'faces': len(comp), 'centre': pts.mean(axis=0), 'face_set': set(comp)})
+    print('comp: %d faces, centre (%.4f, %.4f, %.4f), x range %.4f..%.4f' % (len(comp), *pts.mean(axis=0), pts[:, 0].min(), pts[:, 0].max()))
+face_comp = {}
+for ci, ci_info in enumerate(comp_info):
+    for f in ci_info['face_set']: face_comp[f] = ci
+# BVH on evaluated main mesh (local frame), raycast per station
+dg = bpy.context.evaluated_depsgraph_get()
+bvh = BVHTree.FromObject(main, dg)
+Minv = MW.inverted()
+tg = json.load(open('/home/hatch/workspace/3dmodel_setup/s07/trace9/rim9_targets.json'))
+print('--- raycast audit (rev9 stations) ---')
+audit = []
+for i, t in enumerate(tg):
+    u, z = t['u'], t['z']
+    origin_w = Vector((u, -0.09, z))
+    o = Minv @ origin_w
+    d = Minv.to_3x3() @ Vector((0, 1, 0)); d.normalize()
+    loc, nrm, fi, dist = bvh.ray_cast(o, d, 0.3)
+    lw = MW @ loc
+    slot = int(mats[fi]) if fi is not None else -1
+    ci = face_comp.get(fi, -1) if fi is not None else -1
+    ny = float((MW.to_3x3() @ nrm).normalized().y) if fi is not None else 0.0
+    audit.append({'v': i, 'u': u, 'z': z, 'hit': [round(float(v), 5) for v in lw], 'slot': slot, 'comp': ci, 'normal_y': round(ny, 3)})
+    print('v%d u %.5f: hit (%.5f, %.5f, %.5f) slot %d comp %d normal_y %+.3f' % (i, u, lw.x, lw.y, lw.z, slot, ci, ny))
+# ---- loop A: boundary loop of the R comps union ----
+Rcomps = [ci for ci, inf in enumerate(comp_info) if inf['centre'][0] < 0]
+Rfaces = set()
+for ci in Rcomps: Rfaces.update(comp_info[ci]['face_set'])
+bedges = collections.Counter()
+for f in Rfaces:
+    fv = face_verts[f]
+    for a, b in zip(fv, fv[1:] + fv[:1]): bedges[tuple(sorted((a, b)))] += 1
+bnd = [e for e, c in bedges.items() if c == 1]
+badj = collections.defaultdict(list)
+for a, b in bnd: badj[a].append(b); badj[b].append(a)
+seen = set(); loops = []
+for s in badj:
+    if s in seen: continue
+    loop = [s]; seen.add(s); prev, cur = -1, s
+    while True:
+        nxts = [n for n in badj[cur] if n != prev]
+        if not nxts or nxts[0] == s: break
+        cur2 = nxts[0]
+        if cur2 in seen: break
+        loop.append(cur2); seen.add(cur2); prev, cur = cur, cur2
+    loops.append(loop)
+print('--- boundary loops of R comps ---')
+loopA = None
+for lp in loops:
+    pts = W[lp]
+    print('loop %d verts: centre (%.5f, %.5f, %.5f) u %.4f..%.4f z %.4f..%.4f' % (
+        len(lp), *pts.mean(axis=0), pts[:, 0].min(), pts[:, 0].max(), pts[:, 2].min(), pts[:, 2].max()))
+    if len(lp) == 160 and abs(pts[:, 0].min() + 0.0389) < 0.0005 and abs(pts[:, 2].mean() - 0.90649) < 0.0005: loopA = pts
+if loopA is not None:
+    json.dump({'loopA': [[round(float(v), 5) for v in p] for p in loopA], 'audit': audit},
+              open('/home/hatch/workspace/3dmodel_setup/s07/diag10/loopA.json', 'w'), indent=1)
+    print('loop A saved:', len(loopA), 'verts')
+
+# ----- end diag10/ray_audit.py -----
+
+# ----- begin diag10/diag_render.py -----
+import bpy, math, os
+from mathutils import Vector
+OUT = '/home/hatch/workspace/3dmodel_setup/s07/diag10/'
+def setup():
+    sc = bpy.context.scene
+    sc.render.engine = 'CYCLES'; sc.cycles.samples = 16
+    sc.display_settings.display_device = 'sRGB'; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
+    if sc.world is None: sc.world = bpy.data.worlds.new('W')
+    sc.world.color = (0.92, 0.92, 0.92)
+    for ob in list(bpy.data.objects):
+        if ob.type in ('LIGHT', 'CAMERA'): bpy.data.objects.remove(ob, do_unlink=True)
+    ld = bpy.data.lights.new('sun', 'SUN'); ld.energy = 3.0
+    sun = bpy.data.objects.new('sun', ld); sc.collection.objects.link(sun)
+    sun.rotation_euler = (math.radians(50), math.radians(10), math.radians(-30))
+    cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam)
+    sc.camera = cam
+    for ob in bpy.data.objects:
+        if ob.type == 'ARMATURE':
+            for pb in ob.pose.bones: pb.rotation_quaternion = (1, 0, 0, 0)
+        if ob.type == 'MESH' and ob.data.shape_keys:
+            for kb in ob.data.shape_keys.key_blocks: kb.value = 0.0
+    return sc, cam
+def shot(sc, cam, name, target, az_deg, ortho, res):
+    az = math.radians(az_deg)
+    cam.location = (target[0] + math.sin(az) * 0.6, target[1] - math.cos(az) * 0.6, target[2] + 0.02)
+    cam.rotation_euler = (math.radians(90), 0, az)
+    cam.data.type = 'ORTHO'; cam.data.ortho_scale = ortho
+    sc.render.resolution_x = res; sc.render.resolution_y = res
+    sc.render.filepath = OUT + name
+    bpy.ops.render.render(write_still=True)
+    print('rendered', name)
+EYE = (-0.0267, -0.02, 0.908)
+# ---- base (original only) ----
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s04/base.blend')
+sc, cam = setup()
+shot(sc, cam, 'orig_eye_front.png', EYE, 0, 0.10, 1024)
+shot(sc, cam, 'orig_eye_side.png', EYE, -90, 0.10, 1024)
+# full-body front at registration (half scale: 1248x1680, px = full/2)
+cam.location = (-0.00151, -0.6, 0.51450); cam.rotation_euler = (math.radians(90), 0, 0)
+cam.data.ortho_scale = 1.07692
+sc.render.resolution_x = 1248; sc.render.resolution_y = 1680
+sc.render.filepath = OUT + 'orig_full_front.png'
+bpy.ops.render.render(write_still=True)
+print('rendered orig_full_front.png')
+# ---- prod: patches only ----
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s07/prod_work.blend')
+sc, cam = setup()
+for ob in bpy.data.objects:
+    if ob.type == 'MESH': ob.hide_render = ob.name not in ('Patch_R', 'Patch_L')
+    elif ob.type == 'EMPTY': ob.hide_render = True
+shot(sc, cam, 'patches_only_front.png', EYE, 0, 0.10, 1024)
+print('done')
+
+# ----- end diag10/diag_render.py -----

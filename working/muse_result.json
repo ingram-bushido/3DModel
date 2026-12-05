@@ -1,723 +1,254 @@
 {
   "task_id": "STAGE01-EYES-001",
-  "revision": 9,
-  "subtask": "R-UPPER-RIM-001",
-  "status": "SUBTASK_CORRECTION_RETURNED_AWAITING_GPT_REVIEW",
-  "scope_note": "Correction of the rev8 return only: the existing Rim_R_upper's 11 vertices were repositioned (position + depth) in the GUI. No vertex added or removed, no other object touched. Stage 01 is NOT declared passed.",
+  "revision": 10,
+  "subtask": "R-UPPER-RIM-001 / projection consistency limited diagnostic",
+  "status": "DIAGNOSTIC_RETURNED_AWAITING_GPT_DECISION",
+  "scope_note": "Diagnostic only. NO shape was edited, NO registration was changed, NO criterion was relaxed. The rev9 BLEND is returned byte-identical (SHA-256 verified unchanged before and after). No other part was touched.",
   "input": {
-    "main_commit": "f6e845e",
-    "instruction_commits": [
-      "6456dad (reference definition correction)",
-      "f6e845e (rev8 rejection record)"
-    ],
-    "restart_blend": "rev8 return working/character_rebase.blend (muse-work 30fbb83)",
-    "restart_blend_sha256": "7c6ed295ebc8b52779ffc64c752ed63dddd82c546d094d84f8cc72e5c3889e31",
-    "restart_preserved_as": "ckpt_rev9_restart.blend (local, same SHA)",
-    "original_glb_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-    "original_glb_verified_unchanged": true
+    "main_commit": "dbd2d99",
+    "restart_blend": "rev9 return working/character_rebase.blend (muse-work 36736a3)",
+    "restart_blend_sha256": "c714512d1b9050d7053a42f171c3d5b856ffba11563a710115bcb87e29c58edc",
+    "blend_sha256_after_diagnostic": "c714512d1b9050d7053a42f171c3d5b856ffba11563a710115bcb87e29c58edc",
+    "blend_unchanged": true,
+    "original_glb_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da"
   },
-  "rev8_rejection_acknowledged": "GPT's independent projection is confirmed by our own overlay: the rev8 chain followed the lash band's OUTER TOP edge (grey chain in the rev9 front overlay lies on the yellow lash-top trace), and the old opening_top/flood trace is NOT used as a target anywhere in this revision. The rev8 front percentages (0.47/0.63%) were measured against that wrong contour and are withdrawn.",
-  "target_definition": {
-    "target": "The visible upper edge of the eye opening = the boundary between the black main lash band's LOWER edge and the sclera/iris below it (lid margin line). Traced manually on the artwork in two colours: lash outer top (NOT the target) and the opening upper edge (the target).",
-    "endpoints": "Opening corners where the band's lower edge converges with the lower outline: temporal (-0.047343, z 0.917226), nasal (-0.014009, z 0.911617) in (u,z) - midpoints of the converging trace ends. The temporal lash tuft extending to u approx -0.0515 in the artwork was NOT mistaken for the opening end; columns temporal of the corner were excluded from the trace.",
-    "front_trace_method": "Per-column walk on ph3_00078_.png: from the band top, walk down through brown-black band pixels (B-R < 45 excludes the blue iris rim) to the first non-band pixel = the band's lower edge. Visually verified on a 4x crop; the trace was NOT taken from the old design_targets. Cross-check: agrees with GPT's independent aperture_top extraction within +/-0.5 mm at most columns; GPT's extraction dives at the iris temporal rim (u approx -0.0329, -6.9 mm) and at a lash stroke (u approx -0.0400) are extraction artefacts of the same class removed here.",
-    "front_trace_uz": [
-      [
-        -0.04734,
-        0.91723
-      ],
-      [
-        -0.0451,
-        0.91594
-      ],
-      [
-        -0.04478,
-        0.91594
-      ],
-      [
-        -0.04446,
-        0.91562
-      ],
-      [
-        -0.04414,
-        0.9153
-      ],
-      [
-        -0.04382,
-        0.9153
-      ],
-      [
-        -0.0435,
-        0.91498
-      ],
-      [
-        -0.04318,
-        0.91434
-      ],
-      [
-        -0.04286,
-        0.91402
-      ],
-      [
-        -0.04254,
-        0.91402
-      ],
-      [
-        -0.04221,
-        0.91434
-      ],
-      [
-        -0.04189,
-        0.91434
-      ],
-      [
-        -0.04157,
-        0.91434
-      ],
-      [
-        -0.04125,
-        0.91402
-      ],
-      [
-        -0.04093,
-        0.9137
-      ],
-      [
-        -0.04061,
-        0.91402
-      ],
-      [
-        -0.04029,
-        0.91594
-      ],
-      [
-        -0.03997,
-        0.91594
-      ],
-      [
-        -0.03965,
-        0.91594
-      ],
-      [
-        -0.03933,
-        0.91594
-      ],
-      [
-        -0.03901,
-        0.91594
-      ],
-      [
-        -0.03869,
-        0.91594
-      ],
-      [
-        -0.03773,
-        0.91594
-      ],
-      [
-        -0.03741,
-        0.91594
-      ],
-      [
-        -0.03709,
-        0.91594
-      ],
-      [
-        -0.03677,
-        0.91594
-      ],
-      [
-        -0.03645,
-        0.91594
-      ],
-      [
-        -0.03612,
-        0.91626
-      ],
-      [
-        -0.0358,
-        0.91626
-      ],
-      [
-        -0.03548,
-        0.91626
-      ],
-      [
-        -0.03516,
-        0.91626
-      ],
-      [
-        -0.03484,
-        0.91626
-      ],
-      [
-        -0.03452,
-        0.91306
-      ],
-      [
-        -0.0342,
-        0.91178
-      ],
-      [
-        -0.03388,
-        0.91178
-      ],
-      [
-        -0.03356,
-        0.91402
-      ],
-      [
-        -0.03324,
-        0.91466
-      ],
-      [
-        -0.03292,
-        0.9153
-      ],
-      [
-        -0.0326,
-        0.9153
-      ],
-      [
-        -0.03228,
-        0.9153
-      ],
-      [
-        -0.03196,
-        0.9153
-      ],
-      [
-        -0.03164,
-        0.9153
-      ],
-      [
-        -0.03132,
-        0.9153
-      ],
-      [
-        -0.031,
-        0.9153
-      ],
-      [
-        -0.03068,
-        0.9153
-      ],
-      [
-        -0.03036,
-        0.9153
-      ],
-      [
-        -0.03004,
-        0.9153
-      ],
-      [
-        -0.02971,
-        0.9153
-      ],
-      [
-        -0.02939,
-        0.9153
-      ],
-      [
-        -0.02907,
-        0.9153
-      ],
-      [
-        -0.02875,
-        0.9153
-      ],
-      [
-        -0.02843,
-        0.9153
-      ],
-      [
-        -0.02811,
-        0.9153
-      ],
-      [
-        -0.02779,
-        0.91466
-      ],
-      [
-        -0.02747,
-        0.91466
-      ],
-      [
-        -0.02715,
-        0.91466
-      ],
-      [
-        -0.02683,
-        0.91466
-      ],
-      [
-        -0.02651,
-        0.91691
-      ],
-      [
-        -0.02619,
-        0.91691
-      ],
-      [
-        -0.02587,
-        0.91691
-      ],
-      [
-        -0.02555,
-        0.91659
-      ],
-      [
-        -0.02523,
-        0.91466
-      ],
-      [
-        -0.02491,
-        0.91466
-      ],
-      [
-        -0.02459,
-        0.91434
-      ],
-      [
-        -0.02427,
-        0.91434
-      ],
-      [
-        -0.02395,
-        0.91402
-      ],
-      [
-        -0.02362,
-        0.91402
-      ],
-      [
-        -0.0233,
-        0.91402
-      ],
-      [
-        -0.02298,
-        0.9137
-      ],
-      [
-        -0.02266,
-        0.9137
-      ],
-      [
-        -0.02234,
-        0.91338
-      ],
-      [
-        -0.02202,
-        0.91338
-      ],
-      [
-        -0.0217,
-        0.91338
-      ],
-      [
-        -0.02138,
-        0.91306
-      ],
-      [
-        -0.02106,
-        0.91274
-      ],
-      [
-        -0.02074,
-        0.91242
-      ],
-      [
-        -0.02042,
-        0.9121
-      ],
-      [
-        -0.0201,
-        0.9121
-      ],
-      [
-        -0.01978,
-        0.9121
-      ],
-      [
-        -0.01946,
-        0.91242
-      ],
-      [
-        -0.01914,
-        0.91242
-      ],
-      [
-        -0.01882,
-        0.91242
-      ],
-      [
-        -0.0185,
-        0.91242
-      ],
-      [
-        -0.01818,
-        0.91274
-      ],
-      [
-        -0.01786,
-        0.91338
-      ],
-      [
-        -0.01754,
-        0.91338
-      ],
-      [
-        -0.01401,
-        0.91162
-      ]
-    ],
-    "chain_sampling": "11 stations at equal arc-length fractions of the trace after robust body-edge smoothing (median-9 + median-5 + 3-tap average) applied ONLY to station sampling, so 1-3 px extraction noise and the 2D notch where the drawn band wraps the iris edge (u approx -0.034, both extractions dip 3-3.5 mm) do not become a 3D kink. The raw trace above is the measurement record.",
-    "depth_method": "Depth (y) is the ORIGINAL model's own front skin surface at each station's (u,z): a +Y raycast against the unmodified main mesh (Basis) - NOT the rev7/rev8 patch surface. For stations 4-10 an independent nearest-surface check lands within 0.0-1.7 mm of the station (the model's margin lip lies on the front trace there); at the temporal stations the ray hits the temple skin sloping into the opening (the artwork opening extends ~8 mm temporal of the model's socket end, over skin).",
-    "side_trace_method": "On ph3_00084_1.png: per-column bottom of the dark mass, restricted to the columns where the visible opening (pale wedge or blue iris) lies directly below it.",
-    "side_visible_interval": "px x 1363..1399 (depth -y 0.01742..0.02897 in model units). Outside this interval the mass's lower edge is NOT the opening boundary: temporal of it is the downward lash spike zone, nasal of it the fringe/skin zone; the rim's temporal end and nasal end are not visible as an opening boundary from the side and were not assigned fabricated side measurements.",
-    "side_trace_yz": [
-      [
-        0.01906,
-        0.91035
-      ],
-      [
-        0.01938,
-        0.91035
-      ],
-      [
-        0.01971,
-        0.91003
-      ],
-      [
-        0.02003,
-        0.90939
-      ],
-      [
-        0.02035,
-        0.90843
-      ],
-      [
-        0.02067,
-        0.90714
-      ],
-      [
-        0.02099,
-        0.90586
-      ],
-      [
-        0.02131,
-        0.90458
-      ],
-      [
-        0.02163,
-        0.90394
-      ],
-      [
-        0.02195,
-        0.90394
-      ],
-      [
-        0.02227,
-        0.90394
-      ],
-      [
-        0.02259,
-        0.90394
-      ],
-      [
-        0.02291,
-        0.90618
-      ],
-      [
-        0.02323,
-        0.90875
-      ],
-      [
-        0.02355,
-        0.90907
-      ],
-      [
-        0.02387,
-        0.90907
-      ],
-      [
-        0.02419,
-        0.90939
-      ],
-      [
-        0.02451,
-        0.90939
-      ],
-      [
-        0.02483,
-        0.90939
-      ],
-      [
-        0.02515,
-        0.90939
-      ],
-      [
-        0.02547,
-        0.90939
-      ],
-      [
-        0.0258,
-        0.90939
-      ],
-      [
-        0.02612,
-        0.90939
-      ],
-      [
-        0.02644,
-        0.90939
-      ],
-      [
-        0.02676,
-        0.90939
-      ],
-      [
-        0.02708,
-        0.90682
-      ],
-      [
-        0.0274,
-        0.90682
-      ],
-      [
-        0.02772,
-        0.90682
-      ],
-      [
-        0.02804,
-        0.90682
-      ],
-      [
-        0.02836,
-        0.90714
-      ],
-      [
-        0.02868,
-        0.90714
-      ],
-      [
-        0.029,
-        0.90586
-      ]
-    ]
+  "rim_reload_check": {
+    "method": "rev9 BLEND reloaded headlessly and in the GUI (display only, never saved).",
+    "result": "Rim_R_upper reads back 11 verts / 10 edges / 0 faces at exactly the rev9 coordinates; GUI N-panel shows v10 (-0.01401, -0.03190, 0.91162). File hash identical to the rev9 return."
   },
-  "points_xyz_m": [
-    [
-      -0.047343,
-      -0.01789216138422489,
-      0.917226
-    ],
-    [
-      -0.044177024039091836,
-      -0.021242942661046982,
-      0.9153161875002102
-    ],
-    [
-      -0.04086302412893976,
-      -0.024294789880514145,
-      0.914457438417579
-    ],
-    [
-      -0.03797545564120856,
-      -0.027135364711284637,
-      0.9159441025641026
-    ],
-    [
-      -0.03471820753153731,
-      -0.028601260855793953,
-      0.9155227390482887
-    ],
-    [
-      -0.031670304187090215,
-      -0.029598938301205635,
-      0.915303076923077
-    ],
-    [
-      -0.027941000762839042,
-      -0.030279872938990593,
-      0.915303076923077
-    ],
-    [
-      -0.024464971470191648,
-      -0.03000234067440033,
-      0.9143674168775637
-    ],
-    [
-      -0.021130486810624332,
-      -0.029372066259384155,
-      0.9128086919388295
-    ],
-    [
-      -0.01756261936306678,
-      -0.0304307509213686,
-      0.9127298106396615
-    ],
-    [
-      -0.014009000000000006,
-      -0.03190627694129944,
-      0.911617
-    ]
-  ],
-  "points_old_xyz_m": [
-    [
-      -0.047343,
-      -0.020979,
-      0.917226
-    ],
-    [
-      -0.044006,
-      -0.024651,
-      0.91848
-    ],
-    [
-      -0.04029,
-      -0.026279,
-      0.919319
-    ],
-    [
-      -0.037978,
-      -0.028425,
-      0.920912
-    ],
-    [
-      -0.034176,
-      -0.030801,
-      0.920271
-    ],
-    [
-      -0.030369,
-      -0.032328,
-      0.919643
-    ],
-    [
-      -0.026574,
-      -0.032073,
-      0.918989
-    ],
-    [
-      -0.023022,
-      -0.032189,
-      0.917745
-    ],
-    [
-      -0.019583,
-      -0.031772,
-      0.916229
-    ],
-    [
-      -0.016331,
-      -0.030942,
-      0.914259
-    ],
-    [
-      -0.014009,
-      -0.031973,
-      0.911617
-    ]
-  ],
-  "operation_record": [
-    "Preserved the rev8 return BLEND as the restart point (SHA above) before any edit; resumed from it (no rebuild from the original, no rev7 skin work).",
-    "Manual traces produced and visually verified (front two-colour trace check, side trace check) before any GUI edit; front/side correspondence examined (see side_inconsistency).",
-    "GUI (Blender 5.1.2): Rim_R_upper in Edit Mode, Front Orthographic Local View. Each of the 11 existing vertices: click-pick, N-panel identity check against its rev8 coordinates (all 11 aims verified correct in a panel montage), then typed numeric G moves per axis with click confirmation. Deltas per vertex are new-minus-old in points_old/points lists (dz -1.5..-5.0 mm across the span, dy +0.5..+3.4 mm).",
-    "Saved via File > Save; ground-truth verification by re-reading the saved file (dump): all 11 vertices at the target coordinates to 0.01 mm, edges unchanged.",
-    "Python was used only for: trace extraction/measurement on the reference images, depth sampling on the unmodified original surface (read-only), verification, overlay drawing, rendering, save/export handling. No shaping by script."
-  ],
-  "verification": {
-    "structure": {
-      "verts_edges_faces": "11 / 10 / 0 (unchanged counts)",
-      "single_ordered_path": true,
-      "min_pairwise_vertex_distance_mm": 3.217,
-      "self_intersection": "none (min distance between non-adjacent segments 0.420 mm)",
-      "max_segment_direction_change_deg": 35.2,
-      "note": "Direction changes are 3D chord angles including the depth descent at the temporal corner and nasal drop; the front projection is smooth (see overlay)."
-    },
-    "front_registration_error": {
-      "registration": "3120 px/m fixed, front 0 / 1252.7096 / 3285.2456",
-      "opening_width_mm": 33.334,
-      "vs_manual_raw_trace": {
-        "chain_to_trace": {
-          "mean_mm": 0.232,
-          "mean_pct": 0.7,
-          "max_mm": 0.852,
-          "max_pct": 2.55
+  "landmark_correspondence": {
+    "definitions": "Stage-00 adopted standard (muse-work 05b5bb7) landmark definitions, re-measured independently in this diagnostic and verified by drawing markers back onto the artwork (agreement with the stage-00 reference pixels: side nose_tip and occiput exact, side head_top within 1 px, front chin line top 606 vs stage-00 line centre 608). Fixed registration 3120 px/m and the adopted du/dv per direction were used unchanged. residual = registered artwork coordinate minus the model's actual point, in mm.",
+    "table": [
+      {
+        "point": "head_top",
+        "model_z": 0.99951,
+        "front": {
+          "px": [
+            1235,
+            152
+          ],
+          "registered_z": 1.00424,
+          "residual_mm": 4.73
         },
-        "trace_to_chain": {
-          "mean_mm": 0.665,
-          "mean_pct": 2.0,
-          "max_mm": 3.696,
-          "max_pct": 11.09
+        "side_R": {
+          "px": [
+            1241,
+            151
+          ],
+          "registered_z": 0.99666,
+          "residual_mm": -2.85
         },
-        "max_location": "The trace->chain maximum (3.70 mm) and most of its mean sit at the documented 2D notch (u approx -0.034, where the drawn band wraps the iris temporal edge and both extractions dip 3-3.5 mm) and at 1-px extraction quantisation along the raw trace. The chain follows the band's body edge through the notch instead of diving with it; the front overlay shows the chain on the drawn boundary."
+        "delta_delta_mm": -7.58
       },
-      "vs_gpt_aperture_top_independent": {
-        "chain_to_trace": {
-          "mean_mm": 0.398,
-          "mean_pct": 1.19,
-          "max_mm": 1.577,
-          "max_pct": 4.73
+      {
+        "point": "chin_tip (model mentum vertex (-0.00220, -0.02661, 0.85840), identified by the centreline profile: front-most point of the chin segment; projects to front py 607.0 vs the drawn chin line centre 608)",
+        "model_z": 0.8584,
+        "front": {
+          "px": [
+            1247,
+            608
+          ],
+          "registered_z": 0.85809,
+          "residual_mm": -0.31
         },
-        "trace_to_chain": {
-          "mean_mm": 1.53,
-          "mean_pct": 4.59,
-          "max_mm": 7.259,
-          "max_pct": 21.78
+        "side_R": {
+          "px": [
+            1400,
+            595
+          ],
+          "registered_z": 0.8541,
+          "residual_mm": -4.3,
+          "depth_residual_mm": -2.72
         },
-        "note": "GPT's aperture_top is an independent extraction of the same edge. chain->trace 1.19% mean confirms the chain lies on the edge; trace->chain is dominated by that extraction's own dives (iris-rim dive -6.9 mm at u approx -0.0329, stroke notch at u approx -0.0400), which are not part of the drawn body edge (see front overlay)."
+        "delta_delta_mm": -3.99
+      },
+      {
+        "point": "nose_tip",
+        "model_xyz": [
+          -0.00024,
+          -0.04663,
+          0.88721
+        ],
+        "side_R": {
+          "px": [
+            1466,
+            492
+          ],
+          "registered_z": 0.88746,
+          "z_residual_mm": 0.25,
+          "depth_residual_mm": -3.85
+        },
+        "front_note": "Front nose is a drawn shadow, not the geometric tip (stage-00 excluded it from the fit for the same reason). Its centroid (1245, 494) gives z residual +7.32 mm; recorded for reference only, NOT used as a correspondence."
+      },
+      {
+        "point": "occiput",
+        "model_xyz": [
+          -0.00024,
+          0.07886,
+          0.94092
+        ],
+        "side_R": {
+          "px": [
+            1058,
+            323
+          ],
+          "registered_z": 0.94176,
+          "z_residual_mm": 0.85,
+          "depth_residual_mm": 1.44
+        }
+      },
+      {
+        "point": "ear silhouette span at row y=470 (stage-00 method, front only)",
+        "artwork_px": [
+          1065,
+          1429
+        ],
+        "model_px": [
+          1064,
+          1438
+        ],
+        "residuals_mm": [
+          -0.3,
+          2.9
+        ],
+        "method_note": "Model span measured on a registration render of the original model at the fixed front registration (half scale, doubled)."
+      },
+      {
+        "point": "iris visible-region centroid (GPT section 2.1 values)",
+        "model_disc_centre_z": 0.90682,
+        "front": {
+          "registered_z": 0.91163,
+          "residual_mm": 4.81
+        },
+        "side_R": {
+          "registered_z": 0.90437,
+          "residual_mm": -2.45
+        },
+        "delta_delta_mm": -7.26,
+        "caveat": "Per the rev10 instruction, the visible-region centroid is NOT assumed to be the same 3D point in both views (occlusion differs). Listed as supporting data only; the conclusions do not rest on it."
       }
-    },
-    "side_registration_error": {
-      "registration": "side-R -90 / 1308.5188 / 3260.7904",
-      "visible_interval": "depth 0.01742..0.02897 (px x 1363..1399) only; endpoints of the rim are not visible as an opening boundary from the side.",
-      "chain_to_sidetrace": {
-        "mean_mm": 5.733,
-        "mean_pct_of_opening_width": 17.2,
-        "max_mm": 6.563
+    ],
+    "reading": "Non-eye z-residuals are within +/-5 mm in both views (the registration reproduces the stage-00 fit behaviour). At the two points common to both views (head_top, chin), the SIDE residuals are systematically LOWER than the front residuals by 4.0 and 7.6 mm (mean -5.8 mm). The front-vs-side registered-z offset is therefore a head-wide pattern under the fixed per-view registrations, not an anomaly confined to the eye. The eye region shows the same sign and a comparable-to-largest magnitude."
+  },
+  "side_visible_interval_reevaluation": {
+    "method": "Per-column classification on ph3_00084_1.png: bottom of the dark mass (thickest dark run) and the class of the pixel directly below it (iris blue / pale wedge / skin / dark / other), drawn back onto the artwork as a classification strip (comparison panel 8).",
+    "findings": [
+      "px 1330-1362: temporal spike zone - below the mass edge is skin or the spike itself; no opening boundary exists here.",
+      "px 1363-1379: the naive bottom trace follows the wedge's TEMPORAL FRAME LINE (a near-vertical edge descending z 0.910 -> 0.901), not the band's lower edge. As a (depth, z) curve this segment is folded/multi-valued against the true boundary at the same depths. The rev9 side trace samples at px 1368/1372/1376 include this artefact (z too low by up to ~5 mm at px 1376). EXCLUDED in this re-evaluation.",
+      "px 1380-1399: CLEAN visible interval (depth 0.02291-0.02900): the band's lower edge with the pale wedge (1380-1392) or the blue iris (1393-1399) directly below. Classifier noise at +4 px sampling on 1380-1382 (anti-aliased wedge edge reads skin/other) does not change the interval, which is anchored by the contiguous wedge/iris region.",
+      "px 1400-1412: fringe-overhang zone: the mass's lower edge continues at the same height with pale sclera below, but lash fringe strokes overlap the opening - the boundary is present yet partially occluded by lashes.",
+      "Nasal of px 1412 the lower edge is fringe over skin/background (no continuous opening boundary)."
+    ],
+    "chain_coverage": "Of the 11 rim vertices, only v2, v3, v4 have depths inside the clean interval; v5/v8 are in the fringe-overhang zone; the remaining six project over the spike/frame/skin zones where the side drawing offers no opening boundary to measure against. No fictitious correspondence was assigned to them."
+  },
+  "depth_audit": {
+    "method": "The rev9 raycasts were re-run against the unmodified original main mesh (Basis) and each hit was classified by material slot, connected component and world normal.",
+    "result": "Every rev9 vertex lies exactly on the original surface (the re-run ray hits the vertex itself). All hits are front-facing.",
+    "per_vertex": [
+      {
+        "v": 0,
+        "u": -0.04734,
+        "hit": "slot 0 BODY skin (temple)",
+        "normal_y": -0.496,
+        "note": "TEMPLE PICKUP: the artwork's temporal corner is 8.4 mm temporal of the model's own opening end (loop A u range -0.0389..-0.0153); no model margin exists at this (u,z), so the depth is temple skin by necessity."
       },
-      "sidetrace_to_chain": {
-        "mean_mm": 7.115,
-        "mean_pct_of_opening_width": 21.34,
-        "max_mm": 10.855
+      {
+        "v": 1,
+        "u": -0.04418,
+        "hit": "slot 1, frame-plate component (comp2)",
+        "normal_y": -0.918
       },
-      "z_offset_chain_minus_trace_mm": {
-        "mean": 7.44,
-        "min": 5.07,
-        "max": 9.46
+      {
+        "v": "2-9",
+        "u": "-0.04086..-0.01756",
+        "hit": "slot 1, main socket component (comp0)",
+        "normal_y": "-0.675..-0.868"
       },
-      "assessment": "NOT within 2% - reported as measured, not passed over. The offset is a near-uniform +z shift of the whole projection (the chain's depth-profile SHAPE follows the side trace; see overlay). Cause: the reference artwork itself is not projection-consistent between views - see side_inconsistency. No depth choice can change a side projection's z, and lowering z to fit the side trace would put the chain 5-9 mm below the front boundary (across the iris in the front view). The front definition was kept; the side numbers are recorded for GPT's judgement."
+      {
+        "v": 10,
+        "u": -0.01401,
+        "hit": "slot 1, frame-plate component (comp2)",
+        "normal_y": -0.934
+      }
+    ],
+    "socket_relation": "The model's own opening boundary (loop A, 160 verts) spans u -0.0389..-0.0153 and z 0.8997..0.9111 - smaller and lower than the drawn opening (33.3 mm wide). The rim's middle stations sit on the socket component's surface that forms the model's margin region; the two corner stations sit on the frame plate; only v0 sits on plain body skin."
+  },
+  "height_shape_decomposition": {
+    "trace_used": "rev10 clean side trace (px 1380-1399) unless stated. Criterion: bidirectional mean <= 2% of 33.334 mm = 0.667 mm.",
+    "fixed_registration": {
+      "chain_to_trace_mm": 5.748,
+      "chain_to_trace_pct": 17.24,
+      "trace_to_chain_mm": 5.743,
+      "trace_to_chain_pct": 17.23
     },
-    "side_inconsistency": {
-      "claim": "The front and side reference drawings place the same rigid feature (the iris) at heights differing by ~7.3 mm, so no single 3D rim can be within 2% (0.67 mm) of both drawn upper edges.",
-      "evidence": "GPT section 2.1 iris centroids: front (1169.40, 440.97) -> z 0.91163; side (1393.07, 439.15) -> z 0.90437. Difference +7.25 mm (front higher). The corrected rim's side z-offset vs the side trace is +7.44 mm mean - the rim sits between the views exactly as the reference's own iris does. Our independent flood segmentation of the front iris gives centroid (1168.68, 445.22), confirming the registration and the front anchor.",
-      "consequence": "Front trace adopted as the governing definition (it is the opening edge being modelled, and the model's own margin lip lies on it for 7 of 11 stations). Side reported honestly as not meeting 2%, with the grounds above; no kink was forced."
+    "height_component_mm": 6.94,
+    "height_component_note": "Mean per-vertex z gap between the chain and the clean side trace at matched depths (verts in the interval): +6.94 mm (individual +5.12/+8.85/+6.85 at v2/v3/v4 by nearest-sample matching; +4.44/+8.85/+6.35 by trace interpolation - see conflict table).",
+    "after_gpt_diagnostic_shift": {
+      "shift_px": -22.6352,
+      "shift_mm": -7.255,
+      "chain_to_trace_mm": 0.802,
+      "pct": 2.41,
+      "trace_to_chain_mm": 0.833,
+      "pct2": 2.5,
+      "note": "Diagnostic only, NOT an adopted registration (per instruction). Against the rev9 trace (with the frame-line artefact) the same shift leaves 0.802/1.408 mm - most of that remainder was the trace artefact, removed by the clean trace."
     },
-    "protection": {
-      "method": "Full data-level diff of the returned BLEND vs the preserved rev9 restart BLEND (per-object vertex position multisets, shape-key blocks and values, materials, hide flags).",
-      "result": "Only Rim_R_upper's vertex positions changed (11 verts, same counts). All other 28 objects bit-identical; actions identical (6), images identical (13), original GLB SHA-256 unchanged, main untouched."
+    "after_optimal_uniform_shift": {
+      "chain_to_trace_mm": 0.748,
+      "trace_to_chain_mm": 0.856,
+      "note": "Even the best possible uniform height correction leaves a shape/depth residual of ~0.75-0.86 mm mean on the clean interval - itself above the 0.667 mm criterion. The side mismatch is therefore NOT a pure height offset: after height removal, a real shape/depth-profile disagreement of ~0.8 mm remains."
     },
-    "save_reload": "The returned BLEND was re-opened headlessly after saving; Rim_R_upper reads back 11/10/0 at the recorded coordinates."
+    "model_as_witness": "The model's OWN opening top edge (loop A, independent of the rim) sits -4.33 mm relative to the front trace and +2.09 mm relative to the clean side trace at matched u/depth: the two drawings bracket the model, and their mutual disagreement at the eye boundary is ~6.4 mm - the same magnitude as the rim conflict and as the head-wide landmark pattern. The rim is not mis-placed relative to the model; the disagreement is between the two registered drawings."
+  },
+  "both_views_2pct_achievability": {
+    "question": "Can any placement of the 11-vertex rim satisfy bidirectional mean <= 0.667 mm in BOTH the front and the side under the fixed registration?",
+    "answer": "NO - not achievable under the fixed registration, for a structural reason: the side projection's z is the same coordinate as the front projection's z; depth (y) cannot change it. At every measurable vertex the two views require z values that conflict by far more than the criterion.",
+    "conflict_table": [
+      {
+        "v": 2,
+        "depth": 0.02429,
+        "front_required_z": 0.91377,
+        "side_required_z": 0.90933,
+        "conflict_mm": 4.44
+      },
+      {
+        "v": 3,
+        "depth": 0.02714,
+        "front_required_z": 0.91594,
+        "side_required_z": 0.90709,
+        "conflict_mm": 8.85
+      },
+      {
+        "v": 4,
+        "depth": 0.0286,
+        "front_required_z": 0.91502,
+        "side_required_z": 0.90867,
+        "conflict_mm": 6.35
+      }
+    ],
+    "tolerance_bands": "With a +/-0.667 mm band around each requirement, the front and side bands are disjoint at all three measurable vertices (gaps of 3.1-7.5 mm between band edges).",
+    "compromise_simulation": "Setting each measurable vertex's z to the midpoint of the two requirements gives front chain->trace mean 0.647 mm (1.94%, inside) but side chain->trace mean 2.451 mm (7.35%, outside): a compromise trades one view against the other and cannot bring both inside 2%.",
+    "what_would_resolve_it": "A design decision by GPT among: (a) adopt one governing view for this part (the front is the definition the part is modelled from; the side would be recorded as reference-only), (b) re-derive the side registration (outside Muse's authority; affects all parts and the stage-00 standard), or (c) a stated per-part view-priority rule. This diagnostic does not choose and does not relax any criterion."
+  },
+  "temporal_end": "Front temporal end shown separately (comparison panel 12): the lash tuft's outer tip (u=-0.0515) vs the opening corner = v0 (u=-0.047343, z 0.917226) - 4.2 mm apart, kept distinct. The corner's depth rests on temple skin (see depth_audit v0); the temporal-end fit remains undetermined pending GPT's design decision, as noted in the rev10 instruction.",
+  "protection": {
+    "blend_sha256_unchanged": true,
+    "original_glb_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+    "reference_images": "read-only",
+    "gui_use": "The rev9 BLEND was opened in the GUI for display/screenshots only and closed WITHOUT saving; the file hash after the session is identical.",
+    "python_use": "Read/measurement/drawing only (landmark scans, classification, raycast audit re-run, renders). No shaping code ran on the model.",
+    "glb": "working/diagnostic_rebase.glb NOT updated (rev5 old version)."
   },
   "output": {
-    "blend": "working/character_rebase.blend",
-    "blend_sha256": "c714512d1b9050d7053a42f171c3d5b856ffba11563a710115bcb87e29c58edc",
-    "blend_bytes": 11819183,
-    "comparison": "working/comparison.png",
-    "comparison_sha256": "321fc116451e722cbeedf1f963321cd18a55c658107e890653b683e07b917dcb",
-    "glb": "working/diagnostic_rebase.glb NOT updated (not required for this subtask); the file on muse-work remains the revision 5 version (sha256 b75f017fcabe49f470fec356ac612c46f67185ea81e35eae6f4045837e58ab0d).",
-    "script": "scripts/muse_stage01.py UPDATED: the rev9 local measurement code (manual trace extraction, target sampling, verification, overlay) is appended; all earlier verification code is preserved above it as history. The appended code is read/measurement/render only."
+    "blend": "working/character_rebase.blend UNCHANGED (sha256 c714512d1b9050d7053a42f171c3d5b856ffba11563a710115bcb87e29c58edc)",
+    "comparison": "working/comparison.png (rev10 diagnostic sheet, 12 panels)",
+    "script": "scripts/muse_stage01.py UPDATED: rev10 diagnostic code appended (landmark measurement, side classification, decomposition, raycast audit, diagnostic renders); all earlier code preserved as history."
   },
-  "images": [
-    "comparison.png panels: (1) GUI before (rev8 chain); (2) GUI after front; (3) front overlay (yellow lash top, magenta manual trace, grey rev8 chain, red rev9 chain); (4) side overlay (magenta side trace visible interval, grey rev8, red rev9, green GPT side iris centroid); (5) eye close-up render with the corrected rim as a red tube; (6) full-face render; (7) GUI side view depth profile; (8) GUI diagonal view."
-  ],
   "unverified_and_out_of_scope": [
-    "Side 2% target NOT met for the reason documented in side_inconsistency (reference inter-view inconsistency, +7.25 mm on GPT's own iris centroids vs the rim's +7.44 mm offset). Awaiting GPT's judgement on the governing view.",
-    "Faces / inner wall hanging from this rim: NOT built. Left eye, lower rim, canthus connections, sclera, iris, lashes: NOT edited.",
-    "Patch_R / Patch_L v2 objects remain unverified checkpoint state (skin v2 judged FAIL); untouched by this correction - they are the white mosaic visible in plain renders.",
-    "diagnostic_rebase.glb is the OLD revision 5 file. UE5 / blink / gaze: not applicable to an edge chain at this step, not verified."
+    "Whether the front or the side view should govern this part (GPT design decision) - the diagnostic establishes only that both cannot be satisfied at 2% under the fixed registration.",
+    "The temporal-end (v0/v1) fit and the rim's local curvature conformity (GPT flagged both as undetermined) - v0's depth necessarily rests on temple skin; no margin exists there in the model.",
+    "The ~0.8 mm post-shift shape/depth residual on the clean side interval is measured against a hand-classified trace with ~1 px (0.32 mm) sampling noise; its exact split between depth-profile and trace noise is not resolved.",
+    "rev9 BLEND entity and protection diff remain as reported by Muse in rev9 (GPT's independent fetch of the BLEND entity was still pending at the rev10 instruction).",
+    "Lower rim, left eye, skin, sclera/iris/lash construction: untouched and unverified in this diagnostic."
   ],
-  "next_step": "STOP. Awaiting GPT partial review of the rev9 correction. No further part will be started without the next instruction."
+  "next_step": "STOP. Awaiting GPT's design decision on the projection/correspondence question. No re-editing of the upper rim and no other part will be started before that decision."
 }
