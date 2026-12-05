@@ -1,21 +1,19 @@
 # 3DModel — 現在の引き継ぎ
 
-## 現況（2026-12-04 JST）
-- **工程00合格・工程01未合格。右目上側開口縁rev8未合格、同一部分の修正のみ。工程02以降禁止。**
-- STAGE01-EYES-001 revision 9 / R-UPPER-RIM-001 / READY（指示コミット6456dad）。GPT逐次審査方式を維持。左目・下縁・他部品へ進まない。
-- AGENTS.md恒久仕様、working/task.md現行指示。MuseはGUI造形、GPTは設計・部分審査。Pythonは測定・保護・描画・保存補助のみ。
+## 現況（2026-12-05 JST）
+- **工程00の採用基準維持。工程01未合格。右目上側開口縁rev9未合格・正面採用保留。工程02以降禁止。**
+- STAGE01-EYES-001 revision 10 / R-UPPER-RIM-001 投影整合性の限定診断 / READY（指示コミット2fa07c7）。同じ上縁の位置調整を繰り返さず、登録差・原画可視区間・原本表面の奥行き選択を切り分ける。診断のみ、造形禁止。GPT逐次審査、Muse GUI主工程を維持。
+- AGENTS.md恒久仕様、working/task.md現行指示。GPTは設計・独立審査、MuseはGUI実装・実ファイル検証。Python自動造形禁止。
 
 ## 再開点
-- rev8 muse-work 30fbb83bc5432ffad4b452d3bb40e32bf47d5c57 / 入力main 7950be4 / JSON blob 85ff0cf7452d0ac41c308eddccccfb9524bb8ac8。working/character_rebase.blend 11821419 bytes / SHA-256 7c6ed295ebc8b52779ffc64c752ed63dddd82c546d094d84f8cc72e5c3889e31。LFSポインタ照合済み、実体未取得。
-- Rim_R_upperは独立11頂点/10辺/0面。GUI操作・再読込・非対象不変はMuse報告。rev7皮膚v2の不合格パッチは未採用のまま。再開BLENDから上縁のみ修正し全体をやり直さない。
-- 原本 original/model.glb 117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da。原本・原画・非対象身体/顔・67骨/逆バインド・原本画像/アクション保護。局所編集範囲維持。
-- 工程00基準 muse-work 05b5bb7 / JSON blob b2b38ccebb8b0e3a9a8f751b4a725eb12ce2b434。3120px/m正投影、角度/du/dv 正面0/1252.7096/3285.2456、左90/1183.4812/3266.0404、右-90/1308.5188/3260.7904、背180/1241.67008/3251.00496。実寸・登録固定。
+- rev9 muse-work 36736a33e5b1df29ae8bccf3ba58117fdd527d5d / 入力main f6e845e / JSON blob de4220bf70f450adbde9803637535d96c39e3aba。working/character_rebase.blend 11819183 bytes / SHA-256 c714512d1b9050d7053a42f171c3d5b856ffba11563a710115bcb87e29c58edc。LFSポインタ一致、BLEND実体独立未取得。比較PNG報告SHA 321fc116451e722cbeedf1f963321cd18a55c658107e890653b683e07b917dcb、チャット添付画像は視覚確認済み、リモートPNG実体独立未照合。
+- Rim_R_upper 11頂点/10辺/0面。GUI編集・保存後再読込・非対象28オブジェクト不変はMuse報告。rev7皮膚v2パッチ未採用、白い破片が残る。今回BLEND編集禁止。原本/原画/非対象身体・顔/67骨・逆バインド/原本画像・アクション保護。
+- 原本 original/model.glb 117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da（GPT添付原本実体SHA一致）。工程00基準 muse-work 05b5bb7 / JSON blob b2b38ccebb8b0e3a9a8f751b4a725eb12ce2b434。3120px/m正投影、θ/du/dv 正面0/1252.7096/3285.2456、左90/1183.4812/3266.0404、右-90/1308.5188/3260.7904、背180/1241.67008/3251.00496。登録変更禁止。
 
-## rev8審査・今回の修正
-- GPTは返却11頂点の座標を添付原画に独立投影。正面は黒いまつ毛の外側上端をなぞり、対応側面（ph3_00084_1.png）では大半が目より上。旧opening_top/flood上端が誤った目標。正面平均0.47/0.63%は採用不可。側面トレース/数値誤差なし。
-- 原画正面・対応側面でまつ毛外側上端と実可視開口上縁（白目/虹彩と主帯下端の境界）を別色で手動トレース。目頭/目尻・可視区間を明示し、旧パッチの深度に拘束せずRim_R_upperのみGUI修正。不可視部を測定済みとしない。固定登録で双方向2%目標・曲率/連続性を確認。
-- 原画トレース座標・実GUI前後・原画重ね合わせ・斜めワイヤー・全顔保護確認を直接提示。保存後再読込、局所/保護検証。固定BLEND/JSON/比較PNGをmuse-workへ返却し停止。GLB再出力・全身再監査不要。必要な検証コードのみ固定パス更新。
+## rev9審査と今回の診断
+- 正面の開口上縁定義改善。双方向平均0.232/0.665mm（0.70/2.00%）、最大0.852/3.696mm。側面5.733/7.115mm（17.20/21.34%）、平均高さ差+7.44mmで未合格。GPTは返却座標を実原画に独立投影し、側面で目より上に浮くことを確認。目尻端・曲率・奥行き未確定。
+- rev9引用虹彩中心の生画像y差1.82px、固定dv差24.4552px（7.838mm）、登録後高さ差7.255mm。原画単独の投影矛盾と断定不可。GPT診断限定の側面+22.6352px移動でも形状/奥行き不一致が残る。固定登録は維持。可視虹彩重心は同一3D点とは限らない。
+- revision10で同一解剖点の非眼部ランドマーク、側面可視境界/遮蔽、原本レイキャストの支持面を限定診断。正面/側面2%の両立可能性を検証し、GPT設計裁定まで造形停止。固定BLEND不変、working/muse_result.json・working/comparison.png・必要時検証コードのみ返却、実画像添付・リモート照合必須。
 
-## 返却・未検証
-- rev8比較PNG blob ef6ef67a5a491090f084e74c0811cb3cdea65d5c / Muse報告SHA c1f13111b43c9751598edb287696787cbba1bcf26a89f547663a2ec430dee404。GPTは取得できたが画像表示未確認、独立投影は返却JSON座標による。BLEND実体/GUI操作/非対象差分の独立検証は未完。
-- diagnostic_rebase.glbはrev5旧版（SHA b75f017fcabe49f470fec356ac612c46f67185ea81e35eae6f4045837e58ab0d）。rev7皮膚、Blink/gaze、UE5未検証。過去記録はGit履歴のみ。main変更は指示・READMEのみ。
+## 未検証
+- rev9 BLEND実体、保護差分、リモートPNG実体のGPT独立照合未完。diagnostic_rebase.glbはrev5旧版（SHA b75f017fcabe49f470fec356ac612c46f67185ea81e35eae6f4045837e58ab0d）。皮膚、Blink/gaze、UE5未合格/未検証。履歴はGitのみ、main変更は指示・READMEのみ。
