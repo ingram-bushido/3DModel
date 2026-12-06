@@ -1,102 +1,2974 @@
 {
-  "task_id": "STAGE01-EYES-001",
-  "revision": 13,
-  "subtask": "R-UPPER-RIM-001",
-  "title": "Local curvature and side-visibility correction of the right upper opening rim",
-  "status": "RETURNED_AWAITING_GPT_REVIEW",
-  "status_note": "Only the single assigned shape (Rim_R_upper, existing 11 vertices) was locally corrected. Pass/fail is GPT's decision; stage 01 is NOT declared passed. Work stopped after this one edge.",
-  "input_main_commit": "b7ba72769ba320ed076905240ee748330744b9c1",
-  "restart_blend": {"sha256": "71893bb351cd6d21b3d89687b8a7d924b1291a1e7690192865a17a6b6dcb5ab5", "bytes": 11822979, "source": "rev12 return (muse-work 06d5493), checkpoint s07/ckpt_rev13_restart.blend"},
-  "output_blend": {"path": "working/character_rebase.blend", "sha256": "5c9d605df11816019e4e73c9c12c0f47dab753d8f1cbf5616a37351331b70e45", "reloaded_and_verified": "After the GUI saves, the file was re-opened in a background Blender process: Rim_R_upper reads back 11 verts / 10 edges / 0 faces at the design coordinates (all 11 match at 0.01 mm print precision)."},
-  "registration_used": {"note": "Adopted rev11 registration, unchanged. Orthographic 3120 px/m.", "front": {"theta_deg": 0, "du": 1252.7096, "dv": 3273.2382}, "sideR": {"theta_deg": -90, "du": 1308.5188, "dv": 3273.2382}},
-  "gpt_findings_addressed": {
-    "v0_v1_on_band_skin_boundary": "Confirmed on the artwork pixels (column reads at px 1105/1115/1125): rev12 v0 projected onto skin above the band's temporal root and v1 onto the band's top-edge line. The temporal span (artwork px < 1131, u < -0.03904) has NO visible sclera/iris-vs-band boundary: below the band's top line lies the pale corner wedge, not the eye. That span is reclassified as a HIDDEN design extension under the band and the chain there was redesigned as a smooth prolongation of the visible margin's canthus tangent (not forced onto the band outline, not pressed onto the body).",
-    "kinks": "3D direction changes: v2 50.5 -> 8.4 deg, v3 39.0 -> 7.5 deg, v6 37.4 -> 22.5 deg. The v6 remainder mirrors the front margin's own plateau-to-descent corner (the front trace itself turns ~31 deg there in (x,z)); it is not an extraction artefact. v8 25.8 deg is the front margin's nasal descent shape.",
-    "v7_v8_side_projection_on_iris": "Occlusion was tested, not assumed: rays from the side camera (-X) against the original main mesh, iris/sclera shell, upper lash and both eyelids (authored state) hit NOTHING before any rim vertex or edge sample, before and after the fix - the chain is fully visible from the side, so its side projection must match the artwork edge. Depths of v5-v10 were redesigned (z kept on the front margin) so the side projection follows the artwork's band lower edge across the full visible band span (px 1381-1412). The v6->v7 depth regression (-0.40 mm) is removed; depths are now monotonic (0.02000 ... 0.03360).",
-    "vertex_distance_not_edge_proof": "Replaced by a full-edge audit: exact segment-triangle intersection tests (Moller-Trumbore) against the original main mesh for all 10 edges (0 intersections) plus per-edge minimum distances, and cross-sections drawn from actual mesh-plane intersection lines (576/465/483 segments), not vertex scatter."
+ "task_id": "STAGE01-EYES-001",
+ "revision": 14,
+ "subtask": "R-UPPER-RIM-001",
+ "title": "Final verification evidence for the adopted rev13 rim shape (no shape change)",
+ "status": "RETURNED_AWAITING_GPT_PARTIAL_PASS_JUDGEMENT",
+ "status_note": "Revision 14 is evidence-only: the rev13 shape is adopted by GPT and was NOT edited. This file supplements the rev13 result with the full trace records, full-precision saved coordinates, the old-definition reconciliation, and the exact verification conditions. Partial pass/fail is GPT's decision; stage 01 is NOT declared passed. Work stopped here.",
+ "restart_blend": {
+  "sha256": "71893bb351cd6d21b3d89687b8a7d924b1291a1e7690192865a17a6b6dcb5ab5",
+  "bytes": 11822979,
+  "source": "rev12 return (muse-work 06d5493), checkpoint s07/ckpt_rev13_restart.blend"
+ },
+ "output_blend": {
+  "path": "working/character_rebase.blend",
+  "sha256": "5c9d605df11816019e4e73c9c12c0f47dab753d8f1cbf5616a37351331b70e45",
+  "reloaded_and_verified": "After the GUI saves, the file was re-opened in a background Blender process: Rim_R_upper reads back 11 verts / 10 edges / 0 faces at the design coordinates (all 11 match at 0.01 mm print precision)."
+ },
+ "registration_used": {
+  "note": "Adopted rev11 registration, unchanged. Orthographic 3120 px/m.",
+  "front": {
+   "theta_deg": 0,
+   "du": 1252.7096,
+   "dv": 3273.2382
   },
-  "changed_target": {
-    "object": "Rim_R_upper",
-    "scope": "Positions of the 11 existing vertices only, edited in the Blender GUI (Edit Mode, typed Grab). No vertices added or removed (11v/10e/0f before and after). No other object edited.",
-    "final_chain_xyz": [[-0.04734, -0.02, 0.91317], [-0.04418, -0.0223, 0.91326], [-0.04086, -0.0246, 0.91283], [-0.03798, -0.02602, 0.9125], [-0.03472, -0.02731, 0.9125], [-0.03167, -0.02926, 0.91195], [-0.02794, -0.03084, 0.91201], [-0.02446, -0.0323, 0.91051], [-0.02113, -0.03317, 0.90896], [-0.01756, -0.03332, 0.90888], [-0.01401, -0.0336, 0.90777]],
-    "design": {
-      "temporal_extension_v0_v2": "Hidden under the band (front-unmeasured). z follows the visible margin's canthus tangent; depths interpolate smoothly from v0's designed temple clearance (0.02000, kept) to v3. v0 z changed only -0.21 mm; v1 +1.79 mm, v2 +2.02 mm (off the band's top-edge line / wedge boundary the rev9 walk-down had read).",
-      "central_v3_v6": "The rev12 common-height lift was reduced (v3 +1.00 -> +0.40, v4 +0.68 -> +0.30, v5 +1.35 -> +0.50, v6 +1.69 -> +0.90 mm over the front trace) - the smallest lift that keeps BOTH the front visible interval and the extended side interval within 2%. (x, depth trend) of the central section otherwise reused.",
-      "nasal_v7_v10": "z unchanged (front margin). Depths increased so the side projections land on the artwork's band edge (v7, v8) and at the band tip's prolongation clear of the iris lens (v9, v10)."
-    }
-  },
-  "trace_intervals_and_exclusions": {
-    "denominator_mm": 33.334,
-    "front": {
-      "visible_interval": "u in [-0.03904, -0.01592] (artwork px 1131-1203): the band's lower edge against sclera/iris. Both corners outside this interval are hidden design extensions (temporal under the band wrap; nasal under the band end).",
-      "exclusions_rev12": "3 raw-trace samples at u in [-0.0347, -0.0337] (iris-rim dive), removed at rev12 design time.",
-      "exclusions_rev13_additional": [
-        {"u": -0.03356, "artwork_px": [1148.0, 433.5], "ground": "Dive-recovery sample: at px 1148 the walk-down bottom is still the iris rim's dark-blue zone (colour boundary B-R crosses there), 1.28 mm below the band edge's local level; continuous with the excluded dive."},
-        {"u": -0.03324, "artwork_px": [1149.0, 431.5], "ground": "Same recovery ramp, 0.64 mm below local level."}
-      ]
-    },
-    "side": {
-      "visible_interval_rev13": "artwork px 1381-1412 (depth 0.02323-0.03317): the band's continuous lower edge. Beyond px 1412 the band ends in separate fringe strokes (1413-1418) with no continuous edge; v9/v10 project there and are a designed nasal extension (side-unmeasured), placed at the tip prolongation and clear of the iris lens.",
-      "raw_bot_py_by_column": "Recorded in the working data (side_class + rev13 runs): px 1380:434, 1381:425, ..., 1392:424, 1393:431, 1394:429, 1395:426, 1396:425, 1397:425, 1398:426, 1399:439, 1400:435, 1401:424, 1402:424, 1403:425, 1404:426, 1405:428, 1406:429, 1407:430, 1408:431, 1409:432, 1410:434, 1411:435, 1412:436 (rev10 walk-down values).",
-      "exclusions": [
-        {"px": 1380, "bot_py": 434, "ground": "NEW in rev13: frame-line residue - a 9 px step below both neighbours (1381 reads 425); the continuous band edge starts at 1381. This single sample caused the rev12-definition side trace->chain maximum (3.080 mm)."},
-        {"px": 1393, "bot_py": 431, "ground": "rev12: iris-rim dive (below-class = iris)."},
-        {"px": 1394, "bot_py": 429, "ground": "rev12: iris-rim dive (below-class = iris)."},
-        {"px": 1399, "bot_py": 439, "ground": "rev12: single-column dive onto the iris rim."},
-        {"px": 1400, "bot_py": 435, "ground": "NEW in rev13: same 2-column dip complex as 1399 - the extractor falls through the gap between the band body and the first fringe stroke onto the iris rim/fringe root; the band's continuous edge reads 424-426 on both sides (1398: 426, 1401: 424)."}
-      ]
-    }
-  },
-  "occlusion_test": {
-    "method": "For every rim vertex and for 21 samples along every edge, a ray from the side camera side (-X, direction +X) was cast against world-space BVHs of the original main mesh, V52 iris/sclera shell (R), Stylized_upper_lash_0, Eyelid_R_upper and Eyelid_R_lower, all at authored shape-key values. A vertex/edge is occluded only if a hit lands closer than the point.",
-    "result_before_and_after": "No occluder was hit before ANY vertex or edge sample, for the rev12 chain and for the rev13 chain. The whole rim is visible from the side view; the side figures therefore use the full visible band span. A depth-correct Cycles side render at the authored state with the rim tube at its TRUE position (no offset, 0.3 mm radius, unadopted Patch_R/L hidden) is included in comparison.png (rim13_after_occ_side) and shows the same."
-  },
-  "errors_bidirectional": {
-    "criterion": "Bidirectional MEAN <= 2% of 33.334 mm = 0.667 mm per direction on the measured (visible) intervals. All four definitions are reported for both chains under identical pipelines (0.2 mm polyline sampling, endpoint-excluded sampling, chain clipped to the trace span).",
-    "primary_rev13_definitions": {
-      "front_visible": {"before_rev12": {"chain_to_trace_mm": [0.704, 1.949], "pct": [2.11, null], "trace_to_chain_mm": [0.68, 1.578], "pct2": [2.04, null]}, "after_rev13": {"chain_to_trace_mm": [0.415, 1.949], "pct": [1.24, null], "trace_to_chain_mm": [0.488, 1.782], "pct2": [1.46, null]}},
-      "side_extended": {"before_rev12": {"chain_to_trace_mm": [1.442, 3.492], "pct": [4.33, null], "trace_to_chain_mm": [1.203, 2.756], "pct2": [3.61, null]}, "after_rev13": {"chain_to_trace_mm": [0.455, 1.071], "pct": [1.36, null], "trace_to_chain_mm": [0.457, 1.252], "pct2": [1.37, null]}}
-    },
-    "reference_rev12_definitions": {
-      "front_cleaned_full": {"before_rev12": {"chain_to_trace_mm": [0.516, 1.438], "trace_to_chain_mm": [0.645, 2.676]}, "after_rev13": {"chain_to_trace_mm": [0.531, 2.17], "trace_to_chain_mm": [0.839, 2.968]}, "note": "trace->chain exceeds 2% after the fix because the trace's temporal samples encode the band's top-edge line / wedge boundary (GPT's own rev13 finding), which the redesigned hidden extension deliberately no longer follows. Reported to exclude any appearance of improvement by interval change."},
-      "side_clean_rev12": {"before_rev12": {"chain_to_trace_mm": [0.427, 1.524], "trace_to_chain_mm": [0.641, 1.77]}, "after_rev13": {"chain_to_trace_mm": [0.575, 1.038], "trace_to_chain_mm": [0.973, 3.08]}, "note": "trace->chain is dominated by the px-1380 frame-line sample (max 3.080 mm), excluded in rev13 on recorded grounds; the remaining samples fit within ~1 mm."}
-    }
-  },
-  "structure": {
-    "angles_deg_v1_to_v9_before": [34.0, 50.5, 39.0, 2.4, 9.0, 37.4, 11.1, 27.2, 19.6],
-    "angles_deg_v1_to_v9_after": [7.5, 8.4, 7.5, 14.0, 13.5, 22.5, 7.9, 25.8, 16.2],
-    "min_nonadjacent_segment_mm": {"before": 3.261, "after": 3.228},
-    "self_intersection": "None (single open polyline)."
-  },
-  "edge_and_section_audit": {
-    "method": "Exact segment-triangle intersection (Moller-Trumbore) for all 10 edges against the original main mesh (authored state, world space), candidate triangles by AABB; per-edge minimum distance by exact segment-triangle distance on candidates (edges 7/8 by dense BVH sampling - no candidate triangles within +-1.5 mm).",
-    "vertex_signed_distances_mm": {"v0": 2.666, "v1": 1.192, "v2": 0.966, "v3": 1.156, "v4": 0.645, "v5": 1.628, "v6": 2.441, "v7": 4.225, "v8": 4.709, "v9": 3.346, "v10": 2.166},
-    "edge_min_distances_mm": {"e0": 1.449, "e1": 0.969, "e2": 0.971, "e3": 0.645, "e4": 0.645, "e5": 1.628, "e6": 2.603, "e7": 4.225, "e8": 3.356, "e9": 2.182},
-    "edge_intersections": "0 of 10 edges intersect the protected surface. All vertex signed distances are positive (outside). No protected-region edit is needed; no INCOMPLETE item on protection grounds.",
-    "sections": "Mesh-plane intersection lines at x = v0 (temporal, 576 segments), x = v5 (central, 465), x = v10 (nasal, 483), drawn in comparison.png. Reading: at the temporal station the chain end floats 2.4-2.7 mm in front of the temple wall (independent edge, as designed in rev12); at the central station the chain sits on the socket wall's front ledge (the future support surface); at the nasal station it sits 2.2 mm in front of the frame plate's front face. A future band/support connection reaches the original surface at the central ledge without cutting or moving primitive0; the temporal end will need its own support post (a future subtask, not built here).",
-    "float_note": "v7/v8 clearances (4.2/4.7 mm to the SKIN surface) are measured against the main mesh only; the iris shell's front surface is much closer there (the margin wraps the protruding eye, not the recessed socket wall). The rim does not touch the shell either (shell is a separate protected part, not edited)."
-  },
-  "gui_operations": [
-    "Restarted from the rev12 blend in the GUI (Front Orthographic, Local View, Edit Mode on Rim_R_upper - the saved view state).",
-    "Each vertex was click-picked with the white active-dot PIL scan verification (<=0.5 px at calibration anchors; two first-click retries at v1/v6), then moved with typed Grab: v0 dz-0.21; v1 dy+0.77 dz+1.79; v2 dy-0.89 dz+2.02; v3 dz-0.60; v4 dz-0.38; v5 dy-0.80 dz-0.85; v6 dy-1.60 dz-0.79; v7 dy-3.46; v8 dy-4.21; v9 dy-3.35; v10 dy-1.61 (mm).",
-    "Saved via the File menu in two batches; after saving, the chain was re-read from disk and matched the design at every vertex.",
-    "Visual checks in the GUI after the edit: front view, Right Orthographic side view, orbited diagonal view (screenshots in comparison.png). No further save was made after those view changes."
+  "sideR": {
+   "theta_deg": -90,
+   "du": 1308.5188,
+   "dv": 3273.2382
+  }
+ },
+ "gpt_findings_addressed": {
+  "v0_v1_on_band_skin_boundary": "Confirmed on the artwork pixels (column reads at px 1105/1115/1125): rev12 v0 projected onto skin above the band's temporal root and v1 onto the band's top-edge line. The temporal span (artwork px < 1131, u < -0.03904) has NO visible sclera/iris-vs-band boundary: below the band's top line lies the pale corner wedge, not the eye. That span is reclassified as a HIDDEN design extension under the band and the chain there was redesigned as a smooth prolongation of the visible margin's canthus tangent (not forced onto the band outline, not pressed onto the body).",
+  "kinks": "3D direction changes: v2 50.5 -> 8.4 deg, v3 39.0 -> 7.5 deg, v6 37.4 -> 22.5 deg. The v6 remainder mirrors the front margin's own plateau-to-descent corner (the front trace itself turns ~31 deg there in (x,z)); it is not an extraction artefact. v8 25.8 deg is the front margin's nasal descent shape.",
+  "v7_v8_side_projection_on_iris": "Occlusion was tested, not assumed: rays from the side camera (-X) against the original main mesh, iris/sclera shell, upper lash and both eyelids (authored state) hit NOTHING before any rim vertex or edge sample, before and after the fix - the chain is fully visible from the side, so its side projection must match the artwork edge. Depths of v5-v10 were redesigned (z kept on the front margin) so the side projection follows the artwork's band lower edge across the full visible band span (px 1381-1412). The v6->v7 depth regression (-0.40 mm) is removed; depths are now monotonic (0.02000 ... 0.03360).",
+  "vertex_distance_not_edge_proof": "Replaced by a full-edge audit: exact segment-triangle intersection tests (Moller-Trumbore) against the original main mesh for all 10 edges (0 intersections) plus per-edge minimum distances, and cross-sections drawn from actual mesh-plane intersection lines (576/465/483 segments), not vertex scatter."
+ },
+ "changed_target": {
+  "object": "Rim_R_upper",
+  "scope": "Positions of the 11 existing vertices only, edited in the Blender GUI (Edit Mode, typed Grab). No vertices added or removed (11v/10e/0f before and after). No other object edited.",
+  "final_chain_xyz": [
+   [
+    -0.04734,
+    -0.02,
+    0.91317
+   ],
+   [
+    -0.04418,
+    -0.0223,
+    0.91326
+   ],
+   [
+    -0.04086,
+    -0.0246,
+    0.91283
+   ],
+   [
+    -0.03798,
+    -0.02602,
+    0.9125
+   ],
+   [
+    -0.03472,
+    -0.02731,
+    0.9125
+   ],
+   [
+    -0.03167,
+    -0.02926,
+    0.91195
+   ],
+   [
+    -0.02794,
+    -0.03084,
+    0.91201
+   ],
+   [
+    -0.02446,
+    -0.0323,
+    0.91051
+   ],
+   [
+    -0.02113,
+    -0.03317,
+    0.90896
+   ],
+   [
+    -0.01756,
+    -0.03332,
+    0.90888
+   ],
+   [
+    -0.01401,
+    -0.0336,
+    0.90777
+   ]
   ],
-  "protection_diff": {
-    "method": "Full fingerprint comparison vs the rev13 restart checkpoint (every object's geometry multiset hash, transforms, visibility flags, materials, shape-key values, vertex groups, actions, images).",
-    "result": "ONLY Rim_R_upper's vertex coordinates differ. Everything else is identical, including REF_front/REF_sideR (already at the adopted registration from rev12) and the unadopted Patch_R/Patch_L."
+  "design": {
+   "temporal_extension_v0_v2": "Hidden under the band (front-unmeasured). z follows the visible margin's canthus tangent; depths interpolate smoothly from v0's designed temple clearance (0.02000, kept) to v3. v0 z changed only -0.21 mm; v1 +1.79 mm, v2 +2.02 mm (off the band's top-edge line / wedge boundary the rev9 walk-down had read).",
+   "central_v3_v6": "The rev12 common-height lift was reduced (v3 +1.00 -> +0.40, v4 +0.68 -> +0.30, v5 +1.35 -> +0.50, v6 +1.69 -> +0.90 mm over the front trace) - the smallest lift that keeps BOTH the front visible interval and the extended side interval within 2%. (x, depth trend) of the central section otherwise reused.",
+   "nasal_v7_v10": "z unchanged (front margin). Depths increased so the side projections land on the artwork's band edge (v7, v8) and at the band tip's prolongation clear of the iris lens (v9, v10)."
+  }
+ },
+ "trace_intervals_and_exclusions": {
+  "denominator_mm": 33.334,
+  "front": {
+   "visible_interval": "u in [-0.03904, -0.01592] (artwork px 1131-1203): the band's lower edge against sclera/iris. Both corners outside this interval are hidden design extensions (temporal under the band wrap; nasal under the band end).",
+   "exclusions_rev12": "3 raw-trace samples at u in [-0.0347, -0.0337] (iris-rim dive), removed at rev12 design time.",
+   "exclusions_rev13_additional": [
+    {
+     "u": -0.03356,
+     "artwork_px": [
+      1148.0,
+      433.5
+     ],
+     "ground": "Dive-recovery sample: at px 1148 the walk-down bottom is still the iris rim's dark-blue zone (colour boundary B-R crosses there), 1.28 mm below the band edge's local level; continuous with the excluded dive."
+    },
+    {
+     "u": -0.03324,
+     "artwork_px": [
+      1149.0,
+      431.5
+     ],
+     "ground": "Same recovery ramp, 0.64 mm below local level."
+    }
+   ]
   },
-  "deliverables": {
-    "working/character_rebase.blend": "updated (sha256 above)",
-    "working/muse_result.json": "this file",
-    "working/comparison.png": "updated: GUI before/after (front), front + side artwork overlays with visible/hidden intervals and exclusion marks, GUI side + diagonal, mesh-intersection sections (temporal/central/nasal), occlusion-true side render, tube eye-front renders before/after, full-face render",
-    "scripts/muse_stage01.py": "rev13 verification code appended (occlusion rays, bidirectional evaluation, edge/section audit, overlays, renders); earlier code preserved",
-    "working/diagnostic_rebase.glb": "still the rev5 file (declared old, not updated)"
+  "side": {
+   "visible_interval_rev13": "artwork px 1381-1412 (depth 0.02323-0.03317): the band's continuous lower edge. Beyond px 1412 the band ends in separate fringe strokes (1413-1418) with no continuous edge; v9/v10 project there and are a designed nasal extension (side-unmeasured), placed at the tip prolongation and clear of the iris lens.",
+   "raw_bot_py_by_column": "Recorded in the working data (side_class + rev13 runs): px 1380:434, 1381:425, ..., 1392:424, 1393:431, 1394:429, 1395:426, 1396:425, 1397:425, 1398:426, 1399:439, 1400:435, 1401:424, 1402:424, 1403:425, 1404:426, 1405:428, 1406:429, 1407:430, 1408:431, 1409:432, 1410:434, 1411:435, 1412:436 (rev10 walk-down values).",
+   "exclusions": [
+    {
+     "px": 1380,
+     "bot_py": 434,
+     "ground": "NEW in rev13: frame-line residue - a 9 px step below both neighbours (1381 reads 425); the continuous band edge starts at 1381. This single sample caused the rev12-definition side trace->chain maximum (3.080 mm)."
+    },
+    {
+     "px": 1393,
+     "bot_py": 431,
+     "ground": "rev12: iris-rim dive (below-class = iris)."
+    },
+    {
+     "px": 1394,
+     "bot_py": 429,
+     "ground": "rev12: iris-rim dive (below-class = iris)."
+    },
+    {
+     "px": 1399,
+     "bot_py": 439,
+     "ground": "rev12: single-column dive onto the iris rim."
+    },
+    {
+     "px": 1400,
+     "bot_py": 435,
+     "ground": "NEW in rev13: same 2-column dip complex as 1399 - the extractor falls through the gap between the band body and the first fringe stroke onto the iris rim/fringe root; the band's continuous edge reads 424-426 on both sides (1398: 426, 1401: 424)."
+    }
+   ]
+  }
+ },
+ "occlusion_test": {
+  "method": "For every rim vertex and for 21 samples along every edge, a ray from the side camera side (-X, direction +X) was cast against world-space BVHs of the original main mesh, V52 iris/sclera shell (R), Stylized_upper_lash_0, Eyelid_R_upper and Eyelid_R_lower, all at authored shape-key values. A vertex/edge is occluded only if a hit lands closer than the point.",
+  "result_before_and_after": "No occluder was hit before ANY vertex or edge sample, for the rev12 chain and for the rev13 chain. The whole rim is visible from the side view; the side figures therefore use the full visible band span. A depth-correct Cycles side render at the authored state with the rim tube at its TRUE position (no offset, 0.3 mm radius, unadopted Patch_R/L hidden) is included in comparison.png (rim13_after_occ_side) and shows the same."
+ },
+ "errors_bidirectional": {
+  "criterion": "Bidirectional MEAN <= 2% of 33.334 mm = 0.667 mm per direction on the measured (visible) intervals. All four definitions are reported for both chains under identical pipelines (0.2 mm polyline sampling, endpoint-excluded sampling, chain clipped to the trace span).",
+  "primary_rev13_definitions": {
+   "front_visible": {
+    "before_rev12": {
+     "chain_to_trace_mm": [
+      0.704,
+      1.949
+     ],
+     "pct": [
+      2.11,
+      null
+     ],
+     "trace_to_chain_mm": [
+      0.68,
+      1.578
+     ],
+     "pct2": [
+      2.04,
+      null
+     ]
+    },
+    "after_rev13": {
+     "chain_to_trace_mm": [
+      0.415,
+      1.949
+     ],
+     "pct": [
+      1.24,
+      null
+     ],
+     "trace_to_chain_mm": [
+      0.488,
+      1.782
+     ],
+     "pct2": [
+      1.46,
+      null
+     ]
+    }
+   },
+   "side_extended": {
+    "before_rev12": {
+     "chain_to_trace_mm": [
+      1.442,
+      3.492
+     ],
+     "pct": [
+      4.33,
+      null
+     ],
+     "trace_to_chain_mm": [
+      1.203,
+      2.756
+     ],
+     "pct2": [
+      3.61,
+      null
+     ]
+    },
+    "after_rev13": {
+     "chain_to_trace_mm": [
+      0.455,
+      1.071
+     ],
+     "pct": [
+      1.36,
+      null
+     ],
+     "trace_to_chain_mm": [
+      0.457,
+      1.252
+     ],
+     "pct2": [
+      1.37,
+      null
+     ]
+    }
+   }
   },
-  "unverified_and_limits": [
-    "Front temporal extension (v0-v2) and the side projections of v9/v10 are DESIGNED, not measured: the artwork has no continuous visible edge there (band wrap / fringe). They are not claimed as measured.",
-    "The two rev12-definition trace->chain figures exceed 2% after the fix, for the recorded artefact reasons (front temporal trace = band top line; side px 1380 = frame line). GPT judges whether the rev13 interval definitions govern.",
-    "Patch_L zone N (nasal wall + brow) remains unrepaired from rev7; out of scope, untouched.",
-    "Faces for the rim remain unbuilt (out of scope for this subtask)."
+  "reference_rev12_definitions": {
+   "front_cleaned_full": {
+    "before_rev12": {
+     "chain_to_trace_mm": [
+      0.516,
+      1.438
+     ],
+     "trace_to_chain_mm": [
+      0.645,
+      2.676
+     ]
+    },
+    "after_rev13": {
+     "chain_to_trace_mm": [
+      0.531,
+      2.17
+     ],
+     "trace_to_chain_mm": [
+      0.839,
+      2.968
+     ]
+    },
+    "note": "trace->chain exceeds 2% after the fix because the trace's temporal samples encode the band's top-edge line / wedge boundary (GPT's own rev13 finding), which the redesigned hidden extension deliberately no longer follows. Reported to exclude any appearance of improvement by interval change."
+   },
+   "side_clean_rev12": {
+    "before_rev12": {
+     "chain_to_trace_mm": [
+      0.427,
+      1.524
+     ],
+     "trace_to_chain_mm": [
+      0.641,
+      1.77
+     ]
+    },
+    "after_rev13": {
+     "chain_to_trace_mm": [
+      0.575,
+      1.038
+     ],
+     "trace_to_chain_mm": [
+      0.973,
+      3.08
+     ]
+    },
+    "note": "trace->chain is dominated by the px-1380 frame-line sample (max 3.080 mm), excluded in rev13 on recorded grounds; the remaining samples fit within ~1 mm."
+   }
+  }
+ },
+ "structure": {
+  "angles_deg_v1_to_v9_before": [
+   34.0,
+   50.5,
+   39.0,
+   2.4,
+   9.0,
+   37.4,
+   11.1,
+   27.2,
+   19.6
+  ],
+  "angles_deg_v1_to_v9_after": [
+   7.5,
+   8.4,
+   7.5,
+   14.0,
+   13.5,
+   22.5,
+   7.9,
+   25.8,
+   16.2
+  ],
+  "min_nonadjacent_segment_mm": {
+   "before": 3.261,
+   "after": 3.228
+  },
+  "self_intersection": "None (single open polyline)."
+ },
+ "edge_and_section_audit": {
+  "method": "Exact segment-triangle intersection (Moller-Trumbore) for all 10 edges against the original main mesh (authored state, world space), candidate triangles by AABB; per-edge minimum distance by exact segment-triangle distance on candidates (edges 7/8 by dense BVH sampling - no candidate triangles within +-1.5 mm).",
+  "vertex_signed_distances_mm": {
+   "v0": 2.666,
+   "v1": 1.192,
+   "v2": 0.966,
+   "v3": 1.156,
+   "v4": 0.645,
+   "v5": 1.628,
+   "v6": 2.441,
+   "v7": 4.225,
+   "v8": 4.709,
+   "v9": 3.346,
+   "v10": 2.166
+  },
+  "edge_min_distances_mm": {
+   "e0": 1.449,
+   "e1": 0.969,
+   "e2": 0.971,
+   "e3": 0.645,
+   "e4": 0.645,
+   "e5": 1.628,
+   "e6": 2.603,
+   "e7": 4.225,
+   "e8": 3.356,
+   "e9": 2.182
+  },
+  "edge_intersections": "0 of 10 edges intersect the protected surface. All vertex signed distances are positive (outside). No protected-region edit is needed; no INCOMPLETE item on protection grounds.",
+  "sections": "Mesh-plane intersection lines at x = v0 (temporal, 576 segments), x = v5 (central, 465), x = v10 (nasal, 483), drawn in comparison.png. Reading: at the temporal station the chain end floats 2.4-2.7 mm in front of the temple wall (independent edge, as designed in rev12); at the central station the chain sits on the socket wall's front ledge (the future support surface); at the nasal station it sits 2.2 mm in front of the frame plate's front face. A future band/support connection reaches the original surface at the central ledge without cutting or moving primitive0; the temporal end will need its own support post (a future subtask, not built here).",
+  "float_note": "v7/v8 clearances (4.2/4.7 mm to the SKIN surface) are measured against the main mesh only; the iris shell's front surface is much closer there (the margin wraps the protruding eye, not the recessed socket wall). The rim does not touch the shell either (shell is a separate protected part, not edited)."
+ },
+ "gui_operations": [
+  "Restarted from the rev12 blend in the GUI (Front Orthographic, Local View, Edit Mode on Rim_R_upper - the saved view state).",
+  "Each vertex was click-picked with the white active-dot PIL scan verification (<=0.5 px at calibration anchors; two first-click retries at v1/v6), then moved with typed Grab: v0 dz-0.21; v1 dy+0.77 dz+1.79; v2 dy-0.89 dz+2.02; v3 dz-0.60; v4 dz-0.38; v5 dy-0.80 dz-0.85; v6 dy-1.60 dz-0.79; v7 dy-3.46; v8 dy-4.21; v9 dy-3.35; v10 dy-1.61 (mm).",
+  "Saved via the File menu in two batches; after saving, the chain was re-read from disk and matched the design at every vertex.",
+  "Visual checks in the GUI after the edit: front view, Right Orthographic side view, orbited diagonal view (screenshots in comparison.png). No further save was made after those view changes."
+ ],
+ "protection_diff": {
+  "method": "Full fingerprint comparison vs the rev13 restart checkpoint (every object's geometry multiset hash, transforms, visibility flags, materials, shape-key values, vertex groups, actions, images).",
+  "result": "ONLY Rim_R_upper's vertex coordinates differ. Everything else is identical, including REF_front/REF_sideR (already at the adopted registration from rev12) and the unadopted Patch_R/Patch_L."
+ },
+ "deliverables": {
+  "working/character_rebase.blend": "UNCHANGED in rev14 (rev13 file, SHA 5c9d605d...); entity attached in chat.",
+  "working/muse_result.json": "this file (rev14 supplement)",
+  "working/comparison.png": "UNCHANGED rev13 sheet (SHA c362d7b887445ea6cd0723f576c19280c5722200859cdea91f1df76b5cdf42eb); entity attached in chat.",
+  "scripts/muse_stage01.py": "rev14 reconciliation code appended (reconcile14/14b/14c, full-precision dump); no verification logic changed.",
+  "working/diagnostic_rebase.glb": "still the rev5 file (declared old, not updated)"
+ },
+ "unverified_and_limits": [
+  "Front temporal extension (v0-v2) and the side projections of v9/v10 remain DESIGNED, not measured (no continuous visible artwork edge there).",
+  "The side full-visibility result holds against the CURRENT original eye parts only; those parts are to be revised in later subtasks, so visibility after their revision is not established.",
+  "GPT-side independent verification of the saved BLEND entity and protection diff was pending at rev14 issue; the blend entity is attached in the rev14 chat report for that purpose.",
+  "Patch_L zone N (nasal wall + brow) remains unrepaired from rev7; out of scope, untouched.",
+  "Faces for the rim remain unbuilt (out of scope)."
+ ],
+ "input_main_commit_rev13": "b7ba72769ba320ed076905240ee748330744b9c1",
+ "input_main_commit": "7dccb95a30c58491c8164f68ebddd3867c9da5eb",
+ "blend_unchanged_proof": {
+  "sha256_before_and_after_rev14": "5c9d605df11816019e4e73c9c12c0f47dab753d8f1cbf5616a37351331b70e45",
+  "bytes": 11826444,
+  "note": "The blend was only READ (background dump) during rev14; its SHA-256 is identical to the rev13 return. The file entity itself is attached in the chat report (not an LFS pointer, not a URL). The comparison PNG entity is attached as well."
+ },
+ "attachment": {
+  "blend_entity_attached_in_chat": true,
+  "comparison_png_entity_attached_in_chat": true,
+  "method": "Direct file attachment in the Muse chat (the same mechanism used for the report images). No pointer file, URL-only reference, Base64 text or screenshot was substituted for the blend."
+ },
+ "evidence_traces": {
+  "note": "All coordinates are artwork pixels (px) or model-space (u = x for front, depth = -y for sideR; z up), under the adopted registration (3120 px/m; front du 1252.7096 / dv 3273.2382; sideR du 1308.5188 / dv 3273.2382). Raw traces are the unprocessed extractor outputs; adopted traces are what the metrics used.",
+  "front_raw_px": [
+   [
+    1092,
+    427.5
+   ],
+   [
+    1112,
+    427.5
+   ],
+   [
+    1113,
+    427.5
+   ],
+   [
+    1114,
+    428.5
+   ],
+   [
+    1115,
+    429.5
+   ],
+   [
+    1116,
+    429.5
+   ],
+   [
+    1117,
+    430.5
+   ],
+   [
+    1118,
+    432.5
+   ],
+   [
+    1119,
+    433.5
+   ],
+   [
+    1120,
+    433.5
+   ],
+   [
+    1121,
+    432.5
+   ],
+   [
+    1122,
+    432.5
+   ],
+   [
+    1123,
+    432.5
+   ],
+   [
+    1124,
+    433.5
+   ],
+   [
+    1125,
+    434.5
+   ],
+   [
+    1126,
+    433.5
+   ],
+   [
+    1127,
+    427.5
+   ],
+   [
+    1128,
+    427.5
+   ],
+   [
+    1129,
+    427.5
+   ],
+   [
+    1130,
+    427.5
+   ],
+   [
+    1131,
+    427.5
+   ],
+   [
+    1132,
+    427.5
+   ],
+   [
+    1135,
+    427.5
+   ],
+   [
+    1136,
+    427.5
+   ],
+   [
+    1137,
+    427.5
+   ],
+   [
+    1138,
+    427.5
+   ],
+   [
+    1139,
+    427.5
+   ],
+   [
+    1140,
+    426.5
+   ],
+   [
+    1141,
+    426.5
+   ],
+   [
+    1142,
+    426.5
+   ],
+   [
+    1143,
+    426.5
+   ],
+   [
+    1144,
+    426.5
+   ],
+   [
+    1145,
+    436.5
+   ],
+   [
+    1146,
+    440.5
+   ],
+   [
+    1147,
+    440.5
+   ],
+   [
+    1148,
+    433.5
+   ],
+   [
+    1149,
+    431.5
+   ],
+   [
+    1150,
+    429.5
+   ],
+   [
+    1151,
+    429.5
+   ],
+   [
+    1152,
+    429.5
+   ],
+   [
+    1153,
+    429.5
+   ],
+   [
+    1154,
+    429.5
+   ],
+   [
+    1155,
+    429.5
+   ],
+   [
+    1156,
+    429.5
+   ],
+   [
+    1157,
+    429.5
+   ],
+   [
+    1158,
+    429.5
+   ],
+   [
+    1159,
+    429.5
+   ],
+   [
+    1160,
+    429.5
+   ],
+   [
+    1161,
+    429.5
+   ],
+   [
+    1162,
+    429.5
+   ],
+   [
+    1163,
+    429.5
+   ],
+   [
+    1164,
+    429.5
+   ],
+   [
+    1165,
+    429.5
+   ],
+   [
+    1166,
+    431.5
+   ],
+   [
+    1167,
+    431.5
+   ],
+   [
+    1168,
+    431.5
+   ],
+   [
+    1169,
+    431.5
+   ],
+   [
+    1170,
+    424.5
+   ],
+   [
+    1171,
+    424.5
+   ],
+   [
+    1172,
+    424.5
+   ],
+   [
+    1173,
+    425.5
+   ],
+   [
+    1174,
+    431.5
+   ],
+   [
+    1175,
+    431.5
+   ],
+   [
+    1176,
+    432.5
+   ],
+   [
+    1177,
+    432.5
+   ],
+   [
+    1178,
+    433.5
+   ],
+   [
+    1179,
+    433.5
+   ],
+   [
+    1180,
+    433.5
+   ],
+   [
+    1181,
+    434.5
+   ],
+   [
+    1182,
+    434.5
+   ],
+   [
+    1183,
+    435.5
+   ],
+   [
+    1184,
+    435.5
+   ],
+   [
+    1185,
+    435.5
+   ],
+   [
+    1186,
+    436.5
+   ],
+   [
+    1187,
+    437.5
+   ],
+   [
+    1188,
+    438.5
+   ],
+   [
+    1189,
+    439.5
+   ],
+   [
+    1190,
+    439.5
+   ],
+   [
+    1191,
+    439.5
+   ],
+   [
+    1192,
+    438.5
+   ],
+   [
+    1193,
+    438.5
+   ],
+   [
+    1194,
+    438.5
+   ],
+   [
+    1195,
+    438.5
+   ],
+   [
+    1196,
+    437.5
+   ],
+   [
+    1197,
+    435.5
+   ],
+   [
+    1198,
+    435.5
+   ]
+  ],
+  "front_raw_note": "rev9 walk-down extraction (86 points, artwork px, extracted under the old registration; the model-space polyline derived from it is polyline_raw in the working data). Its temporal span (px < 1131) reads the band top line / wedge boundary, not the margin - see rev13 diagnosis.",
+  "front_adopted_rev12_cleaned_uz": [
+   [
+    -0.047343,
+    0.9133774743589742
+   ],
+   [
+    -0.04509923076923074,
+    0.9120955769230769
+   ],
+   [
+    -0.04477871794871792,
+    0.9120955769230769
+   ],
+   [
+    -0.0444582051282051,
+    0.911775064102564
+   ],
+   [
+    -0.04413769230769228,
+    0.9114545512820512
+   ],
+   [
+    -0.04381717948717946,
+    0.9114545512820512
+   ],
+   [
+    -0.043496666666666635,
+    0.9111340384615384
+   ],
+   [
+    -0.043176153846153816,
+    0.9104930128205128
+   ],
+   [
+    -0.042855641025640996,
+    0.9101724999999999
+   ],
+   [
+    -0.04253512820512818,
+    0.9101724999999999
+   ],
+   [
+    -0.04221461538461536,
+    0.9104930128205128
+   ],
+   [
+    -0.04189410256410254,
+    0.9104930128205128
+   ],
+   [
+    -0.04157358974358971,
+    0.9104930128205128
+   ],
+   [
+    -0.04125307692307689,
+    0.9101724999999999
+   ],
+   [
+    -0.04093256410256407,
+    0.9098519871794871
+   ],
+   [
+    -0.040612051282051254,
+    0.9101724999999999
+   ],
+   [
+    -0.040291538461538434,
+    0.9120955769230769
+   ],
+   [
+    -0.039971025641025615,
+    0.9120955769230769
+   ],
+   [
+    -0.03965051282051279,
+    0.9120955769230769
+   ],
+   [
+    -0.03932999999999997,
+    0.9120955769230769
+   ],
+   [
+    -0.03900948717948715,
+    0.9120955769230769
+   ],
+   [
+    -0.03868897435897433,
+    0.9120955769230769
+   ],
+   [
+    -0.037727435897435865,
+    0.9120955769230769
+   ],
+   [
+    -0.037406923076923046,
+    0.9120955769230769
+   ],
+   [
+    -0.03708641025641023,
+    0.9120955769230769
+   ],
+   [
+    -0.03676589743589741,
+    0.9120955769230769
+   ],
+   [
+    -0.03644538461538459,
+    0.9120955769230769
+   ],
+   [
+    -0.03612487179487177,
+    0.9124160897435897
+   ],
+   [
+    -0.03580435897435894,
+    0.9124160897435897
+   ],
+   [
+    -0.03548384615384612,
+    0.9124160897435897
+   ],
+   [
+    -0.0351633333333333,
+    0.9124160897435897
+   ],
+   [
+    -0.034842820512820484,
+    0.9124160897435897
+   ],
+   [
+    -0.0335607692307692,
+    0.9101724999999999
+   ],
+   [
+    -0.03324025641025638,
+    0.9108135256410256
+   ],
+   [
+    -0.03291974358974356,
+    0.9114545512820512
+   ],
+   [
+    -0.03259923076923074,
+    0.9114545512820512
+   ],
+   [
+    -0.03227871794871792,
+    0.9114545512820512
+   ],
+   [
+    -0.031958205128205096,
+    0.9114545512820512
+   ],
+   [
+    -0.031637692307692276,
+    0.9114545512820512
+   ],
+   [
+    -0.03131717948717946,
+    0.9114545512820512
+   ],
+   [
+    -0.030996666666666638,
+    0.9114545512820512
+   ],
+   [
+    -0.03067615384615382,
+    0.9114545512820512
+   ],
+   [
+    -0.030355641025640995,
+    0.9114545512820512
+   ],
+   [
+    -0.030035128205128176,
+    0.9114545512820512
+   ],
+   [
+    -0.029714615384615357,
+    0.9114545512820512
+   ],
+   [
+    -0.029394102564102534,
+    0.9114545512820512
+   ],
+   [
+    -0.029073589743589714,
+    0.9114545512820512
+   ],
+   [
+    -0.028753076923076895,
+    0.9114545512820512
+   ],
+   [
+    -0.028432564102564072,
+    0.9114545512820512
+   ],
+   [
+    -0.028112051282051253,
+    0.9114545512820512
+   ],
+   [
+    -0.027791538461538434,
+    0.9108135256410256
+   ],
+   [
+    -0.02747102564102561,
+    0.9108135256410256
+   ],
+   [
+    -0.02715051282051279,
+    0.9108135256410256
+   ],
+   [
+    -0.026829999999999972,
+    0.9108135256410256
+   ],
+   [
+    -0.02650948717948715,
+    0.9130571153846153
+   ],
+   [
+    -0.02618897435897433,
+    0.9130571153846153
+   ],
+   [
+    -0.02586846153846151,
+    0.9130571153846153
+   ],
+   [
+    -0.025547948717948687,
+    0.9127366025641025
+   ],
+   [
+    -0.025227435897435868,
+    0.9108135256410256
+   ],
+   [
+    -0.02490692307692305,
+    0.9108135256410256
+   ],
+   [
+    -0.024586410256410226,
+    0.9104930128205128
+   ],
+   [
+    -0.024265897435897407,
+    0.9104930128205128
+   ],
+   [
+    -0.023945384615384587,
+    0.9101724999999999
+   ],
+   [
+    -0.023624871794871764,
+    0.9101724999999999
+   ],
+   [
+    -0.023304358974358945,
+    0.9101724999999999
+   ],
+   [
+    -0.022983846153846126,
+    0.9098519871794871
+   ],
+   [
+    -0.022663333333333303,
+    0.9098519871794871
+   ],
+   [
+    -0.022342820512820483,
+    0.9095314743589743
+   ],
+   [
+    -0.022022307692307664,
+    0.9095314743589743
+   ],
+   [
+    -0.02170179487179484,
+    0.9095314743589743
+   ],
+   [
+    -0.021381282051282022,
+    0.9092109615384615
+   ],
+   [
+    -0.021060769230769202,
+    0.9088904487179487
+   ],
+   [
+    -0.02074025641025638,
+    0.9085699358974358
+   ],
+   [
+    -0.02041974358974356,
+    0.908249423076923
+   ],
+   [
+    -0.02009923076923074,
+    0.908249423076923
+   ],
+   [
+    -0.01977871794871792,
+    0.908249423076923
+   ],
+   [
+    -0.0194582051282051,
+    0.9085699358974358
+   ],
+   [
+    -0.01913769230769228,
+    0.9085699358974358
+   ],
+   [
+    -0.01881717948717946,
+    0.9085699358974358
+   ],
+   [
+    -0.018496666666666637,
+    0.9085699358974358
+   ],
+   [
+    -0.018176153846153818,
+    0.9088904487179487
+   ],
+   [
+    -0.017855641025640998,
+    0.9095314743589743
+   ],
+   [
+    -0.017535128205128175,
+    0.9095314743589743
+   ],
+   [
+    -0.014009,
+    0.9077684743589742
+   ]
+  ],
+  "front_adopted_rev12_cleaned_px": [
+   [
+    1105.0,
+    423.5
+   ],
+   [
+    1112.0,
+    427.5
+   ],
+   [
+    1113.0,
+    427.5
+   ],
+   [
+    1114.0,
+    428.5
+   ],
+   [
+    1115.0,
+    429.5
+   ],
+   [
+    1116.0,
+    429.5
+   ],
+   [
+    1117.0,
+    430.5
+   ],
+   [
+    1118.0,
+    432.5
+   ],
+   [
+    1119.0,
+    433.5
+   ],
+   [
+    1120.0,
+    433.5
+   ],
+   [
+    1121.0,
+    432.5
+   ],
+   [
+    1122.0,
+    432.5
+   ],
+   [
+    1123.0,
+    432.5
+   ],
+   [
+    1124.0,
+    433.5
+   ],
+   [
+    1125.0,
+    434.5
+   ],
+   [
+    1126.0,
+    433.5
+   ],
+   [
+    1127.0,
+    427.5
+   ],
+   [
+    1128.0,
+    427.5
+   ],
+   [
+    1129.0,
+    427.5
+   ],
+   [
+    1130.0,
+    427.5
+   ],
+   [
+    1131.0,
+    427.5
+   ],
+   [
+    1132.0,
+    427.5
+   ],
+   [
+    1135.0,
+    427.5
+   ],
+   [
+    1136.0,
+    427.5
+   ],
+   [
+    1137.0,
+    427.5
+   ],
+   [
+    1138.0,
+    427.5
+   ],
+   [
+    1139.0,
+    427.5
+   ],
+   [
+    1140.0,
+    426.5
+   ],
+   [
+    1141.0,
+    426.5
+   ],
+   [
+    1142.0,
+    426.5
+   ],
+   [
+    1143.0,
+    426.5
+   ],
+   [
+    1144.0,
+    426.5
+   ],
+   [
+    1148.0,
+    433.5
+   ],
+   [
+    1149.0,
+    431.5
+   ],
+   [
+    1150.0,
+    429.5
+   ],
+   [
+    1151.0,
+    429.5
+   ],
+   [
+    1152.0,
+    429.5
+   ],
+   [
+    1153.0,
+    429.5
+   ],
+   [
+    1154.0,
+    429.5
+   ],
+   [
+    1155.0,
+    429.5
+   ],
+   [
+    1156.0,
+    429.5
+   ],
+   [
+    1157.0,
+    429.5
+   ],
+   [
+    1158.0,
+    429.5
+   ],
+   [
+    1159.0,
+    429.5
+   ],
+   [
+    1160.0,
+    429.5
+   ],
+   [
+    1161.0,
+    429.5
+   ],
+   [
+    1162.0,
+    429.5
+   ],
+   [
+    1163.0,
+    429.5
+   ],
+   [
+    1164.0,
+    429.5
+   ],
+   [
+    1165.0,
+    429.5
+   ],
+   [
+    1166.0,
+    431.5
+   ],
+   [
+    1167.0,
+    431.5
+   ],
+   [
+    1168.0,
+    431.5
+   ],
+   [
+    1169.0,
+    431.5
+   ],
+   [
+    1170.0,
+    424.5
+   ],
+   [
+    1171.0,
+    424.5
+   ],
+   [
+    1172.0,
+    424.5
+   ],
+   [
+    1173.0,
+    425.5
+   ],
+   [
+    1174.0,
+    431.5
+   ],
+   [
+    1175.0,
+    431.5
+   ],
+   [
+    1176.0,
+    432.5
+   ],
+   [
+    1177.0,
+    432.5
+   ],
+   [
+    1178.0,
+    433.5
+   ],
+   [
+    1179.0,
+    433.5
+   ],
+   [
+    1180.0,
+    433.5
+   ],
+   [
+    1181.0,
+    434.5
+   ],
+   [
+    1182.0,
+    434.5
+   ],
+   [
+    1183.0,
+    435.5
+   ],
+   [
+    1184.0,
+    435.5
+   ],
+   [
+    1185.0,
+    435.5
+   ],
+   [
+    1186.0,
+    436.5
+   ],
+   [
+    1187.0,
+    437.5
+   ],
+   [
+    1188.0,
+    438.5
+   ],
+   [
+    1189.0,
+    439.5
+   ],
+   [
+    1190.0,
+    439.5
+   ],
+   [
+    1191.0,
+    439.5
+   ],
+   [
+    1192.0,
+    438.5
+   ],
+   [
+    1193.0,
+    438.5
+   ],
+   [
+    1194.0,
+    438.5
+   ],
+   [
+    1195.0,
+    438.5
+   ],
+   [
+    1196.0,
+    437.5
+   ],
+   [
+    1197.0,
+    435.5
+   ],
+   [
+    1198.0,
+    435.5
+   ],
+   [
+    1209.0,
+    441.0
+   ]
+  ],
+  "front_adopted_rev13_visible_uz": [
+   [
+    -0.03900948717948715,
+    0.9120955769230769
+   ],
+   [
+    -0.03868897435897433,
+    0.9120955769230769
+   ],
+   [
+    -0.037727435897435865,
+    0.9120955769230769
+   ],
+   [
+    -0.037406923076923046,
+    0.9120955769230769
+   ],
+   [
+    -0.03708641025641023,
+    0.9120955769230769
+   ],
+   [
+    -0.03676589743589741,
+    0.9120955769230769
+   ],
+   [
+    -0.03644538461538459,
+    0.9120955769230769
+   ],
+   [
+    -0.03612487179487177,
+    0.9124160897435897
+   ],
+   [
+    -0.03580435897435894,
+    0.9124160897435897
+   ],
+   [
+    -0.03548384615384612,
+    0.9124160897435897
+   ],
+   [
+    -0.0351633333333333,
+    0.9124160897435897
+   ],
+   [
+    -0.034842820512820484,
+    0.9124160897435897
+   ],
+   [
+    -0.0335607692307692,
+    0.9101724999999999
+   ],
+   [
+    -0.03324025641025638,
+    0.9108135256410256
+   ],
+   [
+    -0.03291974358974356,
+    0.9114545512820512
+   ],
+   [
+    -0.03259923076923074,
+    0.9114545512820512
+   ],
+   [
+    -0.03227871794871792,
+    0.9114545512820512
+   ],
+   [
+    -0.031958205128205096,
+    0.9114545512820512
+   ],
+   [
+    -0.031637692307692276,
+    0.9114545512820512
+   ],
+   [
+    -0.03131717948717946,
+    0.9114545512820512
+   ],
+   [
+    -0.030996666666666638,
+    0.9114545512820512
+   ],
+   [
+    -0.03067615384615382,
+    0.9114545512820512
+   ],
+   [
+    -0.030355641025640995,
+    0.9114545512820512
+   ],
+   [
+    -0.030035128205128176,
+    0.9114545512820512
+   ],
+   [
+    -0.029714615384615357,
+    0.9114545512820512
+   ],
+   [
+    -0.029394102564102534,
+    0.9114545512820512
+   ],
+   [
+    -0.029073589743589714,
+    0.9114545512820512
+   ],
+   [
+    -0.028753076923076895,
+    0.9114545512820512
+   ],
+   [
+    -0.028432564102564072,
+    0.9114545512820512
+   ],
+   [
+    -0.028112051282051253,
+    0.9114545512820512
+   ],
+   [
+    -0.027791538461538434,
+    0.9108135256410256
+   ],
+   [
+    -0.02747102564102561,
+    0.9108135256410256
+   ],
+   [
+    -0.02715051282051279,
+    0.9108135256410256
+   ],
+   [
+    -0.026829999999999972,
+    0.9108135256410256
+   ],
+   [
+    -0.02650948717948715,
+    0.9130571153846153
+   ],
+   [
+    -0.02618897435897433,
+    0.9130571153846153
+   ],
+   [
+    -0.02586846153846151,
+    0.9130571153846153
+   ],
+   [
+    -0.025547948717948687,
+    0.9127366025641025
+   ],
+   [
+    -0.025227435897435868,
+    0.9108135256410256
+   ],
+   [
+    -0.02490692307692305,
+    0.9108135256410256
+   ],
+   [
+    -0.024586410256410226,
+    0.9104930128205128
+   ],
+   [
+    -0.024265897435897407,
+    0.9104930128205128
+   ],
+   [
+    -0.023945384615384587,
+    0.9101724999999999
+   ],
+   [
+    -0.023624871794871764,
+    0.9101724999999999
+   ],
+   [
+    -0.023304358974358945,
+    0.9101724999999999
+   ],
+   [
+    -0.022983846153846126,
+    0.9098519871794871
+   ],
+   [
+    -0.022663333333333303,
+    0.9098519871794871
+   ],
+   [
+    -0.022342820512820483,
+    0.9095314743589743
+   ],
+   [
+    -0.022022307692307664,
+    0.9095314743589743
+   ],
+   [
+    -0.02170179487179484,
+    0.9095314743589743
+   ],
+   [
+    -0.021381282051282022,
+    0.9092109615384615
+   ],
+   [
+    -0.021060769230769202,
+    0.9088904487179487
+   ],
+   [
+    -0.02074025641025638,
+    0.9085699358974358
+   ],
+   [
+    -0.02041974358974356,
+    0.908249423076923
+   ],
+   [
+    -0.02009923076923074,
+    0.908249423076923
+   ],
+   [
+    -0.01977871794871792,
+    0.908249423076923
+   ],
+   [
+    -0.0194582051282051,
+    0.9085699358974358
+   ],
+   [
+    -0.01913769230769228,
+    0.9085699358974358
+   ],
+   [
+    -0.01881717948717946,
+    0.9085699358974358
+   ],
+   [
+    -0.018496666666666637,
+    0.9085699358974358
+   ],
+   [
+    -0.018176153846153818,
+    0.9088904487179487
+   ],
+   [
+    -0.017855641025640998,
+    0.9095314743589743
+   ],
+   [
+    -0.017535128205128175,
+    0.9095314743589743
+   ]
+  ],
+  "front_adopted_rev13_visible_px": [
+   [
+    1131.0,
+    427.5
+   ],
+   [
+    1132.0,
+    427.5
+   ],
+   [
+    1135.0,
+    427.5
+   ],
+   [
+    1136.0,
+    427.5
+   ],
+   [
+    1137.0,
+    427.5
+   ],
+   [
+    1138.0,
+    427.5
+   ],
+   [
+    1139.0,
+    427.5
+   ],
+   [
+    1140.0,
+    426.5
+   ],
+   [
+    1141.0,
+    426.5
+   ],
+   [
+    1142.0,
+    426.5
+   ],
+   [
+    1143.0,
+    426.5
+   ],
+   [
+    1144.0,
+    426.5
+   ],
+   [
+    1148.0,
+    433.5
+   ],
+   [
+    1149.0,
+    431.5
+   ],
+   [
+    1150.0,
+    429.5
+   ],
+   [
+    1151.0,
+    429.5
+   ],
+   [
+    1152.0,
+    429.5
+   ],
+   [
+    1153.0,
+    429.5
+   ],
+   [
+    1154.0,
+    429.5
+   ],
+   [
+    1155.0,
+    429.5
+   ],
+   [
+    1156.0,
+    429.5
+   ],
+   [
+    1157.0,
+    429.5
+   ],
+   [
+    1158.0,
+    429.5
+   ],
+   [
+    1159.0,
+    429.5
+   ],
+   [
+    1160.0,
+    429.5
+   ],
+   [
+    1161.0,
+    429.5
+   ],
+   [
+    1162.0,
+    429.5
+   ],
+   [
+    1163.0,
+    429.5
+   ],
+   [
+    1164.0,
+    429.5
+   ],
+   [
+    1165.0,
+    429.5
+   ],
+   [
+    1166.0,
+    431.5
+   ],
+   [
+    1167.0,
+    431.5
+   ],
+   [
+    1168.0,
+    431.5
+   ],
+   [
+    1169.0,
+    431.5
+   ],
+   [
+    1170.0,
+    424.5
+   ],
+   [
+    1171.0,
+    424.5
+   ],
+   [
+    1172.0,
+    424.5
+   ],
+   [
+    1173.0,
+    425.5
+   ],
+   [
+    1174.0,
+    431.5
+   ],
+   [
+    1175.0,
+    431.5
+   ],
+   [
+    1176.0,
+    432.5
+   ],
+   [
+    1177.0,
+    432.5
+   ],
+   [
+    1178.0,
+    433.5
+   ],
+   [
+    1179.0,
+    433.5
+   ],
+   [
+    1180.0,
+    433.5
+   ],
+   [
+    1181.0,
+    434.5
+   ],
+   [
+    1182.0,
+    434.5
+   ],
+   [
+    1183.0,
+    435.5
+   ],
+   [
+    1184.0,
+    435.5
+   ],
+   [
+    1185.0,
+    435.5
+   ],
+   [
+    1186.0,
+    436.5
+   ],
+   [
+    1187.0,
+    437.5
+   ],
+   [
+    1188.0,
+    438.5
+   ],
+   [
+    1189.0,
+    439.5
+   ],
+   [
+    1190.0,
+    439.5
+   ],
+   [
+    1191.0,
+    439.5
+   ],
+   [
+    1192.0,
+    438.5
+   ],
+   [
+    1193.0,
+    438.5
+   ],
+   [
+    1194.0,
+    438.5
+   ],
+   [
+    1195.0,
+    438.5
+   ],
+   [
+    1196.0,
+    437.5
+   ],
+   [
+    1197.0,
+    435.5
+   ],
+   [
+    1198.0,
+    435.5
+   ]
+  ],
+  "front_excluded_raw_dive_samples": [
+   {
+    "u": -0.034522,
+    "z": 0.913059,
+    "artwork_px_adopted_reg": [
+     1145.0,
+     424.5
+    ],
+    "ground": "Iris-rim dive (rev12 exclusion)."
+   },
+   {
+    "u": -0.034202,
+    "z": 0.911777,
+    "artwork_px_adopted_reg": [
+     1146.0,
+     428.5
+    ],
+    "ground": "Iris-rim dive (rev12 exclusion)."
+   },
+   {
+    "u": -0.033881,
+    "z": 0.911777,
+    "artwork_px_adopted_reg": [
+     1147.0,
+     428.5
+    ],
+    "ground": "Iris-rim dive (rev12 exclusion)."
+   }
+  ],
+  "side_raw_columns": [
+   {
+    "x": 1369,
+    "bot": 421,
+    "below": "wedge",
+    "depth": 0.01938,
+    "z": 0.91019
+   },
+   {
+    "x": 1370,
+    "bot": 422,
+    "below": "wedge",
+    "depth": 0.01971,
+    "z": 0.90987
+   },
+   {
+    "x": 1371,
+    "bot": 424,
+    "below": "wedge",
+    "depth": 0.02003,
+    "z": 0.90923
+   },
+   {
+    "x": 1372,
+    "bot": 427,
+    "below": "skin",
+    "depth": 0.02035,
+    "z": 0.90827
+   },
+   {
+    "x": 1373,
+    "bot": 431,
+    "below": "wedge",
+    "depth": 0.02067,
+    "z": 0.90698
+   },
+   {
+    "x": 1374,
+    "bot": 436,
+    "below": "wedge",
+    "depth": 0.02099,
+    "z": 0.90538
+   },
+   {
+    "x": 1375,
+    "bot": 439,
+    "below": "wedge",
+    "depth": 0.02131,
+    "z": 0.90442
+   },
+   {
+    "x": 1376,
+    "bot": 442,
+    "below": "wedge",
+    "depth": 0.02163,
+    "z": 0.90346
+   },
+   {
+    "x": 1377,
+    "bot": 445,
+    "below": "wedge",
+    "depth": 0.02195,
+    "z": 0.9025
+   },
+   {
+    "x": 1378,
+    "bot": 447,
+    "below": "wedge",
+    "depth": 0.02227,
+    "z": 0.90186
+   },
+   {
+    "x": 1379,
+    "bot": 450,
+    "below": "wedge",
+    "depth": 0.02259,
+    "z": 0.90089
+   },
+   {
+    "x": 1380,
+    "bot": 434,
+    "below": "skin",
+    "depth": 0.02291,
+    "z": 0.90602
+   },
+   {
+    "x": 1381,
+    "bot": 425,
+    "below": "skin",
+    "depth": 0.02323,
+    "z": 0.90891
+   },
+   {
+    "x": 1382,
+    "bot": 424,
+    "below": "skin",
+    "depth": 0.02355,
+    "z": 0.90923
+   },
+   {
+    "x": 1383,
+    "bot": 424,
+    "below": "other",
+    "depth": 0.02387,
+    "z": 0.90923
+   },
+   {
+    "x": 1384,
+    "bot": 424,
+    "below": "other",
+    "depth": 0.02419,
+    "z": 0.90923
+   },
+   {
+    "x": 1385,
+    "bot": 423,
+    "below": "other",
+    "depth": 0.02451,
+    "z": 0.90955
+   },
+   {
+    "x": 1386,
+    "bot": 423,
+    "below": "other",
+    "depth": 0.02483,
+    "z": 0.90955
+   },
+   {
+    "x": 1387,
+    "bot": 423,
+    "below": "other",
+    "depth": 0.02515,
+    "z": 0.90955
+   },
+   {
+    "x": 1388,
+    "bot": 423,
+    "below": "other",
+    "depth": 0.02547,
+    "z": 0.90955
+   },
+   {
+    "x": 1389,
+    "bot": 423,
+    "below": "other",
+    "depth": 0.0258,
+    "z": 0.90955
+   },
+   {
+    "x": 1390,
+    "bot": 423,
+    "below": "other",
+    "depth": 0.02612,
+    "z": 0.90955
+   },
+   {
+    "x": 1391,
+    "bot": 423,
+    "below": "other",
+    "depth": 0.02644,
+    "z": 0.90955
+   },
+   {
+    "x": 1392,
+    "bot": 424,
+    "below": "dark",
+    "depth": 0.02676,
+    "z": 0.90923
+   },
+   {
+    "x": 1393,
+    "bot": 431,
+    "below": "iris",
+    "depth": 0.02708,
+    "z": 0.90698
+   },
+   {
+    "x": 1394,
+    "bot": 429,
+    "below": "iris",
+    "depth": 0.0274,
+    "z": 0.90763
+   },
+   {
+    "x": 1395,
+    "bot": 426,
+    "below": "dark",
+    "depth": 0.02772,
+    "z": 0.90859
+   },
+   {
+    "x": 1396,
+    "bot": 425,
+    "below": "dark",
+    "depth": 0.02804,
+    "z": 0.90891
+   },
+   {
+    "x": 1397,
+    "bot": 425,
+    "below": "iris",
+    "depth": 0.02836,
+    "z": 0.90891
+   },
+   {
+    "x": 1398,
+    "bot": 426,
+    "below": "iris",
+    "depth": 0.02868,
+    "z": 0.90859
+   },
+   {
+    "x": 1399,
+    "bot": 439,
+    "below": "wedge",
+    "depth": 0.029,
+    "z": 0.90442
+   },
+   {
+    "x": 1400,
+    "bot": 435,
+    "below": "wedge",
+    "depth": 0.02932,
+    "z": 0.9057
+   },
+   {
+    "x": 1401,
+    "bot": 424,
+    "below": "wedge",
+    "depth": 0.02964,
+    "z": 0.90923
+   },
+   {
+    "x": 1402,
+    "bot": 424,
+    "below": "wedge",
+    "depth": 0.02996,
+    "z": 0.90923
+   },
+   {
+    "x": 1403,
+    "bot": 425,
+    "below": "wedge",
+    "depth": 0.03028,
+    "z": 0.90891
+   },
+   {
+    "x": 1404,
+    "bot": 426,
+    "below": "wedge",
+    "depth": 0.0306,
+    "z": 0.90859
+   },
+   {
+    "x": 1405,
+    "bot": 428,
+    "below": "wedge",
+    "depth": 0.03092,
+    "z": 0.90795
+   },
+   {
+    "x": 1406,
+    "bot": 429,
+    "below": "wedge",
+    "depth": 0.03124,
+    "z": 0.90763
+   },
+   {
+    "x": 1407,
+    "bot": 430,
+    "below": "wedge",
+    "depth": 0.03156,
+    "z": 0.9073
+   },
+   {
+    "x": 1408,
+    "bot": 431,
+    "below": "wedge",
+    "depth": 0.03188,
+    "z": 0.90698
+   },
+   {
+    "x": 1409,
+    "bot": 432,
+    "below": "wedge",
+    "depth": 0.03221,
+    "z": 0.90666
+   },
+   {
+    "x": 1410,
+    "bot": 434,
+    "below": "wedge",
+    "depth": 0.03253,
+    "z": 0.90602
+   },
+   {
+    "x": 1411,
+    "bot": 435,
+    "below": "wedge",
+    "depth": 0.03285,
+    "z": 0.9057
+   },
+   {
+    "x": 1412,
+    "bot": 436,
+    "below": "wedge",
+    "depth": 0.03317,
+    "z": 0.90538
+   },
+   {
+    "x": 1413,
+    "bot": 422,
+    "below": "skin",
+    "depth": 0.03349,
+    "z": 0.90987
+   },
+   {
+    "x": 1415,
+    "bot": 556,
+    "below": "wedge",
+    "depth": 0.03413,
+    "z": 0.86692
+   },
+   {
+    "x": 1416,
+    "bot": 415,
+    "below": "wedge",
+    "depth": 0.03445,
+    "z": 0.91211
+   },
+   {
+    "x": 1426,
+    "bot": 450,
+    "below": "skin",
+    "depth": 0.03765,
+    "z": 0.90089
+   },
+   {
+    "x": 1427,
+    "bot": 455,
+    "below": "wedge",
+    "depth": 0.03797,
+    "z": 0.89929
+   },
+   {
+    "x": 1428,
+    "bot": 458,
+    "below": "wedge",
+    "depth": 0.0383,
+    "z": 0.89833
+   },
+   {
+    "x": 1429,
+    "bot": 439,
+    "below": "wedge",
+    "depth": 0.03862,
+    "z": 0.90442
+   },
+   {
+    "x": 1430,
+    "bot": 531,
+    "below": "skin",
+    "depth": 0.03894,
+    "z": 0.87493
+   },
+   {
+    "x": 1431,
+    "bot": 540,
+    "below": "wedge",
+    "depth": 0.03926,
+    "z": 0.87205
+   },
+   {
+    "x": 1432,
+    "bot": 429,
+    "below": "wedge",
+    "depth": 0.03958,
+    "z": 0.90763
+   },
+   {
+    "x": 1433,
+    "bot": 427,
+    "below": "wedge",
+    "depth": 0.0399,
+    "z": 0.90827
+   },
+   {
+    "x": 1434,
+    "bot": 423,
+    "below": "wedge",
+    "depth": 0.04022,
+    "z": 0.90955
+   },
+   {
+    "x": 1435,
+    "bot": 420,
+    "below": "wedge",
+    "depth": 0.04054,
+    "z": 0.91051
+   },
+   {
+    "x": 1436,
+    "bot": 418,
+    "below": "wedge",
+    "depth": 0.04086,
+    "z": 0.91115
+   },
+   {
+    "x": 1437,
+    "bot": 415,
+    "below": "wedge",
+    "depth": 0.04118,
+    "z": 0.91211
+   },
+   {
+    "x": 1438,
+    "bot": 412,
+    "below": "wedge",
+    "depth": 0.0415,
+    "z": 0.91307
+   },
+   {
+    "x": 1439,
+    "bot": 410,
+    "below": "wedge",
+    "depth": 0.04182,
+    "z": 0.91371
+   },
+   {
+    "x": 1440,
+    "bot": 407,
+    "below": "wedge",
+    "depth": 0.04214,
+    "z": 0.91468
+   },
+   {
+    "x": 1441,
+    "bot": 405,
+    "below": "wedge",
+    "depth": 0.04246,
+    "z": 0.91532
+   },
+   {
+    "x": 1442,
+    "bot": 402,
+    "below": "wedge",
+    "depth": 0.04278,
+    "z": 0.91628
+   },
+   {
+    "x": 1443,
+    "bot": 399,
+    "below": "wedge",
+    "depth": 0.0431,
+    "z": 0.91724
+   },
+   {
+    "x": 1444,
+    "bot": 397,
+    "below": "wedge",
+    "depth": 0.04342,
+    "z": 0.91788
+   },
+   {
+    "x": 1445,
+    "bot": 394,
+    "below": "wedge",
+    "depth": 0.04374,
+    "z": 0.91884
+   },
+   {
+    "x": 1446,
+    "bot": 391,
+    "below": "wedge",
+    "depth": 0.04406,
+    "z": 0.9198
+   },
+   {
+    "x": 1447,
+    "bot": 388,
+    "below": "wedge",
+    "depth": 0.04438,
+    "z": 0.92077
+   },
+   {
+    "x": 1448,
+    "bot": 386,
+    "below": "wedge",
+    "depth": 0.04471,
+    "z": 0.92141
+   },
+   {
+    "x": 1449,
+    "bot": 382,
+    "below": "wedge",
+    "depth": 0.04503,
+    "z": 0.92269
+   }
+  ],
+  "side_raw_note": "rev10 per-column scan of the sideR artwork (x = artwork column px 1363-1425+, bot = band lower-edge row, below = class of the region under the edge, depth/z_old derived under the old registration).",
+  "side_adopted_rev12_clean_depthz": [
+   [
+    0.02291064102564101,
+    0.9100122435897435
+   ],
+   [
+    0.02323115384615383,
+    0.9128968589743589
+   ],
+   [
+    0.023551666666666648,
+    0.9132173717948717
+   ],
+   [
+    0.02387217948717947,
+    0.9132173717948717
+   ],
+   [
+    0.02419269230769229,
+    0.9132173717948717
+   ],
+   [
+    0.02451320512820511,
+    0.9135378846153845
+   ],
+   [
+    0.024833717948717932,
+    0.9135378846153845
+   ],
+   [
+    0.02515423076923075,
+    0.9135378846153845
+   ],
+   [
+    0.02547474358974357,
+    0.9135378846153845
+   ],
+   [
+    0.025795256410256394,
+    0.9135378846153845
+   ],
+   [
+    0.026115769230769213,
+    0.9135378846153845
+   ],
+   [
+    0.026436282051282033,
+    0.9135378846153845
+   ],
+   [
+    0.026756794871794855,
+    0.9132173717948717
+   ],
+   [
+    0.027718333333333317,
+    0.9125763461538461
+   ],
+   [
+    0.028038846153846136,
+    0.9128968589743589
+   ],
+   [
+    0.028359358974358956,
+    0.9128968589743589
+   ],
+   [
+    0.02867987179487178,
+    0.9125763461538461
+   ]
+  ],
+  "side_adopted_rev12_clean_px": [
+   [
+    1380.0,
+    434.0
+   ],
+   [
+    1381.0,
+    425.0
+   ],
+   [
+    1382.0,
+    424.0
+   ],
+   [
+    1383.0,
+    424.0
+   ],
+   [
+    1384.0,
+    424.0
+   ],
+   [
+    1385.0,
+    423.0
+   ],
+   [
+    1386.0,
+    423.0
+   ],
+   [
+    1387.0,
+    423.0
+   ],
+   [
+    1388.0,
+    423.0
+   ],
+   [
+    1389.0,
+    423.0
+   ],
+   [
+    1390.0,
+    423.0
+   ],
+   [
+    1391.0,
+    423.0
+   ],
+   [
+    1392.0,
+    424.0
+   ],
+   [
+    1395.0,
+    426.0
+   ],
+   [
+    1396.0,
+    425.0
+   ],
+   [
+    1397.0,
+    425.0
+   ],
+   [
+    1398.0,
+    426.0
+   ]
+  ],
+  "side_adopted_rev13_extended_depthz": [
+   [
+    0.02323115384615383,
+    0.9128968589743589
+   ],
+   [
+    0.023551666666666648,
+    0.9132173717948717
+   ],
+   [
+    0.02387217948717947,
+    0.9132173717948717
+   ],
+   [
+    0.02419269230769229,
+    0.9132173717948717
+   ],
+   [
+    0.02451320512820511,
+    0.9135378846153845
+   ],
+   [
+    0.024833717948717932,
+    0.9135378846153845
+   ],
+   [
+    0.02515423076923075,
+    0.9135378846153845
+   ],
+   [
+    0.02547474358974357,
+    0.9135378846153845
+   ],
+   [
+    0.025795256410256394,
+    0.9135378846153845
+   ],
+   [
+    0.026115769230769213,
+    0.9135378846153845
+   ],
+   [
+    0.026436282051282033,
+    0.9135378846153845
+   ],
+   [
+    0.026756794871794855,
+    0.9132173717948717
+   ],
+   [
+    0.027718333333333317,
+    0.9125763461538461
+   ],
+   [
+    0.028038846153846136,
+    0.9128968589743589
+   ],
+   [
+    0.028359358974358956,
+    0.9128968589743589
+   ],
+   [
+    0.02867987179487178,
+    0.9125763461538461
+   ],
+   [
+    0.02964141025641024,
+    0.9132173717948717
+   ],
+   [
+    0.02996192307692306,
+    0.9132173717948717
+   ],
+   [
+    0.03028243589743588,
+    0.9128968589743589
+   ],
+   [
+    0.030602948717948702,
+    0.9125763461538461
+   ],
+   [
+    0.03092346153846152,
+    0.9119353205128204
+   ],
+   [
+    0.03124397435897434,
+    0.9116148076923076
+   ],
+   [
+    0.03156448717948716,
+    0.9112942948717948
+   ],
+   [
+    0.03188499999999998,
+    0.910973782051282
+   ],
+   [
+    0.0322055128205128,
+    0.9106532692307692
+   ],
+   [
+    0.03252602564102562,
+    0.9100122435897435
+   ],
+   [
+    0.03284653846153844,
+    0.9096917307692307
+   ],
+   [
+    0.03316705128205127,
+    0.9093712179487179
+   ]
+  ],
+  "side_adopted_rev13_extended_px": [
+   [
+    1381.0,
+    425.0
+   ],
+   [
+    1382.0,
+    424.0
+   ],
+   [
+    1383.0,
+    424.0
+   ],
+   [
+    1384.0,
+    424.0
+   ],
+   [
+    1385.0,
+    423.0
+   ],
+   [
+    1386.0,
+    423.0
+   ],
+   [
+    1387.0,
+    423.0
+   ],
+   [
+    1388.0,
+    423.0
+   ],
+   [
+    1389.0,
+    423.0
+   ],
+   [
+    1390.0,
+    423.0
+   ],
+   [
+    1391.0,
+    423.0
+   ],
+   [
+    1392.0,
+    424.0
+   ],
+   [
+    1395.0,
+    426.0
+   ],
+   [
+    1396.0,
+    425.0
+   ],
+   [
+    1397.0,
+    425.0
+   ],
+   [
+    1398.0,
+    426.0
+   ],
+   [
+    1401.0,
+    424.0
+   ],
+   [
+    1402.0,
+    424.0
+   ],
+   [
+    1403.0,
+    425.0
+   ],
+   [
+    1404.0,
+    426.0
+   ],
+   [
+    1405.0,
+    428.0
+   ],
+   [
+    1406.0,
+    429.0
+   ],
+   [
+    1407.0,
+    430.0
+   ],
+   [
+    1408.0,
+    431.0
+   ],
+   [
+    1409.0,
+    432.0
+   ],
+   [
+    1410.0,
+    434.0
+   ],
+   [
+    1411.0,
+    435.0
+   ],
+   [
+    1412.0,
+    436.0
+   ]
+  ],
+  "visible_intervals": {
+   "front": "u in [-0.03904, -0.01592] (artwork px 1131-1203): band lower edge against sclera/iris. Outside: hidden design extensions (temporal under the band wrap, nasal under the band end).",
+   "side": "artwork px 1381-1412 (depth 0.02323-0.03317): the band continuous lower edge. px 1413-1418 fringe strokes only; px 1419+ nothing. v9/v10 project beyond 1412 (designed extension, side-unmeasured)."
+  }
+ },
+ "evidence_saved_geometry": {
+  "note": "Read back from the SAVED working/character_rebase.blend (rev13 output) in a background Blender process during rev14; full float precision as stored (float32). Object Rim_R_upper, identity transform, Scene Collection.",
+  "vertices_full_precision": [
+   [
+    -0.047339990735054016,
+    -0.020000001415610313,
+    0.9131700396537781
+   ],
+   [
+    -0.04417999088764191,
+    -0.022299999371170998,
+    0.9132599830627441
+   ],
+   [
+    -0.04085998982191086,
+    -0.02460000105202198,
+    0.9128299951553345
+   ],
+   [
+    -0.03797999024391174,
+    -0.026019999757409096,
+    0.9124999642372131
+   ],
+   [
+    -0.03471999242901802,
+    -0.027309998869895935,
+    0.9124999642372131
+   ],
+   [
+    -0.031669992953538895,
+    -0.029259998351335526,
+    0.9119499921798706
+   ],
+   [
+    -0.027939992025494576,
+    -0.03083999827504158,
+    0.9120100140571594
+   ],
+   [
+    -0.024459991604089737,
+    -0.03229999914765358,
+    0.9105100035667419
+   ],
+   [
+    -0.021129991859197617,
+    -0.03316999971866608,
+    0.9089599847793579
+   ],
+   [
+    -0.017559992149472237,
+    -0.033319998532533646,
+    0.9088799953460693
+   ],
+   [
+    -0.014009992592036724,
+    -0.03359999880194664,
+    0.9077699780464172
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "counts_vertices_edges_faces": [
+   11,
+   10,
+   0
   ]
+ },
+ "evidence_edge_audit_conditions": {
+  "intersection_test": {
+   "method": "EXACT segment-triangle intersection (Moller-Trumbore) - not sampling. For each of the 10 rim edges, candidate triangles were collected from AABBs expanded by +-1.5 mm around the edge; every candidate was tested exactly.",
+   "scope": "The ORIGINAL MAIN MESH only (object b3009adc_9469_426a_a5c4_db407b27e1d3, all three material slots: slot 0 = body primitive0 (18,665 faces, the protected surface), slots 1/2 = the two V65 eye-patch primitives), at the AUTHORED state (Basis + OpenContour_R/L shape keys at value 1.0, A-pose). The separate eye parts (iris/sclera shell, lashes, eyelids) were NOT in the intersection scope; they were in the occlusion scope below.",
+   "result": "0 intersections on all 10 edges."
+  },
+  "min_distances": {
+   "method": "Edges e0-e6 and e9: exact segment-triangle distance over the same AABB candidates. Edges e7/e8: SAMPLING APPROXIMATION (dense BVH nearest, 101 samples per edge) because no candidate triangles exist within +-1.5 mm (the edges float further than that from the main mesh); values 4.225 / 3.356 mm are therefore lower bounds accurate to the sampling step (~0.03 mm).",
+   "vertex_signed_distances": "BVH nearest point on the main mesh + sign from the hit face normal; all 11 positive (outside)."
+  },
+  "occlusion_test_scope": "Rays from the side camera side against world-space BVHs of FIVE original parts at authored values: main mesh, V52 iris/sclera shell (R), Stylized_upper_lash_0, Eyelid_R_upper, Eyelid_R_lower. Result: no occluder before any vertex or edge sample (21 samples per edge), for the rev12 and rev13 chains. This establishes visibility against the CURRENT parts only; the parts are scheduled for later revision, so future occlusion is NOT proven (per GPT rev14 note).",
+  "gpt_independent_check_noted": "GPT separately reported 0 intersections for the 10 edges (rounded coordinates) against the 9 visible meshes of the static scene; that scope is GPT's and is distinct from the main-mesh scope above."
+ },
+ "evidence_protection_diff_conditions": {
+  "compared_files": "Restart checkpoint (rev12 output blend, SHA 71893bb3...) vs the saved rev13 output blend (SHA 5c9d605d...), both read in background Blender processes.",
+  "compared_items": "For EVERY object: vertex-coordinate multiset hash (order-invariant, so Edit-Mode storage permutation cannot fake a difference) AND ordered hash; object transforms and visibility flags; material slot assignments; shape-key block values; vertex-group membership counts; actions; images. Plus scene-level authored state (main OpenContour_R/L = 1.0, shells dir0_fraction25 = 0.16666667, original lash/eyelid OpenContour = 1.0).",
+  "result": "The ONLY difference is Rim_R_upper's 11 vertex coordinates. REF_front/REF_sideR positions and the sideR viewport-visibility flag differ from the rev11-era state but were already part of the rev12 return (restart state), not of rev13."
+ },
+ "old_definition_reconciliation": {
+  "question": "GPT noted: rev13 re-measured the rev12 chain under the rev12 (old) definition as side chain->trace 0.427 mm, while rev12 originally reported 0.614 mm. Are the conditions reconcilable?",
+  "answer": "YES - fully reconciled. The rev12 published values are EXACTLY reproducible: re-running the preserved rev12 code (diag12/final_eval.py + eval12.py) on the preserved rev12 chain and traces_new.json reproduced the published final_eval.json bit-for-bit (front 0.503/0.636, side 0.614/0.634). The chain and trace inputs in both computations are identical; the difference is the evaluator implementation, decomposed below.",
+  "decomposition_side_c2t_rev12_chain": {
+   "A_rev12_pipeline_sparse_clip_point_to_segment": 0.614,
+   "B_dense_clip_point_to_segment": 0.412,
+   "C_sparse_clip_point_to_point_0.2mm": 0.629,
+   "D_rev13_evaluator_dense_clip_point_to_point": 0.427,
+   "clip_density_factor_mm": "+0.202 (A-B and C-D agree)",
+   "distance_type_factor_mm": "-0.015 (point-to-segment reads slightly lower than point-to-point, as expected)",
+   "mechanism": "rev12 clip() keeps only 5 anchor points per chain segment (23 anchors inside the side span); sample() then resamples that sparse polyline into 35 chain samples. The dense clip keeps 179 points -> 179 samples. The chain stretch with the largest trace distance (the v2->v3 rise below the trace plateau, ~1.3-1.5 mm) therefore carries roughly 5x the weight in the sparse mean. No point leaves the true chain in either computation; only the sampling weights along the chain differ."
+  },
+  "other_directions": "Front c2t: 0.503 (rev12 pipeline) vs 0.516 (rev13 evaluator) - difference 0.013 mm, distance type only (no clip involved on the front). Side t2c: 0.634 vs 0.641 - 0.007 mm (rev12 measured trace->FULL unclipped chain polyline; rev13 evaluator trace->clipped chain samples). Front t2c: 0.636 vs 0.645.",
+  "cross_check_rev13_chain_under_rev12_pipeline": {
+   "front_c2t_t2c_mm": [
+    0.52,
+    0.834
+   ],
+   "side_c2t_t2c_mm": [
+    0.531,
+    0.973
+   ],
+   "note": "Under the ORIGINAL rev12 evaluator, the rev13 chain reads front 0.520/0.834 and side 0.531/0.973 - consistent with the rev13 evaluator's rev12-definition figures (0.531/0.839, 0.575/0.973) within the same condition differences (t2c identical to 0.001-0.005 mm)."
+  },
+  "conclusion": "No measurement was fabricated and no boundary or denominator was changed to lower an error. The two figure sets are the same quantity under two documented evaluator conditions; the primary rev13 definitions (visible front interval, extended side interval) are unaffected by this reconciliation."
+ }
 }

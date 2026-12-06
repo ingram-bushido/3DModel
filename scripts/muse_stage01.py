@@ -2092,3 +2092,110 @@ for sect in ('actions', 'images'):
 print('PROTECT-DIFF DONE')
 
 # ----- end diag13/protect13.py -----
+
+# ================= STAGE01 rev14 (evidence only: old-definition reconciliation + full-precision dump) =================
+
+# ----- diag13/reconcile14.py (rev14) -----
+import json, math, sys
+sys.path.insert(0, '/home/hatch/workspace/3dmodel_setup/s07/diag12')
+from eval12 import sample as sample12, d2seg, clip as clip12, trS
+import numpy as np
+OLD = [(-0.04734,-0.02000,0.91338),(-0.04418,-0.02307,0.91147),(-0.04086,-0.02371,0.91081),
+       (-0.03798,-0.02602,0.91310),(-0.03472,-0.02731,0.91288),(-0.03167,-0.02846,0.91280),
+       (-0.02794,-0.02924,0.91280),(-0.02446,-0.02884,0.91051),(-0.02113,-0.02896,0.90896),
+       (-0.01756,-0.02997,0.90888),(-0.01401,-0.03200,0.90777)]
+chS = [(-c[1], c[2]) for c in OLD]
+def sample_np(pts, step=0.0002):
+    out = []
+    for i in range(len(pts) - 1):
+        a, b = np.array(pts[i]), np.array(pts[i+1])
+        L = np.linalg.norm(b - a); n = max(1, int(L / step))
+        for k in range(n): out.append(a + (b - a) * (k / n))
+    out.append(np.array(pts[-1])); return out
+def clip_dense(chain2, lo, hi):
+    out = []
+    for i in range(len(chain2) - 1):
+        a, b = chain2[i], chain2[i+1]
+        for t in np.linspace(0, 1, 41):
+            p = (a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t)
+            if lo - 1e-9 <= p[0] <= hi + 1e-9: out.append(p)
+    return out
+def c2t_ptseg(chain_pts, trace):
+    ds = [min(d2seg(pt, trace[i], trace[i+1]) for i in range(len(trace) - 1)) for pt in sample12(chain_pts)]
+    return sum(ds) / len(ds) * 1000
+def c2t_ptpt(chain_pts, trace):
+    cs = sample_np(chain_pts); ts = sample_np(trace)
+    ds = [min(np.linalg.norm(p - q) for q in ts) for p in cs]
+    return float(np.mean(ds)) * 1000
+lo, hi = trS[0][0], trS[-1][0]
+cv_sparse = clip12(chS, lo, hi)
+cv_dense = clip_dense(chS, lo, hi)
+print('clip points: sparse %d, dense %d' % (len(cv_sparse), len(cv_dense)))
+print('A rev12 exact (sparse clip + point-to-segment): %.3f' % c2t_ptseg(cv_sparse, trS))
+print('B dense clip + point-to-segment:                %.3f' % c2t_ptseg(cv_dense, trS))
+print('C sparse clip + point-to-point(0.2mm):          %.3f' % c2t_ptpt(cv_sparse, trS))
+print('D dense clip + point-to-point(0.2mm) [rev13]:   %.3f' % c2t_ptpt(cv_dense, trS))
+# where do A and D differ most? per-sample distances under A
+dsA = [(pt, min(d2seg(pt, trS[i], trS[i+1]) for i in range(len(trS) - 1))) for pt in sample12(cv_sparse)]
+dsA.sort(key=lambda x: -x[1])
+print('largest A distances:', [(tuple(round(v, 5) for v in p), round(d * 1000, 2)) for p, d in dsA[:5]])
+
+# ----- end diag13/reconcile14.py -----
+
+# ----- diag13/reconcile14b.py (rev14) -----
+import json, sys
+sys.path.insert(0, '/home/hatch/workspace/3dmodel_setup/s07/diag12')
+from eval12 import sample, d2seg, bidir, clip, trF, trS, W
+NEW = [(-0.04734,-0.02000,0.91317),(-0.04418,-0.02230,0.91326),(-0.04086,-0.02460,0.91283),
+       (-0.03798,-0.02602,0.91250),(-0.03472,-0.02731,0.91250),(-0.03167,-0.02926,0.91195),
+       (-0.02794,-0.03084,0.91201),(-0.02446,-0.03230,0.91051),(-0.02113,-0.03317,0.90896),
+       (-0.01756,-0.03332,0.90888),(-0.01401,-0.03360,0.90777)]
+OLD = [(-0.04734,-0.02000,0.91338),(-0.04418,-0.02307,0.91147),(-0.04086,-0.02371,0.91081),
+       (-0.03798,-0.02602,0.91310),(-0.03472,-0.02731,0.91288),(-0.03167,-0.02846,0.91280),
+       (-0.02794,-0.02924,0.91280),(-0.02446,-0.02884,0.91051),(-0.02113,-0.02896,0.90896),
+       (-0.01756,-0.02997,0.90888),(-0.01401,-0.03200,0.90777)]
+def full12(chain, label):
+    chF = [(c[0], c[2]) for c in chain]
+    a = bidir(chF, trF); b = bidir(trF, chF)
+    chS = [(-c[1], c[2]) for c in chain]
+    cv = clip(chS, trS[0][0], trS[-1][0])
+    a2 = bidir(cv, trS); b2 = bidir(trS, chS)
+    print('%s [rev12 pipeline] FRONT c2t %.3f t2c %.3f | SIDE c2t %.3f t2c %.3f' %
+          (label, sum(a)/len(a)*1000, sum(b)/len(b)*1000, sum(a2)/len(a2)*1000, sum(b2)/len(b2)*1000))
+full12(OLD, 'rev12 chain')
+full12(NEW, 'rev13 chain')
+
+# ----- end diag13/reconcile14b.py -----
+
+# ----- diag13/reconcile14c.py (rev14) -----
+import sys
+sys.path.insert(0, '/home/hatch/workspace/3dmodel_setup/s07/diag12')
+from eval12 import sample, clip, trS
+OLDs = [(0.02000,0.91338),(0.02307,0.91147),(0.02371,0.91081),(0.02602,0.91310),(0.02731,0.91288),
+        (0.02846,0.91280),(0.02924,0.91280),(0.02884,0.91051),(0.02896,0.90896),(0.02997,0.90888),(0.03200,0.90777)]
+cv = clip(OLDs, trS[0][0], trS[-1][0])
+print('sparse clip anchors:', len(cv), '-> resampled points:', len(sample(cv)))
+import numpy as np
+def clip_dense(chain2, lo, hi):
+    out = []
+    for i in range(len(chain2) - 1):
+        a, b = chain2[i], chain2[i+1]
+        for t in np.linspace(0, 1, 41):
+            p = (a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t)
+            if lo - 1e-9 <= p[0] <= hi + 1e-9: out.append(p)
+    return out
+cvd = clip_dense(OLDs, trS[0][0], trS[-1][0])
+print('dense clip anchors:', len(cvd), '-> resampled points:', len(sample(cvd)))
+
+# ----- end diag13/reconcile14c.py -----
+
+# ----- diag13/dump_fullprec.py (rev14) -----
+import bpy, json
+bpy.ops.wm.open_mainfile(filepath='/home/hatch/workspace/3dmodel_setup/s07/prod_work.blend')
+rim = bpy.data.objects['Rim_R_upper']
+verts = [[float(v.co.x), float(v.co.y), float(v.co.z)] for v in rim.data.vertices]
+edges = [list(e.vertices) for e in rim.data.edges]
+print('FULLPREC ' + json.dumps({'verts': verts, 'edges': edges,
+      'counts': [len(rim.data.vertices), len(rim.data.edges), len(rim.data.polygons)]}))
+
+# ----- end diag13/dump_fullprec.py -----
