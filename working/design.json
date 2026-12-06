@@ -8640,14 +8640,12 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "Thickness and first pair of strands implemented, intermediate retained; stage01 incomplete",
-    "stage": "01-C/D partial thickness and first strand",
+    "status": "BLOCKED: revision 15 evidence correction accepted; revision 13 upper rim design retained; partial pass pending independent BLEND/protection verification",
+    "stage": "01 / R-UPPER-RIM-001",
     "baseline": {
-      "sha256": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
-      "bytes": 130485244,
-      "local": "/mnt/data/diagnostic_202612021717.glb",
-      "remote_planned": "working/diagnostic.glb",
-      "remote_binary_verified": false
+      "path": "original/model.glb",
+      "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+      "bytes": 117284996
     },
     "original": {
       "local": "/mnt/data/model.glb",
@@ -8661,155 +8659,77 @@
       "ph3_00087_.png": "04273b9e8fc4b114f2e0bb458bdc57d4b404cb2f9d6101f496288524534bb842"
     },
     "completed": [
-      "Connected base retained",
-      "-1 free edge rounded 8 quads; first temporal strand each side 3 quads; saved/reloaded and exact replay"
+      "Adopted rev11 vertical registration",
+      "Accepted rev13 upper rim shape design",
+      "Accepted rev15 evidence corrections",
+      "Independent bidirectional measurement within 2% on supplied intervals"
     ],
-    "next": "Resolve the registered profile temporal wing versus the protected temple cross-section at native row 18. Recheck the non-eye registration using nose and cranium landmarks before changing a drawing transform or the extent of editable facial skin. Keep the current fixed registration until that design decision.",
-    "sequence": [
-      "root patch",
-      "main band central section",
-      "extend toward nasal corner",
-      "extend toward outer corner",
-      "local thickness by section",
-      "each tapered strand independently",
-      "whole-eye integration",
-      "static qualification"
-    ],
+    "next": "Only resume independent saved BLEND and protection comparison when both existing checkpoints can be safely received. No new Muse task; no geometry edits.",
     "working_checkpoint": {
-      "fixed_path": "working/diagnostic.glb",
-      "local_sha256": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
-      "bytes": 130654784,
-      "remote_binary_verified": true,
-      "remote_replay_code": "scripts/replay_lash_detail.py",
-      "remote_replay_blob": "613a37f34b7d74ada08db73f07d7b8478198f1c4"
+      "branch": "muse-work",
+      "result_commit": "ad76e93",
+      "result_path": "working/muse_result.json",
+      "result_blob": "dc62a623ba0d229fa913943de93ce5644ecd553b",
+      "fixed_path": "working/character_rebase.blend",
+      "shape_commit": "0e56789",
+      "sha256": "5c9d605df11816019e4e73c9c12c0f47dab753d8f1cbf5616a37351331b70e45",
+      "bytes": 11826444,
+      "remote_lfs_pointer_verified": true,
+      "remote_binary_verified_by_gpt": false,
+      "remote_binary_verified_by_muse_report": true,
+      "protection_comparison": {
+        "commit": "06d5493",
+        "sha256": "71893bb351cd6d21b3d89687b8a7d924b1291a1e7690192865a17a6b6dcb5ab5",
+        "bytes": 11822979
+      }
     },
-    "last_local_artifacts": {
-      "working/comparison.png": "4cc6421e0de304fd6ef2fe549a1f95ce3576dc0b8d7581a4de2493672e7f6d51",
-      "working/report.json": "4de780a47e7e83fb0a756ae1b2f8a7f8e422c7c5cc99ba06eec9ae7665929cca",
-      "scripts/lash_attachment_audit.py": "78852b2e9aee3b35800141ce3fb42226f6b8e0e8a7d59a5cd58806d5d33442c0"
-    },
-    "resume": "Open working/character.blend. Validation and reproduction commands in README.",
-    "blockers": "Thickness is local open return, not full solidification. Strand remains provisional; extra dark pixels in both front and side and +1 IoU regression. Side top MAE increases on changed comparable column sets. Do not adopt as final appearance. Normals/UV/weights/morphs copied from corresponding existing vertices; motion, final thickness, 38-direction and UE5 not verified. Baseline binary and GLB/PNG/full build script not transferred; exact replay saved.",
+    "resume": "Follow current working/task.md; stopped pending independent verification. Do not repeat completed measurements or render review.",
+    "blockers": "GPT has not received saved BLEND entities. Protection difference not independently verified. No safe transfer route currently established. Partial pass withheld; downstream work prohibited.",
     "last_result": {
-      "status": "Thickness and first pair of strands implemented, intermediate retained; stage01 incomplete",
-      "previous_sha": "f0804abbde373d0b7261c66e1eff6f28680059e5154234113cb77210d4179677",
-      "checkpoint_sha": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
-      "bytes": 130654784,
-      "baseline_sha": "3c3251aa223e50c475bf4ce78fadbaccbd900779e256bd3e9e870f46ed2ff290",
-      "implementation": "-1 central lip vertices 145..149: add two return rows, 10 vertices/8 quads, local rounding max rise .65px/backward .85px, not fully solidified. First temporal strand on each side attached to edge 96/97, 6 vertices/3 quads each, width factors .48/.20/.035, tip from front reference. Initial depth65.5 and edge94/95 produced overly projecting side tip, corrected root edge and used skin depth+0.6px at new vertices; final shape remains provisional.",
-      "per_side": {
-        "minus": {
-          "vertices": 167,
-          "quads": 122,
-          "added_vertices": 16,
-          "added_quads": 11
-        },
-        "plus": {
-          "vertices": 172,
-          "quads": 126,
-          "added_vertices": 6,
-          "added_quads": 3
-        }
-      },
-      "checks": "Saved/reloaded, predecessor BIN exact prefix, old positions and triangle indices exact, new contact/degenerate triangles zero, nonmanifold edges zero. At 0/45/90 both sides eye visible mask gain/loss and new background zero vs predecessor. Shared-index SAT pairs excluded.",
-      "metrics": {
-        "method": "4x CPU unlit, fixed legacy source registration, upper crop y<40 native px, x8..118 front/x8..74 profile, simple source dark color threshold vs visible patch ID; not exclusive lash mask, not directly comparable to previous ROI",
-        "columns": [
-          "sign",
-          "angle",
-          "iou_before",
-          "iou_after",
-          "top_mae_before",
-          "top_mae_after",
-          "excess_before",
-          "excess_after",
-          "comparable_cols_before",
-          "comparable_cols_after"
+      "revision": 15,
+      "front_samples": 61,
+      "side_samples": 28,
+      "denominator_mm": 33.334,
+      "front_mm": [
+        0.339493,
+        0.480913
+      ],
+      "side_mm": [
+        0.399191,
+        0.481103
+      ],
+      "front_pct": [
+        1.02,
+        1.44
+      ],
+      "side_pct": [
+        1.2,
+        1.44
+      ],
+      "registration": {
+        "scale": 3120,
+        "front": [
+          0,
+          1252.7096,
+          3273.2382
         ],
-        "values": [
-          [
-            -1,
-            0,
-            0.5984014209591474,
-            0.5953902996891678,
-            1.8420195439739413,
-            1.746742671009772,
-            44.4375,
-            54.5,
-            307,
-            307
-          ],
-          [
-            -1,
-            90,
-            0.19409949574772334,
-            0.19571888331711698,
-            6.9144736842105265,
-            8.380952380952381,
-            131,
-            135.625,
-            114,
-            126
-          ],
-          [
-            1,
-            0,
-            0.5551633907381488,
-            0.5530486329542705,
-            2.3856209150326797,
-            2.2849025974025974,
-            100.5,
-            106.6875,
-            306,
-            308
-          ],
-          [
-            1,
-            90,
-            0.23158464871556794,
-            0.2303548064342338,
-            6.269565217391304,
-            7.860236220472441,
-            108.3125,
-            112.625,
-            115,
-            127
-          ]
+        "sideL": [
+          90,
+          1183.4812,
+          3273.2382
+        ],
+        "sideR": [
+          -90,
+          1308.5188,
+          3273.2382
+        ],
+        "back": [
+          180,
+          1241.67008,
+          3264.2382
         ]
       },
-      "comparison_sha": "6354b989471bf5130f8b70fbc3a2990f1e686428ad9a4a0a4631761e34adf145",
-      "report_sha": "653f62d52f7f18fd472def571cf6ea26af0f9db4f9597aec5ef14508feb37a85",
-      "replay": {
-        "command": "OPENBLAS_NUM_THREADS=1 python scripts/replay_lash_detail.py PRIOR_GLB OUTPUT_GLB",
-        "script_sha256": "3c75026cff9d495622a6f8dd74d0c6cce017014a0ee95b061af9c396822d3315",
-        "script_blob": "613a37f34b7d74ada08db73f07d7b8478198f1c4",
-        "local_exact_replay": true,
-        "remote_blob_matches_local": true,
-        "requires": "Exact f0804abb... predecessor; baseline required for preceding chain."
-      },
-      "limitations": "Thickness is local open return, not full solidification. Strand remains provisional; extra dark pixels in both front and side and +1 IoU regression. Side top MAE increases on changed comparable column sets. Do not adopt as final appearance. Normals/UV/weights/morphs copied from corresponding existing vertices; motion, final thickness, 38-direction and UE5 not verified. Baseline binary and GLB/PNG/full build script not transferred; exact replay saved."
-    },
-    "blender_checkpoint": {
-      "stage": "01 static eyes",
-      "status": "Intermediate; fixed profile silhouette and protected temple cross-section conflict at the temporal lash wing",
-      "path": "working/character.blend",
-      "sha256": "0cebfeb8010634b8d530befe6304f45650a50b7b7d35e305d9bb8b0e54f65020",
-      "predecessor_commit": "ef6b685",
-      "predecessor_blend_sha256": "e780fcdbdc11ef8c7fa3d57a1df622e9848738e34790bf3c059e02fe2748307a",
-      "glb_input": "working/diagnostic.glb",
-      "glb_sha256": "c9708d245ef573248c0066a17f6fd186f6e3d6f912f13659f5dac61aa0f1bd0b",
-      "comparison_sha256": "3ace8dc02796f00400f8ca7c57dbdf84899b919134af4fc411996359abd2da5c",
-      "result": "Bilateral eyelid rims and white support edited as one opening; shared tilted iris reprojected onto the white and centered; independent quad upper bands, thin returns, tapered front and profile strands and skin attachment flanges.",
-      "next": "最優先は頬・こめかみを含む顔全体の形状復元。original/model.glbと最新working/character.blendを同条件で比較し、原本由来の皮膚構造を回復、編集を必要最小限の眼瞼領域に限定し、開口・白目・虹彩・まつ毛を再接続/修正。全顔のソリッド/セル調と原画重ね合わせで復元を確認し、工程01全体の実装を継続する。",
-      "resume": "Open working/character.blend. Validation and reproduction commands in README.",
-      "remote_verification": "9a0de0813e181a14de71377a8c9983519c4953d7 independently cloned from GitHub, working/character.blend separately pulled from LFS; BLEND and comparison.png matched local SHA-256. Retrieved BLEND reopened in Blender 5.1.2."
-    },
-    "current_static_eyes": {
-      "completed": "Bilateral eyelid rims and white support edited as one opening; shared tilted iris reprojected onto the white and centered; independent quad upper bands, thin returns, tapered front and profile strands and skin attachment flanges.",
-      "limits": "Intermediate; fixed profile silhouette and protected temple cross-section conflict at the temporal lash wing",
-      "report": "working/report.json / static_eye_checkpoint",
-      "report_sha256": "e6acaa495b9670d074c8583881ec8b287fcbb02d385d6cc803231f8cf378c8c8",
-      "next": "最優先は頬・こめかみを含む顔全体の形状復元。original/model.glbと最新working/character.blendを同条件で比較し、原本由来の皮膚構造を回復、編集を必要最小限の眼瞼領域に限定し、開口・白目・虹彩・まつ毛を再接続/修正。全顔のソリッド/セル調と原画重ね合わせで復元を確認し、工程01全体の実装を継続する。"
+      "limits": "Sampled intervals only; original static mesh check is not saved BLEND validation. Stage01 not passed."
     }
   },
   "codex_blender_handoff_dimensions": {
