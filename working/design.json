@@ -8640,7 +8640,7 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "BLOCKED: revision 15 evidence correction accepted; revision 13 upper rim design retained; partial pass pending independent BLEND/protection verification",
+    "status": "READY rev16: user-requested handoff of existing rev12/rev13 BLEND binaries only; partial pass pending independent verification",
     "stage": "01 / R-UPPER-RIM-001",
     "baseline": {
       "path": "original/model.glb",
@@ -8664,7 +8664,7 @@
       "Accepted rev15 evidence corrections",
       "Independent bidirectional measurement within 2% on supplied intervals"
     ],
-    "next": "Only resume independent saved BLEND and protection comparison when both existing checkpoints can be safely received. No new Muse task; no geometry edits.",
+    "next": "Muse attaches unchanged existing rev12 and rev13 BLEND files to user-facing chat, with identifiable filenames and verified sizes and SHA-256. No model or repository artifact changes.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ad76e93",
@@ -8683,7 +8683,7 @@
         "bytes": 11822979
       }
     },
-    "resume": "Follow current working/task.md; stopped pending independent verification. Do not repeat completed measurements or render review.",
+    "resume": "Follow revision 16 in working/task.md. After both files reach GPT, verify hashes and inspect available independent verification capabilities. No geometry work until partial pass.",
     "blockers": "GPT has not received saved BLEND entities. Protection difference not independently verified. No safe transfer route currently established. Partial pass withheld; downstream work prohibited.",
     "last_result": {
       "revision": 15,
