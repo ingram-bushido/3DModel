@@ -8640,7 +8640,7 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "READY rev16: user-requested handoff of existing rev12/rev13 BLEND binaries only; partial pass pending independent verification",
+    "status": "R-UPPER-RIM-001 partial pass; revision 17 R-LOWER-RIM-001 READY",
     "stage": "01 / R-UPPER-RIM-001",
     "baseline": {
       "path": "original/model.glb",
@@ -8662,9 +8662,10 @@
       "Adopted rev11 vertical registration",
       "Accepted rev13 upper rim shape design",
       "Accepted rev15 evidence corrections",
-      "Independent bidirectional measurement within 2% on supplied intervals"
+      "Independent bidirectional measurement within 2% on supplied intervals",
+      "Rev16 both BLEND entities received; SHA-256 matches; independent saved SDNA audit confirms upper rim geometry and protected data; upper rim partial pass"
     ],
-    "next": "Muse attaches unchanged existing rev12 and rev13 BLEND files to user-facing chat, with identifiable filenames and verified sizes and SHA-256. No model or repository artifact changes.",
+    "next": "GUI construct only Rim_R_lower, endpoints coincident with fixed accepted upper rim; no faces or welding. Follow revision 17.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ad76e93",
@@ -8675,16 +8676,18 @@
       "sha256": "5c9d605df11816019e4e73c9c12c0f47dab753d8f1cbf5616a37351331b70e45",
       "bytes": 11826444,
       "remote_lfs_pointer_verified": true,
-      "remote_binary_verified_by_gpt": false,
+      "remote_binary_verified_by_gpt": true,
       "remote_binary_verified_by_muse_report": true,
       "protection_comparison": {
         "commit": "06d5493",
         "sha256": "71893bb351cd6d21b3d89687b8a7d924b1291a1e7690192865a17a6b6dcb5ab5",
-        "bytes": 11822979
-      }
+        "bytes": 11822979,
+        "received_sha_verified": true
+      },
+      "verification_source": "User-uploaded files matched both remote LFS SHA-256; not direct remote binary download"
     },
-    "resume": "Follow revision 16 in working/task.md. After both files reach GPT, verify hashes and inspect available independent verification capabilities. No geometry work until partial pass.",
-    "blockers": "GPT has not received saved BLEND entities. Protection difference not independently verified. No safe transfer route currently established. Partial pass withheld; downstream work prohibited.",
+    "resume": "Open rev13 working/character_rebase.blend from muse-work; verify SHA-256 and execute current task.md.",
+    "blockers": "Previous binary transfer and independent stored-data verification resolved. No Blender executable in GPT environment; evaluated geometry and motion not independently executed. Future support, integration, and stage01 remain unpassed.",
     "last_result": {
       "revision": 15,
       "front_samples": 61,
@@ -8729,7 +8732,34 @@
           3264.2382
         ]
       },
-      "limits": "Sampled intervals only; original static mesh check is not saved BLEND validation. Stage01 not passed."
+      "limits": "Sampled intervals only; original static mesh check is not saved BLEND validation. Stage01 not passed.",
+      "saved_blend_audit": {
+        "method": "Zstandard decompression; BLENDER17-01v0501 32-byte BHead and SDNA parsing; group by ID, resolve temporary addresses within owner ID; compare serialized data and changed fields, distinguish ID session/recalc and runtime/GUI settings, resolve NLA address differences to same block indices",
+        "blocks_each": 73883,
+        "id_groups_each": 109,
+        "objects": 29,
+        "meshes": 13,
+        "bones": 67,
+        "keys": 9,
+        "materials": 11,
+        "images": 13,
+        "actions": 6,
+        "rim": {
+          "object": "Rim_R_upper",
+          "mesh": "MEPlane",
+          "counts": [
+            11,
+            10,
+            0
+          ],
+          "changed_vertices": 11,
+          "max_displacement_mm": 4.210001,
+          "connectivity_equal": true,
+          "texspace_metadata_changed": true
+        },
+        "protected_data_equal": true,
+        "limitations": "Saved bytes and SDNA only; no independent Blender evaluation. GUI and scene tool settings differ; session IDs/recalc and equivalent NLA pointers differ. Muse saved reload evidence and prior visual/metric review retained."
+      }
     }
   },
   "codex_blender_handoff_dimensions": {
