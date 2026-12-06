@@ -1,803 +1,47 @@
 {
  "task_id": "STAGE01-EYES-001",
- "revision": 17,
- "subtask": "R-LOWER-RIM-001",
+ "revision": 18,
+ "subtask": "R-OPENING-LOOP-001",
  "status": "RESULT_READY",
- "scope": "Built Rim_R_lower only (right-eye lower opening edge, 11 vertices / 10 edges / 0 faces). No other part was created or edited.",
+ "scope": "Integrated the adopted Rim_R_upper and Rim_R_lower into a single closed loop Rim_R_opening. Only the two exactly-coincident endpoint pairs were welded. No vertex was moved, no face was created, no other part was edited.",
  "input": {
-  "main_commit": "77d4af0",
-  "restart_file": "rev13 saved blend (muse-work 0e56789)",
-  "restart_blend_sha256": "5c9d605df11816019e4e73c9c12c0f47dab753d8f1cbf5616a37351331b70e45",
-  "restart_blend_bytes": 11826444
+  "main_commit": "5b8ea5e",
+  "restart_file": "rev17 saved blend (muse-work 97e8903)",
+  "restart_blend_sha256": "a044290f48e80479e3b8c5b0278514e204639b51e781ce8d8972e1ed76c28ae7",
+  "restart_blend_bytes": 11820836
  },
  "output": {
   "blend_file": "working/character_rebase.blend",
-  "blend_bytes": 11820836,
-  "blend_sha256": "a044290f48e80479e3b8c5b0278514e204639b51e781ce8d8972e1ed76c28ae7",
-  "comparison_png_sha256": "d201d6395f055fce5bea9f42fc8a5784f138a3cb9daaef320946ed08c4d34029",
+  "blend_bytes": 11824466,
+  "blend_sha256": "806d47a674ea50099311287ecf33d81a2566d0c180cce26b48880f334ce8d051",
+  "comparison_png_sha256": "e5cf249dffe0d947a83a09f817b30c05978b8e2f2f5574ab133873b48cfbf4a9",
   "comparison_png_size": "1024x1024"
  },
- "registration": {
-  "note": "GPT-adopted registration unchanged. Orthographic scale 3120 px/m; px = (3120u + du, -3120z + dv). Front du 1252.7096 dv 3273.2382; SideR du 1308.5188 dv 3273.2382.",
-  "changed": false
- },
  "method": {
-  "modeling": "Interactive editing in the real Blender 5.1.2 GUI only (Add Mesh Plane -> delete 3 verts -> typed-G placement of the seed vertex at v0 -> E/Return + typed-G extrude chain v1..v10, each batch verified by save + background dump). No Python automatic modeling. Endpoints were finished with sub-ULP typed-G decimal nudges so they are float32-identical to the adopted upper rim endpoints.",
-  "python_use": "Loading, read-only measurement/analysis, protection/intersection checks, rendering and dump verification only."
- },
- "traces": {
-  "front": {
-   "source": "GPT aperture_bottom trace (s04/design_targets.json, 105 samples), extracted under the OLD registration dv 3285.2456; corrected to the adopted registration by z -= 0.003848 (= (3285.2456-3273.2382)/3120). Cross-validated against an independent pixel scan of ph3_00078_.png: at the centre the boundary is the bottom of the iris dark rim line (artwork py ~461-463 at column 1165); scan vs corrected trace agree within ~0.5 px centrally.",
-   "corrected_samples_uz": [
-    [
-     -0.047343,
-     0.9128964743589743
-    ],
-    [
-     -0.047022,
-     0.9125764743589743
-    ],
-    [
-     -0.046702,
-     0.9125764743589743
-    ],
-    [
-     -0.046381,
-     0.9125764743589743
-    ],
-    [
-     -0.046061,
-     0.9122554743589742
-    ],
-    [
-     -0.04574,
-     0.9122554743589742
-    ],
-    [
-     -0.04542,
-     0.9122554743589742
-    ],
-    [
-     -0.045099,
-     0.9119354743589743
-    ],
-    [
-     -0.044779,
-     0.9119354743589743
-    ],
-    [
-     -0.044458,
-     0.9116144743589742
-    ],
-    [
-     -0.044138,
-     0.9116144743589742
-    ],
-    [
-     -0.043817,
-     0.9109734743589742
-    ],
-    [
-     -0.043497,
-     0.9106534743589743
-    ],
-    [
-     -0.043176,
-     0.9103324743589742
-    ],
-    [
-     -0.042856,
-     0.9100124743589743
-    ],
-    [
-     -0.042535,
-     0.9093714743589743
-    ],
-    [
-     -0.042215,
-     0.9090504743589742
-    ],
-    [
-     -0.041894,
-     0.9084094743589742
-    ],
-    [
-     -0.041574,
-     0.9080894743589742
-    ],
-    [
-     -0.041253,
-     0.9077684743589742
-    ],
-    [
-     -0.040933,
-     0.9071274743589742
-    ],
-    [
-     -0.040612,
-     0.9068074743589742
-    ],
-    [
-     -0.040292,
-     0.9064864743589742
-    ],
-    [
-     -0.039971,
-     0.9058454743589742
-    ],
-    [
-     -0.039651,
-     0.9055254743589742
-    ],
-    [
-     -0.03933,
-     0.9052044743589742
-    ],
-    [
-     -0.039009,
-     0.9048844743589742
-    ],
-    [
-     -0.038689,
-     0.9045634743589742
-    ],
-    [
-     -0.038368,
-     0.9042434743589742
-    ],
-    [
-     -0.038048,
-     0.9039224743589742
-    ],
-    [
-     -0.037727,
-     0.9036024743589742
-    ],
-    [
-     -0.037407,
-     0.9032814743589742
-    ],
-    [
-     -0.037086,
-     0.9029604743589742
-    ],
-    [
-     -0.036766,
-     0.9026404743589742
-    ],
-    [
-     -0.036445,
-     0.9026404743589742
-    ],
-    [
-     -0.036125,
-     0.9023194743589742
-    ],
-    [
-     -0.035804,
-     0.9019994743589742
-    ],
-    [
-     -0.035484,
-     0.9019994743589742
-    ],
-    [
-     -0.035163,
-     0.9016784743589742
-    ],
-    [
-     -0.034843,
-     0.9013584743589742
-    ],
-    [
-     -0.034522,
-     0.9013584743589742
-    ],
-    [
-     -0.034202,
-     0.9010374743589742
-    ],
-    [
-     -0.033881,
-     0.9010374743589742
-    ],
-    [
-     -0.033561,
-     0.9010374743589742
-    ],
-    [
-     -0.03324,
-     0.9010374743589742
-    ],
-    [
-     -0.03292,
-     0.9010374743589742
-    ],
-    [
-     -0.032599,
-     0.9007174743589742
-    ],
-    [
-     -0.032279,
-     0.9007174743589742
-    ],
-    [
-     -0.031958,
-     0.9007174743589742
-    ],
-    [
-     -0.031638,
-     0.9007174743589742
-    ],
-    [
-     -0.031317,
-     0.9007174743589742
-    ],
-    [
-     -0.030997,
-     0.9007174743589742
-    ],
-    [
-     -0.030676,
-     0.9016784743589742
-    ],
-    [
-     -0.030356,
-     0.9016784743589742
-    ],
-    [
-     -0.030035,
-     0.9013584743589742
-    ],
-    [
-     -0.029715,
-     0.9013584743589742
-    ],
-    [
-     -0.029394,
-     0.9010374743589742
-    ],
-    [
-     -0.029074,
-     0.9010374743589742
-    ],
-    [
-     -0.028753,
-     0.9010374743589742
-    ],
-    [
-     -0.028433,
-     0.9007174743589742
-    ],
-    [
-     -0.028112,
-     0.9007174743589742
-    ],
-    [
-     -0.027792,
-     0.9007174743589742
-    ],
-    [
-     -0.027471,
-     0.9007174743589742
-    ],
-    [
-     -0.027151,
-     0.9007174743589742
-    ],
-    [
-     -0.02683,
-     0.9007174743589742
-    ],
-    [
-     -0.026509,
-     0.9007174743589742
-    ],
-    [
-     -0.026189,
-     0.9007174743589742
-    ],
-    [
-     -0.025868,
-     0.9007174743589742
-    ],
-    [
-     -0.025548,
-     0.9010374743589742
-    ],
-    [
-     -0.025227,
-     0.9010374743589742
-    ],
-    [
-     -0.024907,
-     0.9010374743589742
-    ],
-    [
-     -0.024586,
-     0.9010374743589742
-    ],
-    [
-     -0.024266,
-     0.9010374743589742
-    ],
-    [
-     -0.023945,
-     0.9010374743589742
-    ],
-    [
-     -0.023625,
-     0.9013584743589742
-    ],
-    [
-     -0.023304,
-     0.9013584743589742
-    ],
-    [
-     -0.022984,
-     0.9016784743589742
-    ],
-    [
-     -0.022663,
-     0.9016784743589742
-    ],
-    [
-     -0.022343,
-     0.9019994743589742
-    ],
-    [
-     -0.022022,
-     0.9023194743589742
-    ],
-    [
-     -0.021702,
-     0.9026404743589742
-    ],
-    [
-     -0.021381,
-     0.9029604743589742
-    ],
-    [
-     -0.021061,
-     0.9032814743589742
-    ],
-    [
-     -0.02074,
-     0.9039224743589742
-    ],
-    [
-     -0.02042,
-     0.9045634743589742
-    ],
-    [
-     -0.020099,
-     0.9052044743589742
-    ],
-    [
-     -0.019779,
-     0.9058454743589742
-    ],
-    [
-     -0.019458,
-     0.9080894743589742
-    ],
-    [
-     -0.019138,
-     0.9080894743589742
-    ],
-    [
-     -0.018817,
-     0.9077684743589742
-    ],
-    [
-     -0.018497,
-     0.9074484743589742
-    ],
-    [
-     -0.018176,
-     0.9074484743589742
-    ],
-    [
-     -0.017856,
-     0.9071274743589742
-    ],
-    [
-     -0.017535,
-     0.9071274743589742
-    ],
-    [
-     -0.017215,
-     0.9068074743589742
-    ],
-    [
-     -0.016894,
-     0.9068074743589742
-    ],
-    [
-     -0.016574,
-     0.9068074743589742
-    ],
-    [
-     -0.016253,
-     0.9077684743589742
-    ],
-    [
-     -0.015933,
-     0.9074484743589742
-    ],
-    [
-     -0.015612,
-     0.9071274743589742
-    ],
-    [
-     -0.015292,
-     0.9071274743589742
-    ],
-    [
-     -0.014971,
-     0.9068074743589742
-    ],
-    [
-     -0.014651,
-     0.9068074743589742
-    ],
-    [
-     -0.01433,
-     0.9064864743589742
-    ],
-    [
-     -0.014009,
-     0.9064864743589742
-    ]
-   ],
-   "visible_interval": {
-    "artwork_px": [
-     1129,
-     1201
-    ],
-    "u": [
-     -0.03965,
-     -0.01657
-    ],
-    "note": "Stations v3-v9 sit on the trace inside this interval. v0-v2 (temporal corner) and v10 (nasal end) are design extensions: the GPT trace ends are corner-convergence artefacts (its temporal end follows the canthus point, not the wedge's lower outline) and are NOT reported as measured."
-   }
-  },
-  "side": {
-   "source": "ph3_00084_1.png (side facing right)",
-   "finding": "The profile artwork draws NO independent lower-lid line (verified by zoomed inspection). Only the eye-mass bottom silhouette exists (wedge tip -> sclera tip -> lens bottom). Outline extracted for artwork columns px 1361-1394 (depth 0.01683-0.02740); px 1397 is a fringe artefact; px >= 1400 runs into the nose outline.",
-   "outline_by_column": {
-    "1355": {
-     "py": 499,
-     "depth": 0.014897820512820495,
-     "z": 0.8890186538461538
-    },
-    "1356": {
-     "py": 499,
-     "depth": 0.015218333333333315,
-     "z": 0.8890186538461538
-    },
-    "1357": {
-     "py": 499,
-     "depth": 0.015538846153846136,
-     "z": 0.8890186538461538
-    },
-    "1358": {
-     "py": 479,
-     "depth": 0.015859358974358955,
-     "z": 0.8954289102564101
-    },
-    "1359": {
-     "py": 469,
-     "depth": 0.016179871794871778,
-     "z": 0.8986340384615384
-    },
-    "1360": {
-     "py": 468,
-     "depth": 0.016500384615384597,
-     "z": 0.8989545512820513
-    },
-    "1361": {
-     "py": 464,
-     "depth": 0.016820897435897417,
-     "z": 0.9002366025641025
-    },
-    "1362": {
-     "py": 472,
-     "depth": 0.01714141025641024,
-     "z": 0.8976725
-    },
-    "1363": {
-     "py": 459,
-     "depth": 0.01746192307692306,
-     "z": 0.9018391666666666
-    },
-    "1364": {
-     "py": 459,
-     "depth": 0.01778243589743588,
-     "z": 0.9018391666666666
-    },
-    "1365": {
-     "py": 456,
-     "depth": 0.0181029487179487,
-     "z": 0.9028007051282051
-    },
-    "1366": {
-     "py": 454,
-     "depth": 0.01842346153846152,
-     "z": 0.9034417307692307
-    },
-    "1367": {
-     "py": 454,
-     "depth": 0.01874397435897434,
-     "z": 0.9034417307692307
-    },
-    "1368": {
-     "py": 454,
-     "depth": 0.019064487179487163,
-     "z": 0.9034417307692307
-    },
-    "1369": {
-     "py": 455,
-     "depth": 0.019384999999999982,
-     "z": 0.9031212179487179
-    },
-    "1370": {
-     "py": 454,
-     "depth": 0.0197055128205128,
-     "z": 0.9034417307692307
-    },
-    "1371": {
-     "py": 455,
-     "depth": 0.020026025641025624,
-     "z": 0.9031212179487179
-    },
-    "1372": {
-     "py": 456,
-     "depth": 0.020346538461538444,
-     "z": 0.9028007051282051
-    },
-    "1373": {
-     "py": 457,
-     "depth": 0.020667051282051263,
-     "z": 0.9024801923076923
-    },
-    "1374": {
-     "py": 453,
-     "depth": 0.020987564102564086,
-     "z": 0.9037622435897436
-    },
-    "1375": {
-     "py": 453,
-     "depth": 0.021308076923076905,
-     "z": 0.9037622435897436
-    },
-    "1376": {
-     "py": 454,
-     "depth": 0.021628589743589725,
-     "z": 0.9034417307692307
-    },
-    "1377": {
-     "py": 454,
-     "depth": 0.021949102564102548,
-     "z": 0.9034417307692307
-    },
-    "1378": {
-     "py": 447,
-     "depth": 0.022269615384615367,
-     "z": 0.9056853205128205
-    },
-    "1379": {
-     "py": 449,
-     "depth": 0.022590128205128186,
-     "z": 0.9050442948717948
-    },
-    "1380": {
-     "py": 452,
-     "depth": 0.02291064102564101,
-     "z": 0.9040827564102564
-    },
-    "1381": {
-     "py": 453,
-     "depth": 0.02323115384615383,
-     "z": 0.9037622435897436
-    },
-    "1382": {
-     "py": 451,
-     "depth": 0.023551666666666648,
-     "z": 0.9044032692307692
-    },
-    "1383": {
-     "py": 454,
-     "depth": 0.02387217948717947,
-     "z": 0.9034417307692307
-    },
-    "1384": {
-     "py": 458,
-     "depth": 0.02419269230769229,
-     "z": 0.9021596794871795
-    },
-    "1385": {
-     "py": 459,
-     "depth": 0.02451320512820511,
-     "z": 0.9018391666666666
-    },
-    "1386": {
-     "py": 459,
-     "depth": 0.024833717948717932,
-     "z": 0.9018391666666666
-    },
-    "1387": {
-     "py": 459,
-     "depth": 0.02515423076923075,
-     "z": 0.9018391666666666
-    },
-    "1388": {
-     "py": 461,
-     "depth": 0.02547474358974357,
-     "z": 0.901198141025641
-    },
-    "1389": {
-     "py": 443,
-     "depth": 0.025795256410256394,
-     "z": 0.9069673717948717
-    },
-    "1390": {
-     "py": 453,
-     "depth": 0.026115769230769213,
-     "z": 0.9037622435897436
-    },
-    "1391": {
-     "py": 457,
-     "depth": 0.026436282051282033,
-     "z": 0.9024801923076923
-    },
-    "1392": {
-     "py": 457,
-     "depth": 0.026756794871794855,
-     "z": 0.9024801923076923
-    },
-    "1393": {
-     "py": 454,
-     "depth": 0.027077307692307675,
-     "z": 0.9034417307692307
-    },
-    "1394": {
-     "py": 455,
-     "depth": 0.027397820512820494,
-     "z": 0.9031212179487179
-    },
-    "1395": {
-     "py": 449,
-     "depth": 0.027718333333333317,
-     "z": 0.9050442948717948
-    },
-    "1396": {
-     "py": 452,
-     "depth": 0.028038846153846136,
-     "z": 0.9040827564102564
-    },
-    "1397": {
-     "py": 441,
-     "depth": 0.028359358974358956,
-     "z": 0.9076083974358974
-    },
-    "1398": {
-     "py": 468,
-     "depth": 0.02867987179487178,
-     "z": 0.8989545512820513
-    },
-    "1399": {
-     "py": 473,
-     "depth": 0.029000384615384598,
-     "z": 0.897351987179487
-    },
-    "1400": {
-     "py": 489,
-     "depth": 0.029320897435897417,
-     "z": 0.8922237820512819
-    },
-    "1401": {
-     "py": 499,
-     "depth": 0.02964141025641024,
-     "z": 0.8890186538461538
-    },
-    "1402": {
-     "py": 499,
-     "depth": 0.02996192307692306,
-     "z": 0.8890186538461538
-    },
-    "1403": {
-     "py": 499,
-     "depth": 0.03028243589743588,
-     "z": 0.8890186538461538
-    },
-    "1404": {
-     "py": 499,
-     "depth": 0.030602948717948702,
-     "z": 0.8890186538461538
-    },
-    "1405": {
-     "py": 499,
-     "depth": 0.03092346153846152,
-     "z": 0.8890186538461538
-    }
-   },
-   "measurement_status": "Side is a consistency anchor at the lens-bottom zone only (v3-v6). Elsewhere the margin's projection lies inside the silhouette or in undrawn skin and is declared side-unmeasured / designed. Depths were designed from the model's own opening lip (loop A lower arc) sitting proud of the lip, anchored to the side outline at v3-v6, monotonic from the fixed endpoints."
-  }
- },
- "design": {
-  "stations": "Same x stations as the adopted upper rim (shared stations + identical endpoints, for the future band).",
-  "vertices_design": {
-   "chain": [
-    [
-     -0.04734,
-     -0.02,
-     0.91317
-    ],
-    [
-     -0.04418,
-     -0.0206,
-     0.9116144743589742
-    ],
-    [
-     -0.04086,
-     -0.0218,
-     0.9070547017733045
-    ],
-    [
-     -0.03798,
-     -0.023,
-     0.9038546861969804
-    ],
-    [
-     -0.03472,
-     -0.0244,
-     0.9013584743589742
-    ],
-    [
-     -0.03167,
-     -0.0252,
-     0.9007174743589742
-    ],
-    [
-     -0.02794,
-     -0.0255,
-     0.9007174743589742
-    ],
-    [
-     -0.02446,
-     -0.027,
-     0.9010374743589742
-    ],
-    [
-     -0.02113,
-     -0.029,
-     0.9032122587339743
-    ],
-    [
-     -0.01756,
-     -0.0315,
-     0.9071274743589742
-    ],
-    [
-     -0.01401,
-     -0.0336,
-     0.90777
-    ]
-   ]
-  },
-  "denominator_mm": 33.334,
-  "target": "Bidirectional mean errors <= 2% (0.667 mm) on the visible interval."
+  "modeling": "Interactive editing in the real Blender 5.1.2 GUI only. Steps: Object Mode, select Rim_R_upper + Rim_R_lower in the Outliner, Object Join (Ctrl+J) into one object, rename to Rim_R_opening (F2), Edit Mode, Select All, Merge by Distance (M menu) which removed exactly the 2 duplicate endpoint vertices (default 1 mm threshold; the nearest distinct vertex pair is 1.65 mm apart - the same-station upper/lower v1 pair - so only the 0-distance endpoint pairs could merge). Saved, reloaded and re-dumped for verification.",
+  "pre_merge_checkpoint": "After the join and before the merge, the file was saved and dumped: Rim_R_opening had 22 vertices / 20 edges / 0 faces and its coordinate multiset was exactly the union of the two adopted chains (endpoints duplicated), proving the join itself moved nothing.",
+  "session_note": "A first GUI session was discarded without saving after stray hotkey input during an operator-search attempt displaced a selection; the file on disk was untouched (restart SHA re-verified) and the whole integration was redone in a fresh session using menu/keyboard paths verified at each step.",
+  "python_use": "Read-only dumps, fingerprint comparison and overlay/sheet drawing only. No Python modeling."
  },
  "saved_geometry": {
-  "object": "Rim_R_lower",
+  "object": "Rim_R_opening",
   "mesh_data_name": "Plane.001",
   "counts": {
-   "vertices": 11,
-   "edges": 10,
+   "vertices": 20,
+   "edges": 20,
    "faces": 0
   },
   "vertices_saved_full_precision": [
+   [
+    -0.03797997534275055,
+    -0.02299998141825199,
+    0.9038500189781189
+   ],
+   [
+    -0.040859974920749664,
+    -0.021799981594085693,
+    0.9070500135421753
+   ],
    [
     -0.047339990735054016,
     -0.020000001415610313,
@@ -807,16 +51,6 @@
     -0.04417997598648071,
     -0.020599981769919395,
     0.9116100072860718
-   ],
-   [
-    -0.040859974920749664,
-    -0.021799981594085693,
-    0.9070500135421753
-   ],
-   [
-    -0.03797997534275055,
-    -0.02299998141825199,
-    0.9038500189781189
    ],
    [
     -0.03471997380256653,
@@ -852,24 +86,73 @@
     -0.014009992592036724,
     -0.03359999880194664,
     0.9077699780464172
+   ],
+   [
+    -0.04417999088764191,
+    -0.022299999371170998,
+    0.9132599830627441
+   ],
+   [
+    -0.04085998982191086,
+    -0.02460000105202198,
+    0.9128299951553345
+   ],
+   [
+    -0.03797999024391174,
+    -0.026019999757409096,
+    0.9124999642372131
+   ],
+   [
+    -0.03471999242901802,
+    -0.027309998869895935,
+    0.9124999642372131
+   ],
+   [
+    -0.031669992953538895,
+    -0.029259998351335526,
+    0.9119499921798706
+   ],
+   [
+    -0.027939992025494576,
+    -0.03083999827504158,
+    0.9120100140571594
+   ],
+   [
+    -0.024459991604089737,
+    -0.03229999914765358,
+    0.9105100035667419
+   ],
+   [
+    -0.021129991859197617,
+    -0.03316999971866608,
+    0.9089599847793579
+   ],
+   [
+    -0.017559992149472237,
+    -0.033319998532533646,
+    0.9088799953460693
    ]
   ],
-  "edges": [
+  "edges_vertex_indices": [
    [
     0,
     1
    ],
    [
+    0,
+    4
+   ],
+   [
     1,
-    2
+    3
    ],
    [
     2,
     3
    ],
    [
-    3,
-    4
+    2,
+    11
    ],
    [
     4,
@@ -894,220 +177,125 @@
    [
     9,
     10
+   ],
+   [
+    10,
+    19
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    18,
+    19
    ]
   ],
-  "endpoint_equality_with_Rim_R_upper": {
-   "v0_lower": [
-    -0.047339990735054016,
-    -0.020000001415610313,
-    0.9131700396537781
-   ],
-   "v0_upper": [
-    -0.047339990735054016,
-    -0.020000001415610313,
-    0.9131700396537781
-   ],
-   "v0_equal": true,
-   "v10_lower": [
-    -0.014009992592036724,
-    -0.03359999880194664,
-    0.9077699780464172
-   ],
-   "v10_upper": [
-    -0.014009992592036724,
-    -0.03359999880194664,
-    0.9077699780464172
-   ],
-   "v10_equal": true
+  "correspondence_opening_index_to_source": {
+   "0": "L3",
+   "1": "L2",
+   "2": "U0/L0",
+   "3": "L1",
+   "4": "L4",
+   "5": "L5",
+   "6": "L6",
+   "7": "L7",
+   "8": "L8",
+   "9": "L9",
+   "10": "U10/L10",
+   "11": "U1",
+   "12": "U2",
+   "13": "U3",
+   "14": "U4",
+   "15": "U5",
+   "16": "U6",
+   "17": "U7",
+   "18": "U8",
+   "19": "U9"
   },
-  "endpoint_note": "v0 and v10 are float32-identical to Rim_R_upper's endpoints (planned connection points). No welding, no faces."
+  "loop_order": [
+   "U0/L0",
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7",
+   "L8",
+   "L9",
+   "U10/L10",
+   "U9",
+   "U8",
+   "U7",
+   "U6",
+   "U5",
+   "U4",
+   "U3",
+   "U2",
+   "U1"
+  ],
+  "loop_order_note": "Following the loop from the temporal endpoint: U0/L0 (shared) -> L1..L9 -> U10/L10 (shared) -> U9..U1 -> back to U0/L0. U = adopted upper rim stations (rev13), L = adopted lower rim stations (rev17)."
  },
  "verification": {
-  "front_visible_interval": {
-   "chain_to_trace": {
-    "mean_mm": 0.229,
-    "pct": 0.69,
-    "max_mm": 1.196
-   },
-   "trace_to_chain": {
-    "mean_mm": 0.384,
-    "pct": 1.15,
-    "max_mm": 2.05
-   }
+  "closed_loop": {
+   "vertices": 20,
+   "edges": 20,
+   "faces": 0,
+   "all_vertex_degrees_equal_2": true,
+   "single_connected_component": true,
+   "duplicates_remaining": 0
   },
-  "front_note": "chain->trace 0.229 mm (0.69%), trace->chain 0.384 mm (1.15%): both <= 2%.",
-  "direction_changes_deg_v1_to_v9": [
-   27.3,
-   6.8,
-   10.7,
-   24.8,
-   15.2,
-   19.3,
-   25.4,
-   13.2,
-   33.4
-  ],
-  "min_nonadjacent_segment_distance_mm": 3.217,
-  "opening_heights_mm_by_station": [
-   0.0,
-   1.65,
-   5.78,
-   8.65,
-   11.14,
-   11.23,
-   11.29,
-   9.47,
-   5.75,
-   1.75,
-   0.0
-  ],
-  "upper_lower_crossing": {
-   "raw_min_segment_distance_mm": 0.0,
-   "raw_min_note": "0.0 occurs exactly at the two intended shared endpoints.",
-   "min_excluding_shared_endpoint_pairs_mm": 2.13,
-   "argmin": "lower edge 1 / upper edge 0",
-   "conclusion": "No crossing anywhere else."
+  "geometry_preservation": {
+   "coordinate_set": "The 20 saved coordinates are exactly the 20 unique coordinates of the adopted upper+lower chains (float-exact set equality against the rev17 final dump).",
+   "edge_set": "The 20 saved edges, expressed as coordinate pairs, are exactly the 20 adopted edges (10 upper + 10 lower).",
+   "vertex_movement": "None. The weld kept one copy of each coincident endpoint pair at the adopted coordinates."
   },
-  "side_projection_vs_mass_bottom_outline": [
-   {
-    "v": 0,
-    "depth": 0.02,
-    "z": 0.91317,
-    "dist_to_outline_mm": 7.821,
-    "in_outline_depth_span": true
-   },
-   {
-    "v": 1,
-    "depth": 0.0206,
-    "z": 0.91161,
-    "dist_to_outline_mm": 6.155,
-    "in_outline_depth_span": true
-   },
-   {
-    "v": 2,
-    "depth": 0.0218,
-    "z": 0.90705,
-    "dist_to_outline_mm": 1.443,
-    "in_outline_depth_span": true
-   },
-   {
-    "v": 3,
-    "depth": 0.023,
-    "z": 0.90385,
-    "dist_to_outline_mm": 0.101,
-    "in_outline_depth_span": true
-   },
-   {
-    "v": 4,
-    "depth": 0.0244,
-    "z": 0.90136,
-    "dist_to_outline_mm": 0.492,
-    "in_outline_depth_span": true
-   },
-   {
-    "v": 5,
-    "depth": 0.0252,
-    "z": 0.90072,
-    "dist_to_outline_mm": 0.551,
-    "in_outline_depth_span": true
-   },
-   {
-    "v": 6,
-    "depth": 0.0255,
-    "z": 0.90072,
-    "dist_to_outline_mm": 0.479,
-    "in_outline_depth_span": true
-   },
-   {
-    "v": 7,
-    "depth": 0.027,
-    "z": 0.90104,
-    "dist_to_outline_mm": 1.461,
-    "in_outline_depth_span": true
-   },
-   {
-    "v": 8,
-    "depth": 0.029,
-    "z": 0.90321,
-    "dist_to_outline_mm": 1.605,
-    "in_outline_depth_span": false
-   },
-   {
-    "v": 9,
-    "depth": 0.0315,
-    "z": 0.90713,
-    "dist_to_outline_mm": 5.693,
-    "in_outline_depth_span": false
-   },
-   {
-    "v": 10,
-    "depth": 0.0336,
-    "z": 0.90777,
-    "dist_to_outline_mm": 7.751,
-    "in_outline_depth_span": false
-   }
-  ],
-  "side_anchor_zone": "v3 0.101 mm, v4 0.492 mm, v5 0.551 mm, v6 0.479 mm from the drawn outline (all <= 0.6 mm). v2/v7/v8 (1.44-1.61 mm) have no drawn line; v0/v1/v9/v10 lie outside the outline's span and are declared unmeasured design extensions.",
-  "signed_distances_to_main_mesh_mm": [
-   2.666,
-   1.182,
-   2.234,
-   2.756,
-   1.995,
-   2.022,
-   2.33,
-   3.478,
-   5.806,
-   3.093,
-   2.166
-  ],
-  "signed_distance_method": "Raw-geometry BVH on Basis + authored shape-key accumulation (authored state). All 11 positive (+1.182 .. +5.806 mm): no burial. Method control: the same method reproduces the upper rim's rev13 signed-distance family (min 0.645, max 4.709 mm). NOTE: a depsgraph-evaluated BVH at frame 2 gave displaced values (+121..+180 mm) and was discarded as an artefact; only the raw-geometry values are reported.",
-  "edge_intersection_audit": {
-   "method": "Exact Möller-Trumbore segment-triangle test of all 10 lower edges against the main mesh (25,767 triangles), candidates per edge recorded in the working files.",
-   "total_intersections": 0
-  },
-  "occlusion": {
-   "method": "Ray tests from front (+Y) and side (+X) toward every lower vertex and every edge midpoint against world-space triangle sets of the current parts (main mesh + R iris shell V52_fixed_curve_and_iris_1 + Stylized_upper_lash_0 + Eyelid_R_upper/lower, 49,923 triangles, Basis + authored keys).",
-   "front_blocked": [],
-   "side_blocked": [],
-   "conclusion": "No occluder in front of any lower vertex or edge midpoint from either direction, against the current parts only."
-  },
-  "sections": {
-   "method": "Real mesh-plane intersection points of the main mesh (authored geometry) at vertical planes x = station x, drawn in (depth, z).",
-   "stations": {
-    "v0": {
-     "x": -0.047339990735054016,
-     "section_points": 1152
-    },
-    "v5": {
-     "x": -0.0316699743270874,
-     "section_points": 930
-    },
-    "v10": {
-     "x": -0.014009992592036724,
-     "section_points": 966
-    }
-   },
-   "reading": "At v0 the lower point sits at the shared temporal endpoint in front of the temple wall; at v5 the lower chain runs below the socket's front ledge (future support side); at v10 the nasal end floats in front of the frame plate, same relation as the upper rim."
-  },
+  "projection_check": "Front and side overlays redrawn from the SAVED loop coordinates under the unchanged adopted registration (3120 px/m, front du/dv 1252.7096/3273.2382, sideR 1308.5188/3273.2382): the loop projects exactly onto the rev13/rev17 adopted positions (front overlay vs the corrected lower trace and the upper lid margin; side overlay vs the mass-bottom outline). No re-measurement of the already-reviewed errors was performed, per the instruction.",
   "protection_diff": {
-   "method": "Full fingerprint comparison of the saved file vs the rev17 restart checkpoint (per-object vertex multiset + ordered hashes, edges, shape-key values, actions signature, images). GUI Edit Mode entry/exit can permute vertex storage order, so order-invariant hashes are included.",
+   "method": "Full fingerprint comparison of the saved file vs the rev18 restart checkpoint (per-object vertex multiset + ordered hashes, edges, shape-key values, actions, images).",
    "new_objects": [
-    "Rim_R_lower"
+    "Rim_R_opening"
    ],
-   "removed_objects": [],
-   "diffs_in_preexisting_objects": [],
-   "rim_r_upper_identical": true,
+   "removed_objects": [
+    "Rim_R_lower",
+    "Rim_R_upper"
+   ],
+   "diffs_in_other_preexisting_objects": [],
    "images_equal": true,
-   "note": "The viewport shading state saved in the file differs from the restart (Solid); GPT's rev16 audit treats GUI view state as non-model data."
+   "actions_equal": true,
+   "note": "The only structural change is the replacement of the two rim objects by Rim_R_opening, as instructed. View/session state in the saved file reflects the GUI verification session (Edit Mode, wireframe local view settings are session state, not model data)."
   },
-  "save_reload": "The saved file was re-opened and re-dumped in a background process; the chain (11v/10e/0f, single path v0->v10) and all coordinates match the design, and the protection diff above was computed on the reloaded file."
+  "save_reload": "All verification above was computed on a background reload of the saved file."
  },
  "unverified_items": [
-  "GPT-side independent re-measurement of this return (remote PNG re-fetch, BLEND entity audit).",
-  "Support surfaces / band faces between the upper and lower rims (not built; prohibited in rev17).",
-  "Blink / gaze behaviour and UE5 checks.",
-  "Side lower line: the artwork draws no independent lower-lid line in profile, so side measurement is an anchor-zone consistency check only (v3-v6); the rest of the side projection is designed, not measured."
+  "GPT-side independent re-measurement / SDNA audit of this return.",
+  "Inner wall / support surfaces from this loop (next stage; prohibited in rev18).",
+  "Blink / gaze behaviour and UE5 checks."
  ],
- "declaration": "Stage 01 is NOT declared passed. Stopped after this single lower edge for GPT's partial review. No faces, no welding, no support surfaces, no left eye, no sclera/iris/lash edits were made."
+ "declaration": "Stage 01 is NOT declared passed. Stopped after the closed-loop integration for GPT's partial review. No faces, no inner walls, no support surfaces, no left eye, no sclera/iris/lash edits were made."
 }
