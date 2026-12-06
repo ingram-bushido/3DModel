@@ -8640,8 +8640,8 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "Upper and lower right-eye control edges partial pass; revision 18 R-OPENING-LOOP-001 READY",
-    "stage": "01 / R-OPENING-LOOP-001",
+    "status": "R-OPENING-LOOP-001 partial pass; revision 19 R-INNER-WALL-001 READY",
+    "stage": "01 / R-INNER-WALL-001",
     "baseline": {
       "path": "original/model.glb",
       "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
@@ -8664,104 +8664,76 @@
       "Accepted rev15 evidence corrections",
       "Independent bidirectional measurement within 2% on supplied intervals",
       "Rev16 both BLEND entities received; SHA-256 matches; independent saved SDNA audit confirms upper rim geometry and protected data; upper rim partial pass",
-      "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass"
+      "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
+      "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "GUI join the two accepted edge chains into Rim_R_opening by merging only the two identical endpoint pairs; 20 vertices, 20 edges, 0 faces, degree 2, single closed component. No coordinate change or faces.",
+    "next": "Build only first connected quad row of inner wall in Blender GUI; keep accepted 20-point loop exactly fixed; use local sections for posterior direction and safe width; 40v/60e/20 quads, 2 boundary loops; no further rows or skin attachment.",
     "working_checkpoint": {
       "branch": "muse-work",
-      "result_commit": "97e8903",
+      "result_commit": "ac77a47",
       "result_path": "working/muse_result.json",
-      "result_blob": "888361c59147bd888cead1cfa5a62a42c1755a8a",
+      "result_blob": "bbe19ac8130656581da4d5b2e4a11b775df4c3c2",
       "fixed_path": "working/character_rebase.blend",
-      "shape_commit": "97e8903",
-      "sha256": "a044290f48e80479e3b8c5b0278514e204639b51e781ce8d8972e1ed76c28ae7",
-      "bytes": 11820836,
+      "shape_commit": "ac77a47",
+      "sha256": "806d47a674ea50099311287ecf33d81a2566d0c180cce26b48880f334ce8d051",
+      "bytes": 11824466,
       "remote_lfs_pointer_verified": true,
       "remote_binary_verified_by_gpt": true,
-      "verification_source": "User-uploaded BLEND matched remote LFS SHA-256; not a direct remote binary download",
+      "verification_source": "User-uploaded BLEND matches remote LFS SHA-256, not direct remote binary download",
       "protection_comparison": {
-        "commit": "0e56789",
-        "sha256": "5c9d605df11816019e4e73c9c12c0f47dab753d8f1cbf5616a37351331b70e45",
-        "bytes": 11826444,
+        "commit": "97e8903",
+        "sha256": "a044290f48e80479e3b8c5b0278514e204639b51e781ce8d8972e1ed76c28ae7",
+        "bytes": 11820836,
         "received_sha_verified": true
-      },
-      "upper_rim_partial_pass": {
-        "branch": "muse-work",
-        "result_commit": "ad76e93",
-        "result_path": "working/muse_result.json",
-        "result_blob": "dc62a623ba0d229fa913943de93ce5644ecd553b",
-        "fixed_path": "working/character_rebase.blend",
-        "shape_commit": "0e56789",
-        "sha256": "5c9d605df11816019e4e73c9c12c0f47dab753d8f1cbf5616a37351331b70e45",
-        "bytes": 11826444,
-        "remote_lfs_pointer_verified": true,
-        "remote_binary_verified_by_gpt": true,
-        "remote_binary_verified_by_muse_report": true,
-        "protection_comparison": {
-          "commit": "06d5493",
-          "sha256": "71893bb351cd6d21b3d89687b8a7d924b1291a1e7690192865a17a6b6dcb5ab5",
-          "bytes": 11822979,
-          "received_sha_verified": true
-        },
-        "verification_source": "User-uploaded files matched both remote LFS SHA-256; not direct remote binary download"
       }
     },
-    "resume": "Open rev17 working/character_rebase.blend from muse-work 97e8903; verify SHA-256; follow current task.md.",
-    "blockers": "No Blender runtime in GPT environment; evaluated geometry/motion not independently executed. Side nasal lower rim is a designed, unmeasured extension; final skin/support and side aperture remain unverified.",
+    "resume": "Open rev18 working/character_rebase.blend from muse-work ac77a47; verify SHA-256; follow current task.md.",
+    "blockers": "No Blender runtime in GPT environment. Actual side nasal extension, inner wall, support and skin attachment not yet qualified. Final appearance/motion and UE5 unverified.",
     "last_result": {
-      "revision": 17,
-      "subtask": "R-LOWER-RIM-001",
-      "status": "control edge partial pass",
-      "denominator_mm": 33.334,
-      "front_interval_px": [
-        1129,
-        1201
-      ],
-      "front_mm": [
-        0.220027,
-        0.350205
-      ],
-      "front_pct": [
-        0.66,
-        1.05
-      ],
-      "max_front_mm": [
-        1.225,
-        2.042
-      ],
-      "side": "Artwork has no separate lower-lid line; v3-v6 mass-bottom consistency only; v7-v10 designed extension, not measured full-side compliance.",
-      "opening_height_max_mm": 11.29,
-      "min_nonshared_pair_mm": 2.1295,
-      "static_original_intersections": 0,
-      "static_original_triangles": 53991,
+      "revision": 18,
+      "subtask": "R-OPENING-LOOP-001",
+      "status": "partial pass",
       "saved_blend_audit": {
-        "method": "Zstandard decompression; 32-byte block header, SDNA; grouped IDs and resolved equivalent pointers; path order derived from saved edge connectivity",
+        "method": "Zstandard/BLENDER17-01v0501 BHead/SDNA parsing, grouped serialized ID payloads with resolved equivalent pointers, independent coordinate and undirected edge set comparisons",
+        "blocks": [
+          73909,
+          73882
+        ],
         "id_groups": [
-          109,
-          111
+          111,
+          109
         ],
-        "objects": [
-          29,
-          30
-        ],
-        "meshes": [
-          13,
-          14
-        ],
-        "added": [
-          "OBRim_R_lower",
-          "MEPlane.001"
-        ],
-        "upper_coordinates_edges_equal": true,
-        "lower_counts": [
-          11,
-          10,
+        "counts": [
+          20,
+          20,
           0
         ],
-        "endpoints_exact": true,
+        "degrees_all_2": true,
+        "connected_components": 1,
+        "shared_endpoints": 2,
+        "coordinate_set_equal": true,
+        "edge_set_equal": true,
+        "protected_meshes": 12,
+        "bones": 67,
         "protected_data_equal": true,
-        "metadata_differences": "GUI/session, automatic upper texspace loc/size recalculation, Scene/Base/Collection links for new object; equivalent internal pointers",
-        "limits": "Stored data only, not Blender evaluated state. Muse reports frame-2 depsgraph anomaly; authored raw mesh audit used."
+        "metadata": "ID.session_uid differences and equivalent references; GUI/scene bookkeeping excluded from model payload comparison",
+        "limits": "Stored data only, not runtime Blender evaluation."
+      },
+      "retained_metrics": {
+        "upper_front_pct": [
+          1.02,
+          1.44
+        ],
+        "upper_side_pct": [
+          1.2,
+          1.44
+        ],
+        "lower_front_pct": [
+          0.66,
+          1.05
+        ],
+        "side_lower": "mass-bottom anchors only; nasal extension unmeasured",
+        "denominator_mm": 33.334
       },
       "registration": {
         "scale": 3120,
