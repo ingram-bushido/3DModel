@@ -1,10 +1,10 @@
 {
  "task_id": "STAGE01-EYES-001",
- "revision": 14,
+ "revision": 15,
  "subtask": "R-UPPER-RIM-001",
- "title": "Final verification evidence for the adopted rev13 rim shape (no shape change)",
+ "title": "Corrections to the rev14 verification record (no shape change, no re-measurement)",
  "status": "RETURNED_AWAITING_GPT_PARTIAL_PASS_JUDGEMENT",
- "status_note": "Revision 14 is evidence-only: the rev13 shape is adopted by GPT and was NOT edited. This file supplements the rev13 result with the full trace records, full-precision saved coordinates, the old-definition reconciliation, and the exact verification conditions. Partial pass/fail is GPT's decision; stage 01 is NOT declared passed. Work stopped here.",
+ "status_note": "Revision 15 corrects three record inconsistencies in the rev14 evidence, using the rev13 evaluator's actual input arrays as canonical. No shape was edited, no trace was redesigned to fit a number, and no metric was re-run except reading the preserved evaluator inputs. Partial pass/fail remains GPT's decision; stage 01 is NOT declared passed.",
  "restart_blend": {
   "sha256": "71893bb351cd6d21b3d89687b8a7d924b1291a1e7690192865a17a6b6dcb5ab5",
   "bytes": 11822979,
@@ -103,7 +103,7 @@
  "trace_intervals_and_exclusions": {
   "denominator_mm": 33.334,
   "front": {
-   "visible_interval": "u in [-0.03904, -0.01592] (artwork px 1131-1203): the band's lower edge against sclera/iris. Both corners outside this interval are hidden design extensions (temporal under the band wrap; nasal under the band end).",
+   "visible_interval": "Adopted trace samples span artwork px 1131-1198 (u -0.03904 to -0.01752): the band lower edge against sclera/iris. CORRECTED in rev15: the rev13/rev14 text gave the interval bound as px 1203 (u -0.01592), which was the diagnosed margin-end estimate; no trace samples exist at px 1199-1203, so that span is UNMEASURED under the rev13 definition (the chain there is covered only by the rev12-definition full-trace metric). Outside the sample span: hidden design extensions (temporal under the band wrap, nasal under the band end).",
    "exclusions_rev12": "3 raw-trace samples at u in [-0.0347, -0.0337] (iris-rim dive), removed at rev12 design time.",
    "exclusions_rev13_additional": [
     {
@@ -360,10 +360,10 @@
   "result": "ONLY Rim_R_upper's vertex coordinates differ. Everything else is identical, including REF_front/REF_sideR (already at the adopted registration from rev12) and the unadopted Patch_R/Patch_L."
  },
  "deliverables": {
-  "working/character_rebase.blend": "UNCHANGED in rev14 (rev13 file, SHA 5c9d605d...); entity attached in chat.",
-  "working/muse_result.json": "this file (rev14 supplement)",
-  "working/comparison.png": "UNCHANGED rev13 sheet (SHA c362d7b887445ea6cd0723f576c19280c5722200859cdea91f1df76b5cdf42eb); entity attached in chat.",
-  "scripts/muse_stage01.py": "rev14 reconciliation code appended (reconcile14/14b/14c, full-precision dump); no verification logic changed.",
+  "working/character_rebase.blend": "UNCHANGED (rev13 file, SHA 5c9d605d...); attached on the Muse side in rev14; GPT-side receipt unconfirmed (see attachment).",
+  "working/muse_result.json": "this file (rev15 record corrections)",
+  "working/comparison.png": "UNCHANGED rev13 sheet (SHA c362d7b8...).",
+  "scripts/muse_stage01.py": "unchanged in rev15 (no verification-code change was needed).",
   "working/diagnostic_rebase.glb": "still the rev5 file (declared old, not updated)"
  },
  "unverified_and_limits": [
@@ -374,16 +374,18 @@
   "Faces for the rim remain unbuilt (out of scope)."
  ],
  "input_main_commit_rev13": "b7ba72769ba320ed076905240ee748330744b9c1",
- "input_main_commit": "7dccb95a30c58491c8164f68ebddd3867c9da5eb",
+ "input_main_commit": "9be7d0ae8191e2a1cb8f8ac61190a3e2d35438e9",
  "blend_unchanged_proof": {
   "sha256_before_and_after_rev14": "5c9d605df11816019e4e73c9c12c0f47dab753d8f1cbf5616a37351331b70e45",
   "bytes": 11826444,
   "note": "The blend was only READ (background dump) during rev14; its SHA-256 is identical to the rev13 return. The file entity itself is attached in the chat report (not an LFS pointer, not a URL). The comparison PNG entity is attached as well."
  },
  "attachment": {
-  "blend_entity_attached_in_chat": true,
-  "comparison_png_entity_attached_in_chat": true,
-  "method": "Direct file attachment in the Muse chat (the same mechanism used for the report images). No pointer file, URL-only reference, Base64 text or screenshot was substituted for the blend."
+  "blend_attached_in_muse_chat": true,
+  "blend_attachment_context": "The rev13 blend entity was attached directly in the rev14 chat report on the Muse side (user-facing chat).",
+  "blend_received_by_gpt": false,
+  "gpt_receipt_status": "Per GPT (task.md rev15): the entity was NOT found in GPT's conversation files or execution environment; GPT-side independent verification of the saved blend entity and the protection diff remains incomplete.",
+  "transfer_constraint": "No existing safe transfer route delivers the file entity into GPT's verification environment: GPT's environment cannot fetch GitHub directly, and a Muse chat attachment reaches the user, not GPT's environment. Per the rev15 instruction, transfer attempts are not repeated. The rev13 blend remains available as the muse-work return (commit 0e56789, LFS) and the rev12 protection-comparison blend as muse-work 06d5493; local checkpoints s07/ckpt_rev13_restart.blend (rev12) and the rev13 output are preserved on the Muse side."
  },
  "evidence_traces": {
   "note": "All coordinates are artwork pixels (px) or model-space (u = x for front, depth = -y for sideR; z up), under the adopted registration (3120 px/m; front du 1252.7096 / dv 3273.2382; sideR du 1308.5188 / dv 3273.2382). Raw traces are the unprocessed extractor outputs; adopted traces are what the metrics used.",
@@ -1460,14 +1462,6 @@
     0.9124160897435897
    ],
    [
-    -0.0335607692307692,
-    0.9101724999999999
-   ],
-   [
-    -0.03324025641025638,
-    0.9108135256410256
-   ],
-   [
     -0.03291974358974356,
     0.9114545512820512
    ],
@@ -1714,14 +1708,6 @@
     426.5
    ],
    [
-    1148.0,
-    433.5
-   ],
-   [
-    1149.0,
-    431.5
-   ],
-   [
     1150.0,
     429.5
    ],
@@ -1922,7 +1908,11 @@
    {
     "u": -0.034522,
     "z": 0.913059,
-    "artwork_px_adopted_reg": [
+    "artwork_px": [
+     1145,
+     436.5
+    ],
+    "adopted_registration_projection_px": [
      1145.0,
      424.5
     ],
@@ -1931,7 +1921,11 @@
    {
     "u": -0.034202,
     "z": 0.911777,
-    "artwork_px_adopted_reg": [
+    "artwork_px": [
+     1146,
+     440.5
+    ],
+    "adopted_registration_projection_px": [
      1146.0,
      428.5
     ],
@@ -1940,7 +1934,11 @@
    {
     "u": -0.033881,
     "z": 0.911777,
-    "artwork_px_adopted_reg": [
+    "artwork_px": [
+     1147,
+     440.5
+    ],
+    "adopted_registration_projection_px": [
      1147.0,
      428.5
     ],
@@ -2816,9 +2814,10 @@
    ]
   ],
   "visible_intervals": {
-   "front": "u in [-0.03904, -0.01592] (artwork px 1131-1203): band lower edge against sclera/iris. Outside: hidden design extensions (temporal under the band wrap, nasal under the band end).",
+   "front": "Adopted trace samples span artwork px 1131-1198 (u -0.03904 to -0.01752): the band lower edge against sclera/iris. CORRECTED in rev15: the rev13/rev14 text gave the interval bound as px 1203 (u -0.01592), which was the diagnosed margin-end estimate; no trace samples exist at px 1199-1203, so that span is UNMEASURED under the rev13 definition (the chain there is covered only by the rev12-definition full-trace metric). Outside the sample span: hidden design extensions (temporal under the band wrap, nasal under the band end).",
    "side": "artwork px 1381-1412 (depth 0.02323-0.03317): the band continuous lower edge. px 1413-1418 fringe strokes only; px 1419+ nothing. v9/v10 project beyond 1412 (designed extension, side-unmeasured)."
-  }
+  },
+  "front_adopted_rev13_visible_note": "CORRECTED in rev15. This is the evaluator's actual input (final_eval13.py): front_trace_new filtered to u in [-0.03904, -0.01592] with u in [-0.0347, -0.0332] removed = 61 samples, artwork px span 1131-1198. The rev14 file erroneously published the 63-point design-stage working list (traces13.json front_visible), which still contained the two excluded recovery samples (1148, 433.5) and (1149, 431.5); that list minus the two samples is element-for-element identical to this array. The published rev13 figures were computed on this 61-sample input and are unchanged."
  },
  "evidence_saved_geometry": {
   "note": "Read back from the SAVED working/character_rebase.blend (rev13 output) in a background Blender process during rev14; full float precision as stored (float32). Object Rim_R_upper, identity transform, Scene Collection.",
@@ -2970,5 +2969,44 @@
    "note": "Under the ORIGINAL rev12 evaluator, the rev13 chain reads front 0.520/0.834 and side 0.531/0.973 - consistent with the rev13 evaluator's rev12-definition figures (0.531/0.839, 0.575/0.973) within the same condition differences (t2c identical to 0.001-0.005 mm)."
   },
   "conclusion": "No measurement was fabricated and no boundary or denominator was changed to lower an error. The two figure sets are the same quantity under two documented evaluator conditions; the primary rev13 definitions (visible front interval, extended side interval) are unaffected by this reconciliation."
- }
+ },
+ "input_main_commit_rev14": "7dccb95a30c58491c8164f68ebddd3867c9da5eb",
+ "gpt_independent_remeasurement_rev15": {
+  "source": "task.md revision 15 (GPT)",
+  "method": "Common-interval clip, arc-length equal weighting, segment-nearest distance, midpoint integration at <=0.025 mm steps, on the saved coordinates and the adopted traces as provided in rev14.",
+  "front_mm_pct": [
+   0.364866,
+   0.584452,
+   1.09,
+   1.75
+  ],
+  "side_mm_pct": [
+   0.399191,
+   0.481103,
+   1.2,
+   1.44
+  ],
+  "denominator_mm": 33.334,
+  "gpt_conclusion": "Within the provided adopted traces, the 2% bidirectional-mean target is met. This is not a guarantee of the real shape or of the unmeasured intervals."
+ },
+ "corrections_rev15": [
+  {
+   "item": "Front excluded dive samples: artwork y coordinates",
+   "before": "artwork_px_adopted_reg = (1145, 424.5), (1146, 428.5), (1147, 428.5)",
+   "after": "artwork_px = (1145, 436.5), (1146, 440.5), (1147, 440.5); the 424.5/428.5 values are kept, relabelled as the adopted-registration PROJECTION of the model-space points.",
+   "ground": "Artwork pixel coordinates do not change with the registration. The samples were extracted from the artwork at y 436.5/440.5/440.5 (front_raw_px, confirmed) and converted to model space under the OLD registration (dv 3285.2456). The rev14 file converted the model points back with the ADOPTED dv (3273.2382); the dv difference is 12.0074 px, exactly the reported 12 px gap."
+  },
+  {
+   "item": "Front adopted visible trace contained the two excluded samples",
+   "before": "front_adopted_rev13_visible_* = the 63-point traces13.json working list, including (1148, 433.5) and (1149, 431.5); text elsewhere said 62 points.",
+   "after": "front_adopted_rev13_visible_* = the evaluator's actual input, 61 samples (the same list minus the two excluded recovery samples).",
+   "ground": "final_eval13.py builds the metric input by filtering front_trace_new (visible interval minus u in [-0.0347, -0.0332]); the 63-point list was a design-stage working array used for overlay drawing. The published rev13 numbers were computed on the 61-sample input."
+  },
+  {
+   "item": "Front visible interval span",
+   "before": "px 1131-1203 (u to -0.01592).",
+   "after": "Adopted samples span px 1131-1198 (u to -0.01752); px 1199-1203 is declared UNMEASURED under the rev13 definition.",
+   "ground": "The evaluator input's last sample is at px 1198; -0.01592 was a diagnosed boundary estimate, not a sample position."
+  }
+ ]
 }
