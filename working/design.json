@@ -8640,8 +8640,8 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "GPT_PROTOTYPE_INCOMPLETE: rev21 independent textured eye surface trial; user requested direct GPT implementation; no Muse task",
-    "stage": "01 / R-EYE-SURFACE-GPT-001",
+    "status": "GPT_PROTOTYPE_INCOMPLETE rev22: static medial partition blocks contralateral eye in exact right side view; no production adoption",
+    "stage": "01 / R-EYE-OCCLUSION-GPT-001",
     "baseline": {
       "path": "original/model.glb",
       "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "GPT-only isolated prototype: resolve contralateral eye leakage in side projection and quantify target eye visibility; protect all formal assets.",
+    "next": "GPT-only isolated prototype: design true local skin/eye closure replacing the visible diagnostic partition; maintain formal assets and non-target geometry.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8687,8 +8687,8 @@
         "received_sha_verified": true
       }
     },
-    "resume": "Resume the user-facing trial GLB if available; otherwise reproduce from original and trial design in this checkpoint. Do not substitute into production.",
-    "blockers": "Side projection reveals opposite eye through socket. New sheet is static and uses target artwork diagnostic texture. Final 2% conformity, animation/skin connection, Blender and UE5 are unverified.",
+    "resume": "Use current chat-attached gpt_eye_surface_trial.glb, verify SHA-256. Prior rev21 recipe retained, rev22 partition recipe recorded. No Muse task.",
+    "blockers": "Partition itself is visible in exact right side view; not skin-connected, static, no full-angle or runtime verification. Final reference conformity, eyelash, rig/morph and UE5 unverified.",
     "last_result": {
       "revision": 18,
       "subtask": "R-OPENING-LOOP-001",
@@ -9035,6 +9035,72 @@
         "visibility_limits": "Static CPU texture/depth projection, not reference conformity rate or Blender render",
         "side_defect": "Contralateral V52_CurveEye_L sclera visible through socket; confirmed by per-object depth ID",
         "status": "not passed"
+      },
+      "occlusion_trial": {
+        "revision": 22,
+        "input_sha256": "287a29a257d9efd2946e05f7787eddc5eec7980e80032c6c0a06195749cbc6d6",
+        "filename": "gpt_eye_surface_trial.glb",
+        "sha256": "f24b5fb1a3ff4dbe06c2b6a136e1d2332865971759a6655b132d848bc0fee125",
+        "bytes": 117455328,
+        "comparison": {
+          "filename": "gpt_eye_surface_comparison.png",
+          "sha256": "d398713854320ca80fd0446aecf202c89cf90024e8421fbd7d4dda85d93237d7",
+          "bytes": 417736
+        },
+        "recipe": {
+          "object": "GPT_medial_eye_partition_TEST",
+          "coordinate_system": "Blender x,-glTF_z,glTF_y",
+          "x": 0,
+          "y_range": [
+            -0.03,
+            -0.014
+          ],
+          "z_range": [
+            0.892,
+            0.921
+          ],
+          "columns": 5,
+          "rows": 7,
+          "vertices": 35,
+          "design_quads": 24,
+          "gltf_triangles": 48,
+          "material": "double-sided unlit opaque RGB[240,193,181], sampled from original skin",
+          "role": "diagnostic internal separator, not connected skin, no rig"
+        },
+        "validation": {
+          "prior_binary_prefix_equal": true,
+          "prior_existing_defs_equal": true,
+          "readback": true,
+          "body_noncoplanar_crossings": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_sha_unchanged": true,
+          "front_changed_pixels": 0,
+          "right45_changed_pixels": 0,
+          "right90_far_eye": [
+            6353,
+            0
+          ],
+          "right90_near_eye": [
+            12695,
+            12695
+          ],
+          "right90_partition_visible": 6353,
+          "left90_changed_pixels": 0,
+          "exposure_artwork_bbox": [
+            1371.6,
+            430.6,
+            1383.2,
+            466
+          ],
+          "method": "Static CPU texture/depth projection, 5x artwork, alpha >=128, both-sided triangles. Right crop [1338,400,1440,480].",
+          "limits": "Only sampled views; no coplanar contact, skin connection, runtime or conformity proof. Not passed."
+        },
+        "git_binary_uploaded": false
       }
     }
   },
