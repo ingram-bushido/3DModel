@@ -8640,8 +8640,8 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "Revision 20 R-SOCKET-001 RETURN_PENDING; local BLEND received, partial review; remote remains rev18",
-    "stage": "01 / R-SOCKET-001",
+    "status": "GPT_PROTOTYPE_INCOMPLETE: rev21 independent textured eye surface trial; user requested direct GPT implementation; no Muse task",
+    "stage": "01 / R-EYE-SURFACE-GPT-001",
     "baseline": {
       "path": "original/model.glb",
       "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Return existing rev20 BLEND/JSON/comparison PNG only after explicit user approval and permitted execution; remote SHA verification and existing images. No new modeling or downstream task.",
+    "next": "GPT-only isolated prototype: resolve contralateral eye leakage in side projection and quantify target eye visibility; protect all formal assets.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8687,8 +8687,8 @@
         "received_sha_verified": true
       }
     },
-    "resume": "Open rev18 working/character_rebase.blend at muse-work ac77a47, SHA verified; ignore any unreviewed rev19 edits; execute rev20 task.md.",
-    "blockers": "Muse return pending user approval; remote remains rev18. Actual appearance and collision/protected full data verification pending JSON/PNG, side nasal projection still overlaps artwork skin in diagnostic projection.",
+    "resume": "Resume the user-facing trial GLB if available; otherwise reproduce from original and trial design in this checkpoint. Do not substitute into production.",
+    "blockers": "Side projection reveals opposite eye through socket. New sheet is static and uses target artwork diagnostic texture. Final 2% conformity, animation/skin connection, Blender and UE5 are unverified.",
     "last_result": {
       "revision": 18,
       "subtask": "R-OPENING-LOOP-001",
@@ -8760,13 +8760,11 @@
       }
     },
     "architecture": {
-      "approved": "2026-12-07 JST by user",
-      "reference": "Amanatsu-1.4.0-all-parts.blend",
-      "reference_sha256": "5d20f12f1733fb31bc962f4715fde3da8cd61138b26e0d75f96fe2e12d46a7ea",
-      "basis": "Saved geometry, section and shape-key inspection; reference runtime/material not verified",
-      "design": "Continuous recessed facial eye socket serving as sclera support; independent open curved iris, independent lashes and drawing parts; no imported reference assets. Preserve accepted rim, quad-dominant.",
-      "supersedes_revision": 19,
-      "scope": "One socket surface only; outer skin attachment and other components later."
+      "status": "prototype, not production adoption",
+      "reference_glb_sha256": "e2961a0a49a45c9e6ad098ba25dfbfd16d89b529bbc868b798136c4b70f7943b",
+      "reference_design": "Separate open textured eye sheet; white sclera and iris on one texture; independent lash and eyelid meshes",
+      "supersedes_trial_assumption": "deep socket bowl",
+      "direct_reference_asset_reuse": false
     },
     "local_unreturned_checkpoint": {
       "revision": 20,
@@ -8783,9 +8781,10 @@
       "existing_mesh_geometry_attributes_equal": true,
       "existing_object_checked_fields_equal": true,
       "reference_sideR_present": true,
-      "remote_verified": false,
+      "remote_verified": true,
       "partial_pass": false,
-      "limits": "Stored-data/diagnostic projection only. Not a Blender render or complete protection/collision audit."
+      "limits": "LFS pointer and result JSON confirmed; rev20 not adopted; remote comparison image binary not independently verified.",
+      "remote_result_blob": "cbbbbc662a7c95512801cd86c25d9d587636389e"
     },
     "gpt_preflight": {
       "date": "2026-12-07 JST",
@@ -8810,6 +8809,232 @@
         "conclusion": "Existing original body alone does not conceal nasal-side socket projection over reference skin; final integration needs actual visibility verification, not presumed hiding.",
         "limits": "Static original body and saved socket only; excludes old eye parts, lashes, future skin connection, materials/alpha, Blender evaluated geometry and motion. Diagnostic test not a new prototype mesh, no production edits.",
         "status": "Diagnostic issue confirmed; rev20 remains RETURN_PENDING and partial pass withheld."
+      }
+    },
+    "gpt_prototype": {
+      "revision": 21,
+      "sha256": "287a29a257d9efd2946e05f7787eddc5eec7980e80032c6c0a06195749cbc6d6",
+      "bytes": 117452484,
+      "filename": "gpt_eye_surface_trial.glb",
+      "comparison": {
+        "filename": "gpt_eye_surface_comparison.png",
+        "sha256": "21a7d52e5af713a0a238b78ec4cd98dfd4c090cf62c65639a3b973e37a752a83",
+        "bytes": 655041
+      },
+      "git_binary_uploaded": false,
+      "base": "original/model.glb, unmodified",
+      "counts": {
+        "vertices": 132,
+        "design_quads": 110,
+        "gltf_triangles": 220
+      },
+      "recipe": {
+        "columns": 11,
+        "rows_y_front_left_front_right_side_left_side_right": [
+          [
+            425,
+            1125,
+            1194,
+            1380,
+            1401
+          ],
+          [
+            428,
+            1126,
+            1194,
+            1380,
+            1401
+          ],
+          [
+            432,
+            1127,
+            1194,
+            1379.8,
+            1400.5
+          ],
+          [
+            436,
+            1128,
+            1194,
+            1380,
+            1400
+          ],
+          [
+            440,
+            1130,
+            1194,
+            1380,
+            1399.5
+          ],
+          [
+            444,
+            1132,
+            1193,
+            1380.5,
+            1398.5
+          ],
+          [
+            448,
+            1135,
+            1192,
+            1381.5,
+            1397.5
+          ],
+          [
+            452,
+            1138,
+            1190,
+            1383,
+            1396.5
+          ],
+          [
+            456,
+            1143,
+            1187,
+            1385,
+            1395
+          ],
+          [
+            459,
+            1148,
+            1184,
+            1387,
+            1394
+          ],
+          [
+            461,
+            1154,
+            1180,
+            1389,
+            1393.4
+          ],
+          [
+            463,
+            1161,
+            1177,
+            1390,
+            1392.5
+          ]
+        ],
+        "depth_interpolation": "d=sl+(sr-sl)*(1-(1-t)^1.85), t=0..1 uniformly; y=-(d-1308.5188)/3120; first row y-=.0013, second y-=.00035",
+        "front_transform": "x=(u-1252.7096)/3120, z=(3273.2382-v)/3120",
+        "texture_crop": [
+          1124,
+          424,
+          1196,
+          464
+        ],
+        "texture_scale": 8,
+        "alpha_polygon": [
+          [
+            1127,
+            428
+          ],
+          [
+            1134,
+            427
+          ],
+          [
+            1143,
+            426
+          ],
+          [
+            1152,
+            427
+          ],
+          [
+            1165,
+            430
+          ],
+          [
+            1178,
+            433
+          ],
+          [
+            1189,
+            437
+          ],
+          [
+            1192,
+            439
+          ],
+          [
+            1192,
+            445
+          ],
+          [
+            1190,
+            451
+          ],
+          [
+            1186,
+            456
+          ],
+          [
+            1180,
+            460
+          ],
+          [
+            1175,
+            462
+          ],
+          [
+            1163,
+            462
+          ],
+          [
+            1154,
+            461
+          ],
+          [
+            1147,
+            458
+          ],
+          [
+            1140,
+            453
+          ],
+          [
+            1135,
+            447
+          ],
+          [
+            1131,
+            440
+          ],
+          [
+            1128,
+            433
+          ]
+        ],
+        "texture_source": "target front artwork, not reference model",
+        "original_right_node": 70,
+        "material": "unlit alpha MASK double-sided diagnostic"
+      },
+      "validation": {
+        "readback": true,
+        "original_binary_prefix_equal": true,
+        "original_mesh_defs_equal": true,
+        "original_skin_defs_equal": true,
+        "original_animation_defs_equal": true,
+        "original_image_defs_equal": true,
+        "modified_original_node": "RootNode children (detach old right-eye node only in copy)",
+        "body_triangle_crossings_before": 82,
+        "body_triangle_crossings_after": 0,
+        "collision_limits": "Non-coplanar edge-triangle intersection on static mesh; coplanar contact/runtime not checked",
+        "visibility": {
+          "front": [
+            42187,
+            42187
+          ],
+          "side": [
+            12695,
+            12695
+          ]
+        },
+        "visibility_limits": "Static CPU texture/depth projection, not reference conformity rate or Blender render",
+        "side_defect": "Contralateral V52_CurveEye_L sclera visible through socket; confirmed by per-object depth ID",
+        "status": "not passed"
       }
     }
   },
