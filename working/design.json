@@ -8640,7 +8640,7 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "GPT_PROTOTYPE_INCOMPLETE rev26: isolated right periocular skin texture correction; original atlas retained; geometry unchanged",
+    "status": "GPT_PROTOTYPE_INCOMPLETE rev27: right eye sheet depth refined against approximate visible-eye contours; upper edge residual persists",
     "stage": "01 / R-EYE-CLOSURE-GPT-002",
     "baseline": {
       "path": "original/model.glb",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Quantify actual visible opening boundary error under fixed registration; isolate largest lash/white-eye side position/opening discrepancy, then correct one part. Do not repeat color interpolation.",
+    "next": "Diagnose right lash external contour and its actual occlusion of eye upper boundary separately; no repeat depth fitting. Preserve non-target structures.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8687,7 +8687,7 @@
         "received_sha_verified": true
       }
     },
-    "resume": "Continue rev26 isolated GPT prototype, verify SHA; if current attachment stale, restore using stored recipes and retained trial data, verify SHA before editing.",
+    "resume": "Resume isolated rev27 GLB matched SHA; if uploaded earlier checkpoint, verify and reconstruct only as needed. No Muse delegation or production acceptance.",
     "blockers": "Art conformity, lash and side eye shape, welded topology, rig, lighting and runtime not passed.",
     "last_result": {
       "revision": 18,
@@ -9506,6 +9506,279 @@
             3404
           ],
           "limits": "Unlit CPU depth/texture projection; local atlas gradient not source art conformity. No shape modification; rev25 geometry limitations retained. Actual lighting, 2% conformity, rig and motion not tested."
+        },
+        "git_binary_uploaded": false
+      },
+      "depth_trial": {
+        "revision": 27,
+        "input_sha256": "3b0114bfc3b9c3d4b01a5469c0981dfe4f3112eec39bcfe7476bd1b137e30487",
+        "sha256": "4d5f6698c26ff2d4325c5b66de3f661e822ca6cf9e907a9b77fb0460ec649186",
+        "bytes": 117569100,
+        "filename": "gpt_eye_surface_trial.glb",
+        "comparison": {
+          "filename": "gpt_eye_surface_comparison.png",
+          "sha256": "906be523a560a6f852754db51098078cb0078f38bf98374bdf16d991809851ea",
+          "bytes": 530949
+        },
+        "recipe": {
+          "front_visible_polygon_px": [
+            [
+              1127,
+              428
+            ],
+            [
+              1134,
+              427
+            ],
+            [
+              1145,
+              426.5
+            ],
+            [
+              1154,
+              427.5
+            ],
+            [
+              1165,
+              430
+            ],
+            [
+              1178,
+              433
+            ],
+            [
+              1191,
+              438
+            ],
+            [
+              1191,
+              445
+            ],
+            [
+              1189,
+              451
+            ],
+            [
+              1185,
+              456
+            ],
+            [
+              1180,
+              460
+            ],
+            [
+              1175,
+              462
+            ],
+            [
+              1163,
+              462
+            ],
+            [
+              1153,
+              461
+            ],
+            [
+              1147,
+              458
+            ],
+            [
+              1140,
+              453
+            ],
+            [
+              1135,
+              447
+            ],
+            [
+              1131,
+              440
+            ],
+            [
+              1128,
+              433
+            ]
+          ],
+          "side_visible_polygon_px": [
+            [
+              1381,
+              425
+            ],
+            [
+              1384,
+              424
+            ],
+            [
+              1391,
+              423.5
+            ],
+            [
+              1396,
+              423.5
+            ],
+            [
+              1400,
+              426
+            ],
+            [
+              1399.5,
+              432
+            ],
+            [
+              1398.8,
+              439
+            ],
+            [
+              1397.2,
+              445
+            ],
+            [
+              1395.5,
+              451
+            ],
+            [
+              1393.5,
+              457
+            ],
+            [
+              1391.5,
+              461
+            ],
+            [
+              1390,
+              461
+            ],
+            [
+              1388.5,
+              458
+            ],
+            [
+              1385.5,
+              454
+            ],
+            [
+              1382.7,
+              450
+            ],
+            [
+              1380.8,
+              445
+            ],
+            [
+              1380.1,
+              438
+            ],
+            [
+              1380.3,
+              431
+            ]
+          ],
+          "target_rows_px": [
+            425,
+            428,
+            432,
+            436,
+            440,
+            444,
+            448,
+            452,
+            456,
+            459,
+            461,
+            463
+          ],
+          "target_left_px": [
+            1380,
+            1380,
+            1380,
+            1380,
+            1380.4,
+            1380.8,
+            1382,
+            1384,
+            1386.5,
+            1388.5,
+            1390,
+            1390.5
+          ],
+          "target_right_px": [
+            1400,
+            1400,
+            1399.5,
+            1399.1,
+            1398,
+            1396.8,
+            1396,
+            1394.8,
+            1394,
+            1392.5,
+            1391.5,
+            1391
+          ],
+          "method": "Load saved world coordinates in Blender axes; 12x11 ordered eye vertices; depth pixel d=1308.5188-3120*y, row pixel=3273.2382-3120*z; normalize each row's existing depth within its min/max, interpolate target endpoints by row pixel, then newd=d+0.75*(target-d); clamp first 33 newd>=old d; convert y back, float32. Preserve x/z, UV, faces; recompute area-weighted normals. Candidate strengths .25,.5,.75,1 with shifts -1,0,1px plus pure shifts ±1/±2px; minimize side mean sum, front mean sum increase <=.02mm, no far eye, zero trimmed body/closure intersections.",
+          "target_strength": 0.75,
+          "shift_px": 0
+        },
+        "validation": {
+          "recovered_rev25_26_sha_match": true,
+          "recovered_rev26_comparison_sha_match": true,
+          "front_mm_before_after": [
+            [
+              0.06019253061280084,
+              0.05778414560230739
+            ],
+            [
+              0.06019253061280084,
+              0.05778414560230739
+            ]
+          ],
+          "side_mm_before_after": [
+            [
+              0.3808669193540165,
+              0.45362629999702786
+            ],
+            [
+              0.3072724320972689,
+              0.38718748333768677
+            ]
+          ],
+          "front_iou": 0.9819174585165225,
+          "side_iou_before_after": [
+            0.7888035569927243,
+            0.8176432802797802
+          ],
+          "side_max_mm": [
+            1.4405259650156559,
+            1.5871049234794805
+          ],
+          "near_visible_before": [
+            42183,
+            33760,
+            12695
+          ],
+          "near_visible_after": [
+            42183,
+            33444,
+            11609
+          ],
+          "far_visible": [
+            0,
+            0,
+            0
+          ],
+          "body_and_closure_hits_trimmed": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_displacement_mm": 0.45671872794628143,
+          "original_sha_unchanged": true,
+          "readback": true,
+          "other_data_unchanged": true,
+          "limits": "Approximate manual visible-eye polygons, not lash contours or independent formal 2% aperture assessment. CPU unlit depth/texture projection; no runtime Blender or motion. Noncoplanar trimmed collision only, old closure residual remains."
         },
         "git_binary_uploaded": false
       }
