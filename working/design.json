@@ -8786,6 +8786,31 @@
       "remote_verified": false,
       "partial_pass": false,
       "limits": "Stored-data/diagnostic projection only. Not a Blender render or complete protection/collision audit."
+    },
+    "gpt_preflight": {
+      "date": "2026-12-07 JST",
+      "rule": "GPT first verifies new technique on actual target data before issuing Muse implementation; safe isolated trials when GUI available; no production geometry automation",
+      "test": {
+        "subject": "rev20 saved socket vs original static body",
+        "input_socket_sha256": "76b8d0fe104ea48772b63b78055a840ad378ba6e36d00c3125db4502b674d027",
+        "body_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+        "socket_triangles_for_analysis": 178,
+        "body_triangles": 25767,
+        "method": "Orthographic per-pixel depth rasterization of both-sided triangles at 5x artwork sampling, fixed registration; glTF world coordinates converted to Blender (x,-z,y). Visible if socket depth less than body depth by 1e-7m. Face/eye crops front [1090,396,1220,480], right [1338,400,1440,480].",
+        "front": {
+          "projected_samples": 54044,
+          "visible_samples": 54001,
+          "percent": 99.9204352
+        },
+        "side": {
+          "projected_samples": 24789,
+          "visible_samples": 24777,
+          "percent": 99.9515914
+        },
+        "conclusion": "Existing original body alone does not conceal nasal-side socket projection over reference skin; final integration needs actual visibility verification, not presumed hiding.",
+        "limits": "Static original body and saved socket only; excludes old eye parts, lashes, future skin connection, materials/alpha, Blender evaluated geometry and motion. Diagnostic test not a new prototype mesh, no production edits.",
+        "status": "Diagnostic issue confirmed; rev20 remains RETURN_PENDING and partial pass withheld."
+      }
     }
   },
   "codex_blender_handoff_dimensions": {
