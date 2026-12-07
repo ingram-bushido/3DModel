@@ -8640,8 +8640,8 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "R-OPENING-LOOP-001 partial pass; revision 19 R-INNER-WALL-001 READY",
-    "stage": "01 / R-INNER-WALL-001",
+    "status": "Revision 20 R-SOCKET-001 READY; user-approved recessed white socket + separate iris architecture; rev19 superseded before return",
+    "stage": "01 / R-SOCKET-001",
     "baseline": {
       "path": "original/model.glb",
       "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Build only first connected quad row of inner wall in Blender GUI; keep accepted 20-point loop exactly fixed; use local sections for posterior direction and safe width; 40v/60e/20 quads, 2 boundary loops; no further rows or skin attachment.",
+    "next": "Build one continuous recessed right-eye socket support surface from the fixed accepted 20-vertex opening in Blender GUI; preserve boundary coordinates and edges, quad-dominant, minimal necessary density. No prescribed row count. No iris/lash/outer skin edit. Assess old support overlap separately without permanent changes to old parts.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8687,8 +8687,8 @@
         "received_sha_verified": true
       }
     },
-    "resume": "Open rev18 working/character_rebase.blend from muse-work ac77a47; verify SHA-256; follow current task.md.",
-    "blockers": "No Blender runtime in GPT environment. Actual side nasal extension, inner wall, support and skin attachment not yet qualified. Final appearance/motion and UE5 unverified.",
+    "resume": "Open rev18 working/character_rebase.blend at muse-work ac77a47, SHA verified; ignore any unreviewed rev19 edits; execute rev20 task.md.",
+    "blockers": "Socket construction and final old support replacement/skin attachment, side visibility, iris support, facial motions and UE5 remain unverified. GPT has no Blender runtime.",
     "last_result": {
       "revision": 18,
       "subtask": "R-OPENING-LOOP-001",
@@ -8758,6 +8758,15 @@
           3264.2382
         ]
       }
+    },
+    "architecture": {
+      "approved": "2026-12-07 JST by user",
+      "reference": "Amanatsu-1.4.0-all-parts.blend",
+      "reference_sha256": "5d20f12f1733fb31bc962f4715fde3da8cd61138b26e0d75f96fe2e12d46a7ea",
+      "basis": "Saved geometry, section and shape-key inspection; reference runtime/material not verified",
+      "design": "Continuous recessed facial eye socket serving as sclera support; independent open curved iris, independent lashes and drawing parts; no imported reference assets. Preserve accepted rim, quad-dominant.",
+      "supersedes_revision": 19,
+      "scope": "One socket surface only; outer skin attachment and other components later."
     }
   },
   "codex_blender_handoff_dimensions": {
