@@ -1,301 +1,83 @@
 {
  "task_id": "STAGE01-EYES-001",
- "revision": 18,
- "subtask": "R-OPENING-LOOP-001",
+ "revision": 20,
+ "subtask": "R-SOCKET-001 / right-eye white socket concave support surface",
  "status": "RESULT_READY",
- "scope": "Integrated the adopted Rim_R_upper and Rim_R_lower into a single closed loop Rim_R_opening. Only the two exactly-coincident endpoint pairs were welded. No vertex was moved, no face was created, no other part was edited.",
- "input": {
-  "main_commit": "5b8ea5e",
-  "restart_file": "rev17 saved blend (muse-work 97e8903)",
-  "restart_blend_sha256": "a044290f48e80479e3b8c5b0278514e204639b51e781ce8d8972e1ed76c28ae7",
-  "restart_blend_bytes": 11820836
+ "input_main": "79de8fa",
+ "restart": {
+  "file": "working/character_rebase.blend (rev18 return, muse-work ac77a47)",
+  "sha256": "806d47a674ea50099311287ecf33d81a2566d0c180cce26b48880f334ce8d051",
+  "bytes": 11824466
  },
  "output": {
-  "blend_file": "working/character_rebase.blend",
-  "blend_bytes": 11824466,
-  "blend_sha256": "806d47a674ea50099311287ecf33d81a2566d0c180cce26b48880f334ce8d051",
-  "comparison_png_sha256": "e5cf249dffe0d947a83a09f817b30c05978b8e2f2f5574ab133873b48cfbf4a9",
-  "comparison_png_size": "1024x1024"
+  "blend_sha256": "76b8d0fe104ea48772b63b78055a840ad378ba6e36d00c3125db4502b674d027",
+  "blend_bytes": 11823256,
+  "comparison_sha256": "4f4d92df8bd24c601a6e9575e892138e2ebec9264ba0523acf847642f1014fc7"
  },
- "method": {
-  "modeling": "Interactive editing in the real Blender 5.1.2 GUI only. Steps: Object Mode, select Rim_R_upper + Rim_R_lower in the Outliner, Object Join (Ctrl+J) into one object, rename to Rim_R_opening (F2), Edit Mode, Select All, Merge by Distance (M menu) which removed exactly the 2 duplicate endpoint vertices (default 1 mm threshold; the nearest distinct vertex pair is 1.65 mm apart - the same-station upper/lower v1 pair - so only the 0-distance endpoint pairs could merge). Saved, reloaded and re-dumped for verification.",
-  "pre_merge_checkpoint": "After the join and before the merge, the file was saved and dumped: Rim_R_opening had 22 vertices / 20 edges / 0 faces and its coordinate multiset was exactly the union of the two adopted chains (endpoints duplicated), proving the join itself moved nothing.",
-  "session_note": "A first GUI session was discarded without saving after stray hotkey input during an operator-search attempt displaced a selection; the file on disk was untouched (restart SHA re-verified) and the whole integration was redone in a fresh session using menu/keyboard paths verified at each step.",
-  "python_use": "Read-only dumps, fingerprint comparison and overlay/sheet drawing only. No Python modeling."
+ "new_object": {
+  "name": "Rim_R_socket",
+  "verts": 100,
+  "edges": 188,
+  "polys": 89,
+  "poly_sizes": {
+   "quads": 89,
+   "tris": 0,
+   "ngons": 0
+  },
+  "construction": "Real Blender GUI only: duplicate of Rim_R_opening (boundary preserved), 4 extrude rings (scale 0.80/0.58/0.36/0.17 about the loop centroid, each +0.8276mm in +Y), centre closed with Grid Fill (9 quads), normals Recalculate Outside + Flip. No Python modelling.",
+  "boundary": "The 20 boundary edges are exactly the adopted Rim_R_opening edge set (float-exact coordinate match); Rim_R_opening itself is unchanged (20v/20e/0f).",
+  "back_centre": [
+   -0.031117,
+   -0.023725,
+   0.908052
+  ],
+  "depth_behind_rim_centroid_mm": 3.31,
+  "total_area_mm2": 320.4,
+  "max_quad_nonplanarity_mm": 0.257
  },
- "saved_geometry": {
-  "object": "Rim_R_opening",
-  "mesh_data_name": "Plane.001",
-  "counts": {
-   "vertices": 20,
-   "edges": 20,
-   "faces": 0
-  },
-  "vertices_saved_full_precision": [
-   [
-    -0.03797997534275055,
-    -0.02299998141825199,
-    0.9038500189781189
-   ],
-   [
-    -0.040859974920749664,
-    -0.021799981594085693,
-    0.9070500135421753
-   ],
-   [
-    -0.047339990735054016,
-    -0.020000001415610313,
-    0.9131700396537781
-   ],
-   [
-    -0.04417997598648071,
-    -0.020599981769919395,
-    0.9116100072860718
-   ],
-   [
-    -0.03471997380256653,
-    -0.024399980902671814,
-    0.901360034942627
-   ],
-   [
-    -0.0316699743270874,
-    -0.025199981406331062,
-    0.9007200598716736
-   ],
-   [
-    -0.027939975261688232,
-    -0.02549998089671135,
-    0.9007200598716736
-   ],
-   [
-    -0.024459974840283394,
-    -0.026999980211257935,
-    0.9010400772094727
-   ],
-   [
-    -0.021129975095391273,
-    -0.02899998053908348,
-    0.9032101035118103
-   ],
-   [
-    -0.017559975385665894,
-    -0.03149998188018799,
-    0.9071301221847534
-   ],
-   [
-    -0.014009992592036724,
-    -0.03359999880194664,
-    0.9077699780464172
-   ],
-   [
-    -0.04417999088764191,
-    -0.022299999371170998,
-    0.9132599830627441
-   ],
-   [
-    -0.04085998982191086,
-    -0.02460000105202198,
-    0.9128299951553345
-   ],
-   [
-    -0.03797999024391174,
-    -0.026019999757409096,
-    0.9124999642372131
-   ],
-   [
-    -0.03471999242901802,
-    -0.027309998869895935,
-    0.9124999642372131
-   ],
-   [
-    -0.031669992953538895,
-    -0.029259998351335526,
-    0.9119499921798706
-   ],
-   [
-    -0.027939992025494576,
-    -0.03083999827504158,
-    0.9120100140571594
-   ],
-   [
-    -0.024459991604089737,
-    -0.03229999914765358,
-    0.9105100035667419
-   ],
-   [
-    -0.021129991859197617,
-    -0.03316999971866608,
-    0.9089599847793579
-   ],
-   [
-    -0.017559992149472237,
-    -0.033319998532533646,
-    0.9088799953460693
-   ]
-  ],
-  "edges_vertex_indices": [
-   [
-    0,
-    1
-   ],
-   [
-    0,
-    4
-   ],
-   [
-    1,
-    3
-   ],
-   [
-    2,
-    3
-   ],
-   [
-    2,
-    11
-   ],
-   [
-    4,
-    5
-   ],
-   [
-    5,
-    6
-   ],
-   [
-    6,
-    7
-   ],
-   [
-    7,
-    8
-   ],
-   [
-    8,
-    9
-   ],
-   [
-    9,
-    10
-   ],
-   [
-    10,
-    19
-   ],
-   [
-    11,
-    12
-   ],
-   [
-    12,
-    13
-   ],
-   [
-    13,
-    14
-   ],
-   [
-    14,
-    15
-   ],
-   [
-    15,
-    16
-   ],
-   [
-    16,
-    17
-   ],
-   [
-    17,
-    18
-   ],
-   [
-    18,
-    19
-   ]
-  ],
-  "correspondence_opening_index_to_source": {
-   "0": "L3",
-   "1": "L2",
-   "2": "U0/L0",
-   "3": "L1",
-   "4": "L4",
-   "5": "L5",
-   "6": "L6",
-   "7": "L7",
-   "8": "L8",
-   "9": "L9",
-   "10": "U10/L10",
-   "11": "U1",
-   "12": "U2",
-   "13": "U3",
-   "14": "U4",
-   "15": "U5",
-   "16": "U6",
-   "17": "U7",
-   "18": "U8",
-   "19": "U9"
-  },
-  "loop_order": [
-   "U0/L0",
-   "L1",
-   "L2",
-   "L3",
-   "L4",
-   "L5",
-   "L6",
-   "L7",
-   "L8",
-   "L9",
-   "U10/L10",
-   "U9",
-   "U8",
-   "U7",
-   "U6",
-   "U5",
-   "U4",
-   "U3",
-   "U2",
-   "U1"
-  ],
-  "loop_order_note": "Following the loop from the temporal endpoint: U0/L0 (shared) -> L1..L9 -> U10/L10 (shared) -> U9..U1 -> back to U0/L0. U = adopted upper rim stations (rev13), L = adopted lower rim stations (rev17)."
+ "design_basis": {
+  "clearance_field_mm": "Straight-back (+Y) ray distance from each adopted rim vertex to the protected main mesh: U4 1.21 (min), U2 1.98, U3 2.19, U1 2.73, U5 2.46, U6 3.03, L1 2.24, L5 2.31, L4 2.67, L3 3.25, U10/L10 3.48, L2 3.53, U7 4.89, U9 5.35, U0/L0 6.68, U8 6.75; L6-L9 no surface directly behind (open cavity).",
+  "depth_decision": "Ring depths = [0.234, 0.468, 0.702, 0.936] x mean clearance 3.537mm = [0.83, 1.66, 2.48, 3.31]mm uniform. A uniform-depth probe at x2.0 of this profile crosses the protected body in 10 tri pairs; the adopted profile crosses 0. A deeper bowl is not possible inside the measured cavity without changing the protected body.",
+  "first_design_rejected": "An earlier 8.0mm-deep profile (D1) crossed the main mesh (V65 patch slot 1) in 170 tri pairs and Patch_R in 55; it was discarded and rebuilt at the adopted depth."
  },
  "verification": {
-  "closed_loop": {
-   "vertices": 20,
-   "edges": 20,
-   "faces": 0,
-   "all_vertex_degrees_equal_2": true,
-   "single_connected_component": true,
-   "duplicates_remaining": 0
-  },
-  "geometry_preservation": {
-   "coordinate_set": "The 20 saved coordinates are exactly the 20 unique coordinates of the adopted upper+lower chains (float-exact set equality against the rev17 final dump).",
-   "edge_set": "The 20 saved edges, expressed as coordinate pairs, are exactly the 20 adopted edges (10 upper + 10 lower).",
-   "vertex_movement": "None. The weld kept one copy of each coincident endpoint pair at the adopted coordinates."
-  },
-  "projection_check": "Front and side overlays redrawn from the SAVED loop coordinates under the unchanged adopted registration (3120 px/m, front du/dv 1252.7096/3273.2382, sideR 1308.5188/3273.2382): the loop projects exactly onto the rev13/rev17 adopted positions (front overlay vs the corrected lower trace and the upper lid margin; side overlay vs the mass-bottom outline). No re-measurement of the already-reviewed errors was performed, per the instruction.",
-  "protection_diff": {
-   "method": "Full fingerprint comparison of the saved file vs the rev18 restart checkpoint (per-object vertex multiset + ordered hashes, edges, shape-key values, actions, images).",
-   "new_objects": [
-    "Rim_R_opening"
+  "boundary_equals_adopted_loop": true,
+  "winding_consistent_interior_edges": "0 inconsistent of 168",
+  "normals": "all 89 faces have normal.y < 0 (front/viewer side); mean normal (-0.309, -0.697, -0.341)",
+  "self_intersections": 0,
+  "intersections_vs_protected_main_mesh": 0,
+  "min_ring_vertex_distance_to_main_mesh_mm": 0.219,
+  "intersections_vs_eyelid_R_upper": 0,
+  "intersections_vs_eyelid_R_lower": 0,
+  "intersections_vs_stylized_upper_lash_0": 0,
+  "intersections_vs_Patch_R_unadopted": 0,
+  "protection_diff_vs_rev18_restart": {
+   "new": [
+    "Rim_R_socket"
    ],
-   "removed_objects": [
-    "Rim_R_lower",
-    "Rim_R_upper"
-   ],
-   "diffs_in_other_preexisting_objects": [],
-   "images_equal": true,
-   "actions_equal": true,
-   "note": "The only structural change is the replacement of the two rim objects by Rim_R_opening, as instructed. View/session state in the saved file reflects the GUI verification session (Edit Mode, wireframe local view settings are session state, not model data)."
-  },
-  "save_reload": "All verification above was computed on a background reload of the saved file."
+   "gone": [],
+   "changed": []
+  }
  },
- "unverified_items": [
-  "GPT-side independent re-measurement / SDNA audit of this return.",
-  "Inner wall / support surfaces from this loop (next stage; prohibited in rev18).",
-  "Blink / gaze behaviour and UE5 checks."
+ "existing_overlap_record": {
+  "legacy_iris_disc_V53_shared_iris": "56 intersecting tri pairs with 8 socket faces (ids 60, 73, 75, 77, 80, 81, 82, 83 - the central back region). The legacy iris disc of V52_fixed_curve_and_iris_1 (material slot 1, 8064 tris) passes through the socket back panel: the disc occupies the position reserved for the future independent iris. Recorded as overlap; the disc was NOT modified or deleted.",
+  "legacy_sclera_curve_V52_curve_1": "0 intersections (material slot 0, 6048 tris). The new socket runs in front of the legacy sclera shell at the temporal side and behind its front surface near the centre back; the two surfaces occupy the same cavity role.",
+  "existing_socket_support_region": "The main mesh material slot 1 (V65_ContinuousSkin_0, original primitive 1, 3550 tris) is the existing eye-surround/support surface; the new socket stays 0.219mm+ in front of it everywhere (0 crossings). Primitive 0 (slot 0, 18665 tris): 0 crossings.",
+  "replacement_status": "Replacement of the legacy eye assembly and outer skin connection are NOT established in this revision; they remain separate future tasks."
+ },
+ "future_iris_support": {
+  "support_centre": [
+   -0.031117,
+   -0.023725,
+   0.908052
+  ],
+  "statement": "The socket back panel is centred at the loop axis 3.31mm behind the rim centroid. An independent iris disc centred on the axis approx 1.0mm in front of the back panel (y approx -0.0247) sits fully inside the bowl (bowl width at that depth approx 26mm at ring-2 height, back panel approx 11x4mm at ring 4). The legacy disc centre (-0.02513, -0.02506, 0.90682) is approx 2.0mm behind the rim centroid plane and slightly nasal/up from the axis; its rim dips through the socket back (see overlap record)."
+ },
+ "unverified": [
+  "Side-view white visibility against the side artwork is shown by projection overlay only; the nasal design extension's side exposure is not resolved (inherited from rev13/rev17 unmeasured regions).",
+  "Provisional white was applied only inside the render session; the saved Rim_R_socket has NO material, UV or image changes.",
+  "Blink/gaze behaviour, UE5, cel shading and the future independent iris itself are out of scope for this revision.",
+  "Stage 01 is NOT declared passed; stopped for GPT partial review."
  ],
- "declaration": "Stage 01 is NOT declared passed. Stopped after the closed-loop integration for GPT's partial review. No faces, no inner walls, no support surfaces, no left eye, no sclera/iris/lash edits were made."
+ "method_note": "During the first build an outliner misclick duplicated a reference empty and a later delete removed REF_sideR and its image from the working file; the build was therefore restarted from the rev18 checkpoint and rebuilt with per-step header/dump verification. Final protection diff vs the rev18 restart: only Rim_R_socket added, nothing changed or removed."
 }
