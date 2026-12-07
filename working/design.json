@@ -8640,8 +8640,8 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "GPT_PROTOTYPE_INCOMPLETE rev22: static medial partition blocks contralateral eye in exact right side view; no production adoption",
-    "stage": "01 / R-EYE-OCCLUSION-GPT-001",
+    "status": "GPT_PROTOTYPE_INCOMPLETE rev23: local closure surface matches actual skin boundary; static occlusion restored; not welded or rigged",
+    "stage": "01 / R-EYE-CLOSURE-GPT-001",
     "baseline": {
       "path": "original/model.glb",
       "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "GPT-only isolated prototype: design true local skin/eye closure replacing the visible diagnostic partition; maintain formal assets and non-target geometry.",
+    "next": "Diagnose medial eye skin seam and white-eye visible shape against actual front/side artwork; continue isolated GPT trial only.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8687,8 +8687,8 @@
         "received_sha_verified": true
       }
     },
-    "resume": "Use current chat-attached gpt_eye_surface_trial.glb, verify SHA-256. Prior rev21 recipe retained, rev22 partition recipe recorded. No Muse task.",
-    "blockers": "Partition itself is visible in exact right side view; not skin-connected, static, no full-angle or runtime verification. Final reference conformity, eyelash, rig/morph and UE5 unverified.",
+    "resume": "Use rev23 trial GLB if SHA matches. If previous attachment is stale, recover exact prior checkpoint using retained recipe and verify before proceeding.",
+    "blockers": "Closure is independent, coincident boundary only; not welded or skinned. Visible skin/texture seam, lash and side eye conformity, quad topology, 2% goal, expression/rig/Blender/UE5 unverified.",
     "last_result": {
       "revision": 18,
       "subtask": "R-OPENING-LOOP-001",
@@ -9099,6 +9099,78 @@
           ],
           "method": "Static CPU texture/depth projection, 5x artwork, alpha >=128, both-sided triangles. Right crop [1338,400,1440,480].",
           "limits": "Only sampled views; no coplanar contact, skin connection, runtime or conformity proof. Not passed."
+        },
+        "git_binary_uploaded": false
+      },
+      "closure_trial": {
+        "revision": 23,
+        "input_sha256": "f24b5fb1a3ff4dbe06c2b6a136e1d2332865971759a6655b132d848bc0fee125",
+        "filename": "gpt_eye_surface_trial.glb",
+        "sha256": "9b017612ce0d141432b960e6ad814f802189879e3cf1c11820a9351b66518c28",
+        "bytes": 117466724,
+        "comparison": {
+          "filename": "gpt_eye_surface_comparison.png",
+          "sha256": "cdcf70346a38e2044b4ac2cc06cc333a4b63157385f457d0838e9fa4546f71db",
+          "bytes": 595006
+        },
+        "recipe": {
+          "source": "original body, combined five primitives; rounded 1um welded boundary graph identifies right eye 160-point cycle; recover exact position and UV from right V65 skin primitive1",
+          "interior_grid_spacing_m": 0.0013,
+          "min_boundary_distance_m": 0.0006,
+          "triangulation": "Delaunay in XZ, retain triangles covered by polygon; verify boundary edge set; harmonic Y and UV using inverse edge lengths; choose zero extra relief after testing 0,0.5,1,2mm",
+          "counts": [
+            255,
+            602,
+            348
+          ],
+          "material": 31,
+          "partition_node_removed_from_scene": 81,
+          "role": "Separate static skin closure trial with matching boundary, not a welded mesh"
+        },
+        "validation": {
+          "rev22_reconstructed_sha_match": true,
+          "old_binary_prefix_equal": true,
+          "old_defs_equal": true,
+          "readback": [
+            255,
+            348
+          ],
+          "boundary_vertices": 160,
+          "boundary_max_readback_mm": 0.000029452511420114223,
+          "body_hits_trimmed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "eye_hits_trimmed": 0,
+          "collision_limits": "Noncoplanar edge-triangle tests with each triangle shrunk toward centroid by relative 1e-5 to exclude shared boundary contact; coplanar and tiny contacts untested.",
+          "front_near": [
+            42183,
+            42183
+          ],
+          "right45_near": [
+            33760,
+            33760
+          ],
+          "right90_near": [
+            12695,
+            12695
+          ],
+          "right90_far_without_partition": [
+            6353,
+            0
+          ],
+          "closure_visible": [
+            9878,
+            6469,
+            6537
+          ],
+          "projection": "Static CPU textured depth, 5x artwork, fixed front/side registration, oblique crop; not Blender runtime or artwork accuracy",
+          "original_sha_unchanged": true,
+          "partition_detached": true,
+          "status": "not passed"
         },
         "git_binary_uploaded": false
       }
