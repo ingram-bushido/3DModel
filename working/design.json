@@ -8640,8 +8640,8 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "GPT_PROTOTYPE_INCOMPLETE rev23: local closure surface matches actual skin boundary; static occlusion restored; not welded or rigged",
-    "stage": "01 / R-EYE-CLOSURE-GPT-001",
+    "status": "GPT_PROTOTYPE_INCOMPLETE rev24: geometry-only local closure tangent improvement; large residuals remain",
+    "stage": "01 / R-EYE-CLOSURE-GPT-002",
     "baseline": {
       "path": "original/model.glb",
       "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Diagnose medial eye skin seam and white-eye visible shape against actual front/side artwork; continue isolated GPT trial only.",
+    "next": "Locate residual high-angle boundary stations and evaluate local tangent continuity; do not treat median improvement as a pass. Color discontinuity and target eye conformity remain open.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8687,8 +8687,8 @@
         "received_sha_verified": true
       }
     },
-    "resume": "Use rev23 trial GLB if SHA matches. If previous attachment is stale, recover exact prior checkpoint using retained recipe and verify before proceeding.",
-    "blockers": "Closure is independent, coincident boundary only; not welded or skinned. Visible skin/texture seam, lash and side eye conformity, quad topology, 2% goal, expression/rig/Blender/UE5 unverified.",
+    "resume": "Use rev24 trial GLB matching 42e73a7bd09008f26e22d8b8525afd93d4324951923e1419242c59bf5e6909f7; otherwise reproduce from prior saved trial and this geometry recipe. No production changes.",
+    "blockers": "Boundary normal-angle p90 remains 95.27 degrees; visible color seam remains; closure not welded or rigged. No Blender runtime, final eye reference conformity and motion unverified.",
     "last_result": {
       "revision": 18,
       "subtask": "R-OPENING-LOOP-001",
@@ -9171,6 +9171,109 @@
           "original_sha_unchanged": true,
           "partition_detached": true,
           "status": "not passed"
+        },
+        "git_binary_uploaded": false
+      },
+      "seam_trial": {
+        "revision": 24,
+        "input_sha256": "9b017612ce0d141432b960e6ad814f802189879e3cf1c11820a9351b66518c28",
+        "filename": "gpt_eye_surface_trial.glb",
+        "sha256": "42e73a7bd09008f26e22d8b8525afd93d4324951923e1419242c59bf5e6909f7",
+        "bytes": 117466724,
+        "comparison": {
+          "filename": "gpt_eye_surface_comparison.png",
+          "sha256": "ec5658a69ada8645e7644d24bedc2487ffd240048e59aedc976f3dca4ec85f07",
+          "bytes": 509825
+        },
+        "recipe": {
+          "source": "rev23 closure mesh",
+          "distance": "d = distance in original XZ projection to fixed boundary polygon in meters",
+          "displacement": "for interior vertices only, y += r*(1-exp(-d/0.0007)), boundary unchanged; r=.003m",
+          "candidates_mm": [
+            0.5,
+            1,
+            1.5,
+            2,
+            2.5,
+            3
+          ],
+          "median_angle_deg": [
+            57.1214363,
+            43.0037822,
+            32.7431533,
+            24.9412822,
+            19.2935141,
+            15.2636146
+          ],
+          "p90_angle_deg": [
+            97.7422236,
+            95.2668418,
+            95.2668418,
+            95.2668418,
+            95.2668418,
+            95.2668418
+          ],
+          "selection": "Minimum median with all tested static visibility masks unchanged and zero trimmed noncoplanar collisions",
+          "normal_method": "area-weighted geometric vertex normals of closure vs source skin stored vertex normals transformed into Blender axes; exact corresponding boundary positions"
+        },
+        "validation": {
+          "rev22_and_23_reconstructed_sha_match": true,
+          "counts": [
+            255,
+            602,
+            348
+          ],
+          "boundary_exact": true,
+          "changed_accessor_indices": [
+            1157,
+            1158
+          ],
+          "other_binary_equal": true,
+          "other_defs_equal": true,
+          "readback": [
+            255,
+            348
+          ],
+          "max_displacement_mm": 2.9980190665684394,
+          "max_readback_error_mm": 0.000029452511420114223,
+          "original_sha_unchanged": true,
+          "median_before_after_deg": [
+            74.85431850184125,
+            15.263614606540989
+          ],
+          "p90_before_after_deg": [
+            109.97797925396576,
+            95.26684182879421
+          ],
+          "body_hits_trimmed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "eye_hits_trimmed": 0,
+          "near_visible": [
+            42183,
+            33760,
+            12695
+          ],
+          "near_mask_diff": [
+            0,
+            0,
+            0
+          ],
+          "far_visible": [
+            0,
+            0,
+            0
+          ],
+          "closure_visible": [
+            9878,
+            6469,
+            6353
+          ],
+          "limits": "Static unlit CPU depth/texture projection, not shading validation or reference accuracy. Trimmed triangles noncoplanar only. Color discontinuity remains. Not welded/rigged. Not passed."
         },
         "git_binary_uploaded": false
       }
