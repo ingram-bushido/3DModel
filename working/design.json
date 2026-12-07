@@ -8640,7 +8640,7 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "GPT_PROTOTYPE_INCOMPLETE rev24: geometry-only local closure tangent improvement; large residuals remain",
+    "status": "GPT_PROTOTYPE_INCOMPLETE rev25: localized closure remesh reduces corner normal residual without increased >90-degree folds; color seam remains",
     "stage": "01 / R-EYE-CLOSURE-GPT-002",
     "baseline": {
       "path": "original/model.glb",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Locate residual high-angle boundary stations and evaluate local tangent continuity; do not treat median improvement as a pass. Color discontinuity and target eye conformity remain open.",
+    "next": "Diagnose visible color discontinuity of original skin UV and closure interpolation; distinguish material/texture from lighting. Validate actual eye silhouette against front/side art. No repetition of rejected corner extrusion.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8687,8 +8687,8 @@
         "received_sha_verified": true
       }
     },
-    "resume": "Use rev24 trial GLB matching 42e73a7bd09008f26e22d8b8525afd93d4324951923e1419242c59bf5e6909f7; otherwise reproduce from prior saved trial and this geometry recipe. No production changes.",
-    "blockers": "Boundary normal-angle p90 remains 95.27 degrees; visible color seam remains; closure not welded or rigged. No Blender runtime, final eye reference conformity and motion unverified.",
+    "resume": "Use rev25 trial GLB attached in chat, verify SHA; if older attachment, do not assume current bytes. Formal BLEND unchanged.",
+    "blockers": "Closure still separate, unwelded and unrigged; one boundary normal residual >60 degrees, one face adjacency >90 degrees; three float32 near-boundary noncoplanar contacts; color seam and actual reference conformity remain. No Blender runtime.",
     "last_result": {
       "revision": 18,
       "subtask": "R-OPENING-LOOP-001",
@@ -9274,6 +9274,139 @@
             6353
           ],
           "limits": "Static unlit CPU depth/texture projection, not shading validation or reference accuracy. Trimmed triangles noncoplanar only. Color discontinuity remains. Not welded/rigged. Not passed."
+        },
+        "git_binary_uploaded": false
+      },
+      "corner_trial": {
+        "revision": 25,
+        "input_sha256": "42e73a7bd09008f26e22d8b8525afd93d4324951923e1419242c59bf5e6909f7",
+        "sha256": "1d527bf751a8eac160dcc7f1566f57b71093728457c9f7f76aacd40bac5b8e0e",
+        "bytes": 117478756,
+        "filename": "gpt_eye_surface_trial.glb",
+        "comparison": {
+          "filename": "gpt_eye_surface_comparison.png",
+          "sha256": "d1c68b0206a692170bc3d93f421850a89c3b1f27ad1942237e3637baf90f4051",
+          "bytes": 524098
+        },
+        "recipe": {
+          "source": "rev24 closure mesh; 22 triangles composed solely of fixed boundary vertices; every boundary station >60deg belonged to fixed-only triangles",
+          "rejected": {
+            "method": "split each face into centroid fan and fit centroid Y only, bounded .05/.15/.4/1mm",
+            "best_boundary_p90": 27.449124854709193,
+            "adjacent_face_angle_gt90": 67,
+            "max_adjacent_angle_deg": 178.87544234,
+            "reason": "creates severe internal folds"
+          },
+          "accepted_method": "Append 22 centroids with averaged UV; Delaunay triangulate in XZ, retain polygon-covered triangles, orient all frontward; verify original boundary. Replace 28 faces with 72. Optimize only new Y positions by least squares.",
+          "objective": "Boundary normalized geometric normal residual, weight 2 on old >60deg stations; adjacent normal vector difference at affected edges, weights .5/1/2/4; penalty 12*min(dot,0); displacement regularization .5 per mm; bound +/-0.3mm. Choose weight 2 by p90 improvement without increase of >90deg adjacent folds or max adjacent angle.",
+          "candidate_weights": [
+            0.5,
+            1,
+            2,
+            4
+          ],
+          "candidate_p90_deg": [
+            34.57178503020139,
+            34.680248868113495,
+            40.39970540642505,
+            53.067070825747926
+          ],
+          "candidate_adjacent_gt90": [
+            3,
+            2,
+            1,
+            1
+          ],
+          "chosen_weight": 2,
+          "offset_mm": [
+            0.01032632143167887,
+            0.3
+          ]
+        },
+        "validation": {
+          "readback": [
+            277,
+            668,
+            392
+          ],
+          "boundary_edges": 160,
+          "components": 1,
+          "old_255_vertices_exact": true,
+          "old_binary_prefix_equal": true,
+          "other_defs_equal": true,
+          "original_sha_unchanged": true,
+          "median_before_after_deg": [
+            15.263614606540989,
+            15.263614606540989
+          ],
+          "p90_before_after_deg": [
+            95.26684182879421,
+            40.39881875278863
+          ],
+          "max_before_after_deg": [
+            140.51965281940315,
+            60.063035918776116
+          ],
+          "boundary_gt60": [
+            22,
+            1
+          ],
+          "adjacent_gt90": [
+            1,
+            1
+          ],
+          "adjacent_max_deg": 96.30615690853978,
+          "adjacent_p90_deg": [
+            30.645814248965237,
+            30.891164078902953
+          ],
+          "triangle_quality_min": [
+            0.1343366229443091,
+            0.1368393092481382
+          ],
+          "triangle_quality_p05": [
+            0.15540855728888867,
+            0.1881151726857139
+          ],
+          "body_trimmed_double_hits": 0,
+          "body_trimmed_float_hits_before": 12,
+          "body_trimmed_float_hits_after": [
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          "max_intersection_distance_to_intended_boundary_mm": [
+            0.000026404368665908484,
+            0.000007656824071224935
+          ],
+          "max_intersection_segment_mm": [
+            0.056485191411145955,
+            0.00004538566420959774
+          ],
+          "eye_hits_trimmed": 0,
+          "near_visible": [
+            42183,
+            33760,
+            12695
+          ],
+          "near_mask_diff": [
+            0,
+            0,
+            0
+          ],
+          "far_visible": [
+            0,
+            0,
+            0
+          ],
+          "rgb_changed_samples": [
+            45,
+            0,
+            4
+          ],
+          "limits": "Static unlit 5x CPU projections. Contact test shrinks triangles 1e-5 relative; no coplanar test. Prior 0 pairs was pre-save double precision; saved float32 3 pairs near intended boundary, not strict zero. Not welded, rigged or quad topology, not original conformity pass."
         },
         "git_binary_uploaded": false
       }
