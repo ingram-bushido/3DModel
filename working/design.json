@@ -8640,8 +8640,8 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "GPT_PROTOTYPE_INCOMPLETE rev27: right eye sheet depth refined against approximate visible-eye contours; upper edge residual persists",
-    "stage": "01 / R-EYE-CLOSURE-GPT-002",
+    "status": "GPT_PROTOTYPE_INCOMPLETE rev28: both lash approaches rejected; rev27 GLB retained",
+    "stage": "01 / R-LASH-GPT-001",
     "baseline": {
       "path": "original/model.glb",
       "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Diagnose right lash external contour and its actual occlusion of eye upper boundary separately; no repeat depth fitting. Preserve non-target structures.",
+    "next": "Test local right V65 skin/lash-root interface using actual occluder and depth samples and cross sections, protect primitive0 and non-target skin; no repeated direct UV reprojection or uniform forward shift.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8687,8 +8687,8 @@
         "received_sha_verified": true
       }
     },
-    "resume": "Resume isolated rev27 GLB matched SHA; if uploaded earlier checkpoint, verify and reconstruct only as needed. No Muse delegation or production acceptance.",
-    "blockers": "Art conformity, lash and side eye shape, welded topology, rig, lighting and runtime not passed.",
+    "resume": "Retained rev27 GLB exact SHA; rev28 diagnostic comparison only. Follow task.md.",
+    "blockers": "Baked lash spans body materials20/35; right V65 skin obstructs tested independent lash. No candidate accepted. Weld, rig, actual render and conformity unverified.",
     "last_result": {
       "revision": 18,
       "subtask": "R-OPENING-LOOP-001",
@@ -9779,6 +9779,417 @@
           "readback": true,
           "other_data_unchanged": true,
           "limits": "Approximate manual visible-eye polygons, not lash contours or independent formal 2% aperture assessment. CPU unlit depth/texture projection; no runtime Blender or motion. Noncoplanar trimmed collision only, old closure residual remains."
+        },
+        "git_binary_uploaded": false
+      },
+      "lash_trial": {
+        "revision": 28,
+        "status": "both approaches rejected; rev27 model retained",
+        "input_sha256": "4d5f6698c26ff2d4325c5b66de3f661e822ca6cf9e907a9b77fb0460ec649186",
+        "retained_sha256": "4d5f6698c26ff2d4325c5b66de3f661e822ca6cf9e907a9b77fb0460ec649186",
+        "retained_bytes": 117569100,
+        "comparison": {
+          "filename": "gpt_eye_surface_comparison.png",
+          "sha256": "3b579db05a75380a209cfeaea650b67fcd722b70e55bc3af5468f871cb19c3d9",
+          "bytes": 841499
+        },
+        "recipe": {
+          "registration": "fixed rev11; 5x orthographic CPU depth raster, nearest texel, alpha>=128; dark classification R<120,G<85,B<85,R>B+8",
+          "target_polygons_px": {
+            "front": [
+              [
+                1101,
+                425
+              ],
+              [
+                1110,
+                420
+              ],
+              [
+                1132,
+                414
+              ],
+              [
+                1130,
+                410
+              ],
+              [
+                1148,
+                414
+              ],
+              [
+                1170,
+                416
+              ],
+              [
+                1190,
+                424
+              ],
+              [
+                1210,
+                436
+              ],
+              [
+                1207,
+                444
+              ],
+              [
+                1190,
+                440
+              ],
+              [
+                1170,
+                432
+              ],
+              [
+                1147,
+                429
+              ],
+              [
+                1128,
+                428
+              ],
+              [
+                1129,
+                438
+              ],
+              [
+                1140,
+                452
+              ],
+              [
+                1157,
+                462
+              ],
+              [
+                1148,
+                462
+              ],
+              [
+                1134,
+                455
+              ],
+              [
+                1124,
+                443
+              ],
+              [
+                1116,
+                433
+              ]
+            ],
+            "side": [
+              [
+                1355,
+                418
+              ],
+              [
+                1372,
+                415
+              ],
+              [
+                1387,
+                410
+              ],
+              [
+                1400,
+                407
+              ],
+              [
+                1416,
+                413
+              ],
+              [
+                1420,
+                420
+              ],
+              [
+                1415,
+                421
+              ],
+              [
+                1420,
+                435
+              ],
+              [
+                1413,
+                441
+              ],
+              [
+                1400,
+                427
+              ],
+              [
+                1394,
+                425
+              ],
+              [
+                1380,
+                425
+              ],
+              [
+                1380,
+                438
+              ],
+              [
+                1385,
+                455
+              ],
+              [
+                1379,
+                455
+              ],
+              [
+                1373,
+                441
+              ],
+              [
+                1370,
+                427
+              ],
+              [
+                1365,
+                422
+              ]
+            ]
+          },
+          "measurement_rois_px": {
+            "front": [
+              [
+                1099,
+                418
+              ],
+              [
+                1112,
+                413
+              ],
+              [
+                1134,
+                409
+              ],
+              [
+                1173,
+                412
+              ],
+              [
+                1214,
+                431
+              ],
+              [
+                1214,
+                447
+              ],
+              [
+                1191,
+                443
+              ],
+              [
+                1171,
+                437
+              ],
+              [
+                1156,
+                436
+              ],
+              [
+                1159,
+                465
+              ],
+              [
+                1138,
+                466
+              ],
+              [
+                1110,
+                441
+              ]
+            ],
+            "side": [
+              [
+                1350,
+                413
+              ],
+              [
+                1370,
+                410
+              ],
+              [
+                1388,
+                405
+              ],
+              [
+                1418,
+                406
+              ],
+              [
+                1425,
+                433
+              ],
+              [
+                1420,
+                444
+              ],
+              [
+                1405,
+                442
+              ],
+              [
+                1394,
+                427
+              ],
+              [
+                1388,
+                428
+              ],
+              [
+                1388,
+                460
+              ],
+              [
+                1370,
+                460
+              ],
+              [
+                1357,
+                430
+              ]
+            ]
+          },
+          "texture": "Observed texel votes; material35 only; exclude texels visible outside measured ROI, nearest skin/dark source RGB, preserve alpha. 12 discrete + 9 smoothed candidates; side weights .5/1/2/3, confidence .5/.65/.8; smoothed side weights .5/1/2, sigma1.5/3/5 texels, small islands removed.",
+          "sheet": "In-memory neutralization of observed old dark texels on cloned material35 (23904) and 20 (676); alpha from front art mask with small holes closed. 55 rows y410..464 step1px, 41 columns, 2255v/4320tri; per-row x bounds and side sl/sr, d=sl+(sr-sl)*(1-(1-a)^exp)+shift; exp .65/1/1.6, shift0/2/4px, 9 candidates.",
+          "necessary_condition": "At each target sample test existence of an opposite-view target pixel in same registered image-height row satisfying camera-facing depth threshold. Necessary for same-point shared visibility, not global impossibility."
+        },
+        "validation": {
+          "input_rev27_reconstructed_sha_match": true,
+          "original_sha_unchanged": true,
+          "model_bytes_unchanged": true,
+          "detached_lash_nodes": [
+            72,
+            73
+          ],
+          "source_materials": [
+            20,
+            35
+          ],
+          "target_samples": [
+            25967,
+            17834
+          ],
+          "baseline_metrics_mm_iou_max": [
+            [
+              0.5502304597,
+              0.9827872112,
+              0.6161053989,
+              1.8853129705,
+              7.1897819963
+            ],
+            [
+              1.6099824933,
+              2.1897194285,
+              0.2120292561,
+              4.2761743795,
+              6.1170104811
+            ]
+          ],
+          "texture_best": {
+            "side_weight": 0.5,
+            "confidence": 0.5,
+            "paint_texels": 6918,
+            "erase_texels": 3782,
+            "front": [
+              0.1684311859,
+              0.0547369258,
+              0.9285095321,
+              1.8853129705,
+              1.1923766178
+            ],
+            "side": [
+              1.2766184893,
+              0.6097981244,
+              0.3176037356,
+              4.0744227134,
+              2.8789117401
+            ],
+            "id_depth_unchanged": true,
+            "roi_outside_rgb_changed": [
+              0,
+              0
+            ],
+            "reason": "holes, speckles, residual old dark marks"
+          },
+          "sheet_best": {
+            "exp": 1.6,
+            "shift_px": 0,
+            "front": [
+              0.2031947731,
+              0.0870542768,
+              0.8729148292,
+              1.9037490263,
+              1.5437941768
+            ],
+            "side": [
+              0.543200835,
+              0.6221446968,
+              0.5026870007,
+              3.0642098469,
+              2.677769048
+            ],
+            "solo_iou": [
+              0.9963468564,
+              0.7276515335
+            ],
+            "solo_samples": [
+              25948,
+              17823,
+              24603
+            ],
+            "visible_samples": [
+              22795,
+              13185,
+              19289
+            ],
+            "hidden_samples": [
+              3153,
+              4638,
+              5314
+            ],
+            "eye_mask_covered": [
+              408,
+              413,
+              558
+            ],
+            "hidden_by_right_v65_1_2": [
+              3121,
+              3729,
+              5057
+            ],
+            "hidden_by_body_primitive0": [
+              27,
+              886,
+              179
+            ],
+            "hidden_depth_behind_mm_median": [
+              2.0843349748,
+              3.2620364419,
+              1.8223885873
+            ],
+            "reason": "skin occlusion, residual old texture, eye-mask change; no collision/rig validation; not saved"
+          },
+          "shared_visibility_necessary_condition": {
+            "front": {
+              "samples": 25967,
+              "no_matching_row": 138,
+              "has_row_but_no_visible_depth": 417,
+              "necessary_condition_pass": 25412
+            },
+            "side": {
+              "samples": 17834,
+              "no_matching_row": 915,
+              "has_row_but_no_visible_depth": 3401,
+              "necessary_condition_pass": 13518
+            }
+          },
+          "limits": "Approximate art masks and static unlit CPU projections. Rejected candidates not saved. No formal 2% pass, no geometry change, no Blender runtime or deformation validation."
         },
         "git_binary_uploaded": false
       }
