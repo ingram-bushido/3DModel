@@ -2,17 +2,18 @@
 
 ## 現況（2026-12-07 JST）
 - 工程00新登録維持。右目上縁rev13・下縁rev17・閉ループrev18部分合格。工程01未合格、工程02以降禁止。
-- STAGE01-EYES-001 revision 21 / R-EYE-SURFACE-GPT-001 / GPT_PROTOTYPE_INCOMPLETE。ユーザー指示によりGPT自身が試作。Museへの新規指示なし。参考GLBから白目・虹彩一体テクスチャの独立曲面方式を確認。旧rev20椀状眼窩は新方式の前提としない。正式BLEND変更なし。
+- STAGE01-EYES-001 revision 22 / R-EYE-OCCLUSION-GPT-001 / GPT_PROTOTYPE_INCOMPLETE。ユーザー指示によりGPT直接試作、Museへの指示なし。参考GLBの白目虹彩一体テクスチャ独立曲面方式。rev20椀状眼窩は前提にしない。正式BLEND変更なし。
 
 ## 原本・正式チェックポイント
-- 原本 original/model.glb 117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da。原画・身体primitive0・非対象顔・67骨/逆バインド・画像/アクション保護。
+- original/model.glb 117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da（再照合一致）。原画・身体primitive0・非対象顔・67骨/逆バインド・画像/アクション保護。
 - 採用登録3120px/m、θ/du/dv 正面0/1252.7096/3273.2382、左90/1183.4812/3273.2382、右-90/1308.5188/3273.2382、背180/1241.67008/3264.2382。
-- rev18 ac77a47 / BLEND SHA-256 806d47a674ea50099311287ecf33d81a2566d0c180cce26b48880f334ce8d051、閉ループ20v/20e部分合格。muse-work rev20 JSON blob cbbbbc662a7c95512801cd86c25d9d587636389e、BLEND LFS 76b8d0fe104ea48772b63b78055a840ad378ba6e36d00c3125db4502b674d027 / 11823256 bytes確認、採用未判定。
-- 参考追加GLB SHA-256 e2961a0a49a45c9e6ad098ba25dfbfd16d89b529bbc868b798136c4b70f7943b。左右各145頂点の独立曲面、白目虹彩一体テクスチャ、別まつ毛/まぶた。参考実データの流用なし。
+- rev18 ac77a47 / BLEND SHA-256 806d47a674ea50099311287ecf33d81a2566d0c180cce26b48880f334ce8d051。muse-work rev20 JSON blob cbbbbc662a7c95512801cd86c25d9d587636389e、BLEND LFS 76b8d0fe104ea48772b63b78055a840ad378ba6e36d00c3125db4502b674d027、採用未判定。
+- 参考GLB SHA-256 e2961a0a49a45c9e6ad098ba25dfbfd16d89b529bbc868b798136c4b70f7943b。左右各145頂点独立曲面、白目虹彩一体テクスチャ、別まつ毛/まぶた。参考データ流用なし。
 
-## GPT試作
-- gpt_eye_surface_trial.glb（会話添付、Git未登録）117452484 bytes / SHA-256 287a29a257d9efd2946e05f7787eddc5eec7980e80032c6c0a06195749cbc6d6。原本コピーに右目132v/110設計四角面（GLB220tri）を追加。原画テクスチャ＋アルファマスク。旧右目専用ノード70をコピー内シーンから外す。旧BIN/mesh/skin/animation/image定義保持、再読込確認。新規目は静的・リグ未接続。正式モデルのPython自動造形禁止は維持。
-- 上端1.3mm・次行0.35mm前方修正で原本身体との非共面交差82→0ペア。静的深度投影で新眼部正面42187/42187、側面12695/12695可視。これは原画適合率ではない。gpt_eye_surface_comparison.png SHA-256 21a7d52e5af713a0a238b78ec4cd98dfd4c090cf62c65639a3b973e37a752a83、チャット表示済み。試作バイナリGit未登録。design.jsonに設計・検証記録。
+## GPT試作・今回の検証
+- rev21原本コピーの右目132v/110設計quad（GLB220tri）、原画アルファ付き一体テクスチャ、旧右目ノード70のみシーンから分離。身体との非共面交差82→0。静的・リグ未接続。
+- rev22は内部遮蔽試験面35v/24設計quad（GLB48tri）追加のみ。全前版BIN・既存定義保持、原本不変、GLB再読込確認。右真横反対眼露出6353→0、右目12695→12695、正面/右斜め45°/左真横の描画差分0。身体5primitiveとの非共面交差0件。遮蔽面自身が右真横から6353サンプル可視であり皮膚未接続。正式採用・部分合格ではない。
+- gpt_eye_surface_trial.glb（会話添付、Git未登録）117455328 bytes / SHA-256 f24b5fb1a3ff4dbe06c2b6a136e1d2332865971759a6655b132d848bc0fee125。gpt_eye_surface_comparison.png 417736 bytes / SHA-256 d398713854320ca80fd0446aecf202c89cf90024e8421fbd7d4dda85d93237d7。チャット画像表示済み。試作設計はdesign.jsonに記録。
 
 ## 未完・再開
-- 側面で反対側V52_CurveEye_L白目が眼窩越しに露出（静的ID描画で特定）。これをGPTが試作コピーで解消する設計検証が次の限定対象。既存まつ毛・皮膚の形状、原画2%評価、共面接触、リグ/視線/瞬目、Blender実行評価、UE5未検証。試作は未合格、正式制作に置換しない。Muse指示なし。
+- 右目局所皮膚接続と実遮蔽構造の設計検証。内部試験面を正式構造に置換できるか確認。まつ毛原画適合、原画双方向2%評価、共面接触、リグ/視線/瞬目、Blender/UE5未検証。正式制作のPython自動造形禁止は維持。Muse作業なし。
