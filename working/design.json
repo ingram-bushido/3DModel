@@ -8640,7 +8640,7 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "Revision 20 R-SOCKET-001 READY; user-approved recessed white socket + separate iris architecture; rev19 superseded before return",
+    "status": "Revision 20 R-SOCKET-001 RETURN_PENDING; local BLEND received, partial review; remote remains rev18",
     "stage": "01 / R-SOCKET-001",
     "baseline": {
       "path": "original/model.glb",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Build one continuous recessed right-eye socket support surface from the fixed accepted 20-vertex opening in Blender GUI; preserve boundary coordinates and edges, quad-dominant, minimal necessary density. No prescribed row count. No iris/lash/outer skin edit. Assess old support overlap separately without permanent changes to old parts.",
+    "next": "Return existing rev20 BLEND/JSON/comparison PNG only after explicit user approval and permitted execution; remote SHA verification and existing images. No new modeling or downstream task.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8688,7 +8688,7 @@
       }
     },
     "resume": "Open rev18 working/character_rebase.blend at muse-work ac77a47, SHA verified; ignore any unreviewed rev19 edits; execute rev20 task.md.",
-    "blockers": "Socket construction and final old support replacement/skin attachment, side visibility, iris support, facial motions and UE5 remain unverified. GPT has no Blender runtime.",
+    "blockers": "Muse return pending user approval; remote remains rev18. Actual appearance and collision/protected full data verification pending JSON/PNG, side nasal projection still overlaps artwork skin in diagnostic projection.",
     "last_result": {
       "revision": 18,
       "subtask": "R-OPENING-LOOP-001",
@@ -8767,6 +8767,25 @@
       "design": "Continuous recessed facial eye socket serving as sclera support; independent open curved iris, independent lashes and drawing parts; no imported reference assets. Preserve accepted rim, quad-dominant.",
       "supersedes_revision": 19,
       "scope": "One socket surface only; outer skin attachment and other components later."
+    },
+    "local_unreturned_checkpoint": {
+      "revision": 20,
+      "input_main": "79de8fa",
+      "bytes": 11823256,
+      "sha256": "76b8d0fe104ea48772b63b78055a840ad378ba6e36d00c3125db4502b674d027",
+      "counts": [
+        100,
+        188,
+        89
+      ],
+      "all_quads": true,
+      "boundary_coordinates_edges_exact": true,
+      "existing_mesh_geometry_attributes_equal": true,
+      "existing_object_checked_fields_equal": true,
+      "reference_sideR_present": true,
+      "remote_verified": false,
+      "partial_pass": false,
+      "limits": "Stored-data/diagnostic projection only. Not a Blender render or complete protection/collision audit."
     }
   },
   "codex_blender_handoff_dimensions": {
