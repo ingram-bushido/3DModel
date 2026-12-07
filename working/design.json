@@ -8640,7 +8640,7 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "GPT_PROTOTYPE_INCOMPLETE rev25: localized closure remesh reduces corner normal residual without increased >90-degree folds; color seam remains",
+    "status": "GPT_PROTOTYPE_INCOMPLETE rev26: isolated right periocular skin texture correction; original atlas retained; geometry unchanged",
     "stage": "01 / R-EYE-CLOSURE-GPT-002",
     "baseline": {
       "path": "original/model.glb",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Diagnose visible color discontinuity of original skin UV and closure interpolation; distinguish material/texture from lighting. Validate actual eye silhouette against front/side art. No repetition of rejected corner extrusion.",
+    "next": "Quantify actual visible opening boundary error under fixed registration; isolate largest lash/white-eye side position/opening discrepancy, then correct one part. Do not repeat color interpolation.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8687,8 +8687,8 @@
         "received_sha_verified": true
       }
     },
-    "resume": "Use rev25 trial GLB attached in chat, verify SHA; if older attachment, do not assume current bytes. Formal BLEND unchanged.",
-    "blockers": "Closure still separate, unwelded and unrigged; one boundary normal residual >60 degrees, one face adjacency >90 degrees; three float32 near-boundary noncoplanar contacts; color seam and actual reference conformity remain. No Blender runtime.",
+    "resume": "Continue rev26 isolated GPT prototype, verify SHA; if current attachment stale, restore using stored recipes and retained trial data, verify SHA before editing.",
+    "blockers": "Art conformity, lash and side eye shape, welded topology, rig, lighting and runtime not passed.",
     "last_result": {
       "revision": 18,
       "subtask": "R-OPENING-LOOP-001",
@@ -9407,6 +9407,105 @@
             4
           ],
           "limits": "Static unlit 5x CPU projections. Contact test shrinks triangles 1e-5 relative; no coplanar test. Prior 0 pairs was pre-save double precision; saved float32 3 pairs near intended boundary, not strict zero. Not welded, rigged or quad topology, not original conformity pass."
+        },
+        "git_binary_uploaded": false
+      },
+      "color_trial": {
+        "revision": 26,
+        "input_sha256": "1d527bf751a8eac160dcc7f1566f57b71093728457c9f7f76aacd40bac5b8e0e",
+        "sha256": "3b0114bfc3b9c3d4b01a5469c0981dfe4f3112eec39bcfe7476bd1b137e30487",
+        "bytes": 117569096,
+        "filename": "gpt_eye_surface_trial.glb",
+        "comparison": {
+          "filename": "gpt_eye_surface_comparison.png",
+          "sha256": "4c0973e4d01bd8157c44f6eb15f1921716aa55e1970038922eef401c0990efbe",
+          "bytes": 525217
+        },
+        "recipe": {
+          "source_image": 37,
+          "source_material": 31,
+          "image_size": [
+            659,
+            565
+          ],
+          "roi_xyxy": [
+            420,
+            207,
+            560,
+            365
+          ],
+          "skin_threshold": "R>200,G>165,B>150",
+          "core": "4-connected component R-B<37, seed (520,300)",
+          "dilation": "4-neighbor 4 iterations, intersect ROI and skin",
+          "solver": "Discrete 4-neighbor Laplace RGB, known exterior skin Dirichlet; exclude non-skin neighbors (reflect); round RGB to uint8; preserve alpha/outside",
+          "rejected": "All exterior fixed including lash dark pixels: dark contamination",
+          "material_targets": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          "source_atlas_retained": true
+        },
+        "validation": {
+          "reconstructed_rev25_sha_match": true,
+          "original_sha_unchanged": true,
+          "core_pixels": 7828,
+          "mask_pixels": 9152,
+          "changed_texels": 9023,
+          "core_median_rgb": [
+            [
+              226,
+              202,
+              197
+            ],
+            [
+              231,
+              197,
+              188
+            ]
+          ],
+          "gradient_mean": [
+            0.4915610432121584,
+            0.16880243353650215
+          ],
+          "gradient_p95": [
+            1.7320508075688772,
+            1
+          ],
+          "gradient_max": [
+            54.27706698044764,
+            32.90896534380867
+          ],
+          "original_binary_prefix_equal": true,
+          "other_defs_equal": true,
+          "geometry_uv_connectivity_equal": true,
+          "readback": true,
+          "near_visible": [
+            42183,
+            33760,
+            12695
+          ],
+          "far_visible": [
+            0,
+            0,
+            0
+          ],
+          "id_and_depth_equal": true,
+          "rgb_changed_samples": [
+            6820,
+            275,
+            3404
+          ],
+          "limits": "Unlit CPU depth/texture projection; local atlas gradient not source art conformity. No shape modification; rev25 geometry limitations retained. Actual lighting, 2% conformity, rig and motion not tested."
         },
         "git_binary_uploaded": false
       }
