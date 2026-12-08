@@ -2,23 +2,20 @@
 
 ## 現況（2026-12-08 JST）
 - 工程00新登録維持。右目上縁rev13・下縁rev17・閉ループrev18部分合格。工程01未合格、工程02以降禁止。
-- STAGE01-EYES-001 revision 33 / R-LASH-CURVE-GPT-001 / GPT_PROTOTYPE_INCOMPLETE。GPT直接試作、Muse指示なし。参考GLBの独立眼部曲面・白目虹彩一体テクスチャ方式、実データ流用なし。正式BLEND不変。
+- STAGE01-EYES-001 revision 33 / R-LASH-CURVE-GPT-001 / GPT_PROTOTYPE_INCOMPLETE。GPT直接試作、Muse指示なし。独立眼部曲面・白目虹彩一体テクスチャ方式。正式BLEND不変。
 
-## Dropbox最新実体（チャット非依存の引き継ぎ）
-- /3DModel/character.glb（rev33、117608464 bytes）SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea。/3DModel/comparison.png（549512 bytes）SHA-256 9ebd3f1417591926f6cab1c1059e557590f152c6fa4371b316113707af396dbf。
-- **新規チャットの復元経路（rev33）**：プロジェクトのmodel.glbとph3_00078_.png＋非公開UTF-8復元コード20,418 bytesから、既存GLB117,608,464 bytesを全バイト/SHA-256完全一致で再構築済み。コードの永続保存・テキスト再取得SHA一致。ページ「3DModel — 最新モデル復元チェックポイント」、正確なpage_id/reference/入力・コード・出力SHAとコマンドはdesign.jsonのincremental_checkpoint.storage.automatic_handoff.checkpoint。ユーザーによるファイル移送不要。別チャットでの実行は初回に検証し、出力SHA不一致なら造形開始禁止。Dropbox直接取得は依然不可。
-
-
-## 原本・正式チェックポイント
-- original/model.glb 117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da（前後照合一致）。原画・身体primitive0・非対象顔・67骨/逆バインド・元画像/アクション保護。
+## 最新実体・引き継ぎ
+- Dropbox /3DModel/character.glb（rev33、117608464 bytes）SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea。/3DModel/comparison.png（549512 bytes）SHA-256 9ebd3f1417591926f6cab1c1059e557590f152c6fa4371b316113707af396dbf。固定2ファイル存在/容量確認。今回変更なし、Dropbox直接再取得未実施。
+- **新規チャットでの完全復元を実証済み**。design.jsonのincremental_checkpoint.storage.automatic_handoff.checkpointにある非公開UTF-8コード20,418 bytesを取得。原本・原画・コードSHAを確認し、指定コマンドで復元したGLBのSHA・容量がrev33と一致。ユーザー再添付不要。Dropbox直接取得の再試行不要。
+- 原本 original/model.glb 117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da。原画・身体primitive0・非対象顔・67骨/逆バインド・元画像/アクション保護。
 - 固定登録3120px/m、θ/du/dv 正面0/1252.7096/3273.2382、左90/1183.4812/3273.2382、右-90/1308.5188/3273.2382、背180/1241.67008/3264.2382。
 - rev18 ac77a47 / BLEND SHA-256 806d47a674ea50099311287ecf33d81a2566d0c180cce26b48880f334ce8d051。muse-work rev20 BLEND LFS 76b8d0fe104ea48772b63b78055a840ad378ba6e36d00c3125db4502b674d027、採用未判定。
 
-## GPT試作・最新検証
-- rev27独立眼132v/220tri、閉塞面277v/392tri・未溶接、皮膚色補正、眼部側面IoU81.76%（概算）。rev30まつ毛領域分離、rev31根元108辺/開口80辺固定の縮約、625使用頂点/1060tri。rev32毛束2束24v/20tri、入力実体SHA-256 06663ecf69ba5d8c09dac864bfd2fd3b0fae29382d7e67128eba9d6faf2d0c3c。
-- rev33下向き毛束追加738候補・2束目延長280候補不採用（小突起・針状）。曲線面帯上側192候補から1束置換、2束目192候補不採用、下向き限定108候補は安全候補0。新35v/78e/44tri、旧2束目8tri保持、根元13点座標完全一致。既存BIN/属性/非対象定義保持。保存後の非共面自己/既存表示面交差0、モーフ四組合せ縮退0、最大隣接角6.574°、3視点眼部ID差0。未溶接、実動作未検証。
-- 静的黒帯IoU正面65.04→65.64%、側面26.56→27.03%、不足255/118画素減、正面過剰100画素増、側面過剰不変。1px色テクスチャ評価分岐訂正後のrev32指標一致。丸い膨らみ・下向き毛束不足・旧黒帯不一致残存。正式2%評価ではない。
-- rev33出力はDropbox固定パスへ保存済み。会話添付の元実体SHA一致、造形変更なし。詳細task.md/design.json。
+## 最新診断（モデル無変更）
+- rev33上側曲面帯35v/44tri・根元13点固定、旧2束目8tri保持。新規面の保存非共面交差0、モーフ四組合せ縮退0、既存閉塞面4交差ペア残存。
+- 5倍CPU unlit診断の新ROI：正面IoU68.19%、不足4485/過剰5391、側面28.45%、不足10201/過剰7490。側面過剰の50.49%（3782画素）は保護身体primitive0、旧帯primitive5は2196画素。追加毛束のみでは解決不能。
+- 旧帯共有境界109点の黒帯外2px超は正面38/側面44。黒画素を失わない133面の除去診断で過剰は正面3860/側面7365、不足不変。側面改善限定、不採用。
+- 二方向同時可視の候補領域検査（既存帯範囲+3mm、深度余裕0.1mm）では側面不足10201中5490のみ候補あり、4711は限定条件で不可。実形状成立の証明ではない。詳細task.md/design.jsonのincremental_checkpoint.lash_full_contour_diagnosis。
 
 ## 未完・再開
-- 旧黒帯の過剰領域と不足領域を対応付け、根元から自由端まで全体輪郭を再設計。突起追加/単純奥行き反復禁止。今回面帯は未合格。既存閉塞面交差4ペア、溶接・四角面化、新規眼部リグ、正式2%、共面接触、瞬目/視線、Blender/UE5未検証。正式制作のPython自動造形禁止維持。履歴はGitのみ。
+- 皮膚支持面と可視黒帯を分離して設計。側面の候補不可領域を実遮蔽面IDと対応付け、根元〜自由端の一続きの輪郭を再設計・検証する。身体/原本の無断改変・突起追加反復禁止。今回モデル・正式BLEND・Dropbox固定比較画像は未変更。既存閉塞面交差4ペア、溶接・四角面化、新規眼部リグ、正式2%、瞬目/視線、Blender/UE5未検証。正式制作のPython自動造形禁止維持。履歴はGitのみ。
