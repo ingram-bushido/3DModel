@@ -11519,7 +11519,25 @@
         "rev33_appended_bin_bytes": 313268,
         "appended_bin_zlib_bytes": 281839,
         "delta_persistence_and_reconstruction_verified": false,
-        "model_changed": false
+        "model_changed": false,
+        "checkpoint": {
+          "status": "local_exact_reconstruction_verified_private_page_saved_runtime_readback_blocked",
+          "page_title": "3DModel — 最新モデル復元チェックポイント",
+          "page_location": "personal ChatGPT Page; find_pages by exact title; no public sharing",
+          "file_name": "character_checkpoint.zip",
+          "bytes": 329399,
+          "sha256": "f18bcc30a42160f1eb9c895ba87aa45b212a7d65439fd58dcd6350b363880477",
+          "base_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "target_sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "revision": 33,
+          "local_byte_equal": true,
+          "private_page_upload_sha256_match": true,
+          "private_page_reference_readback": true,
+          "runtime_materialize_error": "File is not visible in the requested files surface",
+          "cross_chat_verified": false,
+          "public_github_raw_test": "README raw URL web inaccessible; runtime DNS resolution failed; connector reports public repository; no private model/delta uploaded to public repo",
+          "retention": "single compressed checkpoint; no revision-numbered model copies"
+        }
       }
     }
   },
