@@ -6,9 +6,8 @@
 
 ## Dropbox最新実体（チャット非依存の引き継ぎ）
 - /3DModel/character.glb（rev33、117608464 bytes）SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea。/3DModel/comparison.png（549512 bytes）SHA-256 9ebd3f1417591926f6cab1c1059e557590f152c6fa4371b316113707af396dbf。
-- 初回保存済み、Dropboxサイズ/content_hash一致。実行環境から直接取得不可のため再取得SHA-256・別チャット実体取得未検証。固定パス取得→SHA照合→再開。直接取得不可なら自動再開未成立と記録。ユーザーによる再添付・差し替えを前提にしない。詳細design.json。平常時GLB/PNG各1個、更新時のみ固定一時名1個、削除/移動承認、旧実体先行削除禁止。原本・正式BLENDは既存Git/LFS。
+- **新規チャットの復元経路（rev33）**：プロジェクトのmodel.glbとph3_00078_.png＋非公開UTF-8復元コード20,418 bytesから、既存GLB117,608,464 bytesを全バイト/SHA-256完全一致で再構築済み。コードの永続保存・テキスト再取得SHA一致。ページ「3DModel — 最新モデル復元チェックポイント」、正確なpage_id/reference/入力・コード・出力SHAとコマンドはdesign.jsonのincremental_checkpoint.storage.automatic_handoff.checkpoint。ユーザーによるファイル移送不要。別チャットでの実行は初回に検証し、出力SHA不一致なら造形開始禁止。Dropbox直接取得は依然不可。
 
-- 新規チャット実体照合（2026-12-08 JST）：原本GLB・原画4枚の実体SHA-256一致。Dropbox固定2ファイルの存在・サイズ・content_hash一致を再確認。一時URLからの実行環境へのGETは両方ConnectionError、実体SHA-256未照合。現行Project内にもrev33実体なし。再開阻害継続、造形変更・Muse指示なし。自動取得経路が未成立。
 
 ## 原本・正式チェックポイント
 - original/model.glb 117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da（前後照合一致）。原画・身体primitive0・非対象顔・67骨/逆バインド・元画像/アクション保護。
@@ -22,6 +21,4 @@
 - rev33出力はDropbox固定パスへ保存済み。会話添付の元実体SHA一致、造形変更なし。詳細task.md/design.json。
 
 ## 未完・再開
-- 自動復元追加試験：原本＋ZIP差分329399 bytesからrev33完全復元（全バイト/SHA-256一致）。非公開ChatGPT Page「3DModel — 最新モデル復元チェックポイント」へ差分1個保存、SHA-256 f18bcc30a42160f1eb9c895ba87aa45b212a7d65439fd58dcd6350b363880477、参照再読込一致。永続参照の実行環境への取得はFiles可視範囲外エラー、別チャット自動復元は未成立。公開GitHubへの差分公開なし。原本・Dropbox2ファイル・造形rev33不変。
-- 現チャット追加検証：Dropbox比較PNGの新規一時URLへのHTTPS GETもConnectionError。原本GLBとrev33の実体SHA-256一致、BIN先頭117000700 bytes完全一致、追加313268 bytes（zlib圧縮281839 bytes）。原本＋差分完全復元は候補だが差分の自動永続化・取得・復元は未成立。会話内の大量数値/Base64転送禁止を維持。モデル・Dropbox保存数・品質判定は無変更。
 - 旧黒帯の過剰領域と不足領域を対応付け、根元から自由端まで全体輪郭を再設計。突起追加/単純奥行き反復禁止。今回面帯は未合格。既存閉塞面交差4ペア、溶接・四角面化、新規眼部リグ、正式2%、共面接触、瞬目/視線、Blender/UE5未検証。正式制作のPython自動造形禁止維持。履歴はGitのみ。
