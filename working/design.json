@@ -11482,7 +11482,7 @@
     },
     "storage": {
       "provider": "Dropbox",
-      "status": "dropbox_saved; exact_recipe_recovery_verified_locally; cross_chat_execution_pending",
+      "status": "dropbox_saved; exact_recipe_recovery_verified_in_new_chat; per_execution_restore_gate_required",
       "folder": "/3DModel",
       "model": {
         "path": "/3DModel/character.glb",
@@ -11512,7 +11512,7 @@
       "retention": "one current GLB and comparison; temporary next files only while updating; no revision-numbered accumulated models; existing formal BLEND and original stay in Git/LFS",
       "mutation": "Explicit confirmation required for delete/move, verify new bytes before removing old; no duplicate fallback.",
       "automatic_handoff": {
-        "status": "exact_reconstruction_locally_verified; private_utf8_source_readback_verified; new_chat_execution_pending",
+        "status": "exact_reconstruction_verified_in_new_chat; mandatory_per_execution_input_gate",
         "manual_user_transfer_is_not_acceptable": true,
         "model_changed": false,
         "checkpoint": {
@@ -11558,7 +11558,27 @@
             "cross_chat_output_bytes": 117608464,
             "cross_chat_output_sha256_match": true
           },
-          "limits": "Existing revision 33 only; no geometry edit; exact SHA gate mandatory; if environment differs, stop on mismatch. Old private ZIP and diagnostic PNG are not operational references; their binary transport failed. No extra GLB persisted or public model/delta upload."
+          "limits": "Existing revision 33 only; no geometry edit; exact SHA gate mandatory; if environment differs, stop on mismatch. Old private ZIP and diagnostic PNG are not operational references; their binary transport failed. No extra GLB persisted or public model/delta upload.",
+          "execution_gate": {
+            "required_on_every_execution_environment_start_or_resume": true,
+            "check_existing_exact_model_first": true,
+            "if_missing": "Fetch exact private UTF-8 source using source_retrieval, write verbatim, verify source/base/art hashes, run command, verify output bytes and SHA before substantive analysis or geometry changes.",
+            "missing_local_files_alone_not_blocker": true,
+            "no_original_only_substitution": true,
+            "actual_failure_required_for_blocker": true,
+            "last_check": {
+              "date": "2026-12-08 JST",
+              "private_source_bytes": 20418,
+              "private_source_sha256_verified": true,
+              "current_model_bytes": 117608464,
+              "current_model_sha256_verified": true,
+              "original_and_art_sha256_verified": true,
+              "existing_local_zip_exact_reconstruction_verified": true,
+              "utf8_source_rerun_this_turn": false,
+              "geometry_changed": false,
+              "full_display_surface_inspection_this_turn": false
+            }
+          }
         }
       }
     },
