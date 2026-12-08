@@ -11433,7 +11433,54 @@
           "original_sha_verified": true
         },
         "limits": "Stored-pose CPU raster, approximate dark/ROI masks; only new faces against displayed triangles, microshrunk noncoplanar test. No actual Blender runtime, co-planar contacts, weld, animation or formal 2% pass. Rounded hump remains, second old tip retained; no final acceptance."
+      },
+      "storage": {
+        "path": "/3DModel/character.glb",
+        "id": "id:ev9iJqBp2lAAAAAAAAADJA",
+        "revision": 33,
+        "bytes": 117608464,
+        "sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+        "dropbox_content_hash": "42460b3e45cf7d3051ce645d4d20b0e2e8957daba3de781a7103009ff585b89f"
+      },
+      "comparison_storage": {
+        "path": "/3DModel/comparison.png",
+        "id": "id:ev9iJqBp2lAAAAAAAAADJQ",
+        "bytes": 549512,
+        "sha256": "9ebd3f1417591926f6cab1c1059e557590f152c6fa4371b316113707af396dbf",
+        "dropbox_content_hash": "2148642cced3b77b9995766bd566e2662e603500657bd9331409556e7e5800ef"
       }
+    },
+    "storage": {
+      "provider": "Dropbox",
+      "status": "uploaded_and_content_hash_verified; runtime_redownload_blocked",
+      "folder": "/3DModel",
+      "model": {
+        "path": "/3DModel/character.glb",
+        "id": "id:ev9iJqBp2lAAAAAAAAADJA",
+        "revision": 33,
+        "bytes": 117608464,
+        "sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+        "dropbox_content_hash": "42460b3e45cf7d3051ce645d4d20b0e2e8957daba3de781a7103009ff585b89f"
+      },
+      "comparison": {
+        "path": "/3DModel/comparison.png",
+        "id": "id:ev9iJqBp2lAAAAAAAAADJQ",
+        "bytes": 549512,
+        "sha256": "9ebd3f1417591926f6cab1c1059e557590f152c6fa4371b316113707af396dbf",
+        "dropbox_content_hash": "2148642cced3b77b9995766bd566e2662e603500657bd9331409556e7e5800ef"
+      },
+      "verification": {
+        "local_sha256_matches_checkpoint": true,
+        "upload_completed": true,
+        "remote_metadata_size_matches": true,
+        "remote_dropbox_content_hash_matches_local": true,
+        "remote_bytes_retrieved": false,
+        "remote_sha256_verified": false,
+        "cross_chat_retrieval_verified": false,
+        "blocker": "Direct temporary download link unavailable in runtime; container download rejected URL not previously viewed, direct HTTPS connection failed. No public/shared links created."
+      },
+      "retention": "one current GLB and comparison; temporary next files only while updating; no revision-numbered accumulated models; existing formal BLEND and original stay in Git/LFS",
+      "mutation": "Explicit confirmation required for delete/move, verify new bytes before removing old; no duplicate fallback."
     }
   },
   "codex_blender_handoff_dimensions": {
