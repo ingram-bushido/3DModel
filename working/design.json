@@ -11482,7 +11482,7 @@
     },
     "storage": {
       "provider": "Dropbox",
-      "status": "uploaded_and_content_hash_verified; runtime_redownload_blocked",
+      "status": "dropbox_saved; exact_recipe_recovery_verified_locally; cross_chat_execution_pending",
       "folder": "/3DModel",
       "model": {
         "path": "/3DModel/character.glb",
@@ -11512,31 +11512,49 @@
       "retention": "one current GLB and comparison; temporary next files only while updating; no revision-numbered accumulated models; existing formal BLEND and original stay in Git/LFS",
       "mutation": "Explicit confirmation required for delete/move, verify new bytes before removing old; no duplicate fallback.",
       "automatic_handoff": {
-        "status": "blocked",
+        "status": "exact_reconstruction_locally_verified; private_utf8_source_readback_verified; new_chat_execution_pending",
         "manual_user_transfer_is_not_acceptable": true,
-        "comparison_https_get": "ConnectionError",
-        "original_bin_prefix_bytes": 117000700,
-        "rev33_appended_bin_bytes": 313268,
-        "appended_bin_zlib_bytes": 281839,
-        "delta_persistence_and_reconstruction_verified": false,
         "model_changed": false,
         "checkpoint": {
-          "status": "local_exact_reconstruction_verified_private_page_saved_runtime_readback_blocked",
-          "page_title": "3DModel — 最新モデル復元チェックポイント",
-          "page_location": "personal ChatGPT Page; find_pages by exact title; no public sharing",
-          "file_name": "character_checkpoint.zip",
-          "bytes": 329399,
-          "sha256": "f18bcc30a42160f1eb9c895ba87aa45b212a7d65439fd58dcd6350b363880477",
-          "base_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-          "target_sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "status": "exact_reconstruction_locally_verified; private_utf8_source_readback_verified; new_chat_execution_pending",
           "revision": 33,
-          "local_byte_equal": true,
-          "private_page_upload_sha256_match": true,
-          "private_page_reference_readback": true,
-          "runtime_materialize_error": "File is not visible in the requested files surface",
-          "cross_chat_verified": false,
-          "public_github_raw_test": "README raw URL web inaccessible; runtime DNS resolution failed; connector reports public repository; no private model/delta uploaded to public repo",
-          "retention": "single compressed checkpoint; no revision-numbered model copies"
+          "page_title": "3DModel — 最新モデル復元チェックポイント",
+          "page_id": "page_94ec7dbc27f48191b18f8493d3eafba0",
+          "reference": "library-file:fde1_bGliZmlsZV9UQkZjbzVTWjVvalkyWnJhTUd6R2ln_FileDrive_fa5037351de08191a05a2bfd89a43264",
+          "source_bytes": 20418,
+          "source_sha256": "7de5f47944603b73993e1c8a0afbccc7079abba63f828806fc81d52b87f36f8b",
+          "base": {
+            "filename": "model.glb",
+            "bytes": 117284996,
+            "sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da"
+          },
+          "art": {
+            "filename": "ph3_00078_.png",
+            "sha256": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3"
+          },
+          "target": {
+            "filename": "character.glb",
+            "bytes": 117608464,
+            "sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea"
+          },
+          "tested_dependencies": {
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "Pillow": "12.3.0",
+            "shapely": "2.1.2"
+          },
+          "source_retrieval": "Use ChatGPT Space read_page_reference with exact page_id and reference. Read returned UTF-8 text once; write it verbatim to temporary restore_rev33.py using execution tool, verify source SHA-256 before running. Never ask user to download/upload/replace files, never display source or numerical arrays to user.",
+          "command": "python restore_rev33.py /mnt/data/model.glb /mnt/data/ph3_00078_.png /mnt/data/character.glb",
+          "verification": {
+            "source_remote_sha256_and_text_size_match": true,
+            "original_prefix_preserved": true,
+            "all_45_appended_buffer_views_recreated": true,
+            "local_output_byte_equal": true,
+            "local_output_sha256_match": true,
+            "cross_chat_execution_verified": false,
+            "dropbox_direct_download_still_blocked": true
+          },
+          "limits": "Existing revision 33 only; no geometry edit; exact SHA gate mandatory; if environment differs, stop on mismatch. Old private ZIP and diagnostic PNG are not operational references; their binary transport failed. No extra GLB persisted or public model/delta upload."
         }
       }
     }
