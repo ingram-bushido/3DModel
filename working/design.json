@@ -11516,7 +11516,7 @@
         "manual_user_transfer_is_not_acceptable": true,
         "model_changed": false,
         "checkpoint": {
-          "status": "exact_reconstruction_locally_verified; private_utf8_source_readback_verified; new_chat_execution_pending",
+          "status": "exact_reconstruction_verified_in_new_chat",
           "revision": 33,
           "page_title": "3DModel — 最新モデル復元チェックポイント",
           "page_id": "page_94ec7dbc27f48191b18f8493d3eafba0",
@@ -11551,11 +11551,248 @@
             "all_45_appended_buffer_views_recreated": true,
             "local_output_byte_equal": true,
             "local_output_sha256_match": true,
-            "cross_chat_execution_verified": false,
-            "dropbox_direct_download_still_blocked": true
+            "cross_chat_execution_verified": true,
+            "dropbox_direct_download_still_blocked": true,
+            "cross_chat_environment": "2026-12-08 JST; numpy 2.3.5 / scipy 1.17.0 / Pillow 12.3.0 / shapely 2.1.2",
+            "cross_chat_source_sha256_match": true,
+            "cross_chat_output_bytes": 117608464,
+            "cross_chat_output_sha256_match": true
           },
           "limits": "Existing revision 33 only; no geometry edit; exact SHA gate mandatory; if environment differs, stop on mismatch. Old private ZIP and diagnostic PNG are not operational references; their binary transport failed. No extra GLB persisted or public model/delta upload."
         }
+      }
+    },
+    "lash_full_contour_diagnosis": {
+      "date": "2026-12-08 JST",
+      "model_revision": 33,
+      "input_commit": "0fa9690961ae18c313d369d5136a7ed650400e3b",
+      "model_sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+      "original_unchanged": true,
+      "geometry_unchanged": true,
+      "formal_blend_unchanged": true,
+      "method": {
+        "type": "Read-only CPU unlit depth-buffer diagnostic; all visible saved-scene nodes, saved default morph weights and skin transforms, texture bilinear sampling, alpha mask; 5x fixed orthographic crop; no formal renderer",
+        "front": {
+          "file": "ph3_00078_.png",
+          "sha256": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "crop": [
+            1100,
+            400,
+            1210,
+            475
+          ],
+          "du": 1252.7096,
+          "angle": 0,
+          "target_polygon": [
+            [
+              1102,
+              416
+            ],
+            [
+              1127,
+              410
+            ],
+            [
+              1131,
+              408
+            ],
+            [
+              1166,
+              414
+            ],
+            [
+              1199,
+              430
+            ],
+            [
+              1209,
+              450
+            ],
+            [
+              1187,
+              452
+            ],
+            [
+              1176,
+              464
+            ],
+            [
+              1149,
+              466
+            ],
+            [
+              1131,
+              454
+            ],
+            [
+              1117,
+              438
+            ],
+            [
+              1101,
+              429
+            ]
+          ]
+        },
+        "side": {
+          "file": "ph3_00084_1.png",
+          "sha256": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "crop": [
+            1350,
+            400,
+            1430,
+            475
+          ],
+          "du": 1308.5188,
+          "angle": -90,
+          "target_polygon": [
+            [
+              1357,
+              418
+            ],
+            [
+              1381,
+              410
+            ],
+            [
+              1398,
+              410
+            ],
+            [
+              1417,
+              419
+            ],
+            [
+              1424,
+              437
+            ],
+            [
+              1414,
+              452
+            ],
+            [
+              1400,
+              445
+            ],
+            [
+              1394,
+              465
+            ],
+            [
+              1379,
+              463
+            ],
+            [
+              1366,
+              440
+            ],
+            [
+              1356,
+              426
+            ]
+          ]
+        },
+        "scale": 3120,
+        "dv": 3273.2382,
+        "oversampling": 5,
+        "dark": "r<110,g<75,b<75,r>=b+5; target polygon only on art; render crop margins top/bottom 5px, front left 3px, side left 4px/right 3px; new diagnostic ROI, not numerically comparable with previous rev33 metric",
+        "pixel_units": "5x raster pixels, not native artwork pixels"
+      },
+      "baseline": {
+        "front": {
+          "target": 25652,
+          "model": 26558,
+          "overlap": 21167,
+          "missing": 4485,
+          "excess": 5391,
+          "iou": 0.6818606449118964,
+          "excess_by_node69_primitive": {
+            "0": 1393,
+            "1": 41,
+            "2": 643,
+            "5": 3110,
+            "6": 0,
+            "7": 115
+          },
+          "other_excess": 89
+        },
+        "side": {
+          "target": 17234,
+          "model": 14523,
+          "overlap": 7033,
+          "missing": 10201,
+          "excess": 7490,
+          "iou": 0.28446044329396536,
+          "excess_by_node69_primitive": {
+            "0": 3782,
+            "1": 6,
+            "2": 1282,
+            "5": 2196,
+            "6": 0,
+            "7": 0
+          },
+          "other_excess": 224
+        }
+      },
+      "boundary": {
+        "primitive": 5,
+        "triangles": 1060,
+        "boundary_edges": 188,
+        "closed_components": 1,
+        "shared_skin_vertices": 109,
+        "non_shared_boundary_vertices": 79,
+        "method": "Project vertices, distance to nearest thresholded reference black pixel, visibility not accounted for; not a contour gate",
+        "front": {
+          "shared_outside_2px": 38,
+          "shared_max_px": 9.48683,
+          "non_shared_outside_2px": 68,
+          "non_shared_max_px": 8.6093
+        },
+        "side": {
+          "shared_outside_2px": 44,
+          "shared_max_px": 10.55462,
+          "non_shared_outside_2px": 68,
+          "non_shared_max_px": 10.43456
+        }
+      },
+      "counterfactual": {
+        "type": "Read-only per-face visible dark-pixel removal on primitive5; no actual mesh, texture or GLB change; diagnostic not render of modified geometry",
+        "strict": {
+          "faces": 133,
+          "rule": "no correct visible black pixel in either view, excess in at least one",
+          "front": {
+            "missing": 4485,
+            "excess": 3860,
+            "iou": 0.7172336676606126
+          },
+          "side": {
+            "missing": 10201,
+            "excess": 7365,
+            "iou": 0.285905931135412
+          }
+        },
+        "relaxed": {
+          "faces": 175,
+          "rule": "excess >= correct visible pixels in both views, positive total excess",
+          "front": {
+            "missing": 4760,
+            "excess": 2920,
+            "iou": 0.7312053758924821
+          },
+          "side": {
+            "missing": 10211,
+            "excess": 7307,
+            "iou": 0.2861741575322929
+          }
+        },
+        "adopted": false
+      },
+      "conclusion": "Old band must be separated into skin-support region and independent visible lash envelope, not expand tips. Side excess includes protected body primitive0 texture (3782/7490=50.49%); do not alter protected geometry or original images. Existing shared boundary cannot automatically be interpreted as black contour. Next: derive new visible black contour by row from both fixed art projections, distinguish support from visible contour; evaluate a single continuous envelope against existing skin and eye occlusion before any geometry change; protected-texture color treatment is a separate unresolved scope/phase, no unauthorized edit.",
+      "limitations": "Blender GUI unavailable; formal 2%, occlusion beyond CPU, topology weld and quad conversion, facial motion, UE5, existing closure 4 intersection pairs unresolved. No new GLB, Dropbox fixed comparison preserved; temporary comparison images displayed in chat, not remotely stored as new revisions.",
+      "diagnostic_images": {
+        "diagnostic_sha256": "3af370213e9e0102618ccc0ed64ab5f5e4dbc12136f5735b481cdfc5932b50d0",
+        "boundary_sha256": "41f598d4b1de5b4312c6ae0f857537fe1879cd667461513c4d88d19b4abc07f8",
+        "split_trial_sha256": "9d522915980e3a1afc3af8c9e6b7934c7cdb2a8438354c3846efd2690dbbfa0a"
       }
     }
   },
