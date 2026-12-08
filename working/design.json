@@ -8640,6 +8640,36 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
+    "handoff_availability": {
+      "date": "2026-12-08 JST",
+      "checked_main": "cd6ebcf67d24b7582c34eac6774e0665e6edbdc3",
+      "status": "BLOCKED_BINARY_TRANSFER",
+      "original_sha256_match": true,
+      "original_bytes": 117284996,
+      "reference_sha256_match_count": 4,
+      "dropbox_files": [
+        {
+          "path": "/3DModel/character.glb",
+          "bytes": 117608464,
+          "content_hash": "42460b3e45cf7d3051ce645d4d20b0e2e8957daba3de781a7103009ff585b89f",
+          "metadata_match": true,
+          "direct_download": "ConnectionError",
+          "sha256_retrieval_verified": false
+        },
+        {
+          "path": "/3DModel/comparison.png",
+          "bytes": 549512,
+          "content_hash": "2148642cced3b77b9995766bd566e2662e603500657bd9331409556e7e5800ef",
+          "metadata_match": true,
+          "direct_download": "ConnectionError",
+          "sha256_retrieval_verified": false
+        }
+      ],
+      "project_rev33_binary_found": false,
+      "geometry_changed": false,
+      "muse_instruction_issued": false,
+      "resume_condition": "User-provided Dropbox files or authorized direct byte retrieval, verify SHA-256 before resuming."
+    },
     "status": "GPT_PROTOTYPE_INCOMPLETE rev33: curved upper tip replacement saved; downward candidates rejected; visual fit not passed",
     "stage": "01 / R-LASH-GPT-001",
     "baseline": {

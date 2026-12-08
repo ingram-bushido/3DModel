@@ -8,6 +8,8 @@
 - /3DModel/character.glb（rev33、117608464 bytes）SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea。/3DModel/comparison.png（549512 bytes）SHA-256 9ebd3f1417591926f6cab1c1059e557590f152c6fa4371b316113707af396dbf。
 - 初回保存済み、Dropboxサイズ/content_hash一致。実行環境から直接取得不可のため再取得SHA-256・別チャット実体取得未検証。固定パス取得→SHA照合→再開。不可ならユーザー取得・添付で照合。詳細design.json。平常時GLB/PNG各1個、更新時のみ固定一時名1個、削除/移動承認、旧実体先行削除禁止。原本・正式BLENDは既存Git/LFS。
 
+- 新規チャット実体照合（2026-12-08 JST）：原本GLB・原画4枚の実体SHA-256一致。Dropbox固定2ファイルの存在・サイズ・content_hash一致を再確認。一時URLからの実行環境へのGETは両方ConnectionError、実体SHA-256未照合。現行Project内にもrev33実体なし。再開阻害継続、造形変更・Muse指示なし。ユーザー取得・添付による照合が必要。
+
 ## 原本・正式チェックポイント
 - original/model.glb 117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da（前後照合一致）。原画・身体primitive0・非対象顔・67骨/逆バインド・元画像/アクション保護。
 - 固定登録3120px/m、θ/du/dv 正面0/1252.7096/3273.2382、左90/1183.4812/3273.2382、右-90/1308.5188/3273.2382、背180/1241.67008/3264.2382。
