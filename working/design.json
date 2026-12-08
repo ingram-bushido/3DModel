@@ -8640,7 +8640,7 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "GPT_PROTOTYPE_INCOMPLETE rev28: both lash approaches rejected; rev27 GLB retained",
+    "status": "GPT_PROTOTYPE_INCOMPLETE rev30: exact face partition of right V65 lash-root region with continuous shared chains; no geometry deformation",
     "stage": "01 / R-LASH-GPT-001",
     "baseline": {
       "path": "original/model.glb",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Test local right V65 skin/lash-root interface using actual occluder and depth samples and cross sections, protect primitive0 and non-target skin; no repeated direct UV reprojection or uniform forward shift.",
+    "next": "Use extracted root/opening chains to design actual local retopology and lash free-end shape. Preserve protected body and non-target parts; no uniform skin shift or repeated UV projection.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8812,14 +8812,14 @@
       }
     },
     "gpt_prototype": {
-      "revision": 21,
-      "sha256": "287a29a257d9efd2946e05f7787eddc5eec7980e80032c6c0a06195749cbc6d6",
-      "bytes": 117452484,
-      "filename": "gpt_eye_surface_trial.glb",
+      "revision": 30,
+      "sha256": "1f16976fb9cee112d4e87b570c43709039ae0bdbbf23c21885d45bc34c74be4e",
+      "bytes": 117591260,
+      "filename": "gpt_eye_surface_rev30.glb",
       "comparison": {
         "filename": "gpt_eye_surface_comparison.png",
-        "sha256": "21a7d52e5af713a0a238b78ec4cd98dfd4c090cf62c65639a3b973e37a752a83",
-        "bytes": 655041
+        "sha256": "d80b268456a24b132a01094cfd5af44e8b9fad0b62cf4f504cc6bc0b9d973ff0",
+        "bytes": 694823
       },
       "git_binary_uploaded": false,
       "base": "original/model.glb, unmodified",
@@ -10190,6 +10190,134 @@
             }
           },
           "limits": "Approximate art masks and static unlit CPU projections. Rejected candidates not saved. No formal 2% pass, no geometry change, no Blender runtime or deformation validation."
+        },
+        "git_binary_uploaded": false
+      },
+      "root_partition_trial": {
+        "revision": 30,
+        "input_sha256": "4d5f6698c26ff2d4325c5b66de3f661e822ca6cf9e907a9b77fb0460ec649186",
+        "sha256": "1f16976fb9cee112d4e87b570c43709039ae0bdbbf23c21885d45bc34c74be4e",
+        "bytes": 117591260,
+        "filename": "gpt_eye_surface_rev30.glb",
+        "comparison": {
+          "filename": "gpt_eye_surface_comparison.png",
+          "sha256": "d80b268456a24b132a01094cfd5af44e8b9fad0b62cf4f504cc6bc0b9d973ff0",
+          "bytes": 694823
+        },
+        "recipe": {
+          "source": "mesh0 primitives1/2, concatenate their oriented triangle arrays in original order; shared POSITION/NORMAL/UV/JOINTS/WEIGHTS and 2 morph target sets",
+          "source_faces": [
+            2720,
+            830
+          ],
+          "selected_zero_based_inclusive_face_ranges": [
+            [
+              0,
+              159
+            ],
+            [
+              320,
+              479
+            ],
+            [
+              624,
+              639
+            ],
+            [
+              784,
+              799
+            ],
+            [
+              942,
+              959
+            ],
+            [
+              1102,
+              1265
+            ],
+            [
+              1422,
+              1537
+            ],
+            [
+              1742,
+              1833
+            ],
+            [
+              2062,
+              2111
+            ],
+            [
+              2124,
+              2124
+            ],
+            [
+              2126,
+              2141
+            ],
+            [
+              2382,
+              2427
+            ],
+            [
+              2700,
+              3197
+            ],
+            [
+              3291,
+              3324
+            ],
+            [
+              3440,
+              3442
+            ],
+            [
+              3548,
+              3549
+            ]
+          ],
+          "output": "Retain non-selected indices in original order for each source primitive; append selected faces in original concatenated order as primitive5, same attributes and targets; append 3 aligned uint16 index buffers/accessors with min/max; material35 clone with name GPT_R_lash_root_partition_TEST; preserve all previous BIN. JSON compact separators UTF-8 ensure_ascii false, space padded; BIN zero padded.",
+          "method": "Graph cut unary score clip((155-G)/75,-1,1) at nearest atlas texel at UV face centroid, weighted by skinned face area mm²; pairwise shared edge length mm times smoothness; upper opening arc and 480-face disk forced lash, lower arc and outer perimeter faces forced skin, capacities 100000. Candidate weights .04,.12,.3,.7,1.5; choose .7 continuous single root/opening chains with no extra loop and less dark residual than 1.5."
+        },
+        "validation": {
+          "input_sha_match": true,
+          "original_sha_unchanged": true,
+          "source_cap": {
+            "vertices": 324,
+            "edges": 803,
+            "faces": 480,
+            "shared_boundary_edges": 166,
+            "shared_attribute_max_difference": 0,
+            "dark_centroid_faces": 449
+          },
+          "selected_counts": [
+            791,
+            2182,
+            1392
+          ],
+          "euler": 1,
+          "components": 1,
+          "boundary_edges": 188,
+          "root_edges": 108,
+          "opening_edges": 80,
+          "common_endpoints": [
+            0,
+            80
+          ],
+          "root_vertices": 109,
+          "opening_vertices": 81,
+          "outer_boundary_edges_selected": 0,
+          "remaining_face_counts": [
+            1845,
+            313
+          ],
+          "remaining_dark_centroid_faces": 29,
+          "oriented_triangle_multiset_equal": true,
+          "all_original_vertex_attributes_and_morphs_equal": true,
+          "old_binary_prefix_equal": true,
+          "protected_definitions_equal": true,
+          "readback": true,
+          "limits": "Partition only, existing face positions and triangulation unchanged. Material clone is equivalent, not independent object or newly shaped lash. No actual rendering, new full intersection audit, motion or formal source-art fit. Existing geometry and closure issues remain. Revision29 reported in conversation only, not reproduced here."
         },
         "git_binary_uploaded": false
       }
