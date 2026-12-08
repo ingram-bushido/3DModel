@@ -5,6 +5,11 @@
 - 状態: GPT_PROTOTYPE_INCOMPLETE（上側1束の曲面置換試作保存、下向き毛束不採用、正式採用なし、Muse指示なし）
 - 更新: 2026-12-08 JST
 
+## Dropbox引き継ぎ（2026-12-08、造形revisionは33のまま）
+- /3DModel/character.glb: rev33、117608464 bytes、SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea、Dropbox content_hash 42460b3e45cf7d3051ce645d4d20b0e2e8957daba3de781a7103009ff585b89f。/3DModel/comparison.png: 549512 bytes、SHA-256 9ebd3f1417591926f6cab1c1059e557590f152c6fa4371b316113707af396dbf、Dropbox content_hash 2148642cced3b77b9995766bd566e2662e603500657bd9331409556e7e5800ef。
+- 初回アップロード完了、Dropboxサイズ/content_hashとローカル計算値一致。実行環境から直接取得できず、再取得SHA-256・新規チャット実体取得は未検証。新規チャットでは固定パスの実体を取得してSHA-256を照合し、直接取得不可ならユーザー取得・添付で照合。過去ログ不要。固定名・更新時のみ一時名・削除/移動承認・旧実体先行削除禁止はAGENTS.mdに従う。
+- 原本と正式BLENDは既存Git/LFS維持。Dropboxには重複保存しない。造形・比較画像自体は無変更。
+
 ## 再開点・保護
 - 入力rev32 gpt_eye_surface_rev32.glb 117602560 bytes / SHA-256 06663ecf69ba5d8c09dac864bfd2fd3b0fae29382d7e67128eba9d6faf2d0c3c、原本 original/model.glb 117284996 bytes / SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da。実体前後照合一致。正式BLEND不変、分離試作のみ。
 - 固定登録3120px/m、θ/du/dv 正面0/1252.7096/3273.2382、左90/1183.4812/3273.2382、右-90/1308.5188/3273.2382、背180/1241.67008/3264.2382。GLTF座標(X,Y高さ,Z前方)。身体primitive0・非対象顔・リグ・元ウェイト/画像/アクション保護。
