@@ -11919,6 +11919,194 @@
         "original_sha_after_matches": true,
         "geometry_changed": false,
         "formal_acceptance": false
+      },
+      "full_scene_and_ribbon_trial": {
+        "date": "2026-12-08 JST",
+        "revision": 33,
+        "verified_input": {
+          "bytes": 117608464,
+          "sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "original_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "front_sha256": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side_sha256": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "previous_envelope_png_sha256": "d6d81e79619517467872057640012210447cb9f198351f28cd03cc4d9e67ee2d",
+          "all_four_input_hashes_unchanged_after": true
+        },
+        "method": "CPU unlit orthographic depth/face IDs, visible scene nodes 69,71,80,82, 12 primitives, default morph and skinned positions, alpha mask, two-sided diagnostic, bilinear repeat sample texel centers, 5x fixed ROI, pixel-center barycentric raster, previous blocked/green masks exact. Not Blender render. Slight prior raster difference recorded; compare new trial to same new baseline.",
+        "baseline": {
+          "front": {
+            "target": 25652,
+            "overlap": 21161,
+            "missing": 4491,
+            "excess": 5381,
+            "iou": 0.6818870234911224
+          },
+          "side": {
+            "target": 17234,
+            "overlap": 7032,
+            "missing": 10202,
+            "excess": 7488,
+            "iou": 0.2844430062292695
+          }
+        },
+        "envelope": {
+          "pad_mm": 5,
+          "clearance_mm": 0.1,
+          "previous_blocked_side_pixels": 4711,
+          "body": {
+            "strict": 3141,
+            "one_view_additional": 0
+          },
+          "full": {
+            "strict": 1190,
+            "one_view_additional": 24,
+            "strict_total_old_missing": 6680,
+            "strict_front_old_missing": 4326
+          },
+          "without_old_lash_primitives_5_6_7": {
+            "strict": 1319,
+            "one_view_additional": 0,
+            "strict_total_old_missing": 6809
+          },
+          "binding_surface_assignment": {
+            "method": "For each body-only feasible but full-infeasible old blocked side pixel, choose same-height target X candidate maximizing min front/side depth margin, attribute limiting depth-buffer face; not exclusive physical cause.",
+            "count": 1951,
+            "by_part": {
+              "69/1": 493,
+              "69/2": 1171,
+              "69/5": 170,
+              "69/7": 117
+            },
+            "top_faces_zero_based": [
+              [
+                "69/2/215",
+                195
+              ],
+              [
+                "69/2/216",
+                195
+              ],
+              [
+                "69/2/214",
+                193
+              ],
+              [
+                "69/2/213",
+                163
+              ],
+              [
+                "69/2/212",
+                61
+              ],
+              [
+                "69/7/24",
+                60
+              ],
+              [
+                "69/2/93",
+                31
+              ],
+              [
+                "69/7/26",
+                31
+              ],
+              [
+                "69/2/99",
+                28
+              ],
+              [
+                "69/2/217",
+                28
+              ]
+            ]
+          },
+          "disjoint_categories": [
+            1190,
+            24,
+            111,
+            1816,
+            1570
+          ]
+        },
+        "support_appearance": {
+          "old_blocked_side_visible_primitives_1_2": 3906,
+          "front_hidden": 47,
+          "front_visible_target_black": 23,
+          "front_visible_target_not_black": 2951,
+          "uncertain": 885,
+          "compatible": 70,
+          "method": "Reproject visible side sample using depth into front, floor pixel, 0.15mm tolerance. No texture modification, actual texel sharing and other views unresolved."
+        },
+        "connected_volume": {
+          "grid_shape": [
+            198,
+            468,
+            272
+          ],
+          "voxel_size_mm": 0.0641025641025641,
+          "points": 1671599,
+          "components_6_connected": 12,
+          "largest_points": 1669348,
+          "largest_front_old_missing": 4323,
+          "largest_side_old_missing": 6671,
+          "largest_side_previously_blocked": 1190,
+          "limitation": "Candidate point connectivity only, no guarantee of surface or root connection."
+        },
+        "ribbon": {
+          "method": "Isolated non-production test strip using 17 resampled control points per sampled height row and longest monotone path in largest component. 2 path orientations x 3 row strides x 2 extra clearances x 2 smoothing options =24. Score sum of front/side IoU. Old band retained for diagnostic. No GLB change.",
+          "trials": 24,
+          "best": {
+            "direction": 1,
+            "row_stride_5x": 4,
+            "extra_clearance_mm": 0,
+            "smooth": false,
+            "vertices": 867,
+            "triangles": 1600,
+            "front": {
+              "missing": 1177,
+              "excess": 5751,
+              "iou": 0.7793841352737,
+              "added_pixels": 3684
+            },
+            "side": {
+              "missing": 4519,
+              "excess": 7545,
+              "iou": 0.5131361233302393,
+              "added_pixels": 5740
+            },
+            "minimum_area_mm2": 0.001027284681129582,
+            "degenerate_triangles_lt_1e_12_m2": 0,
+            "newly_covered_node80_eye_pixels": [
+              682,
+              30
+            ],
+            "noncoplanar_intersection_pairs": 32,
+            "intersection_by_part": {
+              "69/5": 9,
+              "80/0": 23
+            },
+            "trial_faces_with_crossings": 10,
+            "nonadjacent_self_crossings": 0,
+            "shared_root_vertices": 109,
+            "nearest_trial_vertex_distance_mm": {
+              "min": 0.10903616479689189,
+              "median": 3.369722194577275,
+              "max": 10.195346944965529
+            },
+            "intersection_limitations": "Numerical bidirectional segment-triangle noncoplanar crossings including contact; coplanar intersections not verified. Nearest vertex not point-to-surface distance."
+          },
+          "adopted": false,
+          "reason": "Visual protrusion, broken-looking lower contour and eye occlusion, 32 intersection pairs, unconnected root, high mesh density. Score alone insufficient."
+        },
+        "images": {
+          "full_occlusion_sha256": "19d7161f20f06cd73c693685df45ddb83aeb7af7a12d469e9cfed13349dfc8ec",
+          "support_envelope_sha256": "bc9722b1eb3f8451ca13fd6259ecef53d49cbafe4f2ad53b81281f565caea85d",
+          "ribbon_sha256": "49fa69d136fec9f102f04dee71c674f678cc5c364ddf783e1986a4b7bf021f22",
+          "storage": "temporary only, shown inline; fixed Dropbox comparison remains rev33"
+        },
+        "next": "Do not repeat free-floating silhouette-driven strip, isolated tip additions, or range expansion. Reconstruct actual root-to-free-edge cross sections from 109 shared boundary vertices and eye/skin surfaces; identify root subchains compatible with existing opening, build a sparse root-constrained single strip trial, with separate skin support vs visible dark contour. Evaluate clearance and actual triangle intersections before pixel score; protect primitive0, original textures and non-target face. No formal Python geometry, no new model if fails.",
+        "formal_acceptance": false,
+        "geometry_changed": false
       }
     }
   },
