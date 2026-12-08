@@ -8640,7 +8640,7 @@
     "limitations": "Articles are manual Blender workflows; programmatic equivalent planned, not executed in this planning turn. Previously rejected meshes not available for independent rerun; historical results from repository. No new GLB, render or UE5 verification."
   },
   "incremental_checkpoint": {
-    "status": "GPT_PROTOTYPE_INCOMPLETE rev31: boundary-preserving local triangle connectivity simplification saved; all depth candidates rejected; no visual fit pass",
+    "status": "GPT_PROTOTYPE_INCOMPLETE rev32: two locally attached lash-tip trial surfaces saved; visual fit not passed",
     "stage": "01 / R-LASH-GPT-001",
     "baseline": {
       "path": "original/model.glb",
@@ -8667,7 +8667,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Design new lash free-end geometry outside current partition projection while preserving shared skin root; verify actual attachment, occlusion and old dark texture removal; no repeated interior depth adjustment.",
+    "next": "Resolve lower-facing side lash contours, curved attachment and residual old dark texture; do not treat the two sharp trial tips as accepted final geometry. Preserve body, eye and non-target structures.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -8687,7 +8687,7 @@
         "received_sha_verified": true
       }
     },
-    "resume": "Use uploaded gpt_eye_surface_rev31.glb, verify SHA-256. Original and formal BLEND remain unchanged.",
+    "resume": "Verify and open user-attached gpt_eye_surface_rev32.glb; SHA 06663ecf69ba5d8c09dac864bfd2fd3b0fae29382d7e67128eba9d6faf2d0c3c; use rev31 as comparison.",
     "blockers": "Baked lash spans body materials20/35; right V65 skin obstructs tested independent lash. No candidate accepted. Weld, rig, actual render and conformity unverified.",
     "last_result": {
       "revision": 18,
@@ -8812,14 +8812,14 @@
       }
     },
     "gpt_prototype": {
-      "revision": 31,
-      "sha256": "fab22940b59879fc1dd0b5bd788ddb10d2a5ff2e7aa8dd38e9988c080d49dfb4",
-      "bytes": 117597780,
-      "filename": "gpt_eye_surface_rev31.glb",
+      "revision": 32,
+      "sha256": "06663ecf69ba5d8c09dac864bfd2fd3b0fae29382d7e67128eba9d6faf2d0c3c",
+      "bytes": 117602560,
+      "filename": "gpt_eye_surface_rev32.glb",
       "comparison": {
         "filename": "gpt_eye_surface_comparison.png",
-        "sha256": "75486fd1dfb8d5d589f915b7e247c4d53402241fc3e1919990a1f58c0e93cccf",
-        "bytes": 717144
+        "sha256": "b6fce8182bb26d8420d4a51dbb181c435eaf8e1e064695ce444df81d7ac8bdec",
+        "bytes": 548457
       },
       "git_binary_uploaded": false,
       "base": "original/model.glb, unmodified",
@@ -11152,6 +11152,156 @@
           "limits": "CPU static unlit 5x raster, reference bilinear and nearest texel; approximate masks, not directly comparable to rev28 numerical evaluator, no formal 2% pass, no quad conversion, coplanar/actual runtime/motion unverified. 166 vertices unused, original shared attributes retained; not visual improvement."
         },
         "git_binary_uploaded": false
+      },
+      "tip_trial": {
+        "revision": 32,
+        "input_sha256": "fab22940b59879fc1dd0b5bd788ddb10d2a5ff2e7aa8dd38e9988c080d49dfb4",
+        "status": "saved provisional trial; not accepted final geometry",
+        "rejected": {
+          "strip_candidates": 21,
+          "best_iou": [
+            0.6291853178155774,
+            0.31894998129824204
+          ],
+          "reason": "rectangular protrusion",
+          "root_fan_candidates": 215,
+          "eligible": 99,
+          "checked_safe": 12,
+          "combined_iou": [
+            0.6571428571428571,
+            0.2758308395022838
+          ],
+          "reason2": "visible color gap"
+        },
+        "selected": {
+          "method": "actual edges within dark rendered neighborhood; Dijkstra 48-vertex path; same registered row target sample quantiles and fan widths 2/4/6; select nonoverlapping roots, static no-eye-loss and no isolated dark pixels",
+          "tested": 521,
+          "eligible": 238,
+          "safe_candidates_collected": 20,
+          "root_indices": [
+            [
+              1301,
+              1302,
+              1303,
+              1304,
+              1305,
+              1306,
+              1307,
+              1308,
+              1309,
+              1310,
+              1311,
+              1312,
+              1313
+            ],
+            [
+              1160,
+              1161,
+              1001,
+              1002,
+              1163,
+              1164,
+              1165,
+              1166,
+              1167
+            ]
+          ],
+          "tips_front_x_row_side_u_px": [
+            [
+              1138.1,
+              414,
+              1408
+            ],
+            [
+              1179.1,
+              422,
+              1412.4
+            ]
+          ],
+          "skin_source": "root original attributes; tip nearest chain middle, inverse stored skin/morph pose, recompute normal deltas",
+          "counts": [
+            24,
+            20
+          ],
+          "mesh": 0,
+          "primitive": 6,
+          "texture_rgb": [
+            55,
+            15,
+            10
+          ]
+        },
+        "validation": {
+          "baseline_iou": [
+            0.6187304824421643,
+            0.22208221767207434
+          ],
+          "saved_iou": [
+            0.6503728251864126,
+            0.2656323830524492
+          ],
+          "missing_before": [
+            6099,
+            12040
+          ],
+          "missing_after": [
+            5106,
+            10934
+          ],
+          "extra": [
+            5866,
+            7716
+          ],
+          "eye_id_loss": [
+            0,
+            0,
+            0
+          ],
+          "isolated_new_dark_pixels": [
+            0,
+            0,
+            0
+          ],
+          "root_max_mm": 0,
+          "saved_candidate_delta_max_mm": 0.000007036429084802916,
+          "noncoplanar_new_existing_visible_triangles": 0,
+          "self": 0,
+          "morph_endpoint_weights": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "morph_degenerate": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_area_mm2": 1.116521050804089,
+          "original_sha_unchanged": true,
+          "old_BIN_and_definitions_unchanged": true,
+          "limitations": "Static CPU unlit projection, duplicate roots not welded, co-planar contacts and hidden meshes not tested, existing closure four intersections remain; sharp upward/horizontal tips, missing downward fringe, old texture retained; no visual fit or runtime pass."
+        },
+        "comparison": {
+          "filename": "gpt_eye_surface_comparison.png",
+          "sha256": "b6fce8182bb26d8420d4a51dbb181c435eaf8e1e064695ce444df81d7ac8bdec",
+          "bytes": 548457
+        },
+        "sha256": "06663ecf69ba5d8c09dac864bfd2fd3b0fae29382d7e67128eba9d6faf2d0c3c",
+        "bytes": 117602560
       }
     }
   },
