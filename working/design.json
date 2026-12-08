@@ -11837,6 +11837,68 @@
         "diagnostic_image_sha256": "d6d81e79619517467872057640012210447cb9f198351f28cd03cc4d9e67ee2d",
         "adopted": false,
         "conclusion": "Additive simultaneous-visible envelope only covers 53.8% of side missing area at 0.1mm clearance; do not construct isolated tips. Next single trial: split protected skin-support geometry from independent visible contour and map side-invisible deficit to actual occluding face IDs; model geometry and original texture remain protected."
+      },
+      "protected_occlusion_analysis": {
+        "date": "2026-12-08 JST",
+        "model_revision": 33,
+        "scope": "Read-only original protected body primitive0; previous exact rev33 envelope PNG used for blocked mask, not a fresh rev33 render. Current runtime rev33 GLB and restore script absent; prior exact restoration verified but not repeated in this runtime. No new geometry.",
+        "input_sha256": {
+          "original": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "front": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "envelope_png": "d6d81e79619517467872057640012210447cb9f198351f28cd03cc4d9e67ee2d"
+        },
+        "method": "Recover exact side red RGB(200,55,75) and green RGB(31,160,102) masks from saved 950x430 PNG crop x550:950,y30:405; counts 4711/5490 verified and subset of reference target. Original art crop bicubic 5x matches prior target counts 25652/17234; original skin matrices and default morph [1,1], 18665 primitive0 triangles, orthographic depth raster at pixel centers; per side missing pixel compare all same-height front dark mask positions inside specified bounds, using 0.1/0.3 mm clearance from body only. Front depth Z; side depth -X. No body changes. Classifications are conditional on grid, target mask, bounds, simultaneous visibility and clearance; not proof of global infeasibility.",
+        "pad3mm": {
+          "total": 4711,
+          "outside_bounds": 1240,
+          "outside_height": 50,
+          "outside_depth": 1190,
+          "no_front_target": 885,
+          "protected_body_blocked": 635,
+          "passes_protected_only": 1951,
+          "opposite_view_hidden_by_body_outside_front_target": 0,
+          "clearance_0_3mm_same_classification": true
+        },
+        "protected_faces_zero_based": [
+          {
+            "node": 69,
+            "primitive": 0,
+            "face_index": 5089,
+            "original_vertex_ids": [
+              13381,
+              13382,
+              13128
+            ],
+            "blocked_pixels": 135
+          },
+          {
+            "node": 69,
+            "primitive": 0,
+            "face_index": 5090,
+            "original_vertex_ids": [
+              13381,
+              13128,
+              13384
+            ],
+            "blocked_pixels": 500
+          }
+        ],
+        "pad5mm": {
+          "total": 4711,
+          "outside_bounds": 0,
+          "no_front_target": 935,
+          "protected_body_blocked": 635,
+          "passes_protected_only": 3141,
+          "opposite_view_hidden_by_body_outside_front_target": 0
+        },
+        "pad8mm_same_as_5mm": true,
+        "pad12mm_same_as_5mm": true,
+        "diagnostic_sha256": "3958f16b0660f29efaad4eb89e35efc524428e69723fa87f3fb33d7718662a44",
+        "conclusion": "Use +5 mm as diagnostic bound only; +8/+12 yield no further benefit. 3141 previously blocked pixels now have candidates against protected body only; mutable/other full scene may still block them. 935 no matching front row, 635 protected body occlusion at faces 5089/5090. Do not move protected faces. Allow genuine one-view occlusion only if demonstrated on exact full checkpoint; no candidates hidden by protected body at non-target front pixels under tested local grid. Next: restore exact rev33, rerun both depth ID buffers with +5mm, split visible lash envelope from skin support; map remaining obstacles to mutable face IDs and test continuous surface; do not alter geometry until checkpoint SHA matches.",
+        "original_sha_after_matches": true,
+        "geometry_changed": false,
+        "formal_acceptance": false
       }
     }
   },
