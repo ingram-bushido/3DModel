@@ -11793,6 +11793,50 @@
         "diagnostic_sha256": "3af370213e9e0102618ccc0ed64ab5f5e4dbc12136f5735b481cdfc5932b50d0",
         "boundary_sha256": "41f598d4b1de5b4312c6ae0f857537fe1879cd667461513c4d88d19b4abc07f8",
         "split_trial_sha256": "9d522915980e3a1afc3af8c9e6b7934c7cdb2a8438354c3846efd2690dbbfa0a"
+      },
+      "envelope_trial": {
+        "method": "Read-only rowwise intersection of both thresholded reference black masks. World X from front and Z from right profile, Y fixed by shared row. Sample 1/(3120*5)m grid. Restrict existing primitive5 bounds plus 3mm each axis. Candidate must be 0.1mm or 0.3mm in front of both complete saved-scene depth buffers. This is a conservative simultaneous-visibility test, not a mesh, connectedness, physical collision or proof of global infeasibility.",
+        "existing_bounds_mm": {
+          "min": [
+            -43.20144816,
+            906.0084841,
+            18.37502405
+          ],
+          "max": [
+            -14.69253132,
+            915.6945227,
+            29.93393469
+          ]
+        },
+        "clearance_0_1mm": {
+          "front": {
+            "missing": 4485,
+            "feasible": 4267,
+            "not_feasible_under_test": 218
+          },
+          "side": {
+            "missing": 10201,
+            "feasible": 5490,
+            "not_feasible_under_test": 4711
+          },
+          "grid_points": 1375546
+        },
+        "clearance_0_3mm": {
+          "front": {
+            "missing": 4485,
+            "feasible": 4267,
+            "not_feasible_under_test": 218
+          },
+          "side": {
+            "missing": 10201,
+            "feasible": 5436,
+            "not_feasible_under_test": 4765
+          },
+          "grid_points": 1340774
+        },
+        "diagnostic_image_sha256": "d6d81e79619517467872057640012210447cb9f198351f28cd03cc4d9e67ee2d",
+        "adopted": false,
+        "conclusion": "Additive simultaneous-visible envelope only covers 53.8% of side missing area at 0.1mm clearance; do not construct isolated tips. Next single trial: split protected skin-support geometry from independent visible contour and map side-invisible deficit to actual occluding face IDs; model geometry and original texture remain protected."
       }
     }
   },
