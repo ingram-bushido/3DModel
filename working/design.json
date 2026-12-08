@@ -11510,7 +11510,17 @@
         "blocker": "Direct temporary download link unavailable in runtime; container download rejected URL not previously viewed, direct HTTPS connection failed. No public/shared links created."
       },
       "retention": "one current GLB and comparison; temporary next files only while updating; no revision-numbered accumulated models; existing formal BLEND and original stay in Git/LFS",
-      "mutation": "Explicit confirmation required for delete/move, verify new bytes before removing old; no duplicate fallback."
+      "mutation": "Explicit confirmation required for delete/move, verify new bytes before removing old; no duplicate fallback.",
+      "automatic_handoff": {
+        "status": "blocked",
+        "manual_user_transfer_is_not_acceptable": true,
+        "comparison_https_get": "ConnectionError",
+        "original_bin_prefix_bytes": 117000700,
+        "rev33_appended_bin_bytes": 313268,
+        "appended_bin_zlib_bytes": 281839,
+        "delta_persistence_and_reconstruction_verified": false,
+        "model_changed": false
+      }
     }
   },
   "codex_blender_handoff_dimensions": {
