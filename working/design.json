@@ -350,11 +350,11 @@
         },
         {
           "id": "lid",
-          "spec": "Broad independent curved drawing surface following local skin, transparent artwork on separate material; no thick mesh following drawn line."
+          "spec": "Independent broad plate-like curved drawing sheet; few control edges, quad dominant; gross placement and smooth curvature only, physical perimeter independent of visible alpha graphic. No skin triangle conforming, ribbon cutout or dense collision workaround. Refer to sheet_contract."
         },
         {
           "id": "lash",
-          "spec": "Broad independent curved drawing surface, transparent upper lash graphic and tapered hair tips by texture; no individual solid additions. Surface shape based on measured reference structure and target curvature."
+          "spec": "Independent broad plate-like curved drawing sheet; few control edges, quad dominant; gross placement and smooth curvature only, physical perimeter independent of visible alpha graphic. No skin triangle conforming, ribbon cutout or dense collision workaround. Refer to sheet_contract."
         },
         {
           "id": "rig",
@@ -367,7 +367,7 @@
           "owner": "GPT",
           "unit": "Whole-eye layout design on original face",
           "deliverable": "One new target-specific assembly guide showing eye, skin aperture, broad lid/lash surfaces and temporary graphics together in front/profile/oblique plus full-face comparison; measured physical extents and interface sections. No inherited trial geometry. Conceptual guides clearly labeled. Actual mesh-based feasibility, not formal modeling. Do not require perfect iris/eye IoU or use it as shape generator.",
-          "gate": "Reference structure and natural overall appearance, visible and physical boundaries separated, candidate scope compatible with original protected skin, actual depth/occlusion and contact feasibility measured. Do not label unverified geometry accepted. No Muse dispatch before feasibility established."
+          "gate": "Actual reference GLB retrieved and verified; sheet_contract blank plate structure gate before clearance and temporary graphics; full-face and actual occlusion/contact/protection feasibility. No formal adoption."
         },
         {
           "id": "R01",
@@ -397,13 +397,13 @@
           "id": "R05",
           "owner": "Muse then GPT",
           "unit": "Independent lid drawing surface and its own temporary/final line drawing",
-          "gate": "Curved surface, intended depth relation, valid alpha, no exposed carrier border or hiding skin defects."
+          "gate": "sheet_contract structural gate, blank independent plate plus transparent graphics on same mesh, actual depth/contact and protection, UV, no graphic-following mesh, formal GUI; no unverified acceptance."
         },
         {
           "id": "R06",
           "owner": "Muse then GPT",
           "unit": "Independent lash drawing surface and its own alpha graphic",
-          "gate": "Broad surface, natural lash graphic, no solid tip additions, no unintended intersection or opacity artifact."
+          "gate": "sheet_contract structural gate, blank independent plate plus transparent graphics on same mesh, actual depth/contact and protection, UV, no graphic-following mesh, formal GUI; no unverified acceptance."
         },
         {
           "id": "R07",
@@ -426,314 +426,98 @@
       ],
       "current": {
         "id": "R00",
-        "status": "INDEPENDENT_CONFORMING_SHEETS_NOT_PASSED",
+        "status": "REFERENCE_ACCESS_ROUTE_VERIFIED_CURRENT_CHAT_SHEET_ARCHITECTURE_REJECTED",
+        "first_work": "First verify actual reference GLB with reference_access in each chat. Inspect untextured actual node440/442 and design separate low-density broad blank curved plates from gross structure; do not use rejected strip geometry or its placement as baseline. Only then assess placement and alpha drawing in the whole R00 assembly. No formal modeling.",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "Continue R00 only. Use independent lid ribbon and lash band as placement evidence, not dense triangulation as production topology. Wire/outer boundaries shall accompany comparison. Lid conforming relationship established in projection; lash local depth seam and outer-corner return need intrinsic local support/section design instead of numerical elevation or broad rear-head projection. Natural side and original skin transition remain required. Do not advance to R01/Muse.",
         "blockers": [
-          "Lash side ink occlusion 0.2774%, physical occlusion 0.6021%, local excess depth 1.417mm, unnatural side graphic; bare-eye side width 8.65mm vs art approx 6.70mm. Lid projected conformity is evidence only, not acceptance.",
-          "Dense diagnostic triangle count and local folds not final low-density quad topology. Full 3D intersections, tangent continuity, UV, rig/motion and Blender GUI unverified; reference actual GLB not retrieved.",
-          "Latest comparison and source local/chat only; old fixed and pending Dropbox comparison kept; safe overwrite unavailable."
+          "Independent reference retrieval in a different chat not yet demonstrated.",
+          "New blank plate layout and actual 3D feasibility not yet verified.",
+          "Prior rejected diagnostic comparison not remotely saved; old fixed files unchanged; no duplicate remote files.",
+          "Formal GUI and stage01 gates incomplete."
         ]
       },
       "r00_layout_result": {
-        "date": "2026-12-09 JST",
-        "input_commit": "37e1722fd2408483c78b0b6b47fb83d18e8b8c3f",
-        "previous_record": "Git 37e1722fd2408483c78b0b6b47fb83d18e8b8c3f / working/design.json incremental_checkpoint.full_redesign.r00_layout_result",
-        "scope": "R00 static diagnostic, independent conforming lid/lash footprints with actual boundary/triangle-edge visualization from the diagnostic arrays; fixed current new R00 eye/support geometry to isolate the effect of changed drawing-sheet construction. CPU orthographic rasterization, not Blender render or formal mesh.",
-        "reference_basis": "Previous independently measured reference structural characteristics; no reference GLB in this environment.",
-        "construction": {
-          "coordinate_system": "fixed art pixels (front u,v; right profile u), 3120 px/m",
-          "new_aperture_center": [
-            1161.5,
-            445.5
-          ],
-          "new_aperture_control_xy": [
-            [
-              1124.5,
-              427.5
+        "status": "REJECTED_ARCHITECTURE_HISTORICAL_ONLY",
+        "archive_commit": "3f4f0081a03cee2989d4d4436922a85e7dfbe34e",
+        "archive_path": "working/design.json incremental_checkpoint.full_redesign.r00_layout_result",
+        "reuse": false,
+        "formal_pass": false
+      },
+      "reference_access": {
+        "filename": "AL_柳瀬 香_20261208_105410_705_50ca05dd3f85483697e569bf1ce9bbb0.glb",
+        "library_file_id": "libfile_e2072965895c8191b0d965286e274e19",
+        "bytes": 57767472,
+        "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+        "status": "LIBRARY_ID_RAW_FILE_RETRIEVAL_VERIFIED_CURRENT_CHAT_ONLY",
+        "retrieval": {
+          "tool": "files__materialize",
+          "args": {
+            "items": [
+              {
+                "file_ref": {
+                  "file_id": "libfile_e2072965895c8191b0d965286e274e19"
+                },
+                "outputs": [
+                  {
+                    "representation": "raw_file"
+                  }
+                ]
+              }
             ],
-            [
-              1140,
-              425.5
-            ],
-            [
-              1156,
-              427
-            ],
-            [
-              1172,
-              431
-            ],
-            [
-              1187,
-              435.5
-            ],
-            [
-              1197,
-              440
-            ],
-            [
-              1196,
-              449
-            ],
-            [
-              1188,
-              458
-            ],
-            [
-              1178,
-              463.5
-            ],
-            [
-              1162,
-              464
-            ],
-            [
-              1149,
-              460
-            ],
-            [
-              1138,
-              452
-            ],
-            [
-              1129,
-              440
-            ]
-          ],
-          "shape": "Reconstructed R00 new layout from its saved design coordinates, not rev33 or old aperture. 40 spokes, radial periodic spline, interior rings 0.25/0.5/0.75/1.0 and buried rim. Non-spherical depth d=1398-0.0087*(x-1181)^2-0.0105*(y-440)^2-0.12*(y-440). Inner-to-mid-to-outer support; exact original ring7 boundary.",
-          "support": "Same original ring7 boundary (160 vertices), 40 lip and 40 midpoint vertices, 280 support triangles and 360 eye triangles; lip changed to cover visible target-art eye region, not old rev33 opening. Retained p1/p2 outer 1310 faces and body primitive0 geometry. Source and rev33 hashes unchanged. Temporary local body-atlas pigment cleanup 725 pixels (x1100–1143,y410–447, red/low intensity mask and inpainting); source texture untouched.",
-          "overlays": "New independent physical footprints, lid ribbon and lash curved band with outer-corner return. For each underlying real posed triangle compute affine projected depth; clip to footprint and subtract higher-depth competing regions by exact half-plane clipping. Node the exposed plane-region boundaries (precision 1e-5 art px), polygonize cells, constrained triangulation, weld common XY. At shared points select max actual support depth, clamping evaluation point to actual triangle before evaluating affine plane. Add front-depth offsets lid +0.55px, lash +1.10px. No regular grid or globally propagated conservative lift. First broad lash footprint extended to rear head (physical depth 46.12mm); rejected; narrow physical band follows actual target-art stroke with transparent margin. Current max excess above actual exposed plane is measured separately, not directly comparable to prior node lift. Diagnostic triangulation not production quad topology. All positive-area projected overlaps tested; not a full 3D intersection proof.",
-          "temporary_graphics": "Registered front art crop (1098,400,1222,480), 8x, dark red artwork separated into independent lid/lash alpha via bounded region and color threshold; blue connected iris region and enclosed highlights on opaque sclera. 5px morphology close lash and 7px iris mask; preliminary UV, alpha-cutoff CPU renderer. Original art not changed. Enlarged outer/lower aperture to reduce skin intrusion into visible drawing. No formal UV, material, rig, or motion change.",
-          "footprints_art_px": {
-            "lid": [
-              [
-                1138,
-                399
-              ],
-              [
-                1163,
-                399
-              ],
-              [
-                1186,
-                404
-              ],
-              [
-                1208,
-                416
-              ],
-              [
-                1215,
-                426
-              ],
-              [
-                1213,
-                435
-              ],
-              [
-                1198,
-                428
-              ],
-              [
-                1179,
-                419
-              ],
-              [
-                1158,
-                413
-              ],
-              [
-                1138,
-                413
-              ]
-            ],
-            "lash": [
-              [
-                1104,
-                417
-              ],
-              [
-                1118,
-                411
-              ],
-              [
-                1144,
-                405
-              ],
-              [
-                1175,
-                411
-              ],
-              [
-                1200,
-                422
-              ],
-              [
-                1217,
-                435
-              ],
-              [
-                1217,
-                451
-              ],
-              [
-                1193,
-                449
-              ],
-              [
-                1170,
-                439
-              ],
-              [
-                1148,
-                437
-              ],
-              [
-                1151,
-                451
-              ],
-              [
-                1165,
-                463
-              ],
-              [
-                1159,
-                468
-              ],
-              [
-                1140,
-                464
-              ],
-              [
-                1126,
-                453
-              ],
-              [
-                1114,
-                440
-              ],
-              [
-                1108,
-                429
-              ],
-              [
-                1104,
-                427
-              ]
-            ]
-          },
-          "wire_visualization": "Orthographic front/right/45 degrees, assembly with each physical boundary, isolated solid sheets with all actual triangle edges including hidden edges; heavy edges incidence one, thin internal edges, eye lip marked. Blue eye, ochre support, green lid, purple lash. Same mesh arrays used for depth tests. Face-only."
-        },
-        "measurements": {
-          "eye_vertices": 201,
-          "eye_triangles": 360,
-          "eye_physical_mm": [
-            25.354479432866857,
-            14.309229162336214,
-            9.496611006438462
-          ],
-          "support_vertices": 240,
-          "support_triangles": 280,
-          "source_outer_faces_retained": 1310,
-          "guard_vertices": 160,
-          "guard_max_delta_mm": 0,
-          "contact_loop_max_delta_mm": 0,
-          "layers": {
-            "lid": {
-              "vertices": 229,
-              "triangles": 293,
-              "max_extra_lift_mm": 0.0000018110221886677924,
-              "min_clearance_mm": 0.1762815869146589,
-              "overlap_pairs": 1065,
-              "negative_pairs": 0,
-              "interior_boundary_edges": 0,
-              "nonmanifold_edges": 0,
-              "coverage": 0.999999979022343,
-              "offset_mm": 0.1762820512820513,
-              "physical_mm": [
-                24.67948717948718,
-                11.538461538461538,
-                5.900344350282128
-              ],
-              "front_texture_ink_outside_footprint": 0,
-              "front_texture_ink_pixels": 1419
-            },
-            "lash": {
-              "vertices": 1032,
-              "triangles": 1705,
-              "max_extra_lift_mm": 1.4174689532841838,
-              "min_clearance_mm": 0.3525111874114373,
-              "overlap_pairs": 7974,
-              "negative_pairs": 0,
-              "interior_boundary_edges": 0,
-              "nonmanifold_edges": 0,
-              "coverage": 0.9999999544590741,
-              "offset_mm": 0.3525641025641026,
-              "physical_mm": [
-                36.217948717948715,
-                20.19230769230769,
-                21.776279726239885
-              ],
-              "front_texture_ink_outside_footprint": 0,
-              "front_texture_ink_pixels": 75615
+            "destination": {
+              "directory": "/mnt/data/reference_library_test",
+              "conflict_policy": "fail"
             }
           },
-          "overlay_occlusion": {
-            "front": {
-              "lash_ink_pixels": 29531,
-              "hidden": 0,
-              "percent": 0,
-              "lash_physical_percent": 0,
-              "lid_ink_hidden_percent": 0,
-              "lid_physical_percent": 0,
-              "bare_eye_visible_mm": [
-                23.78205128205128,
-                12.82051282051282
-              ]
-            },
-            "right": {
-              "lash_ink_pixels": 16942,
-              "hidden": 47,
-              "percent": 0.2774170700035415,
-              "lash_physical_percent": 0.6020606975478753,
-              "lid_ink_hidden_percent": 0,
-              "lid_physical_percent": 0,
-              "bare_eye_visible_mm": [
-                8.653846153846153,
-                12.82051282051282
-              ]
-            },
-            "oblique45": {
-              "lash_ink_pixels": 32805,
-              "hidden": 0,
-              "percent": 0,
-              "lash_physical_percent": 0,
-              "lid_ink_hidden_percent": 0,
-              "lid_physical_percent": 0,
-              "bare_eye_visible_mm": [
-                22.243589743589745,
-                12.82051282051282
-              ]
-            }
-          },
-          "visual_review": "Lid conforms to actual support (negligible excess); lash footprint no longer covers broad lower rear-head area, but local depth seam and side graphic thickness remain; positive projected clearance and all ink inside physical footprint not sufficient for acceptance. Side lash occlusion worsened 0.1545% to 0.2774%, physical occlusion 0.6021%; bare eye side width unchanged 8.65mm versus art approx 6.70mm. Coarse triangular arrangement not formal topology. Eye/support not changed this unit. Full spatial intersections, tangent continuity, formal GUI, UV, rig/motion not verified."
+          "instruction": "Use an existing file only if size and SHA match. Otherwise retrieve by exact library ID, verify raw bytes before design. Destination is temporary; do not accumulate duplicate model files. If authorization/retrieval fails in a different chat, record actual error; do not substitute past text-only measurements and proceed with reference-dependent design."
         },
-        "comparison": {
-          "local_filename": "r00_comparison.png",
-          "bytes": 905853,
-          "sha256": "6b616634baec260eca29028c1d90e06bc4a8a9146bd23dc49c1926d9434439ff",
-          "content": "Registered art, original, new graphics and solid, sections, actual mesh outer/inner edge views for four independent components; front, right, oblique; face only. Display crops r00_mesh_wire.png and r00_face_preview.png are presentation copies, not separate remote checkpoints.",
-          "chat_presented": true,
-          "remote_saved": false,
-          "blocker": "Existing Dropbox comparison.next.png retained; no safe overwrite; no additional remote filename permitted. Current comparison local/chat only; remote byte verification unavailable."
+        "verification": {
+          "date": "2026-12-09 JST",
+          "library_id_direct_materialize_success": true,
+          "raw_bytes_match": true,
+          "sha256_match": true,
+          "other_chat_independent_retrieval_verified": false,
+          "project_shared_file_registration_verified": false,
+          "previous_chat_reference_missing": true
+        }
+      },
+      "sheet_contract": {
+        "status": "MANDATORY_STRUCTURAL_GATE",
+        "reference_nodes": {
+          "eye": 401,
+          "lash": 440,
+          "lid": 442
         },
-        "diagnostic_source": {
-          "local_path": "/tmp/r00_wire.py",
-          "bytes": 25467,
-          "sha256": "4896e099d991dff2868db86d7197e57085ac2597f28e8d1e7f1c70955d577994",
-          "remote_saved": false
+        "positive": "Separate broad plate-like curved sheet for lid and lash, smooth gross curvature and low-density quad-dominant control net; external physical contour independent of graphic. Not necessarily rectangular or flat. Reference actual mesh must be read and verified.",
+        "negative": [
+          "skin triangle/relief conforming",
+          "ribbon cut to graphic contour",
+          "individual solid hair tips",
+          "per-face depth lifting",
+          "dense triangulation used to avoid collisions",
+          "continuation of rejected ribbon placement"
+        ],
+        "procedure": [
+          "Verify actual reference GLB and inspect untextured shape and edges at common scale",
+          "Construct independent low-density blank plate; reject architectural mismatch before clearance or texture optimization",
+          "Set whole-sheet placement and smooth curvature with skin and carrier",
+          "Apply transparent texture without changing the physical mesh to follow graphic",
+          "Compare texture off/on, wire, sections, full face, actual collision and protection; verify all later gates"
+        ],
+        "rejected": {
+          "commit": "3f4f0081a03cee2989d4d4436922a85e7dfbe34e",
+          "path": "working/design.json",
+          "lid": [
+            229,
+            293
+          ],
+          "lash": [
+            1032,
+            1705
+          ],
+          "reason": "Skin conforming strip architecture conflicts with user-confirmed reference method; not acceptable even if projection clearance improves.",
+          "reuse": false
         },
         "formal_pass": false
       }
