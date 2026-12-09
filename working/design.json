@@ -15927,6 +15927,212 @@
         "decision": "Reject joint trial: frontal iris regression, new frontal excess 77, small side improvement, optimizer incomplete. Retain closed_carrier_contact candidate. All absent profile iris pixels lie ahead of existing cross-section. Ordered cross-section evidence narrows design problem to coherent visible branches, no proof of impossible global solution. Do not repeat arbitrary coefficient optimization; design globally connected section paths with same branch across height and smooth normals, permit artwork residuals, keep original cheek/skin and formal rim protected, verify actual full mesh/occlusion/contact before approval. Formal opening reconciliation and formal GUI, motion, UV, contact and other gates remain pending.",
         "formal_pass": false,
         "model_changed": false
+      },
+      "continuous_section_net": {
+        "date": "2026-12-09 JST",
+        "status": "ROW_NET_AND_HARD_CONSTRAINT_FAIRING_TESTED_NOT_ADOPTED",
+        "scope": "Isolated static CPU design trial; original skin/cheek, sparse return, opposite eye, old formal rev18 rim, closed carrier checkpoint and original textures unchanged. Original/rev33/front/side hashes verified pre/post, reference final hash matches. Prior closed carrier, support and RGB hashes verified by reconstruction assertions. Not formal production or reference-data transfer.",
+        "section_family": {
+          "method": "Same candidate compatibility and single-row monotonic solver as joint_surface_sections. At 5x sample every fifth row (1 art px vertically). Evaluate separately X<=1167.8 and X>=1167.8; at common Z within previous nonempty path require |X-Xprevious(Z)|<=2.5 art px. Keep nonempty paths in ascending Y, previous interpolated line at shared Z. Maximize per-row consecutive Z length, minimize sum depth residual squared plus .15*(X index step-2)^2 on ties. Z step .2, X step .2..2 art px. Greedy row continuity, not globally optimal; no continuity constraint where paths have disjoint Z. Choose family by total coverage. Do not interpret as proof of smooth shape.",
+          "sampled_target": 3062,
+          "families": [
+            {
+              "branch": -1,
+              "coverage": 911,
+              "rows": 33,
+              "max_common_depth_x_delta_px": 2.400000000000091
+            },
+            {
+              "branch": 1,
+              "coverage": 1571,
+              "rows": 39,
+              "max_common_depth_x_delta_px": 2.400000000000091
+            }
+          ],
+          "selected": 1
+        },
+        "net": {
+          "method": "Independent horizontal-row control net. Polygon of original 28 rim XY. Interior grid Y=arange(410,474,4), X=arange(1129,1210,4); include points strictly inside and distance from polygon boundary>2.5. Append exact outer 28 XY in original order. scipy.spatial.Delaunay(xy).simplices[:,[0,2,1]]. LinearNDInterpolator(base XY,base Z) for initial depths. New UV=(xy-oldUVlo)/(oldUVhi-oldUVlo), same opaque diagnostic RGB; no joint UV redesign this run. One single-valued depth graph, not formal quad topology.",
+          "vertices": 279,
+          "triangles": 528,
+          "boundary_edges": 28,
+          "nonmanifold": 0,
+          "faces_sha256": "0a286b2021339c4d326afb3f5972d9b85242c558138ebae4e453a53b9d6af489",
+          "uv_sha256": "ed991064138c4e2d0b1e2b5b8915fe0be26770df4d12cbc20b96eab0591c7ea5"
+        },
+        "initial": {
+          "method": "Take every fifth point of each selected path plus end points, np.unique sorted rows, drop nonfinite original-depth interpolation. 363 points. Fit RBFInterpolator thin_plate_spline to Z residual, sites=(XY-[1168,440])/10, target=pathZ-interpolatedBaseZ; add prior final56 vertices with zero residual. Smoothing .12 path sites and .0001 anchors. Evaluate grid and exactly restore outer28. No hard depth bound after interpolation.",
+          "positions_sha256": "f01218eb0dd43c20e6fac84bb487e80c46dd496797584a5a14114c8529024613",
+          "max_depth_change_mm": 2.6646741666879445,
+          "max_normal_angle": 67.66671414837944,
+          "min_area_mm2": 0.618970513558245,
+          "front": {
+            "eye_iou": 0.6181036736828344,
+            "iris_iou": 0.8254429601475602,
+            "new_excess": 6439,
+            "lost_correct": 69
+          },
+          "side": {
+            "eye_iou": 0.49931835173050704,
+            "iris_iou": 0.1892021022455805,
+            "new_excess": 653,
+            "lost_correct": 7,
+            "iris_absent": 997,
+            "iris_occluded": 749
+          },
+          "contact_segments": 404,
+          "closed_loops": 1,
+          "endpoints": 0,
+          "side_holes": 1,
+          "body_cross": 0,
+          "decision": "Reject severe curvature/folds, excess frontal exposure and profile hole."
+        },
+        "fairing": {
+          "method": "Use actual new Delaunay barycentric matrices for full previous front-carrier pixel sample XY and path points. Lower/upper old depth ±9.36px, tighten keep=M&V to D+.02 lower, forbid=~M&~V to D+.02 upper. Subtract exact boundary contribution; depth variables interior only. HiGHS linprog minimizes one nonnegative global slack, interior bounds base-interpolated depth ±9.36px. LP slack0. Then solve single convex quadratic with AP barycentric path map, target path Z minus fixed rim; neighbor affine-exact stencil L: for vertex i solve minimum norm weights A.T@pinv(A@A.T)@[1,0,0], A rows ones, neighbor dx,dy; Lii=1,Lij=-weights. M=L interior,c0=L boundary@rimZ. H=AP.T@AP/n+M.T@M+.015*I, rhs=AP.T@target/n-M.T@c0+.015*basez. SLSQP cutting-plane active constraints; slack fixed LP slack+1e-5 art px. Start LP solution, initially first400 near-active; add up to100 most violated sample constraints each round, max25 rounds, ftol1e-9. Four rounds success; sampled max violation2.27e-13px above relaxed bounds. This does not guarantee exact threshold at individual raster comparisons. No independent exact reconstruction of final solver output performed.",
+          "lp_slack_px": 0,
+          "qp_steps": 4,
+          "qp_success": true,
+          "qp_max_violation_px": 2.2737367544323206e-13,
+          "positions_sha256": "478b3b02937da63c4371139d7b4a1905767da40d2070440812e9c5fb867e3ac1",
+          "interior_depth_sha256": "bfbe1f6ffc367bd894ffaca013a5fe6908a6ef6703f151a95bb800402ecd468a",
+          "max_depth_change_mm": 0.4097360714076523,
+          "max_normal_angle": 7.3383534373654005,
+          "min_area_mm2": 0.6195338551317842,
+          "front": {
+            "eye_iou": 0.6878842213114754,
+            "iris_iou": 0.9178563584449814,
+            "new_excess": 5,
+            "lost_correct": 6
+          },
+          "side": {
+            "eye_iou": 0.3402365523179408,
+            "iris_iou": 0.018523366932844613,
+            "new_excess": 1,
+            "lost_correct": 63,
+            "iris_absent": 2964,
+            "iris_occluded": 2310
+          },
+          "contact_segments": 394,
+          "closed_loops": 1,
+          "endpoints": 0,
+          "holes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "body_cross": 0,
+          "decision": "Reject: natural smoothness and front preservation improved over initial net, but side iris regression versus closed baseline; no real advancement in target appearance."
+        },
+        "baseline": {
+          "front_eye_iou": 0.6821118329805095,
+          "side_eye_iou": 0.3351140890981528,
+          "front_iris_iou": 0.9107904642409034,
+          "side_iris_iou": 0.020086546534909256
+        },
+        "owner_diagnosis": {
+          "method": "On failed unconstrained section net, classify new outside-target visible eye pixels by foremost original skin/return triangle in same 5x fixed CPU depth raster. Not an edit/delete list; no full proof a modified local surface is feasible.",
+          "front": [
+            {
+              "primitive": 1,
+              "pixels": 4252,
+              "distinct_faces": 233,
+              "bbox_art": [
+                [
+                  1167.1,
+                  424.7
+                ],
+                [
+                  1208.5,
+                  465.3
+                ]
+              ]
+            },
+            {
+              "primitive": 2,
+              "pixels": 2183,
+              "distinct_faces": 82,
+              "bbox_art": [
+                [
+                  1169.3,
+                  425.7
+                ],
+                [
+                  1194.3,
+                  437.1
+                ]
+              ]
+            },
+            {
+              "primitive": 5,
+              "pixels": 4,
+              "distinct_faces": 3
+            }
+          ],
+          "side": [
+            {
+              "primitive": 1,
+              "pixels": 643,
+              "distinct_faces": 86
+            },
+            {
+              "primitive": 2,
+              "pixels": 2,
+              "distinct_faces": 2
+            },
+            {
+              "primitive": 5,
+              "pixels": 8,
+              "distinct_faces": 5
+            }
+          ],
+          "protected_p0": 0,
+          "interpretation": "All newly excessive exposure in this trial corresponds to local eye skin p1/p2 or new internal return, not protected body p0. Holding all original eye-adjacent skin fixed is a stronger trial condition than user's cheek protection; should not be confused with mandatory preservation of every local aperture face. Original cheek and non-target facial surface still must remain unchanged. No permission to deform or cut these faces arbitrarily."
+        },
+        "protection": {
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "both_trials_rim_hidden": [
+            252,
+            252,
+            252,
+            252
+          ],
+          "both_trials_skin_changes": 0,
+          "both_trials_cheek_row480_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "both_trials_outside_eye_plus1mm_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "both_trials_new_protected_body_occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "method": "5x diagnostic eye masks and nonparallel intersection graph, 2x textured whole-head CPU projection; not formal Blender, actual weld or dynamic gate."
+        },
+        "images": {
+          "initial_eye": "d75dd9b01c730ce268a1ab46c782df88103fdeda09a27f21773660190d45178f",
+          "initial_face": "8cebaa2e92194ab8e707ab65d67389b576b3056c3deee1c6df78b10e8c341857",
+          "fair_eye": "3944504227081d3f4a9c2d2d86c73475ad40a11a612038d754d2a866c64d3587",
+          "fair_face": "373c689874de16e66a05509728635d9b8d44ec3403531ca36219adc9dc7d5214",
+          "storage": "Temporary images, no new GLB or Dropbox replacement."
+        },
+        "decision": "Neither candidate adopted. Stop entire-skin-fixed fitting/section net refinements. The verified closed contact checkpoint is retained. Treat original eye-adjacent p1/2 support and carrier as a coherent coupled local design problem; use actual owner evidence to restrict examination, keep cheek/temple/nose, body and non-target skin exactly fixed, no isolated face deletions or added bulges. Prioritize natural shape over contradictory pixel measurements. Formal rev18 opening remains protected; no unauthorized substitution. Need reconcile old adopted physical opening and actual local aperture before formal implementation. No further same fixed-skin fitting or arbitrary parameter weights. Formal GUI, dynamic motion, texture/lid/lash, weld/quad, coplanar and UE5 gates remain unresolved.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
