@@ -15511,6 +15511,164 @@
         "decision": "Keep original closed_carrier_contact candidate as checkpoint, both new variants unadopted. Large improvement of profile is possible under a coherent depth field with closed contact, but excessive frontal exposure results; front-protection weighted alternative limited. Neither test proves incompatibility of all possible 3D designs. Do not repeat coefficient optimization with only different weights, or modify cheek, or cover defects with textures. Establish physically permissible depth envelope from actual front skin occlusion, distinguish intended upper lash overlay and exposed skin, and jointly constrain carrier and consistent iris/white surface correspondence; retain old formal rim unchanged pending explicit specification reconciliation. No formal modeling or subsequent part acceptance.",
         "formal_pass": false,
         "model_changed": false
+      },
+      "hard_visibility_envelope": {
+        "date": "2026-12-09 JST",
+        "status": "HARD_FRONT_VISIBILITY_CONSTRAINT_TEST_COMPLETE_PROFILE_IRIS_UNRESOLVED",
+        "scope": "Static isolated test, original skin/return, closed carrier 169v/308tri, previous diagnostic texture and UV fixed. Source model, formal rev18, reference and artwork unchanged. No production GLB or formal GUI.",
+        "verified_inputs": {
+          "original": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "rev33": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "reference": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+          "front": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "carrier": "7080346a5f4f3090cb52886188511b4161bf440537c503c1fcf111aec1b37cba",
+          "return": "025111aa893d95869b346b715b408ec665769d04689c6ce372de06117bb583be",
+          "texture": "794dea61358caff3b2ff3cd8b1995d37fe26bfd3e5c0a6271cd48d38155d4dc0",
+          "note": "Original/rev33/front/side hashed at start and end; reference hash checked at end. Carrier, return and texture verified during reconstruction."
+        },
+        "point_envelope": {
+          "method": "Same manual traces, fixed 5x orthographic pixel centers. Front depth E in art pixels relative to1308.5188; side x screen Z converted to depth Z-1308.5188, side ray depth1252.7096-X. Front support depth D=max(original skin, sparse return). Domain fixed existing carrier projected XY, fixed texture iris membership rad<=1, local candidate depth E±9.36px (3mm). At previously hidden outside-target sample require E_new<=D+.019999; at previously visible inside-target sample require E_new>=D+.020001. In final solve relax tiny margins to include zero baseline. For each side target pixel search same row front samples of same intended label, side ray depth>side support+.02, and depth within interval. No simultaneous assignment or self-occlusion guarantee, not sufficient for continuous shape.",
+          "counts": {
+            "iris": {
+              "target": 6550,
+              "color_domain": 6550,
+              "side_clear": 6443,
+              "envelope": 5829
+            },
+            "white": {
+              "target": 8728,
+              "color_domain": 8728,
+              "side_clear": 8585,
+              "envelope": 7233
+            }
+          },
+          "front_forbid_samples": 60698,
+          "front_keep_samples": 37377,
+          "front_carrier_samples": 115460,
+          "correspondences": 13062
+        },
+        "construction": {
+          "method": "Use same six global C1 tapered depth basis T defined in coherent_depth_trial, fixed outer28 and XY. For each feasible side target pick candidate minimizing abs(E-(Z-1308.5188)), first index for ties. Barycentric interpolation gives P of T on all front samples; use target rows A. Fit convex quadratic .5*k^T H k-rhs^T k; H=A^T diag(w) A+.015 I; rhs=A^T diag(w) b; b=target_depth-E; w=1/n for each respective iris or white group. All full sampled front envelope inequalities and vertex displacements ±9.36px enforced using cutting-plane SLSQP; start zero, add up to80 most violated constraints at each step, solve active subset. 5 steps, full sampled max violation 6.66e-16px. Not a change in soft objective weights. Numerical sample constraints do not guarantee between samples.",
+          "parameters": [
+            2.0878387167800345,
+            -6.118065172313364,
+            -1.9505693304484586,
+            3.5433012047102945,
+            6.844281854526589,
+            -3.7753653146304633
+          ],
+          "positions_sha256": "d78f382eae3a148924978c0eddda2ecab32d2c1a07f5b15368ddc637ed79d612",
+          "faces_sha256": "0c8e33217796be836bf2fdee323b8d80938a851ae2660ffb7f8f6e8b9d1d504e",
+          "independent_reconstruction_match": true,
+          "vertices": 169,
+          "triangles": 308,
+          "max_depth_displacement_mm": 1.2771172189466085,
+          "min_area_mm2": 0.5588301292441075,
+          "max_adjacent_normal_angle_deg": 11.892638141322328
+        },
+        "validation": {
+          "method": "Same CPU 5x depth and trace mask as coherent_depth_trial. Before/after same evaluator; original skin and opposite eye textures unchanged. Whole head 2x unlit CPU color/depth, same original and trial comparison. Not a Blender render.",
+          "front": {
+            "before": {
+              "eye_missing": 4844,
+              "eye_excess": 12575,
+              "eye_iou": 0.6821118329805095,
+              "iris_missing": 1774,
+              "iris_excess": 1070,
+              "iris_iou": 0.9107904642409034
+            },
+            "after": {
+              "eye_missing": 3730,
+              "eye_excess": 12492,
+              "eye_iou": 0.7035073931241204,
+              "iris_missing": 1156,
+              "iris_excess": 1052,
+              "iris_iou": 0.9307011487037851
+            },
+            "new_excess": 0,
+            "lost_correct": 0
+          },
+          "side": {
+            "before": {
+              "eye_missing": 7876,
+              "eye_excess": 6810,
+              "eye_iou": 0.3351140890981528,
+              "iris_missing": 6239,
+              "iris_excess": 8933,
+              "iris_iou": 0.020086546534909256
+            },
+            "after": {
+              "eye_missing": 7352,
+              "eye_excess": 6810,
+              "eye_iou": 0.35883737776168056,
+              "iris_missing": 6231,
+              "iris_excess": 7701,
+              "iris_iou": 0.022384394077608588,
+              "white_covered": 4925,
+              "iris_absent": 2964,
+              "iris_occluded": 2301
+            },
+            "new_excess": 13,
+            "lost_correct": 28
+          },
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "rim_hidden": [
+            252,
+            252,
+            252,
+            252
+          ],
+          "visible_components": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "contact_segments": 385,
+          "contact_components": 1,
+          "closed_loops": 1,
+          "endpoints": 0,
+          "body_cross": 0,
+          "cheek_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_eye_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_protected_body_occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "skin_changes": 0
+        },
+        "images": {
+          "eye": "d1bc7be490f18fd656ba01763cd01fa38c03ddbe20401c00c718f42dfc4bcdcc",
+          "whole": "3ff594c12330ad6334c904bd253fac9eae9f0a50faed3898efc06ee193208cf1",
+          "storage": "Temporary diagnostics; fixed Dropbox unchanged."
+        },
+        "decision": "Do not adopt: no front regression and smoothness improved versus prior trial, but profile iris still 2.24% and profile correct eye loss28. Point envelope permits 5829/6550 iris and 7233/8728 white samples individually, but fixed front XY, fixed texture and six depth modes did not assemble those correspondences into coherent surface. No conclusion that all continuous meshes impossible. Stop depth-mode fitting and texture-only iterations. Next design must revisit target-specific carrier's overall parameterization and correspondence between physical surface and iris/white, rather than preserving old front projection as hard shape. Preserve original skin/cheek, use verified hard front exposure bounds and side visibility criteria, no arbitrary vertex tweaks. Need formal old-rim reconciliation before production; no unauthorized retirement. Closed carrier remains saved design checkpoint; no production/model change.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
