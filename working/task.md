@@ -2,12 +2,12 @@
 - task_id: STAGE01-EYES-001
 - revision: 34（設計指示の更新。保存GLB実体はrev33のまま）
 - subtask: R-EYE-RESET-R00 / 原本からの全体配置設計
-- 状態: GPT_R00_COMMON_SUPPORT_ENVELOPE_NOT_PASSED
+- 状態: GPT_R00_CONTINUOUS_SUPPORT_NOT_PASSED
 - 更新: 2026-12-09 JST
 
 ## 正本・保護
 - AGENTS.mdの「眼部全再設計」を適用。現行設計はdesign.json incremental_checkpoint.full_redesign。旧試験はGit d8fc95bd14ec839e59986adb2e302172a681dddfに保全し、新設計へ継承しない。旧rev18は履歴上の部分合格、旧20点の物理開口を新設計の固定条件から外す。旧実体の変更/削除ではない。工程00登録・身体primitive0・頬/鼻/こめかみ/非対象顔・身体側接続・法線/UV/ウェイト/モーフ・67骨/逆バインド・元画像/アクション保護。
-- 毎回最新保存GLB実体117608464 bytes / SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea を照合。残存なしならdesign.json incremental_checkpoint.storage.automatic_handoff.checkpointの復元手順を実行。今回rev33を非公開UTF-8コードから完全復元し、コード・原本・正面原画・出力SHA照合済み。参考GLB実体は今回未取得（前回実測値を使用）。Dropbox固定GLB/正式BLEND変更なし、Dropbox直接再取得なし。
+- 毎回最新保存GLB実体117608464 bytes / SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea を照合。残存なしならdesign.json incremental_checkpoint.storage.automatic_handoff.checkpointの復元手順を実行。今回は残存rev33・原本・正面/右側面原画・復元コードのSHA一致を確認。再復元不要。参考GLB実体は今回未取得（前回実測値を使用）。Dropbox固定GLB/正式BLEND変更なし、Dropbox直接再取得なし。
 - 原本original/model.glb SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da。参考GLB SHA-256 2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281。固定登録3120px/m、θ/du/dv 正面0/1252.7096/3273.2382、左90/1183.4812/3273.2382、右-90/1308.5188/3273.2382、背180/1241.67008/3264.2382。
 
 ## 現行作業 R00（GPTのみ）
@@ -21,6 +21,6 @@ R01 原本基準の正式編集準備/保護確認 → R02 右眼独立基面 �
 正式造形はMuseのBlender GUI、GPTは設計・独立審査。正式Python自動造形禁止。各単位の合格前に次へ進まない。固定パス返却、保護、接触/交差、UV/リグ/動作/GLB再読込、最終品質基準を維持。工程02以降禁止。
 
 ## 現在位置
-R00継続。rev33非公開コードから完全復元・原本/正面原画/コード/出力SHA一致。新規独立透過面を実三角面の共通上面包絡から構成し、4,035投影重複組の深度逆転0、最小前後間隔0.176mm。正面/側面/斜めまつ毛遮蔽欠損0/0.0238/0%、まぶた0%。前回診断で誤って除外した原本外側p2 350面を保持、p1 960面と合わせ1310面保持。保護境界・接触ループ座標差0。2箇所の深度不連続最大0.424mm、側面物理透過面欠損と旧描画残り・色境界があり未合格。原本、rev33、正式BLEND変更なし。参考実体未取得。接線/全3D交差/正式GUI/動作未検証。
-今回比較はチャット内 r00_comparison.png (653217 bytes, SHA-256 c8724a63787ab6863e96b2e6802bcd006f10122bac9eb3c1f971b0b82ea669a5)。Dropbox旧固定比較と既存comparison.next.pngを保全、安全な上書き未対応で新画像のリモート保存未完。別名追加禁止。詳細はdesign.json incremental_checkpoint.full_redesign.r00_layout_result。
-R00のみ継続。高密度診断包絡を正式トポロジーに流用せず、外側保護と独立面の連続構造を確立し、側面の自然さと旧描画残りを解消する。R01・Muse正式造形へ進まない。工程01未合格。
+R00継続、未合格。原本実三角面から共有頂点の連続透過面を設計。各931頂点/1623三角面、内部切断・非多様体辺・深度継ぎ目0。12,479投影重複組の負離隔0、最低0.176mm。正面/側面/斜めのまつ毛描画欠損0/0.1545/0%、まぶた0%、物理面欠損0%。原本保護境界160点と接触40点の座標差0。原画仮描画と開口を見直したが側面の張り出し、追加持上げ最大1.697mm、側面裸眼幅8.65mm（原画概算6.70mm）、粗い描画と皮膚色境界が残る。接線・全3D交差・正式GUI/UV/動作未検証。原本・rev33・正式BLEND不変。参考実体未取得。
+今回比較 r00_comparison.png（723124 bytes / SHA-256 ddcf4b4df1363b204d00590aa26e9960e5c76f993c91fec3694a39d8abb15d99）は顔のみ・正面/側面/斜め・断面、チャット/実行環境保存。Dropbox旧固定と既存一時比較を保全、安全上書きなしで新画像リモート保存未完。別名追加禁止。詳細はdesign.json incremental_checkpoint.full_redesign.r00_layout_result。
+R00のみ継続。連続支持関係を設計根拠とし、密な診断面と過剰持上げは正式基準にしない。皮膚の局所接線に沿う自然な独立面支持・側面の張り出し解消を全体配置として検証。R01/Muse正式造形へ進まない。工程01未合格。
