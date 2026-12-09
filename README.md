@@ -5,13 +5,14 @@
 - 旧rev13/17/18・rev33を保全、旧開口/曲面を新設計基準にしない。原本顔・頬/鼻/こめかみ・身体primitive0・保護属性/67骨/逆バインド・元画像/アクション保護。原画寸法差許容、自然さ優先。参考データ直接流用禁止。
 
 ## 参考GLB（必須取得）
-- AL_柳瀬 香_20261208_105410_705_50ca05dd3f85483697e569bf1ce9bbb0.glb、ライブラリID libfile_e2072965895c8191b0d965286e274e19、57767472 bytes / SHA-256 2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281。前回ID直接raw_file取得・SHA照合成功。今回同ID取得は File is not visible in the requested files surface. で失敗。ファイル名検索0件・現Project一覧に対象なし。ライブラリ消失の確認ではない。毎回 design.json incremental_checkpoint.full_redesign.reference_access で実体照合/取得。過去の寸法のみで参考確認済みとしない。
+- AL_柳瀬 香_20261208_105410_705_50ca05dd3f85483697e569bf1ce9bbb0.glb、ライブラリID libfile_e2072965895c8191b0d965286e274e19、57767472 bytes / SHA-256 2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281。今回はユーザー添付 file_000000009f748206be4463f07aeb5939 を実体取得・容量/SHA一致、node401/440/442確認。前回ライブラリID取得失敗は履歴、別チャットのライブラリアクセス未実証。毎回 design.json incremental_checkpoint.full_redesign.reference_access で実体照合/取得。過去の寸法のみで参考確認済みとしない。
 
 ## 保存モデル・復元
 - Dropbox /3DModel/character.glb 117608464 bytes / SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea。毎回実体照合、残存なしならdesign.json incremental_checkpoint.storage.automatic_handoff.checkpointで復元。今回残存rev33・原本SHA-256一致、再復元不要。固定GLB/正式BLEND/Dropbox変更なし。旧比較/一時比較保持。
 - 原本 SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da。固定登録3120px/m、θ/du/dv 正面0/1252.7096/3273.2382、左90/1183.4812/3273.2382、右-90/1308.5188/3273.2382、背180/1241.67008/3264.2382。
 - 旧正式rev18 ac77a47 / BLEND SHA-256 806d47a674ea50099311287ecf33d81a2566d0c180cce26b48880f334ce8d051。
 
-## 再開
-- AGENTS.md最優先構造契約、task.md、design.json sheet_contract を必須適用。まぶた/まつ毛は独立した低密度板状湾曲面＋透過テクスチャ。物理外周と描画輪郭を分離。皮膚細分追従/細帯/個別毛束/面単位深度調整禁止。参考実体node440/442と無地・外周・内部辺を同一縮尺で比較し、構造不一致なら離隔最適化に進まない。
-- 今回は修正規則を確認し参考GLB取得を試験、アクセスゲート未達。新規板状面未構築、正式GUI/実干渉/動作未検証。R00で実体確認後に独立面の構造審査、仮描画と全体配置を検証。R01/Muse未発行。
+## R00結果・再開
+- revision35 新規無地の板状面試験を実施。参考実体の右眼401/440/442の透過無効ワイヤーと共通縮尺比較。眼49v/32quad+16tri、まつ毛48v/35quad、まぶた40v/28quad。広い板と切欠きを独立構成。旧帯/皮膚追従なし。側面湾曲と眼の傾きが不十分。原本皮膚との投影重複の深度符号逆転眼64・まつ毛81・まぶた59組（全3D交差件数ではない）。原本とrev33は未変更。新支持面/仮描画/正式GUI/動作未実施。R00未合格。
+- 比較 r00_comparison.png 519685 bytes / SHA-256 28c65fef2003c2e5423c3dd7aa8cb5bc68ff77f1b20081120b0f7595993f8882、参考対新規の無地・枠・内部辺、原本上の配置、断面。チャット/ローカル保存、Dropbox旧固定と一時比較保持、安全上書き不可でリモート画像更新未完。詳細design.json incremental_checkpoint.full_redesign.r00_layout_result。
+- 引き続きR00。参考実体と原本断面から板全体の自然な曲率/傾きと支持関係を確立。構造審査前の仮描画、皮膚細分追従/帯/面単位持上げ、R01/Muse正式造形禁止。毎回実体SHAゲート。工程01未合格。
