@@ -14265,6 +14265,223 @@
         "next": "Keep original skin and target-specific carrier fixed. Use the coherent posterior return as design evidence, not a new adopted GLB. Resolve relation to the formally protected rev18 20-point loop using actual saved formal coordinates before any formal integration; design sparse control ring for return with continuous seam and compatible eye opening, not further local external face deformation or repeated free depth experiments. Check original whole head and protected attributes, eye rim hiding, intended eye support intersection vs unintended contact. Formal GUI/morph/rig/UV/motion remain separate gates. No repeated method confirmation or reference geometry transfer.",
         "formal_pass": false,
         "model_changed": false
+      },
+      "sparse_return_trial": {
+        "date": "2026-12-09 JST",
+        "status": "STATIC_SPARSE_RETURN_ORIGINAL_RIM_ONLY",
+        "scope": "Original skin and target-specific eye carrier unchanged; isolated design test, formal rev18 integration not performed. Inputs original/rev33/reference/front/side SHA pre/post verified against previous records.",
+        "construction": {
+          "base": "internal_return_trial same r,t,u,end,m0,m1 and Hermite equation",
+          "rings": [
+            160,
+            160,
+            40,
+            20
+          ],
+          "s": [
+            0,
+            0.08333333333333333,
+            0.5,
+            1
+          ],
+          "strides": [
+            1,
+            1,
+            4,
+            8
+          ],
+          "faces": "For (off,na,nb) in [(0,160,160),(160,160,40),(320,40,20)], k=na//nb,m=k//2; for j in range(nb): a(i)=off+(j*k+i)%na,b=off+na+j,c=off+na+(j+1)%nb; append [a(i),b,a(i+1)] for i=0..m-1, [a(m),b,c], then [a(i),c,a(i+1)] for i=m..k-1. Positions float64 little endian art coordinates, faces int64 little endian.",
+          "vertices": 380,
+          "triangles": 580,
+          "new_vertices": 220,
+          "positions_sha256": "025111aa893d95869b346b715b408ec665769d04689c6ce372de06117bb583be",
+          "faces_sha256": "205fce1d1bd74d0637aa71e0ad5774fe2b9f77fb75b76004dbf43a7b71debb99",
+          "independent_reconstruction_match": true,
+          "min_area_mm2": 0.0020106753282427055,
+          "root_error_mm": 0,
+          "opposite_winding_edges": 160,
+          "original_rim_open_edges_after_index_join": 0,
+          "joint_nonmanifold": 0,
+          "seam_oriented_deg_p50_p95_max": [
+            3.3171991012149666,
+            12.328408466738372,
+            18.222926390370766
+          ],
+          "actual_weld": false
+        },
+        "formal_loop": {
+          "source": "ac77a47:working/muse_result.json saved_geometry.vertices_saved_full_precision and edges_vertex_indices",
+          "counts": [
+            20,
+            20,
+            0
+          ],
+          "order": [
+            2,
+            3,
+            1,
+            0,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            19,
+            18,
+            17,
+            16,
+            15,
+            14,
+            13,
+            12,
+            11
+          ],
+          "distance_to_original_rim_segment_mm_min_median_max": [
+            2.382635557625234,
+            5.726783053999533,
+            8.884396431470316
+          ],
+          "front_polygon_outside_original_opening_px2": 671.5722946772834,
+          "unchanged": true,
+          "integration_verified": false
+        },
+        "validation": {
+          "method": "Strict noncoplanar interior crossing, excluding intended root contact. Four-angle 5x CPU eye visibility/rim sample and 2x whole-head solid color/depth difference against unchanged original skin and target eye without return. Not production render.",
+          "skin_cross_by_primitive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "self_cross": 0,
+          "eye_cross": 47,
+          "previous_eye_cross": 97,
+          "section_points": [
+            2,
+            2,
+            2
+          ],
+          "section_stations": [
+            -30,
+            0,
+            30
+          ],
+          "section_depth_y": [
+            [
+              [
+                -14.03324,
+                18.57462
+              ],
+              [
+                -0.30299,
+                -13.60296
+              ]
+            ],
+            [
+              [
+                -7.71691,
+                32.33474
+              ],
+              [
+                9.98215,
+                -10.82456
+              ]
+            ],
+            [
+              [
+                1.67555,
+                30.24472
+              ],
+              [
+                14.69069,
+                -4.29539
+              ]
+            ]
+          ],
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "eye_visible_before": [
+            50032,
+            14209,
+            46254,
+            22764
+          ],
+          "eye_visible_after": [
+            49928,
+            14208,
+            46229,
+            22727
+          ],
+          "eye_mask_diff": [
+            106,
+            1,
+            31,
+            39
+          ],
+          "rear_hidden_at_least_0_1mm": [
+            1440,
+            1440,
+            1440,
+            1440
+          ],
+          "rear_samples_each": 1440,
+          "components": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing_front_side": [
+            4844,
+            7880
+          ],
+          "excess_front_side": [
+            12551,
+            6810
+          ],
+          "lost_correct_vs_dense": [
+            21,
+            0
+          ],
+          "regained_correct_vs_dense": [
+            0,
+            0
+          ],
+          "outside_eye_bbox_plus_1mm_delta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "cheek_y480_delta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_skin_changes": 0
+        },
+        "images": {
+          "face_sha256": "e2f36fb4fc90512ba188079ddbf54484af909ce9d000edd68a4eb8f9dfddddb5",
+          "rim_sha256": "8821e890ed8977ea31be58e55f8e34b3c9eb768db4415214e5206f91f9b3af4d",
+          "storage": "Temporary, shown inline; Dropbox fixed pair unchanged"
+        },
+        "decision": "Lower density and seam continuity improved; static support retained, frontal correct area decreased 21 diagnostic pixels. Design reference only, no formal adoption. Formal 20-point rim physically separate, do not force connection or reinterpret without evidence. No repeat minor density/depth adjustment. Need coherent integration of formal rim and original skin with protected face, formal GUI, actual weld, coplanar/contact, UV/rig/motion and remaining gates.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
