@@ -14482,6 +14482,189 @@
         "decision": "Lower density and seam continuity improved; static support retained, frontal correct area decreased 21 diagnostic pixels. Design reference only, no formal adoption. Formal 20-point rim physically separate, do not force connection or reinterpret without evidence. No repeat minor density/depth adjustment. Need coherent integration of formal rim and original skin with protected face, formal GUI, actual weld, coplanar/contact, UV/rig/motion and remaining gates.",
         "formal_pass": false,
         "model_changed": false
+      },
+      "closed_carrier_contact": {
+        "date": "2026-12-09 JST",
+        "status": "STATIC_CONTACT_CLOSED_ORIGINAL_SUPPORT_FORMAL_RIM_NOT_INTEGRATED",
+        "scope": "Isolated original skin and sparse internal return, previous target-specific carrier, no production mesh modification. Preserve original, reference, formal rev18 and rev33. User direction: no cheek/outer-face deformation or repeated patching.",
+        "verified_hashes": {
+          "original": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "revision33": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "reference": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+          "front": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "carrier": "2de70d363b7657c27e1bf6738511defbfd583f60367e638d1c22eaa71ceacbf4",
+          "sparse_return": "025111aa893d95869b346b715b408ec665769d04689c6ce372de06117bb583be",
+          "pre_post_match": true
+        },
+        "formal_preflight": {
+          "source": "ac77a47:working/muse_result.json saved_geometry, exact existing 20 point order and Blender-to-glTF conversion",
+          "method": "400 evenly sampled points along 20 segments, exact 2D barycentric ray depth on original skin, eye and sparse return triangles; 0.1mm separation threshold, 4 views. No skin manipulation or change to formal wire.",
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "samples_each": 400,
+          "front_of_assembly": [
+            400,
+            400,
+            400,
+            400
+          ],
+          "hidden": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "near": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "skin_depth_gap_mm_min_by_view": [
+            1.2071329998946203,
+            1.5360650961952707,
+            0.9865406576574324,
+            3.173054605649264
+          ],
+          "front_5x": {
+            "formal_polygon_mask": 54089,
+            "carrier_absent": 6283,
+            "skin_in_front_of_carrier": 14548,
+            "visible_eye_inside_formal_mask": 39254
+          },
+          "conclusion": "Formal wire floats forward of this isolated assembly in all tested views, and is not the existing eye/support intersection. Directly joining it to original physical rim would introduce new externally visible surface. Not proof that every possible 3D integration is impossible. The formal 20 points and their adopted role are retained unchanged; do not silently repurpose or replace them. User's confirmed reference method is independent of former physical rim. Formal adoption remains blocked pending reconciled design and approval of any change to formally adopted rim, not a reason to deform cheeks."
+        },
+        "contact_before": {
+          "method": "Nonparallel triangle-plane intersections, retain shared line interval >1e-7 art px, plane tolerance1e-8, merge segment endpoints with cKDTree distance <=1e-5 art px, connected undirected graph. No coplanar candidate triangle pairs in this calculation; not a general exact-contact guarantee. Original skin p0..4 and sparse return p5 indexed for diagnosis.",
+          "segments": 353,
+          "parts": {
+            "1": 268,
+            "2": 38,
+            "5": 47
+          },
+          "components": 1,
+          "closed_loops": 0,
+          "endpoints": 2,
+          "degree_counts": {
+            "1": 2,
+            "2": 352
+          },
+          "length_mm": 61.94177248210452,
+          "endpoints_art": [
+            [
+              1207.378204406723,
+              444.8472521809536,
+              1393.788252235698
+            ],
+            [
+              1207.9596668595887,
+              447.5213266088816,
+              1393.0015287672954
+            ]
+          ],
+          "endpoints_on_carrier_rim": true,
+          "endpoints_distance_to_return_rim_mm": [
+            5.816128140485268,
+            5.801340080280368
+          ],
+          "conclusion": "Gap arises at carrier free rim, not failure of sparse return to join skin. Three sampled sections were insufficient proof of closure."
+        },
+        "construction": {
+          "base": "target_specific_carrier unchanged 141v/252tri and sparse_return_trial unchanged",
+          "method": "Evaluate same analytical Fourier/cubic carrier function at one extra complete row r=1.05, using t=-np.arange(28)*2*pi/28 and original coefficients, scales, shifts, tilt and k[8]*(1-r*r). Append 28 vertices, retain all previous positions and triangle indices. For j=0..27 a=113+j,b=113+(j+1)%28,c=a+28,d=b+28, append [a,c,d],[a,d,b]. Existing skin and return unchanged. Tested r=1.025 and 1.05, first satisfying closure and all rim samples hidden with no lost eye pixels. r=1.025 closed but two view samples lacked clearance. Diagnostic reconstruction independently repeated exact hash.",
+          "radius": 1.05,
+          "vertices": 169,
+          "triangles": 308,
+          "quad_equivalent": 140,
+          "center_triangles": 28,
+          "open_edges": 28,
+          "nonmanifold_edges": 0,
+          "min_area_mm2": 0.5705359660849547,
+          "max_normal_angle_deg": 4.866511351069155,
+          "unchanged_base_vertices": true,
+          "unchanged_base_faces": true,
+          "body_cross": 0,
+          "self_noncoplanar_cross": 0,
+          "positions_sha256": "7080346a5f4f3090cb52886188511b4161bf440537c503c1fcf111aec1b37cba",
+          "faces_sha256": "0c8e33217796be836bf2fdee323b8d80938a851ae2660ffb7f8f6e8b9d1d504e",
+          "hash_format": "art positions float64 little endian, faces int64 little endian",
+          "independent_reconstruction_match": true
+        },
+        "validation": {
+          "contact_components": 1,
+          "closed_loops": 1,
+          "endpoints": 0,
+          "degree_counts": {
+            "2": 370
+          },
+          "segments": 370,
+          "parts": {
+            "1": 285,
+            "2": 38,
+            "5": 47
+          },
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "rim_hidden": [
+            252,
+            252,
+            252,
+            252
+          ],
+          "rim_samples_each": 252,
+          "eye_newly_visible_pixels_5x": [
+            24,
+            4,
+            22,
+            0
+          ],
+          "eye_lost_pixels_5x": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "whole_head_color_depth_diff_2x": [
+            3,
+            1,
+            3,
+            0
+          ],
+          "cheek_below_y480_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_eye_bbox_plus_1mm_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "skin_vertex_displacement_mm": 0,
+          "skin_faces_changed": 0,
+          "method": "5x pixel-center depth raster of original skin plus sparse return and eye; 0.1mm hiding criterion at 9 samples per boundary edge. 2x solid whole-head projection with same opposite eye and skin. Not formal Blender rendering. Some tiny additional eye surface visible at physical contact; no previously visible eye lost. Closed intersection curve does not imply weld, no unintended overlaps, complete dynamic closure, or formal opening acceptance."
+        },
+        "images": {
+          "formal_rim": "48b539d769bca3d0ef68b9acbfbcb82dda1f4589e949715ebc5235e7c2d91602",
+          "open_contact": "1c13d72b124dfe2d954c3a86987f1ee8a70f761af84d5304be1ddde5a305c460",
+          "closed_contact": "73235850c810e793aef4ac1f3092daf3a28cb3981b257cd45451a35504cc5e88",
+          "whole_head": "fdecde23e1446adb4477d59073bb200cae6c7284faffe86e2354b53db2d9bcd1",
+          "storage": "Temporary, no new GLB or Dropbox replacement"
+        },
+        "decision": "Static original-skin reference-style assembly contact closure and outer rim hiding established. Retain as best design candidate, not adopted model. Do not repeat support depth/density trials or global placement fitting. Formal rev18 wire remains spatially distinct and unintegrated; no arbitrary bridge, no cheek alteration. Need explicitly reconcile prior adopted opening constraint with new reference method before formal implementation. Formal GUI, intended/unintended contact, weld, texture, rig, dynamic closure, UE5, existing four closure crossing pairs still unresolved.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
