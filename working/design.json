@@ -120,9 +120,10 @@
               "original_model_sha256_verified": true,
               "reference_sha256_verified": true,
               "all_three_hashes_unchanged_after_trial": true,
+              "original_art_and_standalone_P0_P1_hashes_unchanged": true,
               "geometry_changed": false,
               "utf8_source_rerun_this_turn": false,
-              "gate": "Existing three GLBs and standalone P0/P1 diagnostic GLBs matched exact hashes before/after. No character geometry in P2."
+              "gate": "Existing original, rev33, reference, registered front/right art and P0/P1 exact hashes verified before/after. P2 saved trial hash verified before work. No source edits."
             }
           }
         }
@@ -427,183 +428,177 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "ISOLATED_TWO_PLATE_CPU_BASELINE_VERIFIED_READ_ONLY_PLACEMENT_PENDING",
+        "status": "READ_ONLY_PLACEMENT_STATIC_FEASIBLE_VISUAL_NOT_PASSED",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "P3 only: initial read-only placement of validated independent boards in a separate diagnostic scene on unmodified original model, original eye/face/skin remain intact. Use source/reference/art exact identity; examine gross position and curvature and target art, actual alpha visibility, blank/wire/sections, all-face protection and spatial contact. Do not edit original/rev33, no fourth support part or new eye base; no numerical local lifting or repeated fitting. If board-only method cannot solve a specific defect, document actual evidence before any separately scoped change. No R01/Muse/formal work before R00 acceptance.",
+        "first_work": "Continue P3 only. Diagnose original visible baked lash/lid pigmentation by actual mesh/material/UV and distinguish old artwork from independent board drawing in a separate diagnostic environment, without altering original/rev33. Determine whether texture-only approach can resolve duplicate strokes and evaluate natural side drawing. No eye/face/skin geometry change, fourth support, or formal edits; no numerical local lifts. Preserve actual board structure. No R01/Muse until R00 passed.",
         "blockers": [
-          "P3 placement on unmodified original, target shape and actual contacts not yet tested.",
-          "P0-P2 CPU prerequisites only; actual Blender/GPU blend sorting, formal material/UV/rig/motion not verified. P2 side cross-material graphic overlap absent in both tested placements.",
-          "Latest image local/chat only, existing Dropbox fixed/pending held; safe overwrite unavailable. Cross-chat reference library access unproven."
+          "Duplicate existing and added dark strokes; side original unchanged dark-warm threshold pixels 2130/3920. Side visual protrusion and target contour not accepted. Do not infer geometry changes necessary.",
+          "Static contact pairs 0, but same-XY clearance lash .0400mm, lid .1872mm, between boards .00792mm; rig/motion, formal GPU blend and UV pipeline not verified.",
+          "Latest image local/chat only, old Dropbox fixed/pending retained; safe overwrite unavailable. Cross-chat library access unproven."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-10 JST",
-        "input_commit": "b477c70ad579f6df6b2ac3378dbdd1a717f8f674",
-        "previous_record": "Git b477c70ad579f6df6b2ac3378dbdd1a717f8f674 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (P1); P0 Git 79e498a6d9d17e52f0c51bfe465e2b49986dec92",
-        "scope": "P2 isolated two-plate diagnostic only. Original, rev33 and reference SHA-256 verified before/after. Actual reference node440 MASK cutoff .5, node442 BLEND checked. No face, eye, support, target art or fitting. CPU only, no Blender available.",
+        "input_commit": "9a1cab4bfc59c6dd9e212b85daec0c898eb387ed",
+        "previous_record": "Git 9a1cab4bfc59c6dd9e212b85daec0c898eb387ed / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (P2)",
+        "scope": "P3 read-only original posed GLB placement, two independent boards only added in CPU diagnostic arrays. Original nodes69/70/71 all visible mesh primitives and original baseColor images retained; no character, texture, rig, eye, skin, or support edits. Reference attachment raw identity verified, actual node440 MASK and node442 BLEND checked. Original/rev33/reference/front and right art/P0/P1 hashes verified unchanged. No production GLB or Blender render.",
         "construction": {
-          "inputs": [
-            {
-              "role": "lash",
-              "path": "/tmp/isolated_plate.glb",
-              "sha256": "db807534e365e3e654eb31cb27f2878848389560e1bd04d7214b52bda0395df0",
-              "vertices": 30,
-              "quads": 20,
-              "triangles": 40,
-              "alphaMode": "MASK"
+          "inputs": {
+            "lash_p0_sha256": "db807534e365e3e654eb31cb27f2878848389560e1bd04d7214b52bda0395df0",
+            "lid_p1_sha256": "4fbe5cc9b504fbb5789f13670563b879560689ccf2915dadff094f7f9959bc91",
+            "p2_sha256": "875912714ef4402e145f9476f37f8a53bc0afc55aa6d0a90d53fe3c2f9c17839"
+          },
+          "coordinate_system": "fixed original registration: front x, vertical y down, anterior depth z in registered px, 3120px/m",
+          "board_placement": {
+            "method": "Use validated P0/P1 6x5 topology, indices and UV. In target diagnostic, x=cx+sx*local_x, y=cy-sy*local_y; replace local depth by one smooth authored gross section z=PCHIP(y)+PCHIP(x-1160)+offset. Vertical stations y=[390,405,425,445,465,485], z=[1422,1412,1398,1390,1388,1402]; horizontal q=[-60,-30,0,30,60], zdelta=[-42,-17,0,12,33]. Independent physical perimeter, no skin triangle or vertex following; no previous rev34/rev35 layout reused. The section shape is a coarse design choice based on original measured depths, not a formal surface.",
+            "lash": {
+              "cx": 1160,
+              "cy": 445,
+              "sx": 56,
+              "sy": 58,
+              "initial_offset_px": 1.8,
+              "final_offset_px": 3.5
             },
-            {
-              "role": "lid",
-              "path": "/tmp/isolated_lid_plate.glb",
-              "sha256": "4fbe5cc9b504fbb5789f13670563b879560689ccf2915dadff094f7f9959bc91",
-              "vertices": 30,
-              "quads": 20,
-              "triangles": 40,
-              "alphaMode": "BLEND"
-            }
-          ],
-          "method": "Combine existing standalone GLBs without changing positions, UVs, indices or decoded RGBA. Distinct nodes/meshes/materials/textures. Both combined test samplers explicitly nearest/clamp to match CPU raster (P0 source had default sampler; this changes only combined diagnostic sampler). Lash translation [0,0,0]. Lid primary translation [0,.13,-.25]; alternate whole-node translation [0,.13,.32]. Unitless isolated coordinates, no target registration. Saved combined GLB contains primary case; alternate case computed from identical reloaded arrays with only node translation changed.",
-          "spatial_test": "All 40×40 triangle pairs considered for each configuration. Every triangle nondegenerate in XY projection. For each nonempty intersection of projected triangles including lines/points, evaluate exact affine z difference at all intersection vertices. Strict same sign proves no shared spatial point between these two boards for tested configurations (floating-point computation). Minimum same-XY depth separation is not Euclidean distance.",
-          "render_test": "Orthographic 344×248 pixels, scale136, angles 0/45/90. Nearest texel sampling from reloaded arrays, shared-edge duplicate depth hits coalesced per board. MASK discards alpha<128, nearest remaining opaque fragment writes depth; BLEND fragments behind opaque depth rejected, remaining sorted back-to-front, linear-light source-over. Compare analytic alpha product and independently depth-sorted all-fragment composition. Negative control bypasses MASK depth rejection. Checker background not geometry. Actual engine sorting unverified."
+            "lid": {
+              "cx": 1160,
+              "cy": 425,
+              "sx": 52,
+              "sy": 49,
+              "initial_offset_px": 3,
+              "final_offset_px": 4.7
+            },
+            "change": "Both whole boards translated +1.7 registered px =0.544872mm once after initial min front-depth difference -0.50486mm. Topology and XY UV unchanged. No individual vertex depth corrections."
+          },
+          "temporary_art": "Map actual board UV triangles to registered front art coordinates, sample original art bilinear at 512x512 texels; new plate images only. Lash region x1103–1212,y411–465, y>=410+.0012*(x-1140)^2, y<=466-.003*max(x-1180,0)^2; warm ink R>1.16G, R>1.12B, G<100,R<170; binary alpha, RGB55/22/24. Remove disconnected warm fragments by keeping largest 8-connected alpha component (36881→35634 texels). Lid region x1151–1212,y402–426,y<410+.006*(x-1159)^2, R>1.06G,R>1.06B; alpha=floor(clamp((220-G)/140,0,1)*230), alpha<12→0, RGB100/48/48. Diagnostic extraction only; not final artwork. Original atlas unchanged.",
+          "render": "Actual posed original triangles and original baseColor nearest texture sample, unlit CPU raster; MASK cutoff .5 and depth test; BLEND nearest nonzero fragment with linear-light source-over, not full self-overlapping fragment sort or GPU behavior. Orthographic front/right/45; face crop with original/blank plates/X-ray actual quad edges/alpha, local original/added closeups and art, vertical/horizontal sections. Ink behind original measured against original depth buffer. Original and candidate preserve full original source bytes, not a formal saved model."
         },
         "measurements": {
-          "parts": 2,
-          "vertices_total": 60,
-          "quads_total": 40,
-          "glb_triangles_total": 80,
-          "glb_reloaded_geometry_uv_indices_rgba_modes_equal": true,
-          "cases": {
-            "lid_behind": {
-              "translation": [
-                0,
-                0.13,
-                -0.25
-              ],
-              "intersection": {
-                "triangle_pair_intersections_xy": 200,
-                "line_or_point_pairs": 96,
-                "depth_delta_min": 0.205640002389687,
-                "depth_delta_max": 0.2874568331391989,
-                "actual_3d_intersection_pairs": 0,
-                "min_same_xy_depth_separation": 0.205640002389687
-              },
-              "views": {
-                "0": {
-                  "physical_overlap_pixels": 31870,
-                  "mask_opaque_pixels": 5179,
-                  "blend_visible_pixels": 5557,
-                  "blend_hidden_by_mask_pixels": 1392,
-                  "blend_over_mask_visible_pixels": 0,
-                  "fractional_blend_over_mask_pixels": 0,
-                  "outside_changed_pixels": 0,
-                  "transparent_background_mismatch_pixels": 0,
-                  "analytic_max_channel_error": 0,
-                  "independent_depth_sorted_max_channel_error": 0,
-                  "no_mask_depth_negative_control_changed_pixels": 1335
-                },
-                "45": {
-                  "physical_overlap_pixels": 21817,
-                  "mask_opaque_pixels": 4172,
-                  "blend_visible_pixels": 4683,
-                  "blend_hidden_by_mask_pixels": 752,
-                  "blend_over_mask_visible_pixels": 0,
-                  "fractional_blend_over_mask_pixels": 0,
-                  "outside_changed_pixels": 0,
-                  "transparent_background_mismatch_pixels": 0,
-                  "analytic_max_channel_error": 0,
-                  "independent_depth_sorted_max_channel_error": 0,
-                  "no_mask_depth_negative_control_changed_pixels": 722
-                },
-                "90": {
-                  "physical_overlap_pixels": 2264,
-                  "mask_opaque_pixels": 1126,
-                  "blend_visible_pixels": 1333,
-                  "blend_hidden_by_mask_pixels": 0,
-                  "blend_over_mask_visible_pixels": 0,
-                  "fractional_blend_over_mask_pixels": 0,
-                  "outside_changed_pixels": 0,
-                  "transparent_background_mismatch_pixels": 0,
-                  "analytic_max_channel_error": 0,
-                  "independent_depth_sorted_max_channel_error": 0,
-                  "no_mask_depth_negative_control_changed_pixels": 0
-                }
-              }
+          "topology": {
+            "each_vertices": 30,
+            "each_quads": 20,
+            "each_triangles": 40
+          },
+          "extent_mm": {
+            "lash": [
+              35.8974358974,
+              24.1666657802,
+              28.917366849
+            ],
+            "lid": [
+              33.3333333333,
+              19.1602568596,
+              29.2521785787
+            ]
+          },
+          "initial": {
+            "lash": {
+              "overlap_pairs": 21725,
+              "contact_pairs": 104,
+              "sampled_ink_contact_pairs": 85,
+              "sampled_no_ink_contact_pairs": 19,
+              "min_depth_mm": -0.5048602656
             },
-            "lid_in_front": {
-              "translation": [
-                0,
-                0.13,
-                0.32
+            "lid": {
+              "overlap_pairs": 8858,
+              "contact_pairs": 89,
+              "sampled_ink_contact_pairs": 0,
+              "sampled_no_ink_contact_pairs": 89,
+              "min_depth_mm": -0.3576320776
+            },
+            "lash_hidden_pixels": {
+              "front": [
+                1484,
+                6570
               ],
-              "intersection": {
-                "triangle_pair_intersections_xy": 200,
-                "line_or_point_pairs": 96,
-                "depth_delta_min": -0.364359997610313,
-                "depth_delta_max": -0.28254316686080116,
-                "actual_3d_intersection_pairs": 0,
-                "min_same_xy_depth_separation": 0.28254316686080116
+              "right": [
+                950,
+                4105
+              ],
+              "oblique45": [
+                1724,
+                7262
+              ]
+            }
+          },
+          "final": {
+            "lash": {
+              "overlap_pairs": 21725,
+              "contact_pairs": 0,
+              "min_depth_mm": 0.04001152924,
+              "projected_degenerate_source_triangles": 0
+            },
+            "lid": {
+              "overlap_pairs": 8858,
+              "contact_pairs": 0,
+              "min_depth_mm": 0.1872397173,
+              "projected_degenerate_source_triangles": 0
+            },
+            "between_boards": {
+              "overlap_pairs": 105,
+              "contact_pairs": 0,
+              "min_same_xy_depth_separation_mm": 0.0079168671,
+              "projected_degenerate_source_triangles": 0
+            },
+            "views": {
+              "front": {
+                "lash_projected": 6539,
+                "lash_behind_original": 0,
+                "lid_projected": 658,
+                "lid_behind_original": 0
               },
-              "views": {
-                "0": {
-                  "physical_overlap_pixels": 31870,
-                  "mask_opaque_pixels": 5179,
-                  "blend_visible_pixels": 6949,
-                  "blend_hidden_by_mask_pixels": 0,
-                  "blend_over_mask_visible_pixels": 1392,
-                  "fractional_blend_over_mask_pixels": 1392,
-                  "outside_changed_pixels": 0,
-                  "transparent_background_mismatch_pixels": 0,
-                  "analytic_max_channel_error": 0,
-                  "independent_depth_sorted_max_channel_error": 0,
-                  "no_mask_depth_negative_control_changed_pixels": 0
-                },
-                "45": {
-                  "physical_overlap_pixels": 21176,
-                  "mask_opaque_pixels": 4172,
-                  "blend_visible_pixels": 5442,
-                  "blend_hidden_by_mask_pixels": 0,
-                  "blend_over_mask_visible_pixels": 833,
-                  "fractional_blend_over_mask_pixels": 814,
-                  "outside_changed_pixels": 0,
-                  "transparent_background_mismatch_pixels": 0,
-                  "analytic_max_channel_error": 0,
-                  "independent_depth_sorted_max_channel_error": 0,
-                  "no_mask_depth_negative_control_changed_pixels": 0
-                },
-                "90": {
-                  "physical_overlap_pixels": 1282,
-                  "mask_opaque_pixels": 1126,
-                  "blend_visible_pixels": 1336,
-                  "blend_hidden_by_mask_pixels": 0,
-                  "blend_over_mask_visible_pixels": 0,
-                  "fractional_blend_over_mask_pixels": 0,
-                  "outside_changed_pixels": 0,
-                  "transparent_background_mismatch_pixels": 0,
-                  "analytic_max_channel_error": 0,
-                  "independent_depth_sorted_max_channel_error": 0,
-                  "no_mask_depth_negative_control_changed_pixels": 0
-                }
+              "right": {
+                "lash_projected": 3915,
+                "lash_behind_original": 0,
+                "lid_projected": 368,
+                "lid_behind_original": 0
+              },
+              "oblique45": {
+                "lash_projected": 7188,
+                "lash_behind_original": 0,
+                "lid_projected": 304,
+                "lid_behind_original": 0
               }
             }
           },
-          "limits": "Both configurations confirmed opaque/transparent/BLEND coverage all three views; actual MASK/BLEND ink overlap occurs in front and 45-degree only, side has physical overlap but no cross-material ink overlap, not a demonstrated side ink-order test. CPU per-pixel sort does not prove actual Blender/GPU rendering, rig, or target placement. P2 baseline CPU diagnostic passed."
+          "contact_method": "All actual original visible mesh triangles in board XY bounding box considered. Shapely intersections including line/point; nondegenerate projected triangle affine depth difference extrema at overlap vertices. No projected-degenerate source triangles in candidate region. Zero static spatial intersection pairs within tested meshes, not motion proof; same-XY depth minimum is not Euclidean clearance. Initial alpha contact classified by samples along intersection lines, not exhaustive texel contact test.",
+          "old_ink_diagnostic": {
+            "method": "Actual 230×160 closeup CPU raster. Original dark warm pixels R<140,G<90,B<100,R>1.15G,R>1.08B. New lash RGB exactly 55/22/24; original RGB exactly unchanged count. Color-threshold proxy, not semantic ground truth.",
+            "front": {
+              "original_dark_warm": 6505,
+              "unchanged": 1750,
+              "new_lash_outside_old": 1784,
+              "overlap": 4755
+            },
+            "right": {
+              "original_dark_warm": 3920,
+              "unchanged": 2130,
+              "new_lash_outside_old": 2125,
+              "overlap": 1790
+            },
+            "oblique45": {
+              "original_dark_warm": 7124,
+              "unchanged": 2854,
+              "new_lash_outside_old": 2918,
+              "overlap": 4270
+            }
+          },
+          "all_input_hashes_unchanged": true
         },
-        "diagnostic_glb": {
-          "local_path": "/tmp/isolated_two_plates.glb",
-          "bytes": 27272,
-          "sha256": "875912714ef4402e145f9476f37f8a53bc0afc55aa6d0a90d53fe3c2f9c17839",
-          "saved_and_reloaded": true,
-          "remote_saved": false
-        },
+        "visual_review": "Independent broad plate placement with existing eye/face/skin unchanged is statically feasible in tested configuration, without creating fourth support or replacing eye. Both boards clear original in tested static pose; very small inter-board and skin anterior separation. However original dark lash artwork remains when added board is enabled; duplicate strokes and unnatural side protrusion/ink shape, incomplete source-art extraction and target contour fit. Original dark warm threshold unchanged fractions front26.90%, right54.34%, oblique40.06%. Do not claim need for geometry changes from this result. Isolate existing baked pigmentation by original material/UV diagnosis and determine whether texture-only approach is sufficient in separate read-only diagnostic before any source modification. P3/R00 not passed. Full target residual, actual Blender/GPU sorting, rig/motion, formal UV pipeline not verified.",
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 86192,
-          "sha256": "8bb5f2f513c059626461e5900fd0bce52db910a0587085c209734369b113073b",
-          "content": "P2 two blank plates, actual quad edges, lid behind and lid in front with alpha, front/45/side. No character.",
+          "bytes": 731588,
+          "sha256": "c962137ce3b1ad4595c58f57932793604252624672a8c42a97e8455921d719a3",
+          "content": "Face-only actual original texture, blank boards, X-ray quad edges, alpha overlay, closeups and sections; front/right/45. CPU diagnostic.",
           "chat_presented": true,
           "remote_saved": false,
-          "blocker": "Existing fixed/pending Dropbox comparison retained; no safe overwrite; no extra permanent names."
+          "blocker": "Existing Dropbox fixed/pending comparison retained; safe overwrite unavailable, no extra remote filenames."
+        },
+        "diagnostic_source": {
+          "local_path": "/tmp/p3_final.py",
+          "sha256": "e0a7efb8ae5937a524402e6009960f7d691ce3da3e581be6bfcfe74d178aee95",
+          "remote_saved": false
         },
         "formal_pass": false
       },
@@ -645,12 +640,12 @@
           "previous_chat_reference_missing": true,
           "latest_attempt": {
             "date": "2026-12-10 JST",
-            "method": "existing local reference attachment, verified raw bytes",
+            "method": "existing local attachment raw file",
             "bytes": 57767472,
             "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
             "sha256_match": true,
             "actual_material_modes_checked": {
-              "440": "MASK cutoff 0.5",
+              "440": "MASK",
               "442": "BLEND"
             },
             "library_access_current_chat_verified": false,
@@ -734,8 +729,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "READY_READ_ONLY_DIAGNOSTIC",
-            "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change"
+            "status": "STATIC_PLACEMENT_FEASIBLE_VISUAL_NOT_PASSED",
+            "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
+            "evidence": "Two original-independent boards on unchanged original; contact pairs zero after one whole-board shift, ink depth occlusion zero. Original pigment duplication and unnatural side graphic unresolved. Formal gate not passed."
           }
         ],
         "formal_pass": false
