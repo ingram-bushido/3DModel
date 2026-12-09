@@ -13335,6 +13335,160 @@
         "next": "Do not create another skin mesh simply to match visible trace. Use original physical support as diagnostic baseline, keep formal rev18 rim and protected body intact, establish actual 3D section relationship between fixed rim, original skin and future opaque carrier. Use ring9 as healthy tangent reference only, not mandatory wholesale replacement. In particular separate side absent coverage from actual supporting-skin conflict, and constrain intended front upper lash overlap for 1430 samples without treating it as realized. Establish low-density continuous section/control net with smooth tangents and check original-skin contact and actual aperture, front/profile/oblique; if feasible proceed as separate stage to carrier surface design. No adoption before static support and formal rim gates. No new production Python geometry, no reference data copying, no model duplication.",
         "geometry_changed": false,
         "formal_pass": false
+      },
+      "natural_carrier_design": {
+        "date": "2026-12-09 JST",
+        "user_direction": "原画間の目のサイズ差から完全再現を強制せず、違和感のない立体形状を前提に参考方式で続行する。眼部本体を先に設計し、その曲面に整合する支持面を検証する。寸法差以外の保護・接続・干渉・表情等の品質条件は緩和しない。",
+        "scope": "Isolated GPT static design trial. Original skin as diagnostic support, not current full production scene. No source/official model changes. Reference mesh/UV/texture/rig/morph not copied. No Blender GUI or final texture/rig.",
+        "input_sha256": {
+          "original": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "revision33": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "reference": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+          "front": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "pre_post_match": true
+        },
+        "design": {
+          "source": "Original node70 primitive0 posed positions as source-specific shape reference. Source disk first downsampled at ring levels [6,12,18,24,28,32], 24 directions of 96, then smooth cubic front-depth graph fitted. Low order depth parameters and ellipse radius adjusted with balanced front/profile soft distance residual and perimeter hiding penalties; not exact pixel matching. Reference topology counts were not used to define geometry.",
+          "coordinate_system": "Native artwork coordinate triplet [u,v,d]; world X=(u-1252.7096)/3120, Y=(3273.2382-v)/3120, Z=(d-1308.5188)/3120. Positive depth forward.",
+          "center": [
+            1161.5,
+            442
+          ],
+          "radius": [
+            41.5,
+            32
+          ],
+          "basecoef": [
+            9.68235665405185,
+            19.305785427666933,
+            -9.699607762854239,
+            -17.24234486217424,
+            -4.5393673663493175,
+            -15.447721376653925,
+            -2.346375116631885,
+            2.963771848791853,
+            -0.7069653494729344,
+            2.9508409319606352
+          ],
+          "params": [
+            -0.938795683077742,
+            -0.39348060617549513,
+            -2.3896006748785092,
+            2.1331373170845676,
+            2.8344910407282295,
+            3.3764545437355284,
+            1.0016614902377776,
+            1.0633436854000506,
+            3.2955101130569204
+          ],
+          "reconstruction": "NumPy float64. r=[0]+repeat(linspace(1/6,1,6),24); theta=[0]+tile(arange(24)*(-2*pi/24),6). u,v=center+[params[8],0]+column_stack(r*cos(theta),r*sin(theta))*(radius*params[6:8]). x=(u-center[0])/radius[0], y=(v-center[1])/radius[1]. B=stack(1,x,y,x*x,x*y,y*y,x*x*x,x*x*y,x*y*y,y*y*y,axis=-1). d=1380+B@basecoef+B[:,:6]@params[:6] (keep separate matrix products for byte equality). Center fan triangles [0,1+j,1+(j+1)%24], j=0..23. For each r=0..4,j=0..23: a=1+24*r+j,b=1+24*r+(j+1)%24,c=a+24,d=b+24; triangles [a,c,d],[a,d,b]. 120 quad-equivalent faces plus 24 center triangles. Independent reconstruction in current environment matches original trial arrays exactly; no GLB saved.",
+          "reconstruction_verified": true,
+          "positions_little_endian_float64_sha256": "9fe663fe2c224d84916a51e1a615c3291bd9ef6311ddb7da047eb12a3781816b",
+          "indices_little_endian_int64_sha256": "b6733859437a086de0f21c69049145ecbebe65eac23e0b890c0a0a0f5f2c80df",
+          "vertices": 145,
+          "triangles": 264,
+          "nonmanifold_edges": 0,
+          "intended_open_edges": 24,
+          "min_triangle_area_mm2": 0.5530664722680787,
+          "adjacent_face_normal_angle_deg_p50_p95_max": [
+            3.019270184716709,
+            10.043451384778123,
+            13.357182909241343
+          ],
+          "projected_orientation_consistent": true,
+          "bounds_art": {
+            "min": [
+              1123.2265582681891,
+              407.97300206719837,
+              1358.0588387109774
+            ],
+            "max": [
+              1206.3644619579247,
+              476.02699793280163,
+              1396.7611451026887
+            ]
+          }
+        },
+        "validation": {
+          "method": "5x CPU orthographic pixel-center depth projection on unmodified original node69 primitives0..4, flat diagnostic colors, original node70 primitives0 and1 comparison, same previous manual trace (not exact independent target). New trial opaque; no texture used. Natural visual assessment pending complete support/texture. 3x fit balanced residuals, distance-weighted missing/excess, hiding constraints and smooth param regularization; no forced identical apparent dimensions.",
+          "front": {
+            "original": {
+              "missing": 6420,
+              "excess": 9815,
+              "iou": 0.688004458451841
+            },
+            "trial": {
+              "missing": 4163,
+              "excess": 12506,
+              "iou": 0.6954154256582674,
+              "visible": 50564,
+              "carrier": 109818,
+              "components": 1,
+              "holes": 0
+            }
+          },
+          "side": {
+            "original": {
+              "missing": 10607,
+              "excess": 6544,
+              "iou": 0.2140500412427825
+            },
+            "trial": {
+              "missing": 7348,
+              "excess": 6314,
+              "iou": 0.3672656539459059,
+              "visible": 14244,
+              "carrier": 43302,
+              "components": 1,
+              "holes": 0
+            }
+          },
+          "rim_216_samples_per_view": [
+            {
+              "angle": 0,
+              "hidden": 216,
+              "skin_missing": 0
+            },
+            {
+              "angle": 45,
+              "hidden": 216,
+              "skin_missing": 0
+            },
+            {
+              "angle": 90,
+              "hidden": 205,
+              "skin_missing": 11
+            },
+            {
+              "angle": -45,
+              "hidden": 216,
+              "skin_missing": 0
+            }
+          ],
+          "visible_components_four_views": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "noncoplanar_interior_crossing_pairs_skin_by_primitive": [
+            0,
+            242,
+            64,
+            0,
+            0
+          ],
+          "method_intersection": "Bidirectional segment-triangle test (noncoplanar interior segment crossings), original body primitive0 zero; eye-adjacent primitives1/2 306 total, 211/51 distinct skin faces. Does not establish coplanar/contact or complete scene gate. Not a claim that all contacts are intended.",
+          "rim_adjustment": "17 samples/edge: original smooth candidate 21 side samples fail; Fourier taper adjustment still 12 side and 1 +45 fail; radial DP constrained adjacent ratio <=.08 over [.88,1.16] failed closed path. Do not repeat same perimeter-fitting or hide defects with future textures. Retain smooth parametric design as diagnostic baseline; identify actual gap and localized support transitions.",
+          "images": {
+            "comparison_sha256": "5469627fa75adc837613f4874e65788d01afe98fbeb7001537d0f72c1a75ad2b",
+            "oblique_sha256": "0edc13b3d849928a775421e49f5c889f1d1ba0c805e7265decc56f7fe572113c",
+            "storage": "temporary; directly shown in chat; fixed Dropbox pair unchanged"
+          }
+        },
+        "status": "Smooth independent carrier shape reconstructed and independently verified; integrated support not passed, no formal adoption. Original skin has unresolved side rim coverage and eye/skin intersection. No texture, UV, rig, formal GUI, coplanar contact or motion validation.",
+        "next": "Reconstruct saved single analytical carrier; do not repeat fitting the eye to both conflicting artwork silhouettes or arbitrary perimeter trials. Use it as isolated shape design basis; determine original skin gap and actual local intersection zones in 3D section. Preserve formal rev18 loop and body/other face. Only necessary local support/physical aperture adjustments, with natural front/profile/oblique shape and no visible carrier edge/gap or unintended crossing. Once that unit is verified, separate opaque eye texture and transparent lid/lash design. Formal GUI required; no reference data copy or production Python modeling."
       }
     }
   },
