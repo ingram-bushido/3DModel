@@ -14104,6 +14104,167 @@
         "next": "Retain original cheek/temple/nose/outer skin and prior target-specific carrier as design reference. Resolve the lower internal support relation as one coherent 3D section/control surface, using reference's return structure as principle, not direct geometry copying; constrain exact unchanged outer boundary and tangents to original, preserve formal rev18 rim. Do not repeatedly tweak individual vertices, expand skin replacement, or keep optimizing global placement. Compare entire head original/after four directions and exact protected mesh arrays at each unit, then evaluate eye/lid/lash sequentially. Formal GUI and rig/motion validation required. No adopted model change.",
         "formal_pass": false,
         "model_changed": false
+      },
+      "internal_return_trial": {
+        "date": "2026-12-09 JST",
+        "status": "STATIC_ORIGINAL_RIM_RETURN_FEASIBILITY_DEMONSTRATED_FORMAL_INTEGRATION_PENDING",
+        "scope": "Isolated original skin + saved target-specific carrier. Original physical rim 160 vertices, NOT formal rev18 loop 20 vertices. Formal loop and model unchanged; no adoption, no source or reference mesh transplant.",
+        "verified_inputs": {
+          "original": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "rev33": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "reference": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+          "front": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "carrier": "2de70d363b7657c27e1bf6738511defbfd583f60367e638d1c22eaa71ceacbf4",
+          "pre_post_match": true
+        },
+        "construction": {
+          "method": "Single coherent annular posterior return attached to all original 160 ordered rim vertices; rather than separate patches or deformations, full circumference was chosen to avoid transition endpoints. 3 mm depth, 0.8 art px (~0.2564mm) inward inset, Hermite tangent continuation. Original posed skin node69 primitives0..4 and carrier unchanged.",
+          "reconstruction": "NumPy float64, original posed positions of node69/1 with default morphs and skin matrices, convert to art [3120*X+1252.7096,3273.2382-3120*Y,3120*Z+1308.5188]. v=all 1870 shared positions, r=v[:160].copy(); t=r-v[160:320]; t/=norm(t,axis=1,keepdims=True); u=r[:,:2].mean(0)-r[:,:2]; u/=norm(u,axis=1,keepdims=True); end=r+column_stack(u*.8,full(160,-9.36)); m0=t*3.12; m1=column_stack(u*.8,full(160,-9.36)); rings=[r]; for s in [1/3,2/3,1.]: append (2*s**3-3*s*s+1)*r+(s**3-2*s*s+s)*m0+(-2*s**3+3*s*s)*end+(s**3-s*s)*m1. w=vstack(rings). for k=0..2,j=0..159: a=k*160+j,b=k*160+(j+1)%160,c=a+160,d=b+160; faces [a,c,d],[a,d,b]. Recreated by separate check script same environment; construction coefficients retained rather than storing mesh. Skin root IDs map to original 0..159; new vertex IDs 1870..2349 for merged diagnostic topology only.",
+          "vertices": 640,
+          "new_unique_vertices_if_joined": 480,
+          "triangles": 960,
+          "quad_equivalent": 480,
+          "positions_sha256": "99933ae0e96b58928c82d9560b93ddd1341f7129433f20c15222b3224289869c",
+          "faces_sha256": "9cfa495f5a9a46c86ce1e9eb836bdc97bb5e3b3d162216a920073e87cdc1572a",
+          "hash_format": "art coordinate float64 little endian and faces int64 little endian",
+          "root_position_error_mm": 0,
+          "min_area_mm2": 0.012684320694264511,
+          "seam_angle_unoriented_deg_p50_p95_max": [
+            7.504780037380153,
+            25.359300446553878,
+            40.03257067145107
+          ],
+          "new_nonmanifold": 0,
+          "new_boundary_edges": 320,
+          "combined_boundary_edges": 190,
+          "combined_nonmanifold": 0,
+          "shared_seam_edges": 160,
+          "opposite_winding": 160,
+          "original_seam_open_edges_after_index_join": 0,
+          "actual_weld": false
+        },
+        "validation": {
+          "noncoplanar_internal_crossing_pairs_skin_p0_to_p4": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nonadjacent_self_crossing_pairs": 0,
+          "eye_carrier_crossing_pairs": 97,
+          "previous_eye_skin_crossing_pairs_unchanged": 306,
+          "intersection_method": "Strict bidirectional noncoplanar interior segment-triangle intersection; excluding shared root contact; coplanar/contact and actual deformation unverified. Eye crosses new internal return; not proof of safe interface.",
+          "section_method": "Normalized by unchanged eye width=100, common AABB center, x stations -30/0/+30, section region depth[-52,42], height[-55,55], unique line intersections rounded 5 decimals.",
+          "section_points_before": [
+            1,
+            1,
+            2
+          ],
+          "after": [
+            2,
+            2,
+            2
+          ],
+          "head_method": "Original skin0..4 and opposite eye unchanged. 2x orthographic CPU solid raster, before/after new return; four views; conservative eye bbox +1mm and y>=480 cheek/lower-face band. Only depth/color comparison in static diagnostic scene, not formal BLEND or textured production render.",
+          "head_angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "head_visible_new_surface": [
+            98,
+            11,
+            38,
+            240
+          ],
+          "outside_eye_bbox_plus_1mm_change": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "below_y480_change": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "skin_vertex_displacement_mm": 0,
+          "skin_face_changes": 0,
+          "projection_method": "5x depth raster, original skin and saved target eye, identical cameras. Eye visible if > skin depth+.02 art px. Compare before and after internal return; original trace as diagnostic not final required perfect size. Free inner return rim sampled 9 points per edge, only original skin or eye depth used to determine occlusion.",
+          "eye_visible_before": [
+            50639,
+            14287,
+            46495,
+            24274
+          ],
+          "eye_visible_after": [
+            50032,
+            14209,
+            46254,
+            22764
+          ],
+          "lost_eye_pixels": [
+            607,
+            78,
+            241,
+            1510
+          ],
+          "lost_correct_eye_pixels_front_side": [
+            135,
+            0
+          ],
+          "removed_excess_front_side": [
+            472,
+            78
+          ],
+          "missing_after_front_side": [
+            4823,
+            7880
+          ],
+          "excess_after_front_side": [
+            12634,
+            6811
+          ],
+          "visible_eye_components": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "visible_eye_holes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "return_rim_hidden_at_least_0_1mm": [
+            1440,
+            1440,
+            1440,
+            1440
+          ],
+          "return_rim_samples_per_view": 1440,
+          "eye_rim_hidden_at_least_0_1mm": [
+            248,
+            247,
+            247,
+            252
+          ],
+          "eye_rim_samples_per_view": 252
+        },
+        "images": {
+          "face_sha256": "eef736c6e8145b4ab6b6ee13b56fefd12f6ba2875bad4f50f551c8832866716b",
+          "sections_sha256": "b79014ef44514530fd130c2e2a768e553f7ccb395bbc81bf582c7acafe4ef764",
+          "storage": "Temporary, shown inline; fixed Dropbox comparison unchanged."
+        },
+        "decision": "Demonstrated coherent internal return feasibility on original rim without modifying cheek/outer skin. Do not treat section crossing count alone as acceptance. Remaining front 135 lost target pixels, side residual, seam angle max 40.03deg, eye rim coverage unchanged and formal rev18 relationship unresolved. Dense inherited source rim and static-only trial not production-ready. No adopted model change.",
+        "next": "Keep original skin and target-specific carrier fixed. Use the coherent posterior return as design evidence, not a new adopted GLB. Resolve relation to the formally protected rev18 20-point loop using actual saved formal coordinates before any formal integration; design sparse control ring for return with continuous seam and compatible eye opening, not further local external face deformation or repeated free depth experiments. Check original whole head and protected attributes, eye rim hiding, intended eye support intersection vs unintended contact. Formal GUI/morph/rig/UV/motion remain separate gates. No repeated method confirmation or reference geometry transfer.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
