@@ -16133,6 +16133,191 @@
         "decision": "Neither candidate adopted. Stop entire-skin-fixed fitting/section net refinements. The verified closed contact checkpoint is retained. Treat original eye-adjacent p1/2 support and carrier as a coherent coupled local design problem; use actual owner evidence to restrict examination, keep cheek/temple/nose, body and non-target skin exactly fixed, no isolated face deletions or added bulges. Prioritize natural shape over contradictory pixel measurements. Formal rev18 opening remains protected; no unauthorized substitution. Need reconcile old adopted physical opening and actual local aperture before formal implementation. No further same fixed-skin fitting or arbitrary parameter weights. Formal GUI, dynamic motion, texture/lid/lash, weld/quad, coplanar and UE5 gates remain unresolved.",
         "formal_pass": false,
         "model_changed": false
+      },
+      "coupled_support_trial": {
+        "date": "2026-12-09 JST",
+        "status": "COUPLED_DEPTH_SHEAR_PROFILE_IMPROVEMENT_SKIN_NORMAL_GATE_FAILED",
+        "scope": "Isolated CPU static design; original and adopted GLB unchanged. Original p1/2 shared positions are modified in memory only, not a formal mesh edit. Old rev18 wire unchanged and not integrated. Original/rev33 input SHA verified at start and end; artwork/reference SHA checked at end; prior closed carrier/support/texture hashes verified by script assertions. No reference geometry copied.",
+        "construction": {
+          "method": "Common forward-depth deformation for eye, original local p1/2 skin and sparse return. Original skin node69/p1 and p2 positions identical; use polygon ring9 (posed art XY indices1440:1600) as fixed boundary. For each vertex compute d=distance to polygon boundary if strictly inside else 0 (Shapely), t=clip(d/12,0,1); z'=z+t*t*(3-2*t)*(k0+k1*(y-440)/20), x/y unchanged. All skin indices >=1440 exact unchanged, original p0/p3/p4 and opposite eye untouched. Same displacement field on return root and original rim, positions identical. No individual vertex editing. Continuous map is injective by preserving XY and translating Z; piecewise-triangle implementation does not guarantee same topology/contact automatically. Estimate raw coefficients by ordinary least squares of row median side iris target X minus current side iris visible X, at each 5x pixel row with >=5 samples each; cap max displacement of combined skin/eye/return vertices at 6.24 art px (2mm), conservative trial decision not user-specified threshold. No arbitrary coefficient search.",
+          "fit_rows": 155,
+          "uncapped": [
+            10.653438658116068,
+            1.4577358125745927
+          ],
+          "k": [
+            5.499158791932306,
+            0.7524632156141541
+          ],
+          "max_skin_mm": 1.916603743304662,
+          "max_eye_mm": 2.0000000000000027,
+          "changed_skin_vertices": 1440,
+          "changed_skin_faces": 2880,
+          "shared_protected_vertices": 30,
+          "moved_shared_protected_vertices": 0,
+          "normal_change_p50_p95_max": [
+            11.111864245066737,
+            40.07359016135607,
+            56.479203225288565
+          ],
+          "crease_before_after_max": [
+            89.71230371554003,
+            119.54732557016956
+          ],
+          "crease_increase_max": 49.02021262098423,
+          "changed_unchanged_seam_angle_max_before_after": [
+            28.370485761661236,
+            31.770320087198247
+          ],
+          "area_ratio_minmax": [
+            0.5931233163516408,
+            1.7223607441683577
+          ],
+          "positions_sha256_float64_le": {
+            "eye": "1550402bc36457de1cc672c3bb67ee42990f329907d319fcae3af5befa8e2fd5",
+            "skin": "2e5fb976dc2bc14c69c9845e3a3f94ebe61a807111f675eb85f75a21be4fa9c0",
+            "return": "296dcf591bfc9bfbd077d023923d724e8b9fb78b89046e2e3b9e22c7bb673268"
+          },
+          "independent_output_reconstruction": false
+        },
+        "validation": {
+          "method": "5x fixed CPU orthographic same manual eye/iris traces and depth threshold .02 art px as coherent_depth_trial. Old texture and UV unchanged. 2x whole-head original vs trial, no hair or formal Blender. Nonparallel contact graph; strict noncoplanar interior intersection only. Full local skin self-crossing and coplanar checks not performed.",
+          "front": {
+            "eye_iou": [
+              0.6821118329805095,
+              0.6793622513907573
+            ],
+            "iris_iou": [
+              0.9107904642409034,
+              0.9099978040593532
+            ],
+            "eye_missing": [
+              4844,
+              4852
+            ],
+            "eye_excess": [
+              12575,
+              12785
+            ],
+            "iris_missing": [
+              1774,
+              1802
+            ],
+            "iris_excess": [
+              1070,
+              1067
+            ],
+            "new_excess": 406,
+            "lost_correct": 84
+          },
+          "side": {
+            "eye_iou": [
+              0.3351140890981528,
+              0.5067873303167421
+            ],
+            "iris_iou": [
+              0.020086546534909256,
+              0.24789883568509521
+            ],
+            "eye_missing": [
+              7876,
+              5086
+            ],
+            "eye_excess": [
+              6810,
+              4833
+            ],
+            "iris_missing": [
+              6239,
+              3335
+            ],
+            "iris_excess": [
+              8933,
+              6419
+            ],
+            "iris_absent": [
+              2964,
+              981
+            ],
+            "iris_occluded": [
+              2306,
+              1819
+            ],
+            "white_covered": [
+              5251,
+              4970
+            ],
+            "new_excess": 254,
+            "lost_correct": 108
+          },
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "eye_rim_hidden": [
+            252,
+            252,
+            252,
+            252
+          ],
+          "eye_visible_components": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "contact_segments": 377,
+          "contact_components": 1,
+          "closed_loops": 1,
+          "endpoints": 0,
+          "changed_skin_cross_with_p0_p3_p4": [
+            0,
+            0,
+            0
+          ],
+          "return_skin_cross": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "eye_body_cross": 0,
+          "cheek_row480_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_combined_changed_area_bbox_plus_1mm_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_protected_body_occlusion": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "images": {
+          "eye_sha256": "4c492bc1211e8a60e79025d0208d3a228e6102a8eb866e29a72e8c530d40b9f7",
+          "whole_sha256": "bfacf37e90463127dea12e7087b7fb95bcce575799348a6f6c30b2db995bd84d",
+          "storage": "Temporary diagnostic images, no Dropbox replacement."
+        },
+        "decision": "Do not adopt. Common local skin+eye displacement yields substantial profile improvement while retaining frontal iris and closed contact, but moves 1440 local skin vertices and increases local crease max to119.55deg, with up to56.48deg face-normal changes and small new frontal exposure. Not acceptable for natural face. Cheek row>=480 and protected body preserved in this isolated test; do not equate with actual full-face quality or use enlarged changed bounding box to claim all non-target face proven safe. Do not repeat projected-distance-taper amplitude/weight tuning. Need design with fixed outer positions/tangents and explicit limits on changes in local normals/curvature from original, using the measured side forward shift only as evidence, not target exact displacement. Old formal opening remains protected; formal integration and approval unresolved. No formal GUI, full self/coplanar collision, rig or motion test. Keep previous closed carrier checkpoint.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
