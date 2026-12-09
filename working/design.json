@@ -8697,7 +8697,7 @@
       "Rev17 user-uploaded BLEND SHA verified; independent stored-data and geometry audit; lower control edge partial pass",
       "Rev18 user-uploaded BLEND verified, closed loop 20v/20e/0f, exact coordinate/edge preservation and protected stored data checked; partial pass"
     ],
-    "next": "Reassess residual old black band excess and missing contours jointly, redesign lash from root through free edge as a continuous shape; no repeat of adding isolated tips or depth-only fitting.",
+    "next": "R-EYE-REF-SUPPORT-GPT-001: right eye skin support/opening design reset from reference structure; current rev33 remains diagnostic. No additional lash tips.",
     "working_checkpoint": {
       "branch": "muse-work",
       "result_commit": "ac77a47",
@@ -12400,6 +12400,357 @@
         "model_changed": false,
         "formal_pass": false
       }
+    },
+    "reference_style_reset": {
+      "date": "2026-12-09 JST",
+      "status": "REFERENCE_ARCHITECTURE_CONFIRMED_STATIC_TRIAL_NOT_ADOPTED",
+      "source": {
+        "filename": "AL_柳瀬 香_20261208_105410_705_50ca05dd3f85483697e569bf1ce9bbb0.glb",
+        "bytes": 57767472,
+        "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+        "source": "User attached; no data copied to model or repository"
+      },
+      "restoration": {
+        "source_bytes": 20418,
+        "source_sha256": "7de5f47944603b73993e1c8a0afbccc7079abba63f828806fc81d52b87f36f8b",
+        "source_actually_executed": true,
+        "output_bytes": 117608464,
+        "output_sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+        "original_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+        "art_sha256": [
+          "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9"
+        ],
+        "post_hashes_match": true
+      },
+      "reference_measured": {
+        "nodes": {
+          "left_eye": {
+            "id": 395,
+            "name": "cf_O_hitomi_L",
+            "vertices": 145,
+            "triangles": 252,
+            "raw_boundary_edges": 36,
+            "morphs": 0,
+            "weight_sum": 145,
+            "sole_joint": "cf_J_Eye_s_L",
+            "depth_width_ratio": 0.49732186
+          },
+          "right_eye": {
+            "id": 401,
+            "name": "cf_O_hitomi_R",
+            "vertices": 145,
+            "triangles": 252,
+            "raw_boundary_edges": 36,
+            "morphs": 0,
+            "weight_sum": 145,
+            "sole_joint": "cf_J_Eye_s_R",
+            "depth_width_ratio": 0.50794643
+          },
+          "lash": {
+            "id": 440,
+            "name": "cf_O_eyelash_up",
+            "vertices": 676,
+            "triangles": 1224,
+            "morphs": 53,
+            "alphaMode": "MASK",
+            "cutoff": 0.5,
+            "texture": [
+              1024,
+              1024
+            ],
+            "texture_fraction_alpha_below_128": 0.9162
+          },
+          "lid": {
+            "id": 442,
+            "name": "cf_O_eyelid",
+            "vertices": 334,
+            "triangles": 518,
+            "morphs": 53,
+            "alphaMode": "BLEND"
+          },
+          "face": {
+            "id": 470,
+            "name": "cf_O_face",
+            "vertices": 5062,
+            "triangles": 8736,
+            "morphs": 53
+          }
+        },
+        "eye_material": {
+          "alphaMode": "MASK",
+          "cutoff": 0.5,
+          "texture_alpha_below_128": 0,
+          "texture": [
+            1024,
+            1024
+          ],
+          "white_and_iris_on_same_open_surface_confirmed_by_isolated_render": true
+        },
+        "lash_envelope_projection": {
+          "front": {
+            "all_triangles": 26189,
+            "alpha_visible": 2594
+          },
+          "profile": {
+            "all_triangles": 16888,
+            "alpha_visible": 1386
+          },
+          "method": "Negative-X side, isolated lash, independent reference crop, saved pose, CPU unlit nearest/clamped texture, two-sided; not full model or final renderer."
+        },
+        "interpretation": "Eye carrier has sclera and iris in the same texture; facial surface and lid separate; independent alpha-cutout lash envelope. Face-only eye-region color is skin/shadow, not a separate white sphere. Do not confuse visible eye outline with mesh outer boundary; reference eye carrier extends beyond visible aperture. No geometry/material/UV/rig/morph copied."
+      },
+      "current_measured": {
+        "right_eye_node": 80,
+        "vertices": 132,
+        "triangles": 220,
+        "raw_boundary_edges": 42,
+        "skin": null,
+        "morphs": 0,
+        "alpha_fraction_below_128": 0.4146,
+        "lash_node69_primitives": [
+          5,
+          6,
+          7
+        ],
+        "lash_material_alphaMode": "OPAQUE",
+        "support_bridge_primitive5": true
+      },
+      "aperture": {
+        "method": "3120px/m fixed projection; front and right profile crop [1100,410,1210,470] / [1350,410,1430,470]; manual artwork visible white+iris polygons, front trace same as prior alpha mask (not independent validation); 5x pixel-center raster, nearest/clamped unlit textures, two-sided diagnostic; full scene relevant face/eye/lash parts, opposite side node71 omitted in cropped diagnostic; support depth 69/0..5 +82; same-height candidate tests at 0.1mm; no physical surface feasibility guarantee",
+        "polygons": {
+          "front": [
+            [
+              1127,
+              428
+            ],
+            [
+              1134,
+              427
+            ],
+            [
+              1143,
+              426
+            ],
+            [
+              1152,
+              427
+            ],
+            [
+              1165,
+              430
+            ],
+            [
+              1178,
+              433
+            ],
+            [
+              1189,
+              437
+            ],
+            [
+              1192,
+              439
+            ],
+            [
+              1192,
+              445
+            ],
+            [
+              1190,
+              451
+            ],
+            [
+              1186,
+              456
+            ],
+            [
+              1180,
+              460
+            ],
+            [
+              1175,
+              462
+            ],
+            [
+              1163,
+              462
+            ],
+            [
+              1154,
+              461
+            ],
+            [
+              1147,
+              458
+            ],
+            [
+              1140,
+              453
+            ],
+            [
+              1135,
+              447
+            ],
+            [
+              1131,
+              440
+            ],
+            [
+              1128,
+              433
+            ]
+          ],
+          "side": [
+            [
+              1380.2,
+              425
+            ],
+            [
+              1384,
+              423.7
+            ],
+            [
+              1393,
+              423.5
+            ],
+            [
+              1396,
+              422.5
+            ],
+            [
+              1399.5,
+              423.2
+            ],
+            [
+              1401,
+              427
+            ],
+            [
+              1400.3,
+              435
+            ],
+            [
+              1398.8,
+              443
+            ],
+            [
+              1396.4,
+              451
+            ],
+            [
+              1394,
+              456
+            ],
+            [
+              1392,
+              461
+            ],
+            [
+              1390,
+              461
+            ],
+            [
+              1387,
+              458
+            ],
+            [
+              1384,
+              456
+            ],
+            [
+              1382.5,
+              451
+            ],
+            [
+              1381,
+              444
+            ],
+            [
+              1380.1,
+              435
+            ]
+          ]
+        },
+        "front": {
+          "target": 42221,
+          "visible_eye": 42183,
+          "missing": 98,
+          "excess": 60,
+          "body_clear": 41802,
+          "all_support_clear": 41802
+        },
+        "side": {
+          "target": 15278,
+          "visible_eye": 11609,
+          "missing": 3704,
+          "excess": 35,
+          "body_clear": 14029,
+          "all_support_clear": 13857,
+          "additional_support_blocked": 172,
+          "underlap_possible_with_old_front_dark_band": 0
+        },
+        "note": "Protected-body-or-same-row limitation and support blocking distinct; no proof of impossibility under a different designed eyelid/occlusion."
+      },
+      "trial": {
+        "scope": "Isolated nonproduction eye carrier replacing node80 in diagnostic memory only. Opaque texture projected from target art, not reference. Trace-derived horizontal rows, front/side width and iris-color boundary, PCHIP monotone depth initial mapping. 11 stations per nonzero row, one at top; 0.2px depth grid monotone dynamic programming nearest to iris-based correspondence, 0.1mm projected clearance. Initial 287/298 station preflight blocked before triangles; constrained design 298/298 station pass. Full mesh check remains necessary.",
+        "vertices": 298,
+        "triangles": 530,
+        "min_area_mm2": 0.06252105545160844,
+        "front": {
+          "old_missing": 98,
+          "new_missing": 282,
+          "old_excess": 60,
+          "new_excess": 113,
+          "old_correct_lost": 201
+        },
+        "side": {
+          "old_missing": 3704,
+          "new_missing": 1737,
+          "old_excess": 35,
+          "new_excess": 71,
+          "old_correct_lost": 14
+        },
+        "crossings": {
+          "method": "Numerical bidirectional segment-triangle interior intersections against retained visible meshes incl node71; coplanar and self-contact not fully verified",
+          "count": 2,
+          "node": 69,
+          "primitive": 5,
+          "existing_face_indices_zero_based": [
+            814,
+            815
+          ],
+          "trial_face_index_zero_based": 10,
+          "trial_triangle_fixed_projection_u_v_side_u": [
+            [
+              1134,
+              427,
+              1382.5
+            ],
+            [
+              1127,
+              428,
+              1380.1
+            ],
+            [
+              1129.9333,
+              428,
+              1380.9
+            ]
+          ]
+        },
+        "adopted": false,
+        "reason": "Front regression, old skin/black-band intersection, discontinuous lower profile, overly dense stations and untested full dynamics. Do not fit new eye to defective old lash. No model files changed."
+      },
+      "images": {
+        "reference_structure": "c316eb94ec1e1d709586b091abc53121f6a1b45b0c034f8aaebcac8e1dd4777c",
+        "lash_alpha": "db511cefd7eb651dcc13eb3bbfa68e28ad2dc95bde2c7dd3c6e3593261dd42a9",
+        "eye_carrier": "1009cbd6c413019705a32a805ff222b05769b2ebb49a10db0a1538be080fcf12",
+        "aperture_preflight": "fac5ce2e8d5c4510f476043c1ed6f04a2f3f98fb475267c2cfbe3497d5a4693e",
+        "trial": "c17fdba5413c4bd8a60db125d1e7ddc8a74c40382cc40e075e678af62798aef7",
+        "storage": "temporary; chat images; fixed Dropbox rev33 comparison unchanged"
+      },
+      "next": "First single work unit: right-eye skin support/opening design reset, preserve protected body0 and accepted rev18 formal loop20; identify local replaceable upper/outer support faces from current primitive5 especially 814/815 and neighboring region, distinguish support from lash graphics; define aperture vs opaque carrier underlap in actual three-dimensional cross sections, verify skin support with no lash concealment. Design carrier with smooth complete outer envelope rather than a clipped frontal polygon and allow legitimate aperture occlusion. After skin support geometry verified, one independent eye carrier then one alpha-mask lash carrier, no simultaneous production or new tips. Existing model rev33 remains diagnostic, not a frozen eye shape. GUI formal editing unavailable in this environment. No formal approval."
     }
   },
   "codex_blender_handoff_dimensions": {
