@@ -16318,6 +16318,272 @@
         "decision": "Do not adopt. Common local skin+eye displacement yields substantial profile improvement while retaining frontal iris and closed contact, but moves 1440 local skin vertices and increases local crease max to119.55deg, with up to56.48deg face-normal changes and small new frontal exposure. Not acceptable for natural face. Cheek row>=480 and protected body preserved in this isolated test; do not equate with actual full-face quality or use enlarged changed bounding box to claim all non-target face proven safe. Do not repeat projected-distance-taper amplitude/weight tuning. Need design with fixed outer positions/tangents and explicit limits on changes in local normals/curvature from original, using the measured side forward shift only as evidence, not target exact displacement. Old formal opening remains protected; formal integration and approval unresolved. No formal GUI, full self/coplanar collision, rig or motion test. Keep previous closed carrier checkpoint.",
         "formal_pass": false,
         "model_changed": false
+      },
+      "normal_bounded_support": {
+        "date": "2026-12-09 JST",
+        "status": "NORMAL_BOUNDED_COMMON_FIELD_TESTED_NOT_ADOPTED",
+        "scope": "Isolated CPU design; prior closed carrier, sparse return and original skin as baseline. Original, rev33, front and side art SHA256 match at start/end; reference final hash matches. No formal file or model edits. Existing official rev18 wire protected. No reference geometry copied.",
+        "method": {
+          "boundary": "Use original skin69 p1/p2 ring8 polygon of posed art XY vertices1280:1440. All cubic basis supports strictly contained in this polygon; all vertices1280+ have zero basis and remain unchanged. Common continuous C2 field on art XY, applied only to Z of skin p1/p2, eye and return; all other primitives untouched. Root exact equality asserted.",
+          "basis": "h=6 artwork px. Centers ordered by y in arange(380,510,6), then x in arange(1080,1250,6); retain only if ring8 polygon contains closed box [x-12,y-12,x+12,y+12]. For a=abs((vertex XY-center)/6), b(a)=2/3-a²+a³/2 for a<1, (2-a)^3/6 for 1<=a<2, otherwise 0. B=b(ax)*b(ay). z'=z+B@k. Same face arrays and UV.",
+          "centers": [
+            [
+              1146,
+              434
+            ],
+            [
+              1152,
+              434
+            ],
+            [
+              1158,
+              434
+            ],
+            [
+              1164,
+              434
+            ],
+            [
+              1170,
+              434
+            ],
+            [
+              1152,
+              440
+            ],
+            [
+              1158,
+              440
+            ],
+            [
+              1164,
+              440
+            ],
+            [
+              1170,
+              440
+            ],
+            [
+              1176,
+              440
+            ],
+            [
+              1182,
+              440
+            ],
+            [
+              1152,
+              446
+            ],
+            [
+              1158,
+              446
+            ],
+            [
+              1164,
+              446
+            ],
+            [
+              1170,
+              446
+            ],
+            [
+              1176,
+              446
+            ],
+            [
+              1182,
+              446
+            ],
+            [
+              1188,
+              446
+            ],
+            [
+              1158,
+              452
+            ],
+            [
+              1164,
+              452
+            ],
+            [
+              1170,
+              452
+            ],
+            [
+              1176,
+              452
+            ],
+            [
+              1182,
+              452
+            ],
+            [
+              1164,
+              458
+            ],
+            [
+              1170,
+              458
+            ],
+            [
+              1176,
+              458
+            ]
+          ],
+          "k": [
+            0.6852068631603636,
+            0.5687306548085909,
+            0.5744636495903257,
+            0.702314933185466,
+            0.580893132339007,
+            0.2721384951625709,
+            1.6201893101642584,
+            -0.1665349551162093,
+            1.5977244952369412,
+            0.48796001877162465,
+            0.6046498678405865,
+            0.3849884025784958,
+            0.9578756612528111,
+            1.5584676563279303,
+            1.4703687808390433,
+            1.0691074514030792,
+            0.5074248236121658,
+            1.268701705128752,
+            0.6622265054667837,
+            0.7109033458052851,
+            1.1400193429098238,
+            0.8131274372249135,
+            0.9048020155274832,
+            0.9059825143862307,
+            0.49236036885846324,
+            0.941228766904234
+          ],
+          "constraints": "For each triangle on skin p1/2, carrier and return, let d1=v1-v0,d2=v2-v0,N=cross(d1,d2), b1=B1-B0,b2=B2-B0. Normal cross product perturbation has XY components C=[d1y*b2-d2y*b1,d2x*b1-d1x*b2]/norm(N); Z unchanged. Impose abs(C@k)<=sin(5deg)/sqrt(2), and abs(B@k)<=6.24 art px at all vertices. These sufficient linear inequalities imply original face normal rotation <=5deg, not necessary for all 5deg admissible fields. 5deg and 2mm are conservative diagnostic thresholds selected by GPT, not official user-mandated numbers. LP HiGHS maximizes mean B@k of existing carrier vertices with original iris rad<=1. Not optimized pixel fit. Independent reconstruction verified output arrays and full constraint violation6.938893903907228e-17.",
+          "mean_iris_shift_mm": 0.15841050915926186,
+          "max_eye_shift_mm": 0.41616696284289645,
+          "max_skin_shift_mm": 0.12096825731475747,
+          "position_hashes_float64_le": {
+            "eye": "ce685796bf7ada3c1011d05e80f1e030213ea12b63bd10ff1bd6687ea6219185",
+            "skin": "a969e75c4586521ce944af73e766f5142cffc243ca10f6ed464dd1575596bc3e",
+            "return": "cf50f8d6f78869dbcc560a95533d097329ed5830ed1a84253eee3142d3448850"
+          },
+          "independent_reconstruction_match": true
+        },
+        "validation": {
+          "skin_changed_vertices": 569,
+          "skin_changed_faces": 1188,
+          "shared_protected_vertices": 30,
+          "moved_shared_protected_vertices": 0,
+          "skin_normal_change_p50_p95_max": [
+            0.08582857980286665,
+            1.0691492439193722,
+            2.2721306870842115
+          ],
+          "eye_normal_change_max": 4.176380189060748,
+          "return_normal_change_max": 0.4657208688876076,
+          "crease_increase_max": 1.507784939641578,
+          "area_ratio_minmax": [
+            0.9684498638228192,
+            1.0010580301731131
+          ],
+          "front": {
+            "eye_iou": [
+              0.6821118329805095,
+              0.6821930304688926
+            ],
+            "iris_iou": [
+              0.9107904642409034,
+              0.9111152929368963
+            ],
+            "new_excess": 14,
+            "lost_correct": 0
+          },
+          "side": {
+            "eye_iou": [
+              0.3351140890981528,
+              0.33725667722951563
+            ],
+            "iris_iou": [
+              0.020086546534909256,
+              0.023543033577769202
+            ],
+            "iris_absent": 2964,
+            "iris_occluded": 2299,
+            "iris_missing": 6184,
+            "white_covered_by_iris": 5327,
+            "new_excess": 2,
+            "lost_correct": 0
+          },
+          "contact_segments": 371,
+          "closed_loops": 1,
+          "endpoints": 0,
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "rim_hidden": [
+            252,
+            252,
+            252,
+            252
+          ],
+          "visible_components": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "changed_skin_cross_with_p0_p3_p4": [
+            0,
+            0,
+            0
+          ],
+          "return_skin_cross": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "eye_body_cross": 0,
+          "cheek_row480_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_combined_changed_area_bbox_plus1mm_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_protected_body_occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "limitations": "Same 5x eye mask and 2x textured head CPU static diagnostic, strict noncoplanar interior intersections only. Full local skin self/coplanar intersection, actual weld, formal BLEND, UV/rig/motion not verified. No claim all non-target face is protected merely from changed-area bbox."
+        },
+        "images": {
+          "eye": "56c149dd58baa90c83f25efe4a2c3b783f8bfd90582592eb78ff24e352928b45",
+          "head": "9885352845b946abe570b1e53c7941e1ff3662aeb76d6fb23864b34280789a83",
+          "storage": "Temporary, fixed Dropbox unchanged."
+        },
+        "decision": "Do not adopt. Conservative compact spline field can preserve normals but yields only 0.158mm mean iris displacement and negligible profile improvement. The LP optimum is restricted to this basis and sufficient inequalities; not a bound for every possible mesh or deformation. Stop successive warps of inherited eye and skin topology, including changing angle thresholds or basis density for repeated optimization. Before any further production design, reconcile protected official rev18 wire with reference-method physical aperture; alternative rim already documented, no explicit authorization to supersede. For isolated design, examine actual original eye support topology and reference structural principles to determine a coherent new aperture/carrier arrangement with unchanged protected exterior; do not simply deform existing inherited mesh. No formal adoption or later component progression until specification and geometry gates satisfied.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
