@@ -2,12 +2,12 @@
 - task_id: STAGE01-EYES-001
 - revision: 34（設計指示の更新。保存GLB実体はrev33のまま）
 - subtask: R-EYE-RESET-R00 / 原本からの全体配置設計
-- 状態: GPT_DESIGN_PREFLIGHT_COMPLETE_LAYOUT_PENDING
+- 状態: GPT_R00_LAYOUT_BUILT_NOT_PASSED
 - 更新: 2026-12-09 JST
 
 ## 正本・保護
 - AGENTS.mdの「眼部全再設計」を適用。現行設計はdesign.json incremental_checkpoint.full_redesign。旧試験はGit d8fc95bd14ec839e59986adb2e302172a681dddfに保全し、新設計へ継承しない。旧rev18は履歴上の部分合格、旧20点の物理開口を新設計の固定条件から外す。旧実体の変更/削除ではない。工程00登録・身体primitive0・頬/鼻/こめかみ/非対象顔・身体側接続・法線/UV/ウェイト/モーフ・67骨/逆バインド・元画像/アクション保護。
-- 毎回最新保存GLB実体117608464 bytes / SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea を照合。残存なしならdesign.json incremental_checkpoint.storage.automatic_handoff.checkpointの復元手順を実行。今回実体、原本、参考、正面/右側面原画SHA一致。Dropbox固定実体/正式BLEND変更なし、Dropbox直接再取得なし。
+- 毎回最新保存GLB実体117608464 bytes / SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea を照合。残存なしならdesign.json incremental_checkpoint.storage.automatic_handoff.checkpointの復元手順を実行。今回rev33を非公開UTF-8コードから完全復元し、コード・原本・正面原画・出力SHA照合済み。参考GLB実体は今回未取得（前回実測値を使用）。Dropbox固定GLB/正式BLEND変更なし、Dropbox直接再取得なし。
 - 原本original/model.glb SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da。参考GLB SHA-256 2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281。固定登録3120px/m、θ/du/dv 正面0/1252.7096/3273.2382、左90/1183.4812/3273.2382、右-90/1308.5188/3273.2382、背180/1241.67008/3264.2382。
 
 ## 現行作業 R00（GPTのみ）
@@ -21,4 +21,5 @@ R01 原本基準の正式編集準備/保護確認 → R02 右眼独立基面 �
 正式造形はMuseのBlender GUI、GPTは設計・独立審査。正式Python自動造形禁止。各単位の合格前に次へ進まない。固定パス返却、保護、接触/交差、UV/リグ/動作/GLB再読込、最終品質基準を維持。工程02以降禁止。
 
 ## 現在位置
-原本/参考の実データ測定と設計基準図まで完了。今回新規全体配置・正式メッシュ未構築、正式GUI未実施。現環境にBlender実行ファイルなし。R00の新しい全体配置設計を続行する。工程01未合格。
+新規R00配置の実メッシュ診断完了、未合格。原本右眼の外側ring7保護境界160点、眼部/支持接触40点の座標差0mm。独立眼部23.43×13.40×8.63mm、描画面は独立。皮膚とまつ毛描画面の遮蔽欠損は正面6.06%、側面8.99%、斜め6.84%。側面可視幅8.21mm（原画概算6.70mm）、接線・全3D交差・正式GUI等未検証。原本、rev33、正式BLEND変更なし。詳細はdesign.json incremental_checkpoint.full_redesign.r00_layout_result。比較PNGはDropbox /3DModel/comparison.next.png、1241625 bytes、リモート容量・content_hash一致、直接再取得SHA未検証。旧固定comparison.pngを保持、一時ファイル追加保存禁止。
+R00を継続。旧試作曲面や今回不合格の粗い透過面を固定設計基準とせず、原本の保護皮膚と新規眼部に沿う独立透過面の支持構造を再設計し、全体配置・遮蔽・断面を検証。R01・Muse正式造形へ進まない。工程01未合格。
