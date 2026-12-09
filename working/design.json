@@ -13492,7 +13492,7 @@
       },
       "reference_shape_review": {
         "date": "2026-12-09 JST",
-        "status": "SHAPE_REVIEW_PENDING_USER_VISUAL_CONFIRMATION",
+        "status": "USER_CONFIRMED_METHOD_ONLY_TARGET_SHAPE_REQUIRES_ADJUSTMENT",
         "user_direction": "参考方式の基本形状・曲率・部品間の位置関係を独自の楕円・細帯へ置換しない。形状案を確認用に提示。原画間の寸法差は許容し、自然な立体形状を目標とする。",
         "supersedes_for_shape_review": "Previous independent ellipse-like carrier and schematic shallow lash/lid strips do not faithfully represent reference shape; do not use as baseline of shape review. No change to formally protected rev18 or adopted rev33.",
         "source": {
@@ -13675,7 +13675,193 @@
         },
         "model_changed": false,
         "formal_pass": false,
-        "next": "Shape review: confirm user visual intent of actual three-part shape and target placement. Do not resume old ellipse/strip or skin fitting before resolving visual mismatch. After confirmation author original low-density surfaces based on confirmed structural measurements, do not transplant reference or diagnostic mesh data. Retain original/body/non-target face/formal rev18 and rev33; formal GUI, collision/skin/UV/rig/motion gates unchanged."
+        "next": "Shape review: confirm user visual intent of actual three-part shape and target placement. Do not resume old ellipse/strip or skin fitting before resolving visual mismatch. After confirmation author original low-density surfaces based on confirmed structural measurements, do not transplant reference or diagnostic mesh data. Retain original/body/non-target face/formal rev18 and rev33; formal GUI, collision/skin/UV/rig/motion gates unchanged.",
+        "user_confirmation": {
+          "date": "2026-12-09 JST",
+          "quote": "はい、やり方の認識はそれで合っています\nただし実形状とは異なるのでそこは調整してください",
+          "meaning": "The reference-based method and component structure are confirmed. The actual target character shape is not approved. Do not ask for the same method confirmation again. Independently author target geometry; keep reference proportions and shape characteristics as a guide, not fixed final dimensions."
+        }
+      },
+      "target_specific_carrier": {
+        "date": "2026-12-09 JST",
+        "status": "TARGET_CARRIER_DESIGN_REPRODUCIBLE_INTEGRATION_PENDING",
+        "source_review": "reference_shape_review",
+        "scope": "Isolated right-eye carrier design, not formal model or adopted complete appearance. Preserve original skin during diagnostic; body primitive0 and formal rev18 unchanged. Reference data not transplanted. Old ellipse-like carrier superseded as baseline.",
+        "verified_hashes": {
+          "revision33": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "original": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "reference": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+          "front": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "pre_post_match": true
+        },
+        "construction": {
+          "method": "Read reference node401 posed geometry, normalize with saved reference_shape_review origin/scale. Independently fit boundary radial Fourier degree4 (radius relative to 50×40 normalized axes) and front-depth cubic graph to reference measurements; do not copy mesh vertices, topology, UV or material. Base anisotropic size estimated from art traces: front width65px, average height37.25px, side width20.9px. Small globally constrained translation, scale, tilt, bulge adjusted relative to unmodified original skin using two-view soft distance-weighted loss and four-view rim hiding penalty. Bounded Powell 2 iterations/144 objective evaluations, converged numerical criterion; no claim of global optimum or final approval.",
+          "N": 28,
+          "L": 5,
+          "outline_coeff": [
+            1.0123314579941232,
+            0.0023644664266302268,
+            0.018775476212543694,
+            0.008690283875728455,
+            0.07869279704295228,
+            -0.00401962164289164,
+            0.017151928410749074,
+            -0.038551866987971396,
+            0.008704037941200901
+          ],
+          "depth_coeff": [
+            11.106956957288475,
+            18.391714812974385,
+            -13.152265444293642,
+            -8.085566955270655,
+            3.1705538271782228,
+            -4.516719626890395,
+            2.0449442872939203,
+            0.6149950123597709,
+            0.6331153113555208,
+            0.3271031039756044
+          ],
+          "base_scale": [
+            0.8193277310924368,
+            0.9122448979591838,
+            0.7005586592178771
+          ],
+          "offset": [
+            1163.8014705882354,
+            439.76680672268907,
+            1386.0436974789916
+          ],
+          "parameters": [
+            4.306277575583444,
+            -0.04511652308233577,
+            -6.27891429973835,
+            0.9496146981668837,
+            0.9210672666033766,
+            1.0902388406856378,
+            -2.3065288886224913,
+            -2.9043174764683624,
+            -1.4563013513651084
+          ],
+          "reconstruction": "NumPy float64. N=28,L=5; t=np.r_[0,np.tile(-np.arange(N)*2*np.pi/N,L)]; r=np.r_[0,np.repeat(np.arange(1,L+1)/L,N)]; H=stack([1,cos(t),sin(t),cos(2t),sin(2t),cos(3t),sin(3t),cos(4t),sin(4t)], axis=-1); rr=r*(H@outline_coeff); x=rr*cos(t); y=rr*sin(t); B=stack([1,x,y,x*x,x*y,y*y,x**3,x*x*y,x*y*y,y**3],axis=-1); shape=column_stack([50*x,40*y,B@depth_coeff]); k=parameters; p=shape*base_scale*k[3:6]+offset+k[:3]; p[:,2]+=k[6]*x+k[7]*y+k[8]*(1-r*r). Face list first [0,1+j,1+(j+1)%N], j=0..N-1; for i=0..L-2, j=0..N-1 a=1+i*N+j,b=1+i*N+(j+1)%N,c=a+N,d=b+N; append [a,c,d],[a,d,b]. p=[art u,v,depth]; world X=(u-1252.7096)/3120,Y=(3273.2382-v)/3120,Z=(d-1308.5188)/3120.",
+          "positions_float64_le_sha256": "2de70d363b7657c27e1bf6738511defbfd583f60367e638d1c22eaa71ceacbf4",
+          "faces_int64_le_sha256": "affb391cf42461b78c5a9e69cd41d79124913350ef8373ccdbbe5070d7a7d90e",
+          "independent_reconstruction_match": true,
+          "vertices": 141,
+          "triangles": 252,
+          "quad_equivalent": 112,
+          "center_triangles": 28,
+          "intended_boundary_edges": 28,
+          "nonmanifold_edges": 0,
+          "minimum_area_mm2": 0.5705359660849547,
+          "normal_angle_deg_p50_p95_max": [
+            0.9009640147548528,
+            3.1377548199823546,
+            4.866511351069155
+          ],
+          "front_projected_orientation_consistent": true,
+          "bbox_mm": [
+            25.213,
+            21.168,
+            11.438
+          ],
+          "fit_outline_radial_rms": 0.013520728043692544,
+          "fit_depth_normalized_rms": 2.341113148170725
+        },
+        "validation": {
+          "method": "Static CPU 5x pixel-center depth raster, original skin node69 p0..4 only, no lash/lid/eye textures. Baseline original node70 p0+1. Initial is the independent fitted analytic curve with the previous common uniform scale/translation (not exact previous resampled guide mesh). Use same saved manual visible outline mask as before; dimensions not mandatory perfect agreement. Original skin unchanged. Pixel counts diagnostic, not final appearance.",
+          "front": {
+            "original": {
+              "missing": 6420,
+              "excess": 9815,
+              "iou": 0.688004458451841
+            },
+            "uniform_analytic_initial": {
+              "missing": 2,
+              "excess": 43501,
+              "iou": 0.49251067403933646
+            },
+            "adjusted": {
+              "missing": 4688,
+              "excess": 13106,
+              "iou": 0.6783848753773022,
+              "visible": 50639,
+              "carrier": 104721
+            }
+          },
+          "side": {
+            "original": {
+              "missing": 10607,
+              "excess": 6544,
+              "iou": 0.2140500412427825
+            },
+            "uniform_analytic_initial": {
+              "missing": 908,
+              "excess": 19122,
+              "iou": 0.41773255813953486
+            },
+            "adjusted": {
+              "missing": 7880,
+              "excess": 6889,
+              "iou": 0.3337393422655298,
+              "visible": 14287,
+              "carrier": 35352
+            }
+          },
+          "four_views_angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "visible_components": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rim_samples_per_view": 252,
+          "hidden_at_least_0_1mm": [
+            248,
+            247,
+            247,
+            252
+          ],
+          "no_skin_depth": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "noncoplanar_interior_intersections_by_skin_primitive": [
+            0,
+            268,
+            38,
+            0,
+            0
+          ],
+          "unique_skin_faces_by_primitive": [
+            0,
+            224,
+            30,
+            0,
+            0
+          ],
+          "intersection_definition": "Bidirectional segment-triangle strict interior crossings, noncoplanar only. No coplanar/contact or motion claim. The 306 pairs are against local original support and must be evaluated as intended interface versus unintended contact; do not label passed or use later texture to hide defects.",
+          "images": {
+            "target_eye_adjusted": "62627b83edf0451719b768f4fc3f570f83cbcf2a7104c2303444ec0a5fb2c127",
+            "target_eye_adjusted_views": "428195c777ebde87da77a36af0130ca33ebaf6a6cd1cc38da37969cfdf086db6",
+            "storage": "Temporary images, displayed inline, fixed Dropbox comparison unchanged."
+          }
+        },
+        "limits": "Shape still not fully appropriate: front excess and insufficient side visible height/extent. User confirmed method only. No formal GUI, support adjustment, texture, UV, rig, motion, entire scene, self/coplanar intersection or final shape approval. No new GLB persisted, no reference geometry imported.",
+        "next": "Use saved target-specific non-symmetric carrier as design basis, not the unadjusted reference or former ellipse. In real local sections identify necessary eye/support interface and distinguish intentional hidden overlap from unintended intersection, preserve formal rev18 rim and protected body. Adjust target carrier and local aperture relation together where necessary, prioritizing natural front/profile/oblique appearance rather than forcing both art sizes. Separate transparent broad lash/lid drawing surfaces and target-specific textures afterward. Do not ask again whether reference method is correct, user has confirmed it. No formal Python modeling or unverified adoption."
       }
     }
   },
