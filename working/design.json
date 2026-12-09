@@ -15669,6 +15669,264 @@
         "decision": "Do not adopt: no front regression and smoothness improved versus prior trial, but profile iris still 2.24% and profile correct eye loss28. Point envelope permits 5829/6550 iris and 7233/8728 white samples individually, but fixed front XY, fixed texture and six depth modes did not assemble those correspondences into coherent surface. No conclusion that all continuous meshes impossible. Stop depth-mode fitting and texture-only iterations. Next design must revisit target-specific carrier's overall parameterization and correspondence between physical surface and iris/white, rather than preserving old front projection as hard shape. Preserve original skin/cheek, use verified hard front exposure bounds and side visibility criteria, no arbitrary vertex tweaks. Need formal old-rim reconciliation before production; no unauthorized retirement. Closed carrier remains saved design checkpoint; no production/model change.",
         "formal_pass": false,
         "model_changed": false
+      },
+      "joint_surface_sections": {
+        "date": "2026-12-09 JST",
+        "status": "JOINT_SURFACE_UV_TRIAL_NOT_ADOPTED_ORDERED_SECTION_DESIGN_EVIDENCE",
+        "scope": "Isolated CPU design test; original skin, sparse return, opposite eye, formal rev18 and saved rev33 unchanged. Input original/rev33 SHA verified before and after; original/reference/rev33/front/side final SHA match recorded inputs. No formal production, reference mesh copying, new GLB, or new lash/lid.",
+        "construction": {
+          "base": "closed_carrier_contact, 169v/308tri, r=[0]+repeat([.2,.4,.6,.8,1,1.05],28)",
+          "formula": "NumPy float64: local=base-[1167.8,439.3,1384]; x,y,z=local.T; t=(1-(r/1.05)**2)**2;t[-28:]=0; a=deg2rad(k[0]);c=cos(a);s=sin(a); D=column_stack(((c-1)*x+s*z+k[1]+k[2]*y/35,k[3]*x/40,-s*x+(c-1)*z+k[4]+k[5]*y/35+k[6]*(1-(x/45)**2))); v=base+t[:,None]*D. m=column_stack((v[:,0]+k[7]*(v[:,2]-1384)+k[8],v[:,1]+k[9]*(v[:,0]-1167.8))). UV=(m-(m.min(0)-1))/(m.max(0)-m.min(0)+2), implemented using hi=m.max(0)+1,lo=m.min(0)-1, denominator hi-lo. Reuse eye_appearance_diagnostic RGB equation at pixel centers over new UV lo/hi. Single chart, no view-dependent color. Same topology. No copied reference data.",
+          "k": [
+            7.562598961860295,
+            -5.586697755016404,
+            -0.7052446371956956,
+            -2.46774816647044,
+            1.5541752799932693,
+            -2.2880503489325132,
+            0.2904457797502112,
+            0.016578103030393337,
+            -3.9320225002103033,
+            0.1274767078498864
+          ],
+          "optimizer": "2x orthographic samples, Powell maxiter5, xtol.08 ftol.003, reject flipped front projection or UV orientation. Per-view eye error=(missing+distance weighted excess)/target eye, iris error=(missing+.8*white covered+.35*iris excess)/target iris; weighted .48/.52, front .85 side .75, penalty12*(new outside target + lost previously correct front)/front target, smoothness .008*max(0,angle-12)^2 and small param regularization. Soft sample penalties, not hard constraints. 490 evaluations, stopped at iteration bound, success false.",
+          "loss": [
+            1.5545644674642305,
+            1.405201030214294
+          ],
+          "positions_sha256": "c5f3fa11d90f12703d8410fe9af296ff374382d6a691d3cdd06ac488387257a2",
+          "faces_sha256": "0c8e33217796be836bf2fdee323b8d80938a851ae2660ffb7f8f6e8b9d1d504e",
+          "uv_sha256": "b163b371c69aaa1221ab3b1f9253a7ec3db70f38f7b7730cb8dc7aa864b66d9f",
+          "texture_rgb_sha256": "8b8832977c2bacf0230cce4b3ea3e2b2af361b90a0f5e3bbdfc292403f752df4",
+          "independent_positions_faces_uv_match": true,
+          "texture_independent_reconstruction_not_tested": true,
+          "uv_bounds": [
+            [
+              1122.217546120909,
+              402.9871425082608
+            ],
+            [
+              1207.187547055128,
+              477.7636716531704
+            ]
+          ],
+          "max_displacement_mm": 1.848447001897837,
+          "min_area_mm2": 0.586389649020186,
+          "max_adjacent_normal_angle_deg": 12.04167533360273,
+          "uv_signed_area_minmax": [
+            -0.006745632467224064,
+            -0.0007691172977305727
+          ],
+          "outer_rim_unchanged": true
+        },
+        "validation": {
+          "method": "Same 5x pixel center depth masks and manual traces as coherent_depth_trial; interpolate physical UV per visible triangle. Whole head 2x original textured skin and opposite eye. Not Blender render.",
+          "front": {
+            "eye_iou": [
+              0.6821118329805095,
+              0.7118532351971878
+            ],
+            "iris_iou": [
+              0.9107904642409034,
+              0.8693825469936511
+            ],
+            "eye_missing": [
+              4844,
+              3341
+            ],
+            "eye_excess": [
+              12575,
+              12397
+            ],
+            "iris_missing": [
+              1774,
+              2875
+            ],
+            "iris_excess": [
+              1070,
+              1322
+            ],
+            "white_covered": [
+              897,
+              411
+            ],
+            "new_excess": 77,
+            "lost_correct": 1
+          },
+          "side": {
+            "eye_iou": [
+              0.3351140890981528,
+              0.3610304789550073
+            ],
+            "iris_iou": [
+              0.020086546534909256,
+              0.035657085054370735
+            ],
+            "eye_missing": [
+              7876,
+              7318
+            ],
+            "eye_excess": [
+              6810,
+              6770
+            ],
+            "iris_missing": [
+              6239,
+              6127
+            ],
+            "iris_excess": [
+              8933,
+              5313
+            ],
+            "white_covered": [
+              5251,
+              3687
+            ],
+            "new_excess": 15,
+            "lost_correct": 129
+          },
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "rim_hidden": [
+            252,
+            252,
+            252,
+            252
+          ],
+          "visible_components": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "contact_segments": 378,
+          "contact_components": 1,
+          "closed_loops": 1,
+          "endpoints": 0,
+          "strict_noncoplanar_body_cross": 0,
+          "nonadjacent_self_cross": 0,
+          "skin_changes": 0,
+          "cheek_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_eye_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_protected_body_occlusion": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "section_analysis": {
+          "method": "Unchanged closed carrier, original skin+return, same 5x trace/depth. For each profile target row and z pixel, search all front carrier projected x pixel centers; candidate z within ±9.36 art px of old carrier depth, side depth 1252.7096-x > support+.02, no new front outside-target visibility, retain prior visible front target, if visible front inside target require same manual front/profile iris label. Hidden front points do not require existing UV label. Independent point compatibility is not global color/geometry solution. At each y separately find longest consecutive z path with x strictly increasing 1..10 pixels per z step (0.2..2 art px; slope dz/dx .1..1), tie break min sum squared z difference from baseline and .15*(x step-2)^2. This is a chosen diagnostic slope interval, not mandated reference specification. No cross-row continuity constraint, no assembled surface or self-occlusion proof.",
+          "absent_profile_iris_anterior": 2964,
+          "absent_posterior": 0,
+          "absent_inside_projection_gap": 0,
+          "counts": {
+            "iris": {
+              "target": 6550,
+              "compatible_points": 5930,
+              "ordered_section": 4211
+            },
+            "white": {
+              "target": 8728,
+              "compatible_points": 7259,
+              "ordered_section": 5503
+            }
+          },
+          "rows": 194,
+          "fully_covered_rows": 79,
+          "representative_sections": [
+            {
+              "y": 429.9,
+              "target": 104,
+              "path": 55,
+              "start": [
+                1134.7,
+                429.9,
+                1380.3
+              ],
+              "end": [
+                1145.5,
+                429.9,
+                1391.1
+              ]
+            },
+            {
+              "y": 439.9,
+              "target": 94,
+              "path": 50,
+              "start": [
+                1190.7,
+                439.9,
+                1388.3
+              ],
+              "end": [
+                1200.5,
+                439.9,
+                1398.1
+              ]
+            },
+            {
+              "y": 449.9,
+              "target": 74,
+              "path": 74,
+              "start": [
+                1190.5,
+                449.9,
+                1382.3
+              ],
+              "end": [
+                1207.1,
+                449.9,
+                1396.9
+              ]
+            },
+            {
+              "y": 457.9,
+              "target": 33,
+              "path": 33,
+              "start": [
+                1196.3,
+                457.9,
+                1386.9
+              ],
+              "end": [
+                1203.5,
+                457.9,
+                1393.3
+              ]
+            }
+          ],
+          "interpretation": "Pointwise correspondence falls substantially when requiring ordered side-visible cross-sections. Independent optimal paths at heights429.9 and439.9 start on opposite sides of eye (56 art px apart); they cannot simply be connected into a natural surface. Need vertically coherent family of cross-sections and continuous iris chart, rather than point fitting or further low-order coefficient search. Exact reproduction of conflicting artwork dimensions is not required. Existing physical rim may be considered for a different isolated design only if revalidated, not silently changed in formal model."
+        },
+        "images": {
+          "joint": "2260d7c666266369d08ef50e274de3fdc2ec1118595088ff7c875ae93a973785",
+          "whole": "ce88ec5664194182cbacd8edd8e4727686e66baeecd87c6405a2a80896549bab",
+          "sections": "77a7c3d17e09edbd8018cd9ccf9828e67147ac05de52f5422ac1272d64343725",
+          "storage": "Temporary diagnostics, fixed Dropbox unchanged."
+        },
+        "decision": "Reject joint trial: frontal iris regression, new frontal excess 77, small side improvement, optimizer incomplete. Retain closed_carrier_contact candidate. All absent profile iris pixels lie ahead of existing cross-section. Ordered cross-section evidence narrows design problem to coherent visible branches, no proof of impossible global solution. Do not repeat arbitrary coefficient optimization; design globally connected section paths with same branch across height and smooth normals, permit artwork residuals, keep original cheek/skin and formal rim protected, verify actual full mesh/occlusion/contact before approval. Formal opening reconciliation and formal GUI, motion, UV, contact and other gates remain pending.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
