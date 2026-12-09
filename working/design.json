@@ -13489,6 +13489,193 @@
         },
         "status": "Smooth independent carrier shape reconstructed and independently verified; integrated support not passed, no formal adoption. Original skin has unresolved side rim coverage and eye/skin intersection. No texture, UV, rig, formal GUI, coplanar contact or motion validation.",
         "next": "Reconstruct saved single analytical carrier; do not repeat fitting the eye to both conflicting artwork silhouettes or arbitrary perimeter trials. Use it as isolated shape design basis; determine original skin gap and actual local intersection zones in 3D section. Preserve formal rev18 loop and body/other face. Only necessary local support/physical aperture adjustments, with natural front/profile/oblique shape and no visible carrier edge/gap or unintended crossing. Once that unit is verified, separate opaque eye texture and transparent lid/lash design. Formal GUI required; no reference data copy or production Python modeling."
+      },
+      "reference_shape_review": {
+        "date": "2026-12-09 JST",
+        "status": "SHAPE_REVIEW_PENDING_USER_VISUAL_CONFIRMATION",
+        "user_direction": "参考方式の基本形状・曲率・部品間の位置関係を独自の楕円・細帯へ置換しない。形状案を確認用に提示。原画間の寸法差は許容し、自然な立体形状を目標とする。",
+        "supersedes_for_shape_review": "Previous independent ellipse-like carrier and schematic shallow lash/lid strips do not faithfully represent reference shape; do not use as baseline of shape review. No change to formally protected rev18 or adopted rev33.",
+        "source": {
+          "reference_sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+          "original_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "rev33_sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "front_sha256": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side_sha256": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "pre_post_match": true,
+          "reference_nodes": [
+            401,
+            440,
+            442
+          ],
+          "source_right_eye_raw_counts": [
+            [
+              145,
+              252,
+              36
+            ],
+            [
+              338,
+              612,
+              66
+            ],
+            [
+              167,
+              259,
+              71
+            ]
+          ]
+        },
+        "layout": {
+          "method": "Saved default posed/skinned reference; select triangles whose mean world X is negative. Common coordinate convention Y down, X right, Z forward. Normalize all parts using eye carrier world AABB midpoint and width=100; no partwise normalization. Reference-only diagnostic display, no transfer to character.",
+          "origin_world": [
+            -0.3923287880135595,
+            14.46201533457614,
+            0.5044303339096645
+          ],
+          "scale": 233.9050110818694,
+          "visible_reference_bboxes_front_side": [
+            [
+              [
+                -44.916666666666664,
+                -15.25
+              ],
+              [
+                34.41666666666667,
+                25.58333333333333
+              ]
+            ],
+            [
+              [
+                -9.416666666666668,
+                -15.25
+              ],
+              [
+                20.416666666666668,
+                25.58333333333333
+              ]
+            ]
+          ],
+          "bbox_method": "6x CPU pixel-center depth raster of source face and eye only, excludes lash/lid; front +Z, profile -X.",
+          "target_uniform_scale": 0.8193277310924368,
+          "target_translation_art": [
+            1163.8014705882354,
+            439.76680672268907,
+            1386.0436974789916
+          ],
+          "target_original_traced_bbox_sizes_px": [
+            [
+              65,
+              36
+            ],
+            [
+              20.9,
+              38.5
+            ]
+          ],
+          "reference_visible_bbox_sizes_at_target_scale_px": [
+            [
+              65,
+              33.45588235294117
+            ],
+            [
+              24.443277310924366,
+              33.45588235294117
+            ]
+          ],
+          "decision": "Use one uniform scale from front apparent width 65px and align front center and side depth center. No forced side size alignment, no per-part deformation; this is a layout guide, not a character skin occlusion proof."
+        },
+        "control_guides": {
+          "method": "Diagnostic measurement-based resampling only, not production transfer. In common normalized coordinate, source vertex duplicates grouped by rounding to 0.001, np.unique sorted keys, retain first position. Boundary loop starts smallest vertex ID, traverse next neighbor in sorted edge insertion order excluding prior vertex. Map boundary to unit circle by cumulative 3D edge length. Solve uniform graph Laplacian harmonic embedding of interior. Create independent rings r=k/levels and angles 2π(j+0.31)/N; plus center. Evaluate scipy LinearNDInterpolator(uv,v); outside source parameter convex hull use periodic piecewise-linear interpolation of source boundary versus angle. New Delaunay(g).simplices independent of source face indices. No copied source UV/texture/rig/morph and no exported new GLB. These are approximations of reference shape for visual confirmation only; not an adopted modeling method or direct source data transplant.",
+          "environment": {
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "Pillow": "12.3.0",
+            "matplotlib": "3.10.8"
+          },
+          "ring_configs": [
+            [
+              36,
+              5
+            ],
+            [
+              64,
+              9
+            ],
+            [
+              56,
+              6
+            ]
+          ],
+          "counts": [
+            {
+              "node": 401,
+              "source_welded_v": 145,
+              "source_tri": 252,
+              "guide_v": 181,
+              "guide_tri": 324,
+              "open_edges": 36,
+              "nonmanifold": 0,
+              "min_area_normalized2": 2.2323117124870504,
+              "iou": [
+                0.991299640385136,
+                0.9902259070510383,
+                0.986241727621038,
+                0.9817993616837747
+              ],
+              "positions_sha256": "dde5967886f4d96c9fc9f98a7d929eb50c5064b29d9cf616b121ba933c96040a",
+              "faces_sha256": "4e588fe0dfb2f5367e2bc8d5c42a80b3619a15eed656f8e7be93f1d6284aa7d7"
+            },
+            {
+              "node": 440,
+              "source_welded_v": 336,
+              "source_tri": 612,
+              "guide_v": 577,
+              "guide_tri": 1088,
+              "open_edges": 64,
+              "nonmanifold": 0,
+              "min_area_normalized2": 0.8098014728495126,
+              "iou": [
+                0.9762953639605622,
+                0.9788657929153797,
+                0.9835654526948189,
+                0.9617008178700203
+              ],
+              "positions_sha256": "9ab60bd738d6c6a2fbd98274f0f4915918994938efa434b4b56ea9cbf25a99ef",
+              "faces_sha256": "d113c8e678253653fca899026ef51a60add682defeac2fbf9c98eed59f605d62"
+            },
+            {
+              "node": 442,
+              "source_welded_v": 160,
+              "source_tri": 259,
+              "guide_v": 337,
+              "guide_tri": 616,
+              "open_edges": 56,
+              "nonmanifold": 0,
+              "min_area_normalized2": 0.694554623223864,
+              "iou": [
+                0.9873040018722209,
+                0.9871496287366085,
+                0.982793867120954,
+                0.9750452648980555
+              ],
+              "positions_sha256": "6f8e008d35b163d71bb7403b50262b854993d70fec9c727b20a12273e55fa58f",
+              "faces_sha256": "a3c1dec766f1d5a08c64f31525e06123ce3c377c287b5a7fa054ed8cd48a0372"
+            }
+          ],
+          "hash_format": "reference-normalized vertex arrays little-endian float64, faces int64; independent rerun with same environment matched previous image/metrics. Cross-chat independent regeneration not yet verified.",
+          "iou_method": "Reference-vs-guide union of projected triangles, all opacity disabled, same bounds 2 normalized raster px/unit using PIL polygons, front/+45/profile/-45. Not artwork IoU or proof of correct support/intersection. Guide density and radial topology are not production-ready.",
+          "limitations": "Higher density than source, nonuniform grid, reference saved-pose internal elongated transparent triangles reflected in approximation. No self/inter-part collision, fit to actual character skin, texture, quad topology, rig/morph or formal GUI verification. Do not transplant these diagnostic guide meshes into character. User visual confirmation required before separately authored actual production surfaces."
+        },
+        "images": {
+          "reference_layout": "14dad85ffcb4ae17b14481ad6e27b5e4d97a7f1dc12cf5c0dae84ee557cef372",
+          "reference_visibility": "2c0a46538dd15378e11650460b7d878fc5167a22b7619187e4ec072350bf8e83",
+          "reference_control_shape": "7725978bacbf508d27c04cd7bc4ba3953e1a6a5b6dd1541081d741bba32895c9",
+          "reference_control_target": "c1c1420964c9fdea28420d8fba6de9f11f06af7bdf9d8f4a7c59488276b0ef31",
+          "storage": "Temporary preview images; layout/shape/target shown inline. Dropbox fixed comparison remains adopted rev33."
+        },
+        "model_changed": false,
+        "formal_pass": false,
+        "next": "Shape review: confirm user visual intent of actual three-part shape and target placement. Do not resume old ellipse/strip or skin fitting before resolving visual mismatch. After confirmation author original low-density surfaces based on confirmed structural measurements, do not transplant reference or diagnostic mesh data. Retain original/body/non-target face/formal rev18 and rev33; formal GUI, collision/skin/UV/rig/motion gates unchanged."
       }
     }
   },
