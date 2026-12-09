@@ -118,9 +118,11 @@
               "current_model_bytes": 117608464,
               "current_model_sha256_verified": true,
               "original_model_sha256_verified": true,
+              "reference_sha256_verified": true,
+              "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
               "utf8_source_rerun_this_turn": false,
-              "gate": "Existing rev33 and original matched SHA-256; reference gate failed before design."
+              "gate": "Existing rev33 and original matched SHA; uploaded reference raw bytes matched expected SHA and size."
             }
           }
         }
@@ -425,22 +427,229 @@
       ],
       "current": {
         "id": "R00",
-        "status": "REFERENCE_ACCESS_BLOCKED_SHEET_ARCHITECTURE_RESET",
-        "first_work": "First verify actual reference GLB with reference_access in each chat. Inspect untextured actual node440/442 and design separate low-density broad blank curved plates from gross structure; do not use rejected strip geometry or its placement as baseline. Only then assess placement and alpha drawing in the whole R00 assembly. No formal modeling.",
+        "status": "REFERENCE_BYTES_VERIFIED_BLANK_PLATES_BUILT_NOT_PASSED",
+        "first_work": "Continue revision35 blank plate structural gate. Use actual reference and original sections, revise whole-sheet gross curvature/tilt and eye base inclination (not local skin tracking or per-face lift), ensure independent broad outline and lid cutout, evaluate original skin and new support architecture. Compare at common scale with alpha disabled and wires. Only after structure acceptance apply temporary artwork; no R01/Muse dispatch. Reference may be reused only after local size/SHA verification; cross-chat library access not proven.",
         "formal_pass": false,
         "model_changed": false,
         "blockers": [
-          "Exact library ID materialize failed in current conversation: File is not visible in the requested files surface. Filename search returned 0 and current Project listing did not include the reference. Prior successful retrieval remains recorded; not proof of deletion from Library.",
-          "New blank plate layout and actual 3D feasibility not yet verified.",
-          "Prior rejected diagnostic comparison not remotely saved; old fixed files unchanged; no duplicate remote files.",
-          "Formal GUI and stage01 gates incomplete."
+          "New blank plate broad architecture restored but side curve and eye inclination not yet natural; actual projected sign crossings with original skin: eye 64, lash 81, lid 59 pairs. Not complete 3D collision count.",
+          "No new local skin support, temporary artwork, integrated appearance or formal GUI/UV/rig/motion verification. Structure gate not accepted.",
+          "Reference attachment raw bytes verified in current chat; library cross-chat access still unproven; current comparison local/chat only, Dropbox old fixed and pending image kept."
         ]
       },
       "r00_layout_result": {
-        "status": "REJECTED_ARCHITECTURE_HISTORICAL_ONLY",
-        "archive_commit": "3f4f0081a03cee2989d4d4436922a85e7dfbe34e",
-        "archive_path": "working/design.json incremental_checkpoint.full_redesign.r00_layout_result",
-        "reuse": false,
+        "date": "2026-12-09 JST",
+        "input_commit": "b4032e9d0e0c22c421087511c2af250606474551",
+        "scope": "Revision35 first blank plate structural diagnostic. Reference actual GLB node401/440/442 posed with skin weights (both JOINTS sets when present), right side x<0. No texture or production mesh modification; original skin and eye unchanged. Independent new eye and blank plates displayed against original only; no new skin support. Prior rejected structures not reused.",
+        "reference_measurement": {
+          "scale": "common relative scale, eye width 100; candidate diagram scaled to 78 registered px; reference actual skin-posed world coordinates, not copied geometry",
+          "parts": [
+            {
+              "node": 401,
+              "vertices": 145,
+              "triangles": 252,
+              "extent_world": [
+                0.42752397,
+                0.33493107,
+                0.21715928
+              ],
+              "alpha": "MASK"
+            },
+            {
+              "node": 440,
+              "vertices": 338,
+              "triangles": 612,
+              "extent_world": [
+                0.60856188,
+                0.54787069,
+                0.48162135
+              ],
+              "alpha": "MASK"
+            },
+            {
+              "node": 442,
+              "vertices": 167,
+              "triangles": 259,
+              "extent_world": [
+                0.59404022,
+                0.40337798,
+                0.35553078
+              ],
+              "alpha": "BLEND"
+            }
+          ],
+          "observations": "Lash: broad continuous blank sheet covers full eye, downward outer corner, pronounced gross curvature in side view. Lid: broad sheet above eye with lower arch cutout and side extensions, distinct curved surface. Eye: independent asymmetric oval with side inclination. Ref shape and UV not copied."
+        },
+        "construction": {
+          "coordinate_system": "fixed original registration: front x, vertical y down, right profile depth d in registered px, 3120px/m",
+          "common_plate_depth": "d=1397+0.38*(x-1160)-0.35*(y-430)-0.0015*(x-1160)^2-0.0018*(y-430)^2; smooth authored gross curvature only, not skin relief fit; separate offsets below; initial gross layout using sampled original skin sections",
+          "lash": {
+            "top_x": [
+              1107,
+              1122,
+              1138,
+              1154,
+              1170,
+              1186,
+              1201,
+              1211
+            ],
+            "bottom_x": [
+              1115,
+              1130,
+              1145,
+              1160,
+              1175,
+              1190,
+              1203,
+              1211
+            ],
+            "top_y": [
+              409,
+              408,
+              408,
+              409,
+              410,
+              411,
+              412,
+              414
+            ],
+            "bottom_y": [
+              481,
+              473,
+              470,
+              469,
+              468,
+              468,
+              467,
+              466
+            ],
+            "rows": 6,
+            "depth_offset_px": 1.6
+          },
+          "lid": {
+            "top_x": [
+              1115,
+              1129,
+              1143,
+              1157,
+              1171,
+              1185,
+              1199,
+              1210
+            ],
+            "bottom_x": [
+              1122,
+              1134,
+              1145,
+              1158,
+              1171,
+              1185,
+              1199,
+              1210
+            ],
+            "top_y": [
+              396,
+              396,
+              397,
+              398,
+              399,
+              400,
+              402,
+              403
+            ],
+            "bottom_y": [
+              443,
+              432,
+              422,
+              420,
+              423,
+              432,
+              448,
+              451
+            ],
+            "rows": 5,
+            "depth_offset_px": 2.4
+          },
+          "topology": "8 columns, linear interpolation of x/y between upper/lower edges in each row, single smooth polynomial depth evaluated at each control vertex; quad grid, two triangles per quad only for testing. No per-triangle correction, no thin ribbon.",
+          "eye": {
+            "center_xy": [
+              1160,
+              444
+            ],
+            "sectors": 16,
+            "radii": [
+              0.3333333333333333,
+              0.6666666666666666,
+              1
+            ],
+            "xy": "x=1160+r*39*cos(theta); y=444+r*(24*sin(theta)+0.13*39*cos(theta))",
+            "depth": "1395.5+0.35*(x-1160)-0.12*(y-444)-0.0025*(x-1160)^2-0.004*(y-444)^2",
+            "topology": "center fan 16 triangles plus 32 quads; independent non-spherical oval, not prior trial aperture"
+          },
+          "skin_support": "Not constructed in this structural gate. Original skin and original eye retained, original geometry/attributes/textures unchanged."
+        },
+        "measurements": {
+          "eye": {
+            "vertices": 49,
+            "triangles": 80,
+            "quads": 32,
+            "extent_mm": [
+              25,
+              15.45725242459096,
+              8.580534113764825
+            ],
+            "boundary_edges": 16,
+            "nonmanifold_edges": 0,
+            "projected_overlap_pairs_original_skin": 2355,
+            "negative_depth_pairs": 232,
+            "depth_crossing_pairs": 64,
+            "minimum_depth_difference_mm": -1.9628440062932966
+          },
+          "lash": {
+            "vertices": 48,
+            "triangles": 70,
+            "quads": 35,
+            "extent_mm": [
+              33.333333333333336,
+              23.397435897435898,
+              20.28429487179481
+            ],
+            "boundary_edges": 24,
+            "nonmanifold_edges": 0,
+            "projected_overlap_pairs_original_skin": 4878,
+            "negative_depth_pairs": 234,
+            "depth_crossing_pairs": 81,
+            "minimum_depth_difference_mm": -1.1505598457609687
+          },
+          "lid": {
+            "vertices": 40,
+            "triangles": 56,
+            "quads": 28,
+            "extent_mm": [
+              30.44871794871795,
+              17.628205128205128,
+              14.37435897435896
+            ],
+            "boundary_edges": 22,
+            "nonmanifold_edges": 0,
+            "projected_overlap_pairs_original_skin": 2878,
+            "negative_depth_pairs": 186,
+            "depth_crossing_pairs": 59,
+            "minimum_depth_difference_mm": -0.8413748839153721
+          },
+          "test_definition": "Actual original body node69 p0/p1/p2 triangles, positive-area XY overlap, exact affine depth difference extrema at overlap polygon vertices. Strict sign changes denote intersections in projection; not deduplicated spatial collision events, no complete 3D/all-parts test. Includes buried/hair/back geometry in source; negative depth alone not necessarily collision. No graphics; no occlusion percentages. No new support seam or UV."
+        },
+        "visual_review": "Architecture now broad independent sheets and quad-dominant, no skin relief/strip. Reference gross outline and cutout features present; side curvature still too monotonic/shallow compared with reference and eye side inclination differs; overlap crossings with original skin. Not structure acceptance yet. Original eye retained for placement wire context only, not new integrated appearance. No texture application before architecture and placement accepted. Formal GUI/UV/rig/motion/full spatial contacts unverified.",
+        "comparison": {
+          "local_filename": "r00_comparison.png",
+          "bytes": 519685,
+          "sha256": "28c65fef2003c2e5423c3dd7aa8cb5bc68ff77f1b20081120b0f7595993f8882",
+          "content": "Reference vs new alpha-disabled solid and wire at common eye-relative scale, front/right/45; original face with candidate X-ray boundary/control edges; horizontal/vertical sections. Reference standalone wire and presentation crops only local/chat.",
+          "chat_presented": true,
+          "remote_saved": false,
+          "blocker": "Old fixed and prior pending Dropbox image kept; safe overwrite unavailable, no extra remote filename per AGENTS."
+        },
         "formal_pass": false
       },
       "reference_access": {
@@ -448,7 +657,7 @@
         "library_file_id": "libfile_e2072965895c8191b0d965286e274e19",
         "bytes": 57767472,
         "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
-        "status": "LIBRARY_ID_PREVIOUSLY_VERIFIED_CURRENT_CONVERSATION_NOT_VISIBLE",
+        "status": "USER_ATTACHMENT_RAW_BYTES_VERIFIED_CURRENT_CHAT_LIBRARY_VISIBILITY_UNRESOLVED",
         "retrieval": {
           "tool": "files__materialize",
           "args": {
@@ -481,13 +690,16 @@
           "previous_chat_reference_missing": true,
           "latest_attempt": {
             "date": "2026-12-09 JST",
-            "direct_id_raw_file_success": false,
-            "error": "File is not visible in the requested files surface.",
-            "filename_search_results": 0,
-            "project_file_listing_contains_reference": false,
-            "local_file_with_expected_size_found": false,
-            "reference_sha256_verified_this_attempt": false,
-            "prior_success_retained": true
+            "method": "current user attachment; local raw bytes",
+            "attachment_file_id": "file_000000009f748206be4463f07aeb5939",
+            "attachment_filename": "AL_柳瀬 香_20261208_105410_705_50ca05dd3f85483697e569bf1ce9bbb0(1).glb",
+            "bytes": 57767472,
+            "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+            "sha256_match": true,
+            "reference_actual_mesh_inspected": true,
+            "library_access_current_chat_verified": false,
+            "prior_library_visibility_failure_preserved_in_git": "b4032e9d0e0c22c421087511c2af250606474551",
+            "cross_chat_access_verified": false
           }
         }
       },
