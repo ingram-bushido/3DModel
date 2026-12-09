@@ -122,7 +122,7 @@
               "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
               "utf8_source_rerun_this_turn": false,
-              "gate": "Existing three GLBs matched registered hashes before/after; isolated P0 never used character geometry."
+              "gate": "Existing three GLBs matched registered SHA-256 before and after P1. No character geometry used."
             }
           }
         }
@@ -426,78 +426,115 @@
         }
       ],
       "current": {
-        "id": "R00-P1",
-        "status": "ISOLATED_MASK_BASELINE_VERIFIED_BLEND_PENDING",
+        "id": "R00-P2",
+        "status": "ISOLATED_MASK_AND_BLEND_BASELINES_VERIFIED_TWO_PLATES_PENDING",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "Continue only independent P1 lid BLEND board. No character mesh and no matching. Do not advance to P2 until P1 has actual blank/wire/same-board blend render and re-read. P3 read-only original placement is blocked by P1 and P2. All previous fitted eye and support plans rejected as premature.",
+        "first_work": "P2 only: two independent standalone boards from P0/P1 (reconstruct from recorded formulas if absent), no original face/eye/skin or original art. Verify separate geometry/materials, actual 3D placement/overlap, MASK depth occlusion and BLEND compositing with relevant front/oblique/side views, saved GLB re-read. Do not fit target until P2 passes. Distinguish CPU per-pixel sorting from actual engine material behavior. No R01/Muse formal modeling.",
         "blockers": [
-          "P1 fractional BLEND, P2 two-board overlap and P3 unmodified original placement not tested.",
-          "CPU diagnostic only; Blender/GPU formal material/motion gates not passed.",
-          "Current isolated comparison local/chat; prior fixed/pending Dropbox comparison retained; safe overwrite unavailable. Library cross-chat access not verified."
+          "P2 two-board overlap/depth and P3 original read-only placement not tested.",
+          "P0/P1 CPU diagnosis only; formal Blender/GPU material, UV pipeline and motion not verified.",
+          "Comparison local/chat only; Dropbox old fixed and pending retained; safe overwrite unavailable. Cross-chat reference library access still unproven."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-10 JST",
-        "input_commit": "b396bc5592ead59018535c604424518d7666d199",
-        "scope": "R00-P0 isolated standalone MASK drawing plate diagnostic. No model geometry, original art, reference geometry/UV/texture or registration used to construct plate. Reference actual nodes401/440/442 checked; node440 material MASK cutoff0.5; node442 BLEND. Original and rev33 and reference bytes SHA match before and after. Not formal Blender/GPU rendering.",
+        "input_commit": "79e498a6d9d17e52f0c51bfe465e2b49986dec92",
+        "previous_record": "Git 79e498a6d9d17e52f0c51bfe465e2b49986dec92 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (P0)",
+        "scope": "R00-P1 isolated lid BLEND board CPU diagnostic. Reference actual material node442 BLEND and node440 MASK cutoff .5 confirmed from local SHA-verified reference. No source character geometry or original art/registration used. Source, saved rev33 and reference bytes unchanged. No Blender/GPU rendering.",
         "construction": {
-          "coordinate_system": "unitless isolated local coordinates; not original registered coordinates",
-          "geometry": "6 columns x5 rows, u/v evenly spaced [0,1]; x=2u-1; y=1.3(v-.5); z=.26(1-x²)+.12y²+.13x; stored (x,-y,z); 20 quads, deterministic 2 triangle split per quad for GLB; UV=(u,v). Single independent board, no face, eye or support.",
-          "texture": "512x512 RGBA synthetic test graphic, not original art. Binary alpha: upper lash curve and lower line, checker background external to mesh. Ink RGBA(52,26,39,255). Upper cubic Bézier control points normalized [(0.16,0.48),(0.29,0.18),(0.67,0.15),(0.87,0.36)], lower return [(0.87,0.36),(0.60,0.29),(0.32,0.35),(0.16,0.48)], 50 samples each; four triangular graphic tips [[(.16,.48),(.09,.35),(.28,.29)],[(.22,.38),(.12,.24),(.34,.29)],[(.78,.31),(.94,.22),(.86,.38)],[(.72,.28),(.85,.13),(.83,.32)]], lower 7px cubic line [(0.20,0.49),(0.37,0.76),(0.67,0.76),(0.84,0.43)]. All drawn in UV only.",
-          "material": "glTF KHR_materials_unlit, MASK alphaCutoff .5, doubleSided true; independent temporary GLB with one mesh, no character rig or original data.",
-          "test": "Read saved GLB back, compare POSITION, UV, indices and decoded RGBA exactly. CPU orthographic barycentric UV raster with nearest sampling and alpha cutoff; checker background, alpha disabled and enabled on same arrays, actual quad edges. Not Blender, not full physical 3D/motion."
+          "coordinate_system": "unitless isolated coordinates",
+          "geometry": "6 columns × 5 rows, u/v evenly spaced [0,1]; x=2u-1; y=-.62+v*(1.22-.40*(1-x²)); z=.24*(1-x²)+.15*y²+.11*x; store (x,-y,z). 20 quads, each 2 triangles in GLB. UV=(u,v). Broad curved board with smooth bottom arch independent from test graphic.",
+          "texture": "512×512 RGBA. RGB=(100,40,67); sample U,V at texel centers. curve=.57-.27*sin(pi*clip((U-.1)/.8,0,1)); fade=clip((U-.12)/.075,0,1)*clip((.88-U)/.075,0,1); alpha=.86*exp(-.5*((V-curve)/.035)^2)*fade; alpha<1/255 set zero. At |V-.77|<.055, patches |U-cx|<.055 at cx=.30,.50,.70 replace alpha with 64/255,128/255,255/255. Round alpha*255 to uint8. Synthetic test only.",
+          "material": "glTF KHR_materials_unlit, alphaMode BLEND, doubleSided true, nearest sampler, clamp to edge. One independent mesh; no source character rig/geometry.",
+          "render_test": "Read saved GLB independently and compare positions, UV, triangles, decoded RGBA and alphaMode. Orthographic CPU barycentric nearest sampling, depth-sorted back-to-front source-over in linear light, coalesce shared-edge equal-depth hits, checker background external to board. Compare actual raster against closed-form product(1-alpha), independently check alpha=0,64,128,255 single-hit controls where present, reverse triangle submission order. Initial readback assertion failed only because scalar index accessor was not reshaped to triples; corrected parser, reran and verified equality. No model or geometry changes in correction."
         },
         "measurements": {
           "vertices": 30,
-          "quad_count": 20,
-          "glb_triangles": 40,
+          "quads": 20,
+          "triangles": 40,
           "boundary_edges": 18,
           "nonmanifold_edges": 0,
           "degenerate_triangles": 0,
           "uv_degenerate": 0,
           "uv_consistent_orientation": true,
-          "texture_opaque_pixels": 28270,
-          "texture_transparent_pixels": 233874,
+          "texture_alpha_counts": {
+            "zero": 207812,
+            "fractional": 51140,
+            "opaque": 3192
+          },
           "glb_reloaded_geometry_uv_texture_equal": true,
-          "view_tests": {
+          "alpha_mode": "BLEND",
+          "views": {
             "0": {
-              "blank_pixels": 52256,
-              "alpha_visible_pixels": 5655,
-              "outside_board_pixels": 0,
-              "transparent_revealed_pixels": 46601
+              "board_pixels": 40544,
+              "transparent_pixels": 32705,
+              "fractional_pixels": 7370,
+              "opaque_pixels": 469,
+              "outside_changed_pixels": 0,
+              "fully_transparent_background_mismatch": 0,
+              "multiple_surface_hit_pixels": 0,
+              "analytic_max_channel_error": 0,
+              "single_hit_alpha_controls": {
+                "0": 32705,
+                "64": 470,
+                "128": 431,
+                "255": 469
+              },
+              "reverse_triangle_order_equal": true
             },
             "45": {
-              "blank_pixels": 41754,
-              "alpha_visible_pixels": 4560,
-              "outside_board_pixels": 0,
-              "transparent_revealed_pixels": 37194
+              "board_pixels": 31829,
+              "transparent_pixels": 25668,
+              "fractional_pixels": 5856,
+              "opaque_pixels": 305,
+              "outside_changed_pixels": 0,
+              "fully_transparent_background_mismatch": 0,
+              "multiple_surface_hit_pixels": 0,
+              "analytic_max_channel_error": 0,
+              "single_hit_alpha_controls": {
+                "0": 25668,
+                "64": 437,
+                "128": 339,
+                "255": 305
+              },
+              "reverse_triangle_order_equal": true
             },
             "90": {
-              "blank_pixels": 10596,
-              "alpha_visible_pixels": 1236,
-              "outside_board_pixels": 0,
-              "transparent_revealed_pixels": 9360
+              "board_pixels": 8092,
+              "transparent_pixels": 6590,
+              "fractional_pixels": 1459,
+              "opaque_pixels": 43,
+              "outside_changed_pixels": 0,
+              "fully_transparent_background_mismatch": 0,
+              "multiple_surface_hit_pixels": 2587,
+              "analytic_max_channel_error": 0,
+              "single_hit_alpha_controls": {
+                "0": 5056,
+                "64": 2,
+                "128": 0,
+                "255": 0
+              },
+              "reverse_triangle_order_equal": true
             }
           },
-          "geometry_changed": false
+          "note": "All present single-hit controls max RGB channel error 0. At 90deg, alpha128/255 single-hit controls not present due to projection overlap; aggregate source-over test and fractional/opaque coverage verified. Pixel depth sorting is diagnostic, not proof of engine blend sorting. P1 CPU prerequisite passed only."
         },
         "diagnostic_glb": {
-          "local_path": "/tmp/isolated_plate.glb",
-          "bytes": 6044,
-          "sha256": "db807534e365e3e654eb31cb27f2878848389560e1bd04d7214b52bda0395df0",
+          "local_path": "/tmp/isolated_lid_plate.glb",
+          "bytes": 21472,
+          "sha256": "4fbe5cc9b504fbb5789f13670563b879560689ccf2915dadff094f7f9959bc91",
           "saved_and_reloaded": true,
-          "remote_saved": false,
-          "notes": "Temporary isolated proof, not a new character checkpoint. No extra permanent GLB."
+          "remote_saved": false
         },
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 35762,
-          "sha256": "422fc1f7e9bc6d0ec33c4943938c7d83f02f56148e0fcdf62e8bdbdae1ec563b",
-          "content": "Only isolated blank board, real outer and quad edges, same-board alpha enabled. Front/45/side. No character face.",
+          "bytes": 63538,
+          "sha256": "cb3b7507d429790779aa2e4f057cbb3d8ce55028df0ffcd634361f9ed751240b",
+          "content": "P1 isolated board alpha disabled/actual quad boundary and edges/BLEND same board, front/45/side. Synthetic graphic and 25/50/100% test patches; no face.",
           "chat_presented": true,
           "remote_saved": false,
-          "blocker": "Prior Dropbox fixed/pending images retained; safe overwrite unavailable; no extra remote file."
+          "blocker": "Old Dropbox fixed/pending kept; safe overwrite unavailable, no extra remote names."
         },
         "formal_pass": false
       },
@@ -539,11 +576,14 @@
           "previous_chat_reference_missing": true,
           "latest_attempt": {
             "date": "2026-12-10 JST",
-            "method": "existing local reference attachment; raw SHA-256 and size",
+            "method": "local existing attachment raw file",
             "bytes": 57767472,
             "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
             "sha256_match": true,
-            "reference_actual_mesh_inspected": true,
+            "actual_material_modes_checked": {
+              "440": "MASK cutoff 0.5",
+              "442": "BLEND"
+            },
             "library_access_current_chat_verified": false,
             "cross_chat_access_verified": false
           }
@@ -611,19 +651,20 @@
           {
             "id": "P1",
             "unit": "one isolated lid BLEND board",
-            "status": "NOT_STARTED",
-            "gate": "Same-mesh blank/wire/blend views and UV, saved GLB re-read; fractional transparency and background blending verified, no target fit"
+            "status": "BASELINE_CPU_DIAGNOSTIC_VERIFIED",
+            "gate": "Same-mesh blank/wire/blend views and UV, saved GLB re-read; fractional transparency and background blending verified, no target fit",
+            "evidence": "2026-12-10 isolated BLEND GLB, same-board blank/wire/alpha, fractional source-over and readback verified; see current r00_layout_result"
           },
           {
             "id": "P2",
             "unit": "two boards only",
-            "status": "NOT_STARTED",
+            "status": "READY_CPU_DIAGNOSTIC",
             "gate": "Independent geometry and material, overlap/depth and transparency order, including relevant oblique/side views; no face/eye"
           },
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "BLOCKED_BY_P1_P2",
+            "status": "BLOCKED_BY_P2",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change"
           }
         ],
