@@ -13862,6 +13862,248 @@
         },
         "limits": "Shape still not fully appropriate: front excess and insufficient side visible height/extent. User confirmed method only. No formal GUI, support adjustment, texture, UV, rig, motion, entire scene, self/coplanar intersection or final shape approval. No new GLB persisted, no reference geometry imported.",
         "next": "Use saved target-specific non-symmetric carrier as design basis, not the unadjusted reference or former ellipse. In real local sections identify necessary eye/support interface and distinguish intentional hidden overlap from unintended intersection, preserve formal rev18 rim and protected body. Adjust target carrier and local aperture relation together where necessary, prioritizing natural front/profile/oblique appearance rather than forcing both art sizes. Separate transparent broad lash/lid drawing surfaces and target-specific textures afterward. Do not ask again whether reference method is correct, user has confirmed it. No formal Python modeling or unverified adoption."
+      },
+      "whole_eye_protection_trial": {
+        "date": "2026-12-09 JST",
+        "user_direction": "部分修正を重ねて形状を崩さない。特に頬との乖離を避ける。参考方式確認済み、実形状調整のみ。",
+        "status": "WHOLE_FACE_PROTECTION_VERIFIED_IN_ISOLATED_TRIAL_INTERFACE_PENDING",
+        "input": {
+          "original": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "revision33": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "reference": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+          "front": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "pre_post_match": true,
+          "carrier_positions": "2de70d363b7657c27e1bf6738511defbfd583f60367e638d1c22eaa71ceacbf4",
+          "carrier_faces": "affb391cf42461b78c5a9e69cd41d79124913350ef8373ccdbbe5070d7a7d90e"
+        },
+        "source_audit": {
+          "original_vs_rev33_skin_69_p0_4_posed_positions_equal": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "indices_equal": [
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "original_triangles": [
+            18665,
+            2720,
+            830,
+            2720,
+            832
+          ],
+          "rev33_triangles": [
+            18665,
+            1845,
+            313,
+            2720,
+            832
+          ],
+          "interpretation": "Position equality alone does not prove identical surface; diagnostic explicitly uses original skin 0..4, not rev33 modified eye patch. No source alteration."
+        },
+        "whole_surface_transform": {
+          "method": "Single global affine transform of prior reference-based target carrier, no local vertex displacements or skin deformation. Powell 101 evaluations at 3x, bounded shifts ±4/3/4 artwork px, yaw ±8deg, x/y scale .92..1.08, z .85..1.15; soft front/profile missing/excess and rim hiding penalties, smoothness from affine only. Not an accepted model or final design.",
+          "center": [
+            1168.6400337887194,
+            439.98143844026276,
+            1382.1389101067407
+          ],
+          "params": [
+            -0.1179521124675053,
+            -0.28420683038214845,
+            0.10905017964306418,
+            0.6829884982409705,
+            1.0188854381999832,
+            0.9811145618000169,
+            1.0354101966249685
+          ],
+          "reconstruct": "p from target_specific_carrier, with exact saved hash; a=np.deg2rad(k[3]); M=np.array([[cos(a),0,sin(a)],[0,1,0],[-sin(a),0,cos(a)]]); x=((p-c)*np.array(k[4:7]))@M.T+c+k[:3]; same faces; float64. Candidate coordinate SHA checked on saved array, independent reconstruction of transform not yet separately verified.",
+          "positions_sha256": "7ac9f5952f671c0e1f28f2d1c3bf04eb7f70b460ef54c774b50d2093fa959580",
+          "faces_sha256": "affb391cf42461b78c5a9e69cd41d79124913350ef8373ccdbbe5070d7a7d90e",
+          "vertices": 141,
+          "triangles": 252,
+          "static_5x": {
+            "previous": [
+              {
+                "missing": 4688,
+                "excess": 13106,
+                "iou": 0.6783848753773022
+              },
+              {
+                "missing": 7880,
+                "excess": 6889,
+                "iou": 0.3337393422655298
+              }
+            ],
+            "trial": [
+              {
+                "missing": 4337,
+                "excess": 12856,
+                "iou": 0.6878370281605752,
+                "visible": 50740,
+                "components": 1,
+                "holes": 0
+              },
+              {
+                "missing": 7936,
+                "excess": 6809,
+                "iou": 0.33241273147100103,
+                "visible": 14151,
+                "components": 1,
+                "holes": 0
+              }
+            ],
+            "rim_hidden_0_1mm_previous": [
+              248,
+              247,
+              247,
+              252
+            ],
+            "rim_hidden_0_1mm_trial": [
+              250,
+              252,
+              250,
+              252
+            ],
+            "rim_samples": 252,
+            "angles": [
+              0,
+              90,
+              45,
+              -45
+            ],
+            "strict_interior_noncoplanar_crossings_by_primitive": [
+              0,
+              282,
+              43,
+              0,
+              0
+            ],
+            "unique_skin_faces_by_primitive": [
+              0,
+              239,
+              34,
+              0,
+              0
+            ]
+          },
+          "decision": "Rim improves 14→4 deficient samples; frontal IoU +0.95 percentage points; profile IoU -0.13 points; local crossings 306→325. Does not resolve interface. Keep prior target-specific carrier as design basis; affine trial retained as reproducible diagnostic only, not a new adopted shape. Do not repeat global fitting just for small numerical changes."
+        },
+        "whole_head": {
+          "method": "Original posed node69 p0..4 and original opposite eye node71 p0/1 reused identically; replace right eye only in CPU flat triangle-normal solid projection, fixed four orthographic angles, 2x. Compare color/depth of prior and affine trial; also original vs affine trial below artwork row480. Eye envelope plus 1mm screen-space bound from union of prior/new carrier positions. This bound is not independent semantic face segmentation; y480 is simple cheek/lower-face diagnostic band. Not formal Blender shaded/texture render.",
+          "skin_vertex_displacement_mm": 0,
+          "skin_faces_changed": 0,
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "crops": [
+            [
+              1050,
+              146,
+              1455,
+              617
+            ],
+            [
+              1054,
+              146,
+              1463,
+              617
+            ],
+            [
+              1016,
+              146,
+              1424,
+              617
+            ],
+            [
+              1082,
+              146,
+              1490,
+              617
+            ]
+          ],
+          "changed_visibility_pixels": [
+            130,
+            67,
+            113,
+            66
+          ],
+          "changed_color_or_depth_pixels": [
+            8169,
+            2304,
+            7479,
+            3938
+          ],
+          "outside_eye_bbox_plus_1mm_changes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "below_y480_changes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_vs_trial_below_y480_changes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "limitation": "Protection confirmed in diagnostic using unmodified original skin only; cannot generalize to formal BLEND or current rev33 full scene. No production edit."
+        },
+        "interface": {
+          "reference_nodes": [
+            401,
+            470
+          ],
+          "reference_normalization": "width=100 common origin, all positions same scale, strict interior noncoplanar segment-triangle tests",
+          "reference_crossing_pairs": 147,
+          "reference_eye_faces": 76,
+          "reference_skin_faces": 71,
+          "sections": "reference: centered per eye AABB, width100, Y down; previous/affine target both use prior carrier AABB center/width100. X=-30,0,+30. Count unique intersections of skin/eye section line segments within normalized depth[-52,42] and y[-55,55].",
+          "station_x": [
+            -30,
+            0,
+            30
+          ],
+          "reference_points": [
+            2,
+            2,
+            2
+          ],
+          "previous_points": [
+            1,
+            1,
+            2
+          ],
+          "trial_points": [
+            1,
+            1,
+            2
+          ],
+          "interpretation": "Reference has an internal return/support contour and upper/lower intersection in all three sampled sections. Target lacks lower intersection in first two sampled sections; increasing/deforming outer cheek cannot be justified. Reference intersection count is not target quality threshold because mesh densities differ; intentional contact versus unintended crossing, closed eye, rim hiding and dynamics remain unverified."
+        },
+        "images": {
+          "whole_face": "e59835554eb1af8ee180af2fb8e04e337f32db8443623240d36f7251fa561635",
+          "interface_sections": "ce18286320bcd4fae0ca5b7b0c71f1755147204507b054ad58a3d3a5f070228b",
+          "storage": "Temporary images, no Dropbox fixed replacement"
+        },
+        "next": "Retain original cheek/temple/nose/outer skin and prior target-specific carrier as design reference. Resolve the lower internal support relation as one coherent 3D section/control surface, using reference's return structure as principle, not direct geometry copying; constrain exact unchanged outer boundary and tangents to original, preserve formal rev18 rim. Do not repeatedly tweak individual vertices, expand skin replacement, or keep optimizing global placement. Compare entire head original/after four directions and exact protected mesh arrays at each unit, then evaluate eye/lid/lash sequentially. Formal GUI and rig/motion validation required. No adopted model change.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
