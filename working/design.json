@@ -121,8 +121,8 @@
               "utf8_source_rerun_this_turn": true,
               "current_model_bytes": 117608464,
               "current_model_sha256_verified": true,
-              "geometry_changed": false,
-              "source_model_sha256_verified_after_trial": true
+              "source_model_sha256_verified_after_trial": true,
+              "geometry_changed": false
             }
           }
         }
@@ -138,7 +138,7 @@
         "remote_content_hash_matches": true,
         "remote_bytes_retrieved": false,
         "remote_sha256_verified": false,
-        "status": "single pending comparison, preserve previous fixed comparison; no deletion or move",
+        "status": "prior R00 image; retained unchanged; no safe replacement yet",
         "content": "front/profile/45-degree whole face, close-up, physical overlay view and horizontal/vertical sections"
       }
     },
@@ -427,27 +427,22 @@
       ],
       "current": {
         "id": "R00",
-        "status": "LAYOUT_BUILT_NOT_PASSED",
+        "status": "COMMON_SUPPORT_ENVELOPE_DIAGNOSTIC_NOT_PASSED",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "R00のまま。新規の眼基面・支持面・独立透過面の全体配置を再評価。特に広い独立透過面が局所皮膚の実表面から外れず、透明部も含めて交差しない構造を確立する。今回の不合格曲面を最適化・反復する方式は採らない。非対象面を変更せず、原本からの新設計を維持。Museへの正式指示・R01移行は禁止。",
+        "first_work": "Continue R00. Use verified common support relationship as design evidence, not the dense envelope as production topology. Resolve the 2 discontinuities at surface occlusion boundaries using a continuous local support structure, preserve original external faces, check solid shape and remove remaining legacy ink only within permitted diagnostic region; establish natural side appearance and registered art comparison. No R01 or Muse formal work before acceptance.",
         "blockers": [
-          "まつ毛描画の深度遮蔽欠損（正面6.06%、側面8.99%、斜め6.84%）。まぶた描画は3方向で欠損0%だが物理面の遮蔽あり。側面の可視幅も原画概算6.70mmに対し8.21mm。",
-          "全接線連続・全方向の3D交差・UV・動作・正式GUIは未検証。参考GLB実体は今回環境に存在せず、前回確認済み実測構造を使用。",
-          "Dropbox比較一時ファイルはアップロード・リモート容量・content_hash一致、直接再取得SHA-256未検証。旧固定比較・rev33・正式BLENDは保持。"
+          "2 points of projected envelope depth discontinuity, maximum 0.424 mm; side transparent physical area partly occluded (lash 0.233%, lid 0.420%), 3 ink pixels hidden.",
+          "Detached legacy ink, temporary skin color seam and unnatural side graphic; new side extent not remeasured. Formal continuous tangent, all 3D intersections, UV/rig/motion and Blender GUI not verified.",
+          "New comparison local/chat only; existing fixed/pending Dropbox files preserved, safe overwrite unavailable."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-09 JST",
-        "input_commit": "8b0ae180cdef4f462ba5e4f4daa52fbc53183eb3",
-        "scope": "Static right-eye layout guide on posed original mesh; CPU triangle rasterization with z-buffer, original textures and new temporary artwork, not formal Blender render or deliverable GLB.",
-        "reference_basis": "Prior measured reference structural proportions; no reference geometry copied; actual reference GLB not present in this execution.",
-        "source_sha256": {
-          "original": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
-          "restored_rev33": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
-          "front_art": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
-          "right_art": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9"
-        },
+        "input_commit": "65c2cee08dbad4fbdf0febc09b2157f911a39a2a",
+        "previous_record": "Git 65c2cee08dbad4fbdf0febc09b2157f911a39a2a / working/design.json incremental_checkpoint.full_redesign.r00_layout_result",
+        "scope": "R00 static diagnostic of common exact support envelope from posed original GLB and newly designed eye/support, CPU triangle rasterization only; no production model, no formal Blender render.",
+        "reference_basis": "Previous independently measured reference structural characteristics; no reference GLB in this environment.",
         "construction": {
           "coordinate_system": "fixed art pixels (front u,v; right profile u), 3120 px/m",
           "new_aperture_center": [
@@ -504,103 +499,63 @@
               445.5
             ]
           ],
-          "shape": "Periodic cubic radial spline through new control points. 40 spokes sampled from original outer support angular directions only, not old rim. Non-spherical authored depth d=1398-0.0087*(x-1181)^2-0.0105*(y-440)^2-0.12*(y-440). Interior radial rings 0.25/0.5/0.75/1.0; independent buried rim at 75% from lip to middle support, 1.6px behind it.",
-          "support": "Original node69 p1 ring7, 160 unchanged boundary points; 40 lip + 40 intermediate points + original boundary; 1760 original triangles replaced only in transient right patch; 960 p1 triangles retained. Lip coincident with eye r=1. No changes to source file, protected body, opposite eye or saved rig.",
-          "independent_overlays": "Broad curved temporary drawing sheets over newly authored eye/support and sampled outer original skin rings; 40 control points per ring. Lash outer ring10 +1.15px and lid outer ring9 +1.75px depth offset; actual visual and physical occlusion remains, this coarse sampled envelope is rejected. Old baked lash pigment temporarily inpainted in right patch atlas copy (38481 pixels); source image untouched. Other primitive0 baked pigment/geometry not altered. New independently drawn eye/lid/lash graphics; not final UV or production texture."
+          "shape": "Reconstructed R00 new layout from its saved design coordinates, not rev33 or old aperture. 40 spokes, radial periodic spline, interior rings 0.25/0.5/0.75/1.0 and buried rim. Non-spherical depth d=1398-0.0087*(x-1181)^2-0.0105*(y-440)^2-0.12*(y-440). Inner-to-mid-to-outer support; exact original ring7 boundary.",
+          "support": "160 original ring7 vertices unchanged, 40 lip and 40 midpoint vertices, 280 new support triangles, 360 eye triangles. Retain all p1 960 and p2 350 outer faces with every index >=1120 (total 1310); prior diagnostic erroneously omitted the 350 outer p2 faces. Primitive0 geometry, attributes, rig and opposite eye unchanged. Temporary skin texture only: right-patch pigment inpaint and 606 pixels of body-atlas pigment cleanup in bounded front rectangle x1110–1136, y413–439; source image not modified. Visible remnants remain.",
+          "overlays": "NEW structure: footprint = original ring10 front-projected polygon; intersect every underlying posed triangle against footprint, solve affine depth planes, subtract all projected overlaps whose competing depth is greater using linear half-plane clipping. Constrained triangulation of remaining polygons yields exact upper envelope with 1527 triangles. Independent lid and lash diagnostic copies of this support envelope at +0.55px / +1.10px along anterior depth. Common projected subdivision avoids coarse envelope interpolation errors; not production topology, depth discontinuities at occlusion boundaries remain. No iterative numerical fit. Temporary independent drawn graphic, unified iris/white/pupil image; CPU ortho front, right, 45° with 5x close-up depth test. Full 3D clearance not proven at projected-degenerate/line-only overlaps; side physical occlusion remains."
         },
         "measurements": {
-          "eye_vertices": 201,
-          "eye_triangles": 360,
-          "support_vertices": 240,
-          "support_triangles": 280,
           "eye_physical_mm": [
-            23.4311,
-            13.4012,
-            8.6327
-          ],
-          "aperture_mm": [
-            21.1236,
-            11.3567,
-            7.998
-          ],
-          "lash_physical_mm": [
-            30.4375,
-            19.5725,
-            12.597
-          ],
-          "lid_physical_mm": [
-            29.7717,
-            18.74,
-            11.7263
+            23.431085,
+            13.401215,
+            8.664179
           ],
           "guard_vertices": 160,
           "guard_max_delta_mm": 0,
           "contact_loop_max_delta_mm": 0,
-          "rim_clearance_control_mm": 0.51282,
-          "visible_eye_front_mm": [
-            21.1538,
-            11.4103
-          ],
-          "visible_eye_right_mm": [
-            8.2051,
-            11.3462
-          ],
-          "visible_eye_oblique_mm": [
-            20.1282,
-            11.4103
-          ],
-          "art_comparison_residual_percent": {
-            "front": [
-              1.55,
-              -1.11
-            ],
-            "right": [
-              22.46,
-              -8.06
-            ]
-          },
-          "residual_note": "Visible bare eye in diagnostic z-buffer vs prior manual art visible extent; not final drawn outline or full IoU.",
+          "footprint_coverage": 0.9999999999999986,
+          "envelope_triangles": 1527,
+          "overlap_pairs": 4035,
+          "nonpositive_clearance_pairs": 0,
+          "min_depth_clearance_mm": 0.1762820513,
+          "depth_seam_count": 2,
+          "depth_seam_max_px": 1.3234563779,
+          "depth_seam_max_mm": 0.4241847365064102,
           "overlay_occlusion": {
             "front": {
-              "lash_ink_pixels": 19144,
-              "hidden": 1161,
-              "percent": 6.06,
-              "lash_physical_percent": 1.43,
+              "lash_ink_pixels": 20650,
+              "hidden": 0,
+              "percent": 0,
+              "lash_physical_percent": 0,
               "lid_ink_hidden_percent": 0,
-              "lid_physical_percent": 0.87
+              "lid_physical_percent": 0
             },
             "right": {
-              "lash_ink_pixels": 11685,
-              "hidden": 1051,
-              "percent": 8.99,
-              "lash_physical_percent": 3.18,
+              "lash_ink_pixels": 12605,
+              "hidden": 3,
+              "percent": 0.02380007933359778,
+              "lash_physical_percent": 0.23261694058154236,
               "lid_ink_hidden_percent": 0,
-              "lid_physical_percent": 2.07
+              "lid_physical_percent": 0.41976432508976885
             },
             "oblique45": {
-              "lash_ink_pixels": 21642,
-              "hidden": 1480,
-              "percent": 6.84,
-              "lash_physical_percent": 1.83,
+              "lash_ink_pixels": 23483,
+              "hidden": 0,
+              "percent": 0,
+              "lash_physical_percent": 0,
               "lid_ink_hidden_percent": 0,
-              "lid_physical_percent": 1.15
+              "lid_physical_percent": 0
             }
           },
-          "verification_note": "Occlusion of individually projected overlay compared with original/new support and eye z-buffer at 5x, not proof of complete triangle-triangle intersection or tangent continuity. Control-point burial alone is not complete proof. Geometry outside modified transient patch untouched; no formal production artifact."
+          "visual_review": "Old detached outer lash pigment remains; temporary skin color/UV discontinuity and unnatural thick side lash visible; not natural enough. Exact front-plane clearance not proof of all spatial contact. New side eye dimensions/residual, continuous tangent, topology, complete 3D intersections, rig and formal Blender GUI not verified."
         },
         "comparison": {
-          "path": "/3DModel/comparison.next.png",
-          "file_id": "id:ev9iJqBp2lAAAAAAAAADJg",
-          "bytes": 1241625,
-          "sha256": "9f691734f5f5283208591860ecfd12c52550268e4cbb4f2a5537b00b5168b3c4",
-          "dropbox_content_hash": "2e19ceac789937e18bf751c21079bc3202400e1db05a0d4095a4a0122ac956e8",
-          "upload_completed": true,
-          "remote_metadata_size_matches": true,
-          "remote_content_hash_matches": true,
-          "remote_bytes_retrieved": false,
-          "remote_sha256_verified": false,
-          "status": "single pending comparison, preserve previous fixed comparison; no deletion or move",
-          "content": "front/profile/45-degree whole face, close-up, physical overlay view and horizontal/vertical sections"
+          "local_filename": "r00_comparison.png",
+          "bytes": 653217,
+          "sha256": "c8724a63787ab6863e96b2e6802bcd006f10122bac9eb3c1f971b0b82ea669a5",
+          "content": "Original art, original GLB, diagnostic temporary graphics and solid with overlays off, closeups and physical overlay views front/right/45 degrees",
+          "chat_presented": true,
+          "remote_saved": false,
+          "blocker": "Existing /3DModel/comparison.next.png belongs to prior R00 test. Dropbox tool has no safe overwrite; fixed and pending files retained per AGENTS, no new numbered or temporary remote file, no unauthorized delete/move. Existing local prior image SHA verified; current remote bytes not retrieved."
         },
         "formal_pass": false
       }
