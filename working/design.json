@@ -15314,6 +15314,203 @@
         "decision": "Texture-only adjustment does not resolve severe profile disparity. Profile 5268/6550 target iris samples not visible; 2964 lack carrier projection, 2304 occluded; target white 2606/8728 absent/occluded. One-view iris vs opposite white conflicts significant. Front iris IoU slight improvement, profile remains 2.37%; no adoption, retain earlier texture as diagnostic. Do not repeat texture fitting or arbitrary small depth tweaks. Need coherent target-specific carrier depth/curvature design accounting for actual iris/white correspondence, natural appearance over contradictory sizes, with full head and original cheek/skin protected, prior closed contact/rim hiding checked again. Formal rev18 protection and specification conflict still unresolved; no formal implementation or subsequent lid/lash acceptance. Actual Blender GUI, UV/rig/motion and UE5 not tested.",
         "formal_pass": false,
         "model_changed": false
+      },
+      "coherent_depth_trial": {
+        "date": "2026-12-09 JST",
+        "status": "GLOBAL_CURVATURE_TRADEOFF_MEASURED_NOT_ADOPTED",
+        "scope": "Isolated static design trial, reference method confirmed by user. Original skin, sparse return, opposite eye, fixed old formal rev18 wire, original diagnostic texture and UV unchanged. No source geometry or texture altered, no reference data transfer, no formal production. Input original/rev33/reference/front/side SHA256 checked before and after and match previous records; closed carrier 7080346a5f4f3090cb52886188511b4161bf440537c503c1fcf111aec1b37cba, faces 0c8e33217796be836bf2fdee323b8d80938a851ae2660ffb7f8f6e8b9d1d504e, sparse return 025111aa893d95869b346b715b408ec665769d04689c6ce372de06117bb583be, raw RGB 794dea61358caff3b2ff3cd8b1995d37fe26bfd3e5c0a6271cd48d38155d4dc0 all verified.",
+        "construction": {
+          "method": "Coherent low-order depth field on previous closed carrier. No separate vertex edits, no new triangles, no change to front projected coordinates or outer 28 vertices. Base q is closed_carrier_contact. Float64 NumPy r=np.r_[0,np.repeat([.2,.4,.6,.8,1,1.05],28)]; x=(q[:,0]-1167.8)/40; y=(q[:,1]-439.3)/35; taper=(1-(r/1.05)**2)**2; taper[-28:]=0; B=np.column_stack([np.ones(len(r)),x,y,x*x,x*y,y*y])*taper[:,None]; v=q.copy(); v[:,2]+=B@np.asarray(params). Keep existing indices/UV. Both coefficient sets independently reconstructed and SHA matched. The analytic radial field has zero value and derivative at outer radius; discrete face angle tested separately.",
+          "vertices": 169,
+          "triangles": 308,
+          "optimizer": "3x fixed orthographic raster, original skin plus sparse support; eye depth > D+.02 art px. Same manual eye/iris trace as iris_balance_diagnostic. Fixed iris rad<=1 using prior texture definition. Per view A=(eye_missing+sum((1+distance_transform_edt(~M)/s/7)*eye_excess))/M.sum(); B=(iris_missing+.8*white_covered)/iris_target; val=.55*A+.45*B. Base weighted objective .45*front+.55*side plus .001*sum((k/6)**2)+.01*max(0,max_adjacent_normal_angle-15)**2+.02*max(0,max_depth_displacement_px-12.48)**2. Second uses 1.1*front+.55*side and adds 8*max(0,(front_excess-before_excess)/M.sum())**2+1.8*max(0,front_iris_excess/iris_target-.045)**2. Powell bounds [(-3,14),(-12,12),(-15,5),(-12,12),(-12,12),(-12,12)], xtol .12, ftol .002, maxiter 5/7. Penalties are soft, not proof of hard constraints."
+        },
+        "baseline": {
+          "front": {
+            "eye_missing": 4844,
+            "eye_excess": 12575,
+            "eye_iou": 0.6821118329805095,
+            "iris_missing": 1774,
+            "iris_excess": 1070,
+            "iris_iou": 0.9107904642409034,
+            "white_covered": 897,
+            "iris_absent": 0,
+            "iris_occluded": 1397
+          },
+          "side": {
+            "eye_missing": 7876,
+            "eye_excess": 6810,
+            "eye_iou": 0.3351140890981528,
+            "iris_missing": 6239,
+            "iris_excess": 8933,
+            "iris_iou": 0.020086546534909256,
+            "white_covered": 5251,
+            "iris_absent": 2964,
+            "iris_occluded": 2306
+          },
+          "note": "Same 5x crops/trace as previous, depth threshold .02 art px; small differences from previous composited owner metrics. Compare within this run."
+        },
+        "trials": [
+          {
+            "name": "side-priority",
+            "params": [
+              11.903961202751528,
+              -4.782294544397351,
+              4.947249732506582,
+              10.685699283751822,
+              -0.39639664673635355,
+              5.2874353114714
+            ],
+            "evals": 368,
+            "optimizer_success": false,
+            "positions_sha": "20198de6029270c4ea08c734530eed7bb69ce2b5bcaf9fca24d0e86b8e4e8f1c",
+            "max_depth_change_mm": 4.034416408531427,
+            "max_normal_angle_deg": 15.258298003204544,
+            "min_area_mm2": 0.5285703858672025,
+            "front": {
+              "eye_missing": 1923,
+              "eye_excess": 21966,
+              "eye_iou": 0.6278218330814651,
+              "iris_missing": 425,
+              "iris_excess": 8138,
+              "iris_iou": 0.7801427544418199,
+              "white_covered": 925,
+              "iris_absent": 0,
+              "iris_occluded": 0
+            },
+            "side": {
+              "eye_missing": 2084,
+              "eye_excess": 7306,
+              "eye_iou": 0.5842189160467588,
+              "iris_missing": 737,
+              "iris_excess": 5809,
+              "iris_iou": 0.47034549720851204,
+              "white_covered": 4190,
+              "iris_absent": 438,
+              "iris_occluded": 289
+            },
+            "contact": {
+              "segments": 408,
+              "components": 1,
+              "closed": 1,
+              "endpoints": 0,
+              "parts": {
+                "1": 297,
+                "2": 64,
+                "5": 47
+              }
+            },
+            "decision": "Reject: frontal eye exposed above old lash region and excessive visible area; pronounced bulge; optimizer did not converge."
+          },
+          {
+            "name": "front-protection-weighted",
+            "params": [
+              4.763860654112139,
+              -11.91778284232666,
+              -3.4972080679163744,
+              -2.750083078436451,
+              -9.943783501544727,
+              0.21428827224055913
+            ],
+            "evals": 209,
+            "optimizer_success": true,
+            "positions_sha": "868f693499a448e1ba93afc843f7753de638d54036916d688a26de3969ec2d53",
+            "max_depth_change_mm": 2.0796162714469655,
+            "max_normal_angle_deg": 15.290851926140114,
+            "min_area_mm2": 0.5669929469275864,
+            "front": {
+              "eye_missing": 2988,
+              "eye_excess": 12600,
+              "eye_iou": 0.7156564090403312,
+              "iris_missing": 683,
+              "iris_excess": 2021,
+              "iris_iou": 0.9176388169717645,
+              "white_covered": 905,
+              "iris_absent": 0,
+              "iris_occluded": 286
+            },
+            "side": {
+              "eye_missing": 7085,
+              "eye_excess": 6506,
+              "eye_iou": 0.3761017260374587,
+              "iris_missing": 5884,
+              "iris_excess": 5674,
+              "iris_iou": 0.05448298429319372,
+              "white_covered": 3883,
+              "iris_absent": 2964,
+              "iris_occluded": 2103
+            },
+            "contact": {
+              "segments": 381,
+              "components": 1,
+              "closed": 1,
+              "endpoints": 0,
+              "parts": {
+                "1": 220,
+                "2": 109,
+                "5": 52
+              }
+            },
+            "decision": "Not adopted: improved both IoUs, but profile iris still grossly insufficient, depth section has visible inflection, frontal excess slightly increased; smoothness limit soft and exceeded 15deg."
+          }
+        ],
+        "validation": {
+          "method": "5x CPU depth projection and unchanged analytic iris mask; 4-view boundary sample clearance .1mm, nonparallel triangle-plane segment graph merge1e-5 art px, strict noncoplanar body intersection. Single-valued front depth graph, unchanged projected mesh connectivity. Original textured skin and opposite eye read-only, original vs each test 2x head CPU raster; cheek diagnostic row>=480; outside eye/return/original eye bbox+1mm; no hair/full scene/Blender or motion. Both trials:",
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "eye_rim_hidden": [
+            252,
+            252,
+            252,
+            252
+          ],
+          "components": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "body_cross": 0,
+          "skin_changes": 0,
+          "cheek_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_eye_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "protected_body_newly_occluded": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "images": {
+          "balanced": "2997888258d9aabda948d292543fc7bfe45161d22e666b30a7dde5fa208a8fa7",
+          "balanced_face": "f530d07cea4c5234430aacea823620b10525ea2cc5da0ed132f6b10aa54b017a",
+          "side_priority": "54194abbe6609830d8e9b24ef104036651c84e465440a765545102393da01601",
+          "side_priority_face": "70d8f5ff46d8545fb49a8b1a84c5450454ec15fd96697b6ae2f2de2b66ae5a1a",
+          "storage": "Temporary diagnostic images; balanced pair shown inline; fixed Dropbox unchanged."
+        },
+        "decision": "Keep original closed_carrier_contact candidate as checkpoint, both new variants unadopted. Large improvement of profile is possible under a coherent depth field with closed contact, but excessive frontal exposure results; front-protection weighted alternative limited. Neither test proves incompatibility of all possible 3D designs. Do not repeat coefficient optimization with only different weights, or modify cheek, or cover defects with textures. Establish physically permissible depth envelope from actual front skin occlusion, distinguish intended upper lash overlay and exposed skin, and jointly constrain carrier and consistent iris/white surface correspondence; retain old formal rim unchanged pending explicit specification reconciliation. No formal modeling or subsequent part acceptance.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
