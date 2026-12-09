@@ -117,11 +117,10 @@
               "date": "2026-12-09 JST",
               "current_model_bytes": 117608464,
               "current_model_sha256_verified": true,
-              "original_and_art_sha256_verified": true,
-              "source_model_sha256_verified_after_trial": true,
-              "utf8_source_rerun_this_turn": false,
+              "original_model_sha256_verified": true,
               "geometry_changed": false,
-              "gate": "Existing restored GLB matched exact target SHA; original and registered front/right art matched; no redundant restoration."
+              "utf8_source_rerun_this_turn": false,
+              "gate": "Existing rev33 and original matched SHA-256; reference gate failed before design."
             }
           }
         }
@@ -426,12 +425,12 @@
       ],
       "current": {
         "id": "R00",
-        "status": "REFERENCE_ACCESS_ROUTE_VERIFIED_CURRENT_CHAT_SHEET_ARCHITECTURE_REJECTED",
+        "status": "REFERENCE_ACCESS_BLOCKED_SHEET_ARCHITECTURE_RESET",
         "first_work": "First verify actual reference GLB with reference_access in each chat. Inspect untextured actual node440/442 and design separate low-density broad blank curved plates from gross structure; do not use rejected strip geometry or its placement as baseline. Only then assess placement and alpha drawing in the whole R00 assembly. No formal modeling.",
         "formal_pass": false,
         "model_changed": false,
         "blockers": [
-          "Independent reference retrieval in a different chat not yet demonstrated.",
+          "Exact library ID materialize failed in current conversation: File is not visible in the requested files surface. Filename search returned 0 and current Project listing did not include the reference. Prior successful retrieval remains recorded; not proof of deletion from Library.",
           "New blank plate layout and actual 3D feasibility not yet verified.",
           "Prior rejected diagnostic comparison not remotely saved; old fixed files unchanged; no duplicate remote files.",
           "Formal GUI and stage01 gates incomplete."
@@ -449,7 +448,7 @@
         "library_file_id": "libfile_e2072965895c8191b0d965286e274e19",
         "bytes": 57767472,
         "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
-        "status": "LIBRARY_ID_RAW_FILE_RETRIEVAL_VERIFIED_CURRENT_CHAT_ONLY",
+        "status": "LIBRARY_ID_PREVIOUSLY_VERIFIED_CURRENT_CONVERSATION_NOT_VISIBLE",
         "retrieval": {
           "tool": "files__materialize",
           "args": {
@@ -479,7 +478,17 @@
           "sha256_match": true,
           "other_chat_independent_retrieval_verified": false,
           "project_shared_file_registration_verified": false,
-          "previous_chat_reference_missing": true
+          "previous_chat_reference_missing": true,
+          "latest_attempt": {
+            "date": "2026-12-09 JST",
+            "direct_id_raw_file_success": false,
+            "error": "File is not visible in the requested files surface.",
+            "filename_search_results": 0,
+            "project_file_listing_contains_reference": false,
+            "local_file_with_expected_size_found": false,
+            "reference_sha256_verified_this_attempt": false,
+            "prior_success_retained": true
+          }
         }
       },
       "sheet_contract": {
