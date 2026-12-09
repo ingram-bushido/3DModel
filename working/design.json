@@ -12750,7 +12750,214 @@
         "trial": "c17fdba5413c4bd8a60db125d1e7ddc8a74c40382cc40e075e678af62798aef7",
         "storage": "temporary; chat images; fixed Dropbox rev33 comparison unchanged"
       },
-      "next": "First single work unit: right-eye skin support/opening design reset, preserve protected body0 and accepted rev18 formal loop20; identify local replaceable upper/outer support faces from current primitive5 especially 814/815 and neighboring region, distinguish support from lash graphics; define aperture vs opaque carrier underlap in actual three-dimensional cross sections, verify skin support with no lash concealment. Design carrier with smooth complete outer envelope rather than a clipped frontal polygon and allow legitimate aperture occlusion. After skin support geometry verified, one independent eye carrier then one alpha-mask lash carrier, no simultaneous production or new tips. Existing model rev33 remains diagnostic, not a frozen eye shape. GUI formal editing unavailable in this environment. No formal approval."
+      "next": "First single work unit: right-eye skin support/opening design reset, preserve protected body0 and accepted rev18 formal loop20; identify local replaceable upper/outer support faces from current primitive5 especially 814/815 and neighboring region, distinguish support from lash graphics; define aperture vs opaque carrier underlap in actual three-dimensional cross sections, verify skin support with no lash concealment. Design carrier with smooth complete outer envelope rather than a clipped frontal polygon and allow legitimate aperture occlusion. After skin support geometry verified, one independent eye carrier then one alpha-mask lash carrier, no simultaneous production or new tips. Existing model rev33 remains diagnostic, not a frozen eye shape. GUI formal editing unavailable in this environment. No formal approval.",
+      "support_opening_preflight": {
+        "date": "2026-12-09 JST",
+        "scope": "Right eye skin support/opening only; actual reference GLB and restored rev33 read, source data not transferred to new geometry. Formal rev18 adopted loop untouched; provisional physical aperture is a feasibility study, not formal reinterpretation or adoption.",
+        "input": {
+          "reference_sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+          "original_sha256": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "front_sha256": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side_sha256": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "restore_source_bytes": 20418,
+          "restore_source_sha256": "7de5f47944603b73993e1c8a0afbccc7079abba63f828806fc81d52b87f36f8b",
+          "restoration_executed": true,
+          "restored_bytes": 117608464,
+          "restored_sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "all_source_hashes_post_match": true
+        },
+        "actual_occlusion": {
+          "method": "CPU unlit pixel-center depth raster of saved pose, no formal Blender renderer. Reference negative X eye node401 alone vs face node470 + opaque eye, omit separate lash/lid from counts; own crop 4x and normalized width. Current node80 alone vs skin 69/0..5 plus closure82, exclude old free lash6/7 and opposite eye from cropped diagnostic; fixed 3120px/m 5x crop front [1095,405,1220,480], profile [1345,405,1435,480]. For current opaque diagnostic ignore eye alpha entirely; for alpha compare nearest clamped texture sample and saved cutoff. Compare within each model, not absolute pixel counts between models.",
+          "reference_front": {
+            "carrier_pixels": 102807,
+            "face_visible_eye": 40840,
+            "face_occluded": 61967,
+            "occluded_fraction": 0.6027507854523525
+          },
+          "reference_side": {
+            "carrier_pixels": 45144,
+            "face_visible_eye": 15918,
+            "face_occluded": 29226,
+            "occluded_fraction": 0.6473950026581605
+          },
+          "current_front": {
+            "carrier_pixels": 53042,
+            "opaque_visible": 53042,
+            "alpha_visible": 42183,
+            "skin_occluded": 0,
+            "alpha_removed": 10859,
+            "target": 42221,
+            "opaque_missing": 4,
+            "opaque_excess": 10825
+          },
+          "current_side": {
+            "carrier_pixels": 13810,
+            "opaque_visible": 13810,
+            "alpha_visible": 11609,
+            "skin_occluded": 0,
+            "alpha_removed": 2201,
+            "target": 15278,
+            "opaque_missing": 1837,
+            "opaque_excess": 369
+          },
+          "conclusion": "Reference actual face physically masks a larger opaque eye carrier. Current cutout eye has no carrier pixels masked by the tested skin in either view; its visible outline depends on transparency. Reference occlusion ratios are observations, not imposed target percentages. Build real skin aperture and sufficiently large opaque carrier; do not reproduce alpha-cut outline."
+        },
+        "topology": {
+          "current_combined": "node69 primitives1/2/5",
+          "triangles": 3218,
+          "source_and_current_vertex_positions_exact_match": true,
+          "source_and_current_raw_boundaries": {
+            "inner_vertices": 160,
+            "inner_source_ids": [
+              0,
+              159
+            ],
+            "outer_vertices": 30,
+            "outer_source_ids": [
+              1840,
+              1869
+            ],
+            "outer_all_match_body_primitive0_positions_within_m": 0.000001,
+            "nonmanifold_edges": 0
+          },
+          "formal_loop_source": "muse-work ac77a47 working/muse_result.json saved_geometry, 20v/20e; Blender X,Y,Z -> glTF X,Z,-Y, same fixed registration; actual BLEND unchanged. Read stored coordinates, not new BLEND audit.",
+          "formal_front_area_px2": 2161.495128977081,
+          "old_inner_front_area_px2": 1823.8938864594454,
+          "formal_outside_original_outer_front_px2": 54.00889626026474,
+          "outside_fraction": 0.02498682302644107,
+          "formal_vertices_outside_outer": [
+            {
+              "saved_index": 2,
+              "distance_px": 8.558
+            },
+            {
+              "saved_index": 3,
+              "distance_px": 2.27
+            },
+            {
+              "saved_index": 11,
+              "distance_px": 2.129
+            }
+          ],
+          "visible_art_trace_area_px2": 1681,
+          "visible_art_trace_outside_outer_px2": 0,
+          "visible_art_trace_min_outer_margin_px": 6.488295482883756,
+          "visible_art_trace_outside_formal_loop_px2": 14.298292486995736,
+          "conclusion": "Formal saved opening and visible artwork white+iris outline are different. Formal loop does not fit entirely inside fixed outer boundary in front projection. A simple front-heightfield annulus with formal loop as hole cannot meet nested-loop condition; 3D overhang not proved globally impossible. Preserve formal accepted loop without moving/reclassifying it. Need reconcile its role with physical aperture design before adoption."
+        },
+        "fixed_formal_loop_trials": {
+          "selection": "Union of old hole and formal rim front projections +1mm (3.12px), 1997 existing faces selected; 1221 unchanged; fixed cut boundary 147v including body seam vertices. Trial only.",
+          "annulus": {
+            "vertices": 187,
+            "triangles": 207,
+            "retained_support_noncoplanar_crossings": 18,
+            "body_crossings": 0,
+            "self_crossings": 3,
+            "seam_acute_angle_median_deg": 63.64528769
+          },
+          "source_topology_differential": {
+            "formal_control_points_exact": true,
+            "retained_geometry_displacement_mm": 0,
+            "max_displacement_mm": 9.672624927096415,
+            "selected_triangles": 1997,
+            "normal_deviation_gt90_count": 674,
+            "self_crossings": 76,
+            "retained_crossings": 0,
+            "body_crossings": 0
+          },
+          "adopted": false
+        },
+        "provisional_physical_aperture": {
+          "scope": "Separate design diagnostic using recorded visible white+iris front trace, not the adopted formal loop; no reclassification of rev18. Provisional aperture derived from target art, no reference geometry copied. Skin-only, omit obsolete eye80/closure82/lash6/7 from trial view, no material edit.",
+          "local_selection": {
+            "margin_mm": 1,
+            "selected_faces": 1647,
+            "retained_faces": 1571,
+            "outer_cut_vertices": 155,
+            "body_seam_vertices_in_cut": 0,
+            "outer_margin_px": 3.132147668348441,
+            "projected_region_overlaps_retained_px2": 0,
+            "source_retained_seam_normal_z_min": 0.31253225
+          },
+          "cut_fill": {
+            "method": "Clip source triangles with visible trace polygon in front projection, keep exact affine depth on source faces; fill only old-hole area outside new trace using thin-plate source inner boundary interpolation, boundary depth exact; no source positions moved.",
+            "unaffected_faces": 2643,
+            "clipped_source_faces": 165,
+            "removed_source_faces": 410,
+            "clipped_new_faces": 263,
+            "fill_faces": 82,
+            "new_vertices": 186,
+            "total_patch_triangles": 2988,
+            "fill_area_px2": 402.02033497087837,
+            "position_weld_diagnostic_boundary_loops": [
+              30,
+              186
+            ],
+            "nonmanifold_edges": 0,
+            "projected_gap_px2": 0,
+            "projected_excess_px2": 0,
+            "new_noncoplanar_interior_crossings_with_retained_support": 0,
+            "new_body_crossings": 0,
+            "new_opposite_face_crossings": 0,
+            "new_self_crossings": 0,
+            "min_new_triangle_area_mm2": 0.000022307901311359015,
+            "fill_contact_edges": 76,
+            "fill_contact_normal_angle_median_deg": 20.5835172,
+            "fill_contact_normal_angle_max_deg": 120.770439,
+            "fill_contact_gt90": 19,
+            "reason": "Old inner wall contains almost side-facing normals at nasal edge; direct patch completion creates sharp fold."
+          },
+          "outside_tangent_fit": {
+            "method": "Use healthy retained 155-edge cut seam, provisional 20-edge art-derived hole; planar constrained annulus, tangent-plane interior guard points, exact outer positions, gradient-jump least squares with soft seam derivative constraints. Isolated design only.",
+            "first_min_bend": {
+              "vertices": 353,
+              "triangles": 531,
+              "nonmanifold_edges": 0,
+              "boundary_loops": [
+                155,
+                20
+              ],
+              "projected_symmetric_difference_px2": 0,
+              "body_retained_opposite_self_noncoplanar_crossings": 0,
+              "seam_angle_median_deg": 5.4064214,
+              "seam_angle_max_deg": 63.3712449,
+              "internal_angle_median_deg": 1.54335752,
+              "internal_angle_max_deg": 108.704476,
+              "internal_gt90": 1
+            },
+            "split_fixed_chords": {
+              "split_chords": 43,
+              "vertices": 396,
+              "triangles": 617,
+              "seam_max_deg": 69.356691,
+              "internal_max_deg": 101.279669,
+              "internal_gt90": 2,
+              "body_retained_opposite_self_noncoplanar_crossings": 0
+            },
+            "minimax": {
+              "min_component_gradient_jump": 1.4304955068655545,
+              "constrained_least_squares_converged": false,
+              "LP_fallback": true,
+              "internal_angle_max_deg": 80.87667352,
+              "seam_angle_max_deg": 116.78995185,
+              "aperture_depth_min_px": 1347.1046143138187,
+              "aperture_depth_max_px": 1393.6213428611532,
+              "body_retained_opposite_self_noncoplanar_crossings": 0
+            },
+            "adopted": false,
+            "reason": "No simultaneous seam and interior smoothness result. Fixed cut boundary is only a preliminary interface; do not keep generating or smoothing unvalidated fill."
+          },
+          "adopted": false
+        },
+        "images": {
+          "structure_comparison_sha256": "eee5736da39ff715b46c18a617dbf485abf3312888e3dedb8f710a0ef98262ab",
+          "opening_layout_sha256": "d9793ba9b0d81c338dc0d0079395a87a2587bb60a9cfb65c3552d6dbb3232b27",
+          "physical_aperture_sha256": "7f56b7d1bfb66aa5d2240625d2a6e659a4a3eff330f55fbfafeb03fbf1ccbf69",
+          "storage": "Temporary diagnostics directly displayed in chat; Dropbox fixed rev33 images unchanged."
+        },
+        "limitations": "No actual production model changed. Numerical crossing tests detect strict noncoplanar interior triangle/segment intersections; coplanar/contact and full engine behavior not verified. Reference full shading/blend approximated in diagnostic, no rig/motion evaluation. Formal rev18 opening untouched; role relative to physically occluding new skin not resolved. GUI unavailable; no formal edits, no accepted geometry.",
+        "next": "One work unit: use exact preserved source seam and actual reference-style aperture architecture to define a natural eyelid cross-section and a physical opening separate from alpha. Before meshing, reconcile formal rev18 loop with provisional actual skin aperture; retain its stored shape and do not silently redefine it. The old vertical wall is not a fixed support interface. Inspect source healthy cut seam normals/curvature at temporal/nasal corners; construct a low-density control layout with continuous tangent directions and no fixed-to-fixed artificial chords or old inner wall. Check actual physical open region, local retained/skin/body geometry, no unintended contacts or new folds, side and oblique geometry, then independent larger opaque eye carrier in a separate subsequent work unit. No repeats of old lashes, free-form silhouette trials, or unbounded numerical smoothing. No production Python modeling."
+      }
     }
   },
   "codex_blender_handoff_dimensions": {
