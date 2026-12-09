@@ -14665,6 +14665,171 @@
         "decision": "Static original-skin reference-style assembly contact closure and outer rim hiding established. Retain as best design candidate, not adopted model. Do not repeat support depth/density trials or global placement fitting. Formal rev18 wire remains spatially distinct and unintegrated; no arbitrary bridge, no cheek alteration. Need explicitly reconcile prior adopted opening constraint with new reference method before formal implementation. Formal GUI, intended/unintended contact, weld, texture, rig, dynamic closure, UE5, existing four closure crossing pairs still unresolved.",
         "formal_pass": false,
         "model_changed": false
+      },
+      "rim_reconciliation": {
+        "date": "2026-12-09 JST",
+        "status": "ALTERNATIVE_CONTACT_BASED_CONTROL_RING_VERIFIED_NOT_ADOPTED",
+        "scope": "Separate design proposal on unchanged original skin, sparse internal return and closed carrier. No formal rim geometry or role change. No new mesh or production GLB.",
+        "inputs_pre_post_sha_match": true,
+        "carrier_sha256": "7080346a5f4f3090cb52886188511b4161bf440537c503c1fcf111aec1b37cba",
+        "carrier_indices_sha256": "0c8e33217796be836bf2fdee323b8d80938a851ae2660ffb7f8f6e8b9d1d504e",
+        "formal_source": "ac77a47:working/muse_result.json saved_geometry; exact order [2,3,1,0,4,5,6,7,8,9,10,19,18,17,16,15,14,13,12,11]",
+        "method": "Reconstruct unchanged closed carrier and sparse return. Compute nonparallel triangle-plane intersection segments as in closed_carrier_contact, merge endpoints at 1e-5 artwork px, order degree-2 graph from min X around 370-node loop; reverse if first branch mean Y less than second (Y down). Split at max X. On each of two branches interpolate actual contact arc length using cumulative normalized 3D arc fractions of corresponding ten formal rim edges. Keep new 20 anchors as independent design points, not a physical straight-edged opening or direct replacement. Actual continuous contact remains master curve.",
+        "contact_length_mm": 62.95780444711511,
+        "contact_nodes": 370,
+        "closed_loops": 1,
+        "anchor_count": 20,
+        "anchors_art": [
+          [
+            1130.2180633603318,
+            430.98769029772046,
+            1372.985972181137
+          ],
+          [
+            1133.7310942613772,
+            438.9653394014753,
+            1371.9169289323195
+          ],
+          [
+            1141.2245359257245,
+            450.921141364688,
+            1370.8754113038203
+          ],
+          [
+            1149.6268435556224,
+            458.2877853933831,
+            1371.5978997633151
+          ],
+          [
+            1158.9358106315851,
+            463.5901517068618,
+            1373.2179259783986
+          ],
+          [
+            1166.5161080983316,
+            465.2470182032193,
+            1375.3851735732642
+          ],
+          [
+            1175.4710710174393,
+            465.60601381202474,
+            1378.1859633280926
+          ],
+          [
+            1184.5005034894818,
+            464.6541933486396,
+            1381.126010788619
+          ],
+          [
+            1195.0653779025047,
+            463.79880391408466,
+            1384.1179164112255
+          ],
+          [
+            1205.1348995096494,
+            455.31681600284423,
+            1389.65626387532
+          ],
+          [
+            1208.2474869614798,
+            446.13021647705085,
+            1393.5221541680316
+          ],
+          [
+            1201.6922632360788,
+            440.81837720517973,
+            1394.0727807637384
+          ],
+          [
+            1194.3648603067304,
+            437.11410282543164,
+            1393.925593580566
+          ],
+          [
+            1185.8143846177832,
+            435.70593428718126,
+            1392.6975005110078
+          ],
+          [
+            1176.6215686683727,
+            434.5381920000648,
+            1390.994067927772
+          ],
+          [
+            1167.902843082781,
+            431.34787111586047,
+            1389.8207114493405
+          ],
+          [
+            1159.7807408477677,
+            430.05048260562506,
+            1387.6660697241857
+          ],
+          [
+            1152.1405949420218,
+            429.81975280654694,
+            1384.827258267863
+          ],
+          [
+            1145.2097620902393,
+            429.29500434327423,
+            1381.980143866968
+          ],
+          [
+            1136.7852060353962,
+            428.82661670305214,
+            1377.7529809107577
+          ]
+        ],
+        "anchors_float64_le_sha256": "bf35e6e6ec0aee3b4f5385416f77a214de8e7693011a816d9c055da5942a1d6d",
+        "anchor_to_contact_max_mm": 3.846939348509974e-14,
+        "corresponding_old_new_distance_mm_min_median_max": [
+          4.570993068206929,
+          6.087944811349579,
+          8.398197240318435
+        ],
+        "old_point_to_contact_mm_min_median_max": [
+          3.390892428843267,
+          4.644243564903473,
+          8.398197240318435
+        ],
+        "chord_sample_to_contact_p95_max_mm": [
+          0.30828645342977967,
+          0.452051446419381
+        ],
+        "contact_node_to_chord_p95_max_mm": [
+          0.3570158968883875,
+          0.46605248353376727
+        ],
+        "front_polygons": {
+          "formal_area_px2": 2161.495128977081,
+          "contact_area_px2": 1999.8890792744826,
+          "anchor_area_px2": 1968.1156204913875,
+          "contact_valid": true,
+          "anchor_valid": true
+        },
+        "front_depth_owner": {
+          "method": "5x pixel center CPU orthographic front; filled old formal polygon mask, original skin p0..4 + sparse return + closed carrier, foremost depth owner; no full scene, textures or formal GUI.",
+          "crop": [
+            1095,
+            405,
+            1225,
+            480
+          ],
+          "total": 54089,
+          "protected_body_p0": 1367,
+          "skin_p1": 8473,
+          "skin_p2": 4724,
+          "skin_p3_p4": 0,
+          "return": 253,
+          "eye": 39272,
+          "empty": 0
+        },
+        "interpretation": "Old formal region includes 1367 visible protected-body diagnostic pixels. Forcing that full projected area to be visible eye would occlude or alter protected face in this scene. Not proof all other 3D solutions are impossible. Alternative control anchors lie on actual closed contact without changing original cheek or carrier. Their straight chords depart up to approx 0.47mm; must use actual curve, not pretend 20 straight edges are exact. Candidate appearance still needs target shape/texture/motion verification. Formal rev18 remains protected and its role unchanged. Explicit authorization to supersede old adopted physical-opening specification is required before adopting alternative, or separately establish valid integration retaining it. Do not request already-confirmed reference method again.",
+        "image_sha256": "705d55720d17f64278adbc334ac57203835eb70478271f92ef009fc9a90555d6",
+        "storage": "temporary comparison image shown inline, no new model",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
