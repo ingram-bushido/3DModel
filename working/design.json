@@ -14830,6 +14830,95 @@
         "storage": "temporary comparison image shown inline, no new model",
         "formal_pass": false,
         "model_changed": false
+      },
+      "eye_appearance_diagnostic": {
+        "date": "2026-12-09 JST",
+        "status": "ISOLATED_TEXTURED_APPEARANCE_CHECK_COMPLETE_FORMAL_ADOPTION_PENDING",
+        "scope": "User requested continuation after alternative opening proposal. Interpreted as permission to continue isolated design evaluation, not explicit authorization to retire or alter adopted rev18 physical opening. No formal rule, mesh or source texture changes. No new lid/lash geometry. Original skin texture used as read-only display reference, including old baked dark eye region. No reference or art pixels copied into diagnostic eye texture.",
+        "source_hashes": {
+          "original": "a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da",
+          "rev33": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+          "reference": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+          "front": "381863f5152ba8a7e0983af17758f9829eec321a94984e05c5515d6142b3a4c3",
+          "side": "a0e58b66474b658a63b79f876e2566cb731573d6c7b60496567efc95ffd39cc9",
+          "pre_post_match": true,
+          "carrier": "7080346a5f4f3090cb52886188511b4161bf440537c503c1fcf111aec1b37cba",
+          "carrier_faces": "0c8e33217796be836bf2fdee323b8d80938a851ae2660ffb7f8f6e8b9d1d504e",
+          "return": "025111aa893d95869b346b715b408ec665769d04689c6ce372de06117bb583be"
+        },
+        "uv": {
+          "method": "Planar front coordinate mapping on existing single 169v/308tri carrier, u,v=(art_xy-lo)/(hi-lo), lo=min(art_xy)-1,hi=max(art_xy)+1; no UV seams, positive affine projected coordinates. No production UV unwrap or motion validation.",
+          "lo": [
+            1126.3670105376314,
+            404.3207042701916
+          ],
+          "hi": [
+            1210.9662856022974,
+            475.6681474343995
+          ],
+          "min_area": 0.0008447149898966695,
+          "consistent_sign": true,
+          "sha256_float64_le": "a87ea532fa68c842815761e40514d31884071e8fc8ef412499382802a22f6125"
+        },
+        "diagnostic_texture": {
+          "size": [
+            1024,
+            1024
+          ],
+          "method": "Original procedural color illustration, approximate manually read visible iris range x1145..1191 and y bottom462; top estimated (occluded in art), not exact iris extraction. Let X,Y be artwork coordinates at texture pixel centers over UV lo/hi. B(a,b,t)=a*(1-t[...,None])+b*t[...,None], C(t)=clip(t,0,1). rad=(abs((X-1167.8)/22.8)**2.45+abs((Y-439.3)/23.1)**2.45)**(1/2.45). white=B([193,186,189],[255,248,243],C((Y-426)/22)); iris=B([22,48,82],[198,229,247],C((Y-424)/34)); iris=B(iris,[22,37,62],.82*C((rad-.84)/.16)); pupil=((X-1168.8)/8)**2+((Y-431.8)/14.2)**2; iris=B(iris,[27,62,101],.88*C((1-pupil)*4)); rgb=B(white,iris,C((1.015-rad)*35)); highlight=.92*exp(-((X-1165)/1.3)**2-((Y-432)/2.1)**2); rgb=B(rgb,[236,250,255],highlight); tex=uint8(clip(round(rgb),0,255)). All calculations NumPy float64, RGB row-major. Not a final painted texture.",
+          "raw_rgb_sha256": "794dea61358caff3b2ff3cd8b1995d37fe26bfd3e5c0a6271cd48d38155d4dc0",
+          "independent_reconstruction_verified": false
+        },
+        "validation": {
+          "method": "CPU unlit orthographic pixel-center triangle depth and barycentric UV bilinear sampling, original opaque skin nodes69 p0..4 and opposite eye71 p0/1 unchanged. Baseline original eye70 p0/1. Candidate sparse return + closed eye, return uses original source seam UV repeated across rings (diagnostic sampling only, NOT valid final UV), no added lid/lash. 6x eye crops and 2x head. Compare original/candidate depth or RGB difference. No hair, formal lighting, full scene or Blender rendering.",
+          "angles": [
+            0,
+            90,
+            45,
+            -45
+          ],
+          "eye_visible_6x": [
+            71985,
+            20475,
+            66639,
+            32745
+          ],
+          "return_visible_6x": [
+            992,
+            116,
+            369,
+            2219
+          ],
+          "head_diff_2x": [
+            8101,
+            2286,
+            7433,
+            3884
+          ],
+          "cheek_y480_or_below_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_combined_eye_return_bbox_plus_1mm_diff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "skin_vertex_changes": 0,
+          "skin_face_changes": 0,
+          "visual": "Front iris rounded with flattened lower outline, but profile iris leans and visible white area differs from artwork; nasal white also large. Old black lash is original skin drawing and remains rough, not new reference-style lash. Return visible near aperture; skin color continuity not formally accepted. No new geometry and no new intersection test necessary for unchanged design. No final visual approval."
+        },
+        "images": {
+          "eye": "bc14f41ce5dbe09a458b7a734a8fdf118b201b1baffa680f74fbdaa767e4b32e",
+          "head": "0503e584f6bbfffa30e4e71a08bc7aa035acc3dc1845d13f1d203b235f632d85",
+          "storage": "Temporary diagnostics shown inline; fixed Dropbox pair unchanged."
+        },
+        "next": "Retain static closed contact and protected skin. Use textured appearance evidence to distinguish actual profile/white exposure and iris drawing differences; avoid further small geometry tweaks or treating texture as a fix for support defects. Old rev18 official opening remains protected; isolated alternative design evaluation does not supersede it. Formal specification reconciliation remains required before formal implementation and independent lid/lash production. No repeated method confirmation or unsupported acceptance.",
+        "formal_pass": false,
+        "model_changed": false
       }
     }
   },
