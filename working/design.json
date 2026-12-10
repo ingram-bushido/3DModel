@@ -122,8 +122,8 @@
               "original_front_right_art_sha256_verified": true,
               "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
-              "utf8_source_rerun_this_turn": false,
-              "gate": "Original/rev33/reference/front/right art and p3_integrated_audit.py/p3_rim.py/p3_corner.py/previous comparison exact SHA checked. Exact adopted A board and art hashes reconstructed, source hashes and previous script hashes rechecked unchanged after main audit. No restoration needed. Detached-node test only diagnostic render list, no scene or source write."
+              "utf8_source_rerun_this_turn": true,
+              "gate": "Environment reset, rev33/prior scripts absent. Source model/reference/front/right art/previous comparison exact SHA. Direct library materialize failed visibility; exact private source fetched, previously verified lossless LZSS decoded20418 bytes exact SHA, restore output117608464 bytes exact SHA. Source/rev33/reference/art hashes unchanged after. Static board arrays not reconstructed in isolated skin closure work."
             }
           },
           "transfer_repair": {
@@ -432,21 +432,21 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "SAVED_GAZE_COMPATIBLE_CLOSURE_FUNCTION_MISSING",
+        "status": "FACE_INTEGRATED_CLOSURE_PROJECTED_FEASIBLE_SELF_CROSSING_REJECTED_IRIS_PENDING",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "P3 one bounded closure feasibility design: use actual source upper/lower rim and existing authored detached closed-key evidence in read-only diagnostic arrays to establish minimum continuous face-integrated eyelid closure motion domain (no independent fourth support), while preserving current eye carrier, primitive0/non-target/source data and static A boards. Verify source eye coverage at closed and intermediate states front/right/oblique; separate new diagnostic design from saved animation playback. Only then coordinate board morph binding; no automatic revival of old detached geometry, no source edit, no reference shape/weights direct transfer. No static artwork repetition or R01/Muse before acceptance.",
+        "first_work": "P3 single next diagnostic: determine structural cause of nasal commissure fold on existing integrated patch (rings0..5, x1203.78..1207.56) and one coherent commissure-aware closure deformation preserving original carrier, outer connection, primitive0, UV and static A. No local iteration, no source changes, no fourth part. Verify actual middle/closed mesh self and source eye/body intersections and intended seam separately, not simply coverage. User iris mismatch verified, independent iris texture work explicitly pending after closure/board compatibility; preserve original image and use actual art. No R01/Muse until R00 acceptance.",
         "blockers": [
-          "Actual source scene has 6 detached animated lash/lid nodes; current Blink/Wink_R closed key leaves right eye visible. Diagnostic display of old nodes closes front but leaves side669px, so old part revival not accepted. Face closure function and coordinated plate deformation not established.",
-          "Saved gaze inputs zero sampled board depth deficits at front/right with fixed head pose; no new plate weight binding, full 3D dynamic contacts, Blender/GPU/filtering, head bone animation, left eye or compound motion proof. Final skin quality provisional.",
-          "Latest comparison/code local/chat only, existing fixed/pending Dropbox held; safe overwrite unavailable. Cross-chat reference access unproven."
+          "New diagnostic skin-only closure reaches visible eye0 in 3 views and eye/body crossings0, but69 nonadjacent self-crossing pairs at nasal corner in closed state; candidate rejected. No board motion verified; adjacent-face/continuous/compound motion untested.",
+          "User iris texture discrepancy confirmed: original/rev33 shared image30 differs from original eye artwork; texture not accepted or modified. Final skin quality provisional.",
+          "Formal Blender/GPU/rig/motion unverified. Latest comparison/code local/chat only; Dropbox fixed/pending held, safe overwrite unavailable. Cross-chat reference access unproven."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-10 JST",
-        "input_commit": "cc6cea7fee214644b3815220c9673edc97e3d7c9",
-        "scope": "P3 read-only actual saved animation compatibility audit of retained A on exact fixed B-placement boards; static art tuning closed. No source, board, UV, artwork, skin copy or rig changes. All existing GLB/primary art/prior script hashes verified. No new binding or fabricated animation. Right-eye diagnostic crop only, all source channels evaluated on reachable geometry; left wink inspected from right eye, not full left-eye proof.",
-        "previous_record": "Git cc6cea7fee214644b3815220c9673edc97e3d7c9 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (retained A static construction and rejected outer return).",
+        "input_commit": "95ccab1fc4fe1f0599cd83eb17bc5910e951b782",
+        "scope": "P3 one read-only face-integrated closure feasibility candidate, right eye only; original eye carrier/iris and face/body primitive0 fixed; no revival of detached parts, no new independent skin component. Separate new diagnostic deformation from authored Blink playback. Adopted static A board design preserved in record, not reconstructed or rendered this turn (skin closure isolated). User explicitly flagged iris texture mismatch; actual original artwork and embedded original/rev33 iris inspected independently, no texture edits.",
+        "previous_record": "Git 95ccab1fc4fe1f0599cd83eb17bc5910e951b782 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (actual saved animation audit and retained A).",
         "construction": {
           "geometry": "Recorded P3 formulas retained; 6x5 UV grid, 20 quads per board, 40 triangles each. x=1160+sx(2u-1), lash y=445+58*1.3(v-.5), lid y=425+49*(-.62+v*(1.22-.40*(1-(2u-1)^2))); sx=56/52. z=PCHIP(y)+PCHIP(x-1160)+3.5/4.7; stations in prior record. This is A (base placement). B applies one common affine depth change to both whole boards; see global_placement. No per-face or independent vertex optimization.",
           "quad_indices": "Exact previous triangle array recovered: concatenate Q[:,[0,1,2]] then Q[:,[0,2,3]], not interleaved per quad. A SHA720aef68e4b5ec7f929e0a88aadc24081bd194ae29ee2b4e5b56c0cbad89d0fc, B SHAe801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179. Both verified independently. Same geometry formula and UV, no shape change.",
@@ -681,246 +681,186 @@
           }
         },
         "measurements": {
-          "board_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
-          "art_sha256": "bd785360ac60bf62c7605597c8715e88c4497aa481cd4e41c69ba325207d71d7",
+          "retained_board_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
+          "retained_art_sha256": "bd785360ac60bf62c7605597c8715e88c4497aa481cd4e41c69ba325207d71d7",
+          "board_note": "Historical hashes only this turn: isolated skin test, exact board arrays not reconstructed, static disposition unchanged.",
           "source_hashes_unchanged": true,
-          "actual_animation_count": 6,
-          "skin_joints": 67,
-          "source_binding": {
-            "head_joint_index": 39,
-            "head_node": 43,
-            "neck_joint_index": 38,
-            "eye_joints": [
-              65,
-              66
+          "source_patch": {
+            "node": 69,
+            "primitives": [
+              1,
+              2
             ],
-            "eye_nodes": [
-              74,
-              75
-            ],
-            "source_eye_carrier_and_iris": "100% mixamorig:Head weights; all32 eye POSITION morphs move iris; carrier deltas zero",
-            "face_right_roi": "node69 primitive0 2631 vertices in registered XY x1104..1216 y390..485; Neck and Head weights, max transformed individual target delta 1.5286493751586316 mm; p1/p2 each1857 ROI vertices with max .8988463560014069mm",
-            "iris_right_max_delta_mm": 3.1426989196856994,
-            "old_detached_lash_and_lids": "nodes72/73/76..79 each 100% Head, targets Blink/BlinkMid/OpenContour; none reachable from default scene root0; animation channels present but cannot render these nodes in current scene. Node69 OpenContour_R/L default[1,1], closed key [0,0] Blink, [0,1] Wink_R, [1,0] Wink_L. No bone animation channel."
+            "shared_vertices": 1870,
+            "triangles": 3550,
+            "inner_boundary_vertices": 160,
+            "outer_boundary_vertices": 30,
+            "source_outer_boundary_exact_match_to_primitive0": true,
+            "ring_layout": "11*160 ring vertices plus110 transition vertices; actual inner boundary indices0..159, outer1840..1869. Upper arc 0..80; lower arc [0,159,158,...,80]. Pair corresponding points on two arcs. Registered right-eye opening bounds [1131.26638703,430.58958459,1365.84887504] to [1204.82684624,466.22410982,1390.21592149]."
           },
-          "method": "Actual source posed default and linear morph displacement transformed by per-vertex weighted joint world*inverseBind matrices; all 6 clips LINEAR weights only; evaluate every distinct authored time and adjacent midpoint, clamp interpolation at endpoint. Source visible eye ID700/701, actual source positions/UV, existing verified harmonic skin copies, fixed board arrays and artwork. CPU nearest MASK/constant linear-light BLEND, right crop408x252, registered center1160,436,1390, scale3, angles0/90. Missing projected alpha pixel vs accepted fragment, not full 3D collision or continuous animation proof. Dedup72 unique visible channel weight tuples, 182 sampled times total across clips, 364 view-time records. No bone binding implemented; fixed head pose only.",
-          "clips": {
-            "EyeYaw_Test": {
-              "channels": 2,
-              "keys": 17,
-              "samples": 33,
-              "min_source_eye": {
-                "front": 16419,
-                "right": 4033
+          "candidate": {
+            "method": "Original posed default geometry (OpenContour_R/L weights1, actual skin matrices); interpolate the average of the final97-vertex rows of actual detached nodes76/77 at authored closed morph weights[1,0,0]. These are diagnostic traces only, not reinstated meshes. For each paired upper/lower inner rim point, seam x=mean of existing x, seam y=interpolate averaged trace y at x, clamp within source upper/lower y, seam z=interpolate averaged trace z at x. Preserve both existing commissure endpoints0/80. Target both paired rim points to same seam. For rings k0..10, add same paired rim displacement times w=1-3*(k/10)^2+2*(k/10)^3; last ring and all transition vertices fixed. Diagnostic state V(t)=V_open+t*(V_closed-V_open), t0,.5,1, not authored key playback. No new topology or source file edits.",
+            "seam_pair_error_closed_px": 0,
+            "unchanged_vertex_range": "1600..1869, including all 30 body seam vertices; all other source primitives unchanged.",
+            "skin_copy": "Same harmonic masks as prior on source images31/37, core700/31203, mask1315/37687, changed1216/35678. RGB copy only.",
+            "render": "Actual source posed triangles, original UV and nearest RGB zbuffer, skin only (no independent boards). 408x252 scale3, registration3120px/m, center1160/436/1390, angle0/45/90. Actual closed seam tested without changing eye size or iris. CPU diagnostic; not Blender/GPU."
+          },
+          "views": {
+            "open": {
+              "front": {
+                "eye": 16419,
+                "iris": 10735
               },
-              "min_visible_eye_with_fixed_A": {
-                "front": 15750,
-                "right": 3655
+              "oblique45": {
+                "eye": 14290,
+                "iris": 9085
               },
-              "max_lash_depth_deficit": {
-                "front": 0,
-                "right": 0
-              },
-              "max_lid_depth_deficit": {
-                "front": 0,
-                "right": 0
+              "right": {
+                "eye": 4036,
+                "iris": 2290
               }
             },
-            "EyePitch_Test": {
-              "channels": 2,
-              "keys": 17,
-              "samples": 33,
-              "min_source_eye": {
-                "front": 16419,
-                "right": 4031
+            "half": {
+              "front": {
+                "eye": 8192,
+                "iris": 5940
               },
-              "min_visible_eye_with_fixed_A": {
-                "front": 15750,
-                "right": 3653
+              "oblique45": {
+                "eye": 6844,
+                "iris": 5122
               },
-              "max_lash_depth_deficit": {
-                "front": 0,
-                "right": 0
-              },
-              "max_lid_depth_deficit": {
-                "front": 0,
-                "right": 0
+              "right": {
+                "eye": 1540,
+                "iris": 1219
               }
             },
-            "Blink_Test": {
-              "channels": 7,
-              "keys": 9,
-              "samples": 17,
-              "min_source_eye": {
-                "front": 16419,
-                "right": 4034
+            "closed": {
+              "front": {
+                "eye": 0,
+                "iris": 0
               },
-              "min_visible_eye_with_fixed_A": {
-                "front": 15750,
-                "right": 3656
+              "oblique45": {
+                "eye": 0,
+                "iris": 0
               },
-              "max_lash_depth_deficit": {
-                "front": 0,
-                "right": 0
-              },
-              "max_lid_depth_deficit": {
-                "front": 0,
-                "right": 0
-              }
-            },
-            "Wink_R_Test": {
-              "channels": 4,
-              "keys": 9,
-              "samples": 17,
-              "min_source_eye": {
-                "front": 16419,
-                "right": 4034
-              },
-              "min_visible_eye_with_fixed_A": {
-                "front": 15750,
-                "right": 3656
-              },
-              "max_lash_depth_deficit": {
-                "front": 0,
-                "right": 0
-              },
-              "max_lid_depth_deficit": {
-                "front": 0,
-                "right": 0
-              }
-            },
-            "Wink_L_Test": {
-              "channels": 4,
-              "keys": 9,
-              "samples": 17,
-              "min_source_eye": {
-                "front": 16419,
-                "right": 4036
-              },
-              "min_visible_eye_with_fixed_A": {
-                "front": 15750,
-                "right": 3658
-              },
-              "max_lash_depth_deficit": {
-                "front": 0,
-                "right": 0
-              },
-              "max_lid_depth_deficit": {
-                "front": 0,
-                "right": 0
-              }
-            },
-            "EyeDiagonal_Curve_Test": {
-              "channels": 2,
-              "keys": 33,
-              "samples": 65,
-              "min_source_eye": {
-                "front": 16419,
-                "right": 4016
-              },
-              "min_visible_eye_with_fixed_A": {
-                "front": 15750,
-                "right": 3638
-              },
-              "max_lash_depth_deficit": {
-                "front": 0,
-                "right": 0
-              },
-              "max_lid_depth_deficit": {
-                "front": 0,
-                "right": 0
+              "right": {
+                "eye": 0,
+                "iris": 0
               }
             }
           },
-          "detached_probe": {
-            "method": "Separate CPU comparison only: evaluate actual detached nodes72/73/76/77/78/79 with original weighted joint matrices and original Blink/BlinkMid/OpenContour animation weights; add to diagnostic render list, not modify scene graph or GLB. Actual baseColorTexture and material factors. No fixed new boards in detached-node column. 0,.07,.14s, same right crop. Shows actual original closure mechanism and failure; not adopt old shapes.",
-            "rows": [
-              {
-                "time": 0,
-                "scene_front_eye": 16419,
-                "fixed_A_front_eye": 15750,
-                "detached_front_eye": 13102,
-                "detached_side_eye": 1744
-              },
-              {
-                "time": 0.07,
-                "scene_front_eye": 16419,
-                "fixed_A_front_eye": 15750,
-                "detached_front_eye": 13910,
-                "detached_side_eye": 2296
-              },
-              {
-                "time": 0.14,
-                "scene_front_eye": 16419,
-                "scene_side_eye": 4034,
-                "fixed_A_front_eye": 15750,
-                "fixed_A_side_eye": 3656,
-                "detached_front_eye": 0,
-                "detached_side_eye": 669
+          "geometry": {
+            "open": {
+              "min_area_mm2": 0.0009177852545150538,
+              "degenerate": 0,
+              "normal_dot_negative": 0,
+              "min_area_ratio": 1
+            },
+            "half": {
+              "min_area_mm2": 0.0004590781855967268,
+              "degenerate": 0,
+              "normal_dot_negative": 19,
+              "min_area_ratio": 0.17040955890596626,
+              "max_vertex_shift_mm": 3.3732904374796235
+            },
+            "closed": {
+              "min_area_mm2": 0.0009029227324792916,
+              "degenerate": 0,
+              "normal_dot_negative": 96,
+              "min_area_ratio": 0.08555679810989739,
+              "max_vertex_shift_mm": 6.746580874959247
+            },
+            "normal_note": "Negative dot of initial/current triangle normals indicates large orientation change, not itself proof of inversion."
+          },
+          "contacts": {
+            "method": "Shapely STRtree actual XY projected triangle intersection, signed affine depth at all overlap polygon/line/point coordinates, crossing if both signs beyond tolerance1e-7 registered px, touch-only otherwise. Self excludes pairs sharing a vertex; adjacent-face interior overlaps and continuous time not proven. Eye node70 p0/p1 all triangles, body p0 candidates in swept bbox, no projected-degenerate candidate pairs. Expected body boundary contacts374 unchanged. Closed seam intended contacts not all individually classified.",
+            "open": {
+              "eye_overlap": 24219,
+              "eye_cross": 0,
+              "eye_contact": 0,
+              "body_overlap": 374,
+              "body_cross": 0,
+              "body_touch": 374,
+              "self_overlap": 13,
+              "self_cross": 0,
+              "self_contact": 0
+            },
+            "half": {
+              "eye_overlap": 33129,
+              "eye_cross": 0,
+              "eye_contact": 0,
+              "body_overlap": 374,
+              "body_cross": 0,
+              "body_touch": 374,
+              "self_overlap": 177,
+              "self_cross": 0,
+              "self_contact": 0
+            },
+            "closed": {
+              "eye_overlap": 46757,
+              "eye_cross": 0,
+              "eye_contact": 0,
+              "body_overlap": 374,
+              "body_cross": 0,
+              "body_touch": 374,
+              "self_overlap": 1986,
+              "self_cross": 69,
+              "self_contact": 699,
+              "self_touch_only": 630,
+              "first_member_unique_triangles": 35,
+              "first_member_bounds_registered": [
+                [
+                  1203.78155373,
+                  445.65017661,
+                  1385.09341722
+                ],
+                [
+                  1207.5579417,
+                  447.19674864,
+                  1393.19313415
+                ]
+              ],
+              "first_member_ring_pair_counts": {
+                "0-1": 4,
+                "1-2": 9,
+                "2-3": 8,
+                "3-4": 11,
+                "4-5": 3
               }
-            ],
-            "closed_key_skin_source_note": "No visible original eye closure from node69 alone at front. Detached original upper/lower eyelid meshes enable front closure only, side still exposed. Existing original carrier geometry not demonstrated to need replacement; do not revive detached nodes as finished parts."
+            }
           },
-          "reference_actual": {
-            "animations": 0,
-            "node401": {
-              "morphs": 0,
-              "skin_joints": 1
-            },
-            "node440": {
-              "morphs": 53,
-              "skin_joints": 25,
-              "closed_nonzero": 672,
-              "vertices": 676,
-              "winkL": 369,
-              "winkR": 381
-            },
-            "node442": {
-              "morphs": 53,
-              "skin_joints": 22,
-              "closed_nonzero": 334,
-              "vertices": 334,
-              "winkL": 188,
-              "winkR": 192
-            },
-            "node470": {
-              "morphs": 53,
-              "skin_joints": 41,
-              "closed_nonzero": 1507,
-              "vertices": 5062,
-              "winkL": 784,
-              "winkR": 796
-            },
-            "note": "Actual POSITION delta nonzero counts for named closed/wink targets. Reference proves separate coordinated morph data exist; no reference motion playback or direct shape/weight transfer."
-          },
-          "contacts": "Historical exact static contacts0 retained; no new 3D motion contact checks, no actual continuous or compound motion proof."
+          "iris_review": {
+            "user_feedback": "なお虹彩のテクスチャは違うと思います",
+            "status": "ARTWORK_TEXTURE_MISMATCH_NOT_PASSED",
+            "source": "Actual original GLB and exact rev33 node70/71 primitive1 use material30 V53_shared_iris, texture30 -> image30 V54_shared_iris_centered_pupil, decoded pixel arrays identical for original/rev33; 1024x1024. Original front artwork actual crop [1103,400,1220,478] compared to embedded image and actual diagnostic rendered eye. Artwork has complex upper dark-blue shading/internal highlights and light cyan lower area; current atlas uses simple vertical gradient, centered oval pupil, two pale highlights. Original artwork crop is not an unoccluded complete UV atlas; no claim of hidden pixels or exact color equality. User's observation confirmed visually. No iris change in closure trial; keep independent texture task explicitly open, not final appearance pass."
+          }
         },
-        "visual_review": "Actual gaze morphs evaluated on fixed head/boards show zero sampled depth deficits in front and right; this is a conditional diagnostic pass only for saved gaze inputs. Current scene Blink/Wink_R does not close: front source eye 16419 and fixed-board visible15750 at closed key .14s. Detached source lid/lash six nodes have actual authored morphs but are not scene reachable. Diagnostic activation closes right frontal eye0 but side eye669 pixels, and open state old lid distorts eye; reject restoring old nodes as production solution. The source closure function must be designed independently of independent lash/lid drawing motion, consistent with actual reference face and separate plate morphs. Static method feasibility remains, no further static curve tuning. No proof original carrier needs replacement or independent fourth support required. Next single P3 design verification: evaluate existing face-region closure potential on read-only diagnostic arrays using actual source upper/lower rim and detached closed-key evidence; define minimum continuous face-integrated upper/lower eyelid closure motion domain and coordinated two-board morph binding, preserving primitive0/non-target, actual existing head weights and source UV/morphs. First establish closure feasibility on actual source eye in front/right/oblique with closed and middle states; do not automatically reattach detached parts or modify source, transfer reference shapes, or invent authored animation. Separate new diagnostic design from existing key playback. Formal Blender/GPU/filters/continuous/compound motion and final skin quality unverified; no R01/Muse formal implementation until gate accepted.",
+        "visual_review": "One bounded candidate achieves zero visible eye at full closure in front, oblique45, right and monotonic decrease at sampled middle state without replacing carrier or creating a separate support. Existing body seam and non-target geometry fixed. But 69 nonadjacent true self-crossing pairs at closed state near nasal corner x1203.78..1207.56, first-member triangles across rings0..5. Reject candidate; projected closure alone is not a quality pass. No assumption that all touch-only pairs are safe. Diagnosis suggests current common circumferential ring displacement and fixed commissure constraints create a local fold when opening narrows; next verify that structural cause via actual nasal-section connectivity, design one coherent commissure-aware deformation mapping on existing integrated patch (not random per-vertex correction), evaluate full close and intermediate self-contact and eye/body protection, distinguish intended rim meeting and unintended crossing. Keep original carrier and static A. Iris user feedback verified and explicitly unresolved; after closure feasibility and coordinated board motion design, separate iris artwork audit/redesign with original multi-view character-specific drawing and preserved original image; not silently accept existing texture. Formal R00 not passed, board deformation, left eye, continuous/compound motion, GPU/Blender and final skin/iris unverified.",
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 758927,
-          "sha256": "5c6b7a8ac39ef697e556d1b109473c0869e9c0457bae787456cfe232adbde0b9",
-          "content": "Actual saved Blink key0/.07/.14s, source skin copies vs fixed A vs detached old authored nodes in front/right; actual EyeYaw/EyePitch extremes from fixed-board control. CPU diagnostic, right eye only.",
+          "bytes": 450849,
+          "sha256": "d4e3308ac484b4a2e670b7f065c0df9f5d5159f93e590101f85491ffa5ead0bc",
+          "content": "Original and diagnostic 50%/100% skin-only source actual mesh render front/45/right, actual original eye artwork and embedded iris atlas, closed actual patch wire with detected first-member crossing triangles red, intended seam blue. CPU diagnostic.",
           "chat_presented": true,
           "remote_saved": false,
           "blocker": "Existing fixed/pending Dropbox held; safe overwrite unavailable."
         },
         "diagnostic_source": {
-          "local_filename": "p3_motion.py",
-          "bytes": 10234,
-          "sha256": "8c26041d81ffd78a9f65d5530184a66fc97ff66ae5ee8564b2ace1a3f75a6e54",
+          "local_filename": "p3_closure.py",
+          "bytes": 13751,
+          "sha256": "a55bc61c2fe5b9fa3aa47b558fff7d9c7682d6eaaff212033058db2b455f29a4",
           "local_dependencies": [
-            "p3_integrated_audit.py SHA21bd582add61471d7a56dfe9711f3a8e06baebea3a8f0775a14f0325153b4f7d",
             "restore_rev33.py",
             "model.glb",
-            "reference GLB"
+            "ph3_00078_.png"
           ],
           "metrics_filenames": [
-            "/tmp/p3_motion_metrics.json",
-            "/tmp/p3_blink_probe_metrics.json"
+            "/tmp/closure_metrics.json",
+            "/tmp/closure_contacts.json",
+            "/tmp/closure_geometry.npz"
           ],
           "remote_saved": false,
-          "note": "Executed main and detached probe separately, consolidated source and image composition after successful runs; consolidated copy not rerun."
+          "note": "Executed separate probe, contact, appendix scripts; consolidated fixed script syntax checked, not rerun."
         },
         "formal_pass": false
       },
@@ -968,7 +908,7 @@
             "sha256_match": true,
             "library_access_current_chat_verified": false,
             "cross_chat_access_verified": false,
-            "note": "Actual reference nodes401/440/442/470 morph target names, nonzero POSITION deltas and skin joint counts inspected; no animation clips or reference motion playback."
+            "note": "Reference SHA verified; no new reference-dependent design or transfer, prior reference morph evidence retained."
           }
         }
       },
@@ -1048,9 +988,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "STATIC_METHOD_FEASIBLE_SAVED_CLOSURE_DEFECT",
+            "status": "CLOSURE_CANDIDATE_REJECTED_SELF_CROSSING_IRIS_PENDING",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "Exact fixed A, 6 source clips/182 authored+midpoint samples, right crop front/right zero sampled alpha depth deficit. Source closed key leaves front15750px with fixed A. Detached actual old-node comparison closes front0 but side669. Separate face closure and coordinated plate motion design required; no formal pass."
+            "evidence": "Skin-only actual integrated source patch closure visible eye0 front/45/right; eye/body crossings0; 69 nonadjacent self crossings at nasal corner. Reject. User iris mismatch verified independently, no source change."
           }
         ],
         "formal_pass": false
