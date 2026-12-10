@@ -122,8 +122,8 @@
               "original_front_right_art_sha256_verified": true,
               "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
-              "utf8_source_rerun_this_turn": true,
-              "gate": "Execution environment reset, rev33 and prior scripts absent; exact private source read, previously verified lossless LZSS ASCII transport decoded SHA exact 20418 bytes first try, restore output exact SHA117608464 bytes. Source model/reference/front/right art and prior comparison hashes checked. Reconstructed board initially had equivalent triangle order mismatch; corrected group-order Q first triangles then second triangles, exact prior A/B array hashes verified. Current art RGBA hash exact. Source model/reference/art rechecked unchanged."
+              "utf8_source_rerun_this_turn": false,
+              "gate": "Existing original/rev33/reference/front/right art, prior p3_integrated_audit.py and previous comparison all exact SHA checked before work. Exact prior B geometry and old artwork hash reproduced. Source and prior script hashes unchanged after. No restore needed."
             }
           },
           "transfer_repair": {
@@ -432,26 +432,26 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "INTEGRATED_VISUAL_RIM_CONNECTION_DEFECT_IDENTIFIED",
+        "status": "UPPER_RIM_CONNECTION_IMPROVED_SIDE_CORNER_REVIEW_PENDING",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "P3 single coherent lash lower-edge connection design on current exact B independent board UV. Derive from actual source upper eye rim (not exact original-size matching); preserve existing upper silhouette, outer taper, lid, harmonic skin, source geometry, board structure/placement. Assess feasibility and one coherent A/B candidate only, not pixel-perfect gap eradication or random partial adjustments. If impossible without unacceptable overlap/shape distortion, document actual structural constraint. No fourth support or source geometry change by default; no R01/Muse until R00 accepted.",
+        "first_work": "P3 fixed B lower-contour candidate, evaluate remaining side outer-corner connection based on actual UV-attributed original-dark residual (all in front on current board, 90deg 244/281 outer x<1146). Do not aim for zero gap or exact original dimensions, avoid repeated local adjustments. Only if concrete visual deficiency warrants, one coherent outer-connection artwork design that preserves current central rim and eye visibility; otherwise retain current static design and adjudicate method/static versus formal gates. No source geometry changes, fourth support, or R01/Muse until R00 accepted.",
         "blockers": [
-          "Current B visible upper lash-to-eye skin strip: original proxy median projected gap0 in all seven views, B 2..6px. Front 208/220 shared columns >2px. This is a connection issue independent of source side eye width. One crease component throughout; no demonstrated need to alter source eye geometry.",
-          "Exact B static contact zero as prior; motion, formal Blender/GPU/filters and final skin quality unverified.",
-          "Latest comparison/code local/chat only, old Dropbox fixed/pending held; safe overwrite unavailable. Cross-chat reference retrieval unproven."
+          "Main upper rim improved substantially, side outer corner residual remains; front iris upper coverage606px and thicker inner band must be considered. No evidence eye geometry change necessary.",
+          "Same exact board static contact zero prior, motion and Blender/GPU/filtering unverified. Skin provisional.",
+          "Comparison/code local/chat only; existing fixed/pending Dropbox held; safe overwrite unavailable. Reference cross-chat access unproven."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-10 JST",
-        "input_commit": "541cefe232935a7c5cc0770a2880051273694004",
-        "scope": "P3 fixed B multi-angle integrated static visual audit, no model/board/artwork modifications. New angles 15/30/60/75 plus comparable 0/45/90. Actual original GLB source posed geometry, reconstructed exact B board arrays and exact previous authored alpha/RGBA, harmonic skin copies reproduced to same counts. Actual reference GLB source face/iris/lash/lid native meshes and textures rendered separately, not reused. Original dimensions allowed, no exact silhouette optimization.",
-        "previous_record": "Git 541cefe232935a7c5cc0770a2880051273694004 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (B placement and prior exact static contact).",
+        "input_commit": "960460d4d148f0b6ec2a7d38428593f8cdb88fc4",
+        "scope": "P3 one coherent lower lash edge UV artwork A/B on exact fixed B boards and actual read-only posed original. Verified previous p3_integrated_audit.py and all models/art hashes; no reconstruction of rev33 needed. No geometry, upper lash path, outer taper, lid, harmonic skin or source file changes. Naturalness and original-view dimensional tolerance, not zero gap or exact silhouette requirement.",
+        "previous_record": "Git 960460d4d148f0b6ec2a7d38428593f8cdb88fc4 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (seven-view connection diagnosis and exact fixed B reconstruction).",
         "construction": {
           "geometry": "Recorded P3 formulas retained; 6x5 UV grid, 20 quads per board, 40 triangles each. x=1160+sx(2u-1), lash y=445+58*1.3(v-.5), lid y=425+49*(-.62+v*(1.22-.40*(1-(2u-1)^2))); sx=56/52. z=PCHIP(y)+PCHIP(x-1160)+3.5/4.7; stations in prior record. This is A (base placement). B applies one common affine depth change to both whole boards; see global_placement. No per-face or independent vertex optimization.",
           "quad_indices": "Exact previous triangle array recovered: concatenate Q[:,[0,1,2]] then Q[:,[0,2,3]], not interleaved per quad. A SHA720aef68e4b5ec7f929e0a88aadc24081bd194ae29ee2b4e5b56c0cbad89d0fc, B SHAe801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179. Both verified independently. Same geometry formula and UV, no shape change.",
           "lash_art": {
-            "method": "Same closed cubic Bezier path and rasterization as previous; only segments index8/9 replaced to shorten tapered outer downward tip from (1146,458) to (1138,445). No clipping, matching optimization, or source geometry changes.",
+            "method": "One closed cubic Bezier lower-edge candidate derived from actual projected visible source upper rim. Probe of front/right-oblique rim mapped into fixed plate UV showed, e.g. x1185..1190 median registered y437.86 front and440.21 at45deg; choose a coherent intermediate contour, not exact match. Only segment indices6/7 changed, no alterations to upper path, outer corner, geometry or other art. Same 80 samples per segment, 1024 polygon and Lanczos512 raster. Added opaque texels only.",
             "start": [
               1107,
               425
@@ -543,26 +543,26 @@
               ],
               [
                 [
-                  1196,
-                  438
+                  1198,
+                  441.5
                 ],
                 [
-                  1193,
-                  436
+                  1194,
+                  440.7
                 ],
                 [
                   1189,
-                  435
+                  439.5
                 ]
               ],
               [
                 [
                   1172,
-                  429
+                  435.4
                 ],
                 [
-                  1150,
-                  428
+                  1151,
+                  428.5
                 ],
                 [
                   1130,
@@ -653,7 +653,7 @@
             "previous": "Old extracted lid reproduced with recorded front threshold, nearest texel. Both A/B same arrays and same lash. Old lid components >=12 alpha: 6763 and1814 texels."
           },
           "skin_copies": "Exactly same source image31/37 masks and original Telea baseline from previous script. Image37 core31203 mask37687; image31 crop [1612,1175,1697,1283] core700 mask1315. Alternative RGB fill: convert sRGB to linear light, solve discrete 4-neighbor Laplace equation inside mask with source exterior Dirichlet boundary values, in-bounds neighbor degree, scipy sparse direct solve, round to 8-bit sRGB. Preserve alpha and all pixels outside mask exactly. No mask expansion. Not ground-truth original skin underneath ink.",
-          "render": "Numba CPU orthographic actual source posed node69/70/71 triangles, nearest texel, alpha MASK threshold128, nearest depth BLEND constant RGB linear light. 408x252 scale3, center registered (1160,436,1390). Angles 0,15,30,45,60,75,90. Reference 401/440/442/470 actual native posed triangles, alpha modes MASK/MASK/BLEND/MASK, reference center (-.4,-14.47,.53) in scene units with y down, scale325, separately normalized visual crop not same target scale. Reference rendering has only requested right iris node401 plus face and both lash/lid nodes; not full reference character. Source front/right artwork fixed registered crop 136x84. Not GPU/Blender or animation. Source mask31/37 harmonic changed1216/35678, exact previous counts; no original atlas edit.",
+          "render": "Reuse exact verified previous renderer and reconstructed board/skin/art prelude. A/B actual source depth and primitive ID, nearest MASK and constant RGB linear-light BLEND at 0/15/30/45/60/75/90; 408x252 scale3 registered center (1160,436,1390), face 408x214 scale1.05 center (1252.7,455,1288) at 0/45/90. Source IDs and clean RGB equal A/B. Measure full projected alpha masks against accepted fragments, compare outside actual lash coverage XOR and lid effective alpha differences. No GPU/Blender/motion claim.",
           "global_placement": {
             "formula": "For both boards, x and y unchanged; z_B = z_A + c + ax*(x-1160) + ay*(y-425), in fixed registration px.",
             "coefficients": [
@@ -682,199 +682,314 @@
         },
         "measurements": {
           "board_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
-          "art_sha256": "c06176f4135e420f6bb0c414cc432d462f34d82f1e988b4c4ea75104475ee9be",
-          "exact_board_and_art_hashes_match_previous": true,
-          "source_hashes_unchanged": true,
+          "old_art_sha256": "c06176f4135e420f6bb0c414cc432d462f34d82f1e988b4c4ea75104475ee9be",
+          "art_sha256": "bd785360ac60bf62c7605597c8715e88c4497aa481cd4e41c69ba325207d71d7",
+          "exact_board_hash_matches_previous": true,
+          "uv": {
+            "old_opaque": 34619,
+            "new_opaque": 40954,
+            "added_opaque": 6335,
+            "removed_opaque": 0,
+            "changed_RGBA": 7346,
+            "components_8connected": 1,
+            "holes": 0
+          },
+          "gap_definition": "For every image column with a remaining visible source eye pixel and a lash pixel above its uppermost eye pixel, measure the number of intervening pixels from nearest overlying lash bottom to eye top. Only include zero gaps or gaps entirely covered by actual source skin primitive IDs 690..694. Original comparison uses unchanged original visible source eye and original warm-dark color proxy R<140,G<90,B<100,R>1.15G,R>1.08B; not perfect semantic segmentation. Thresholds 2px/5px at 9.36 raster px/mm, descriptive only. Projected vertical gap, not 3D separation. No forced zero overlap or exact width. B source eye coverage and lash pixel counts at 0/45/90 equal prior record. Lid count here uses >=12 alpha, unlike previous nonzero visible metric; not evidence of loss. At 60 degrees remaining visible eye has one additional isolated raster pixel; no gross fragmentation.",
           "views": {
             "0": {
               "source_eye": 16419,
-              "lash_covered": 7,
-              "eye_component_sizes": [
-                16412
-              ],
-              "lid_visible_alpha_ge12": 754,
-              "lid_components_8connected": 1,
-              "gap": {
+              "old": {
                 "columns": 220,
                 "gt2px": 208,
                 "gt5px": 97,
                 "median_px": 5,
-                "max_px": 11
+                "max_px": 11,
+                "eye_covered": 7,
+                "iris_covered": 0,
+                "lash_pixels": 10031
               },
-              "original_dark_proxy_gap": {
+              "new": {
                 "columns": 220,
-                "gt2px": 24,
-                "gt5px": 0,
+                "gt2px": 10,
+                "gt5px": 6,
                 "median_px": 0,
-                "max_px": 4
-              }
+                "max_px": 8,
+                "eye_covered": 669,
+                "iris_covered": 606,
+                "lash_pixels": 11874,
+                "eye_component_sizes": [
+                  15750
+                ],
+                "lid_components": 1
+              },
+              "outside_changed": 0,
+              "lid_alpha_changed": 0,
+              "lash_depth_deficit": 0,
+              "lid_depth_deficit": 0,
+              "face_outside_changed": 0
             },
             "15": {
               "source_eye": 16891,
-              "lash_covered": 232,
-              "eye_component_sizes": [
-                16659
-              ],
-              "lid_visible_alpha_ge12": 796,
-              "lid_components_8connected": 1,
-              "gap": {
+              "old": {
                 "columns": 217,
                 "gt2px": 186,
                 "gt5px": 109,
                 "median_px": 6,
-                "max_px": 17
+                "max_px": 17,
+                "eye_covered": 232,
+                "iris_covered": 0,
+                "lash_pixels": 10787
               },
-              "original_dark_proxy_gap": {
-                "columns": 222,
-                "gt2px": 23,
-                "gt5px": 0,
+              "new": {
+                "columns": 217,
+                "gt2px": 11,
+                "gt5px": 8,
                 "median_px": 0,
-                "max_px": 5
-              }
+                "max_px": 11,
+                "eye_covered": 695,
+                "iris_covered": 437,
+                "lash_pixels": 12723,
+                "eye_component_sizes": [
+                  16196
+                ],
+                "lid_components": 1
+              },
+              "outside_changed": 0,
+              "lid_alpha_changed": 0,
+              "lash_depth_deficit": 0,
+              "lid_depth_deficit": 0
             },
             "30": {
               "source_eye": 16155,
-              "lash_covered": 435,
-              "eye_component_sizes": [
-                15720
-              ],
-              "lid_visible_alpha_ge12": 786,
-              "lid_components_8connected": 1,
-              "gap": {
+              "old": {
                 "columns": 201,
                 "gt2px": 164,
                 "gt5px": 98,
                 "median_px": 5,
-                "max_px": 24
+                "max_px": 24,
+                "eye_covered": 435,
+                "iris_covered": 0,
+                "lash_pixels": 10796
               },
-              "original_dark_proxy_gap": {
-                "columns": 208,
-                "gt2px": 19,
-                "gt5px": 0,
+              "new": {
+                "columns": 201,
+                "gt2px": 12,
+                "gt5px": 6,
                 "median_px": 0,
-                "max_px": 5
-              }
+                "max_px": 13,
+                "eye_covered": 703,
+                "iris_covered": 258,
+                "lash_pixels": 12694,
+                "eye_component_sizes": [
+                  15452
+                ],
+                "lid_components": 1
+              },
+              "outside_changed": 0,
+              "lid_alpha_changed": 0,
+              "lash_depth_deficit": 0,
+              "lid_depth_deficit": 0
             },
             "45": {
               "source_eye": 14290,
-              "lash_covered": 593,
-              "eye_component_sizes": [
-                13697
-              ],
-              "lid_visible_alpha_ge12": 730,
-              "lid_components_8connected": 1,
-              "gap": {
+              "old": {
                 "columns": 176,
                 "gt2px": 131,
                 "gt5px": 83,
                 "median_px": 5,
-                "max_px": 29
+                "max_px": 29,
+                "eye_covered": 593,
+                "iris_covered": 0,
+                "lash_pixels": 10090
               },
-              "original_dark_proxy_gap": {
-                "columns": 180,
+              "new": {
+                "columns": 176,
                 "gt2px": 16,
-                "gt5px": 0,
+                "gt5px": 5,
                 "median_px": 0,
-                "max_px": 5
-              }
+                "max_px": 14,
+                "eye_covered": 721,
+                "iris_covered": 125,
+                "lash_pixels": 11819,
+                "eye_component_sizes": [
+                  13569
+                ],
+                "lid_components": 1
+              },
+              "outside_changed": 0,
+              "lid_alpha_changed": 0,
+              "lash_depth_deficit": 0,
+              "lid_depth_deficit": 0,
+              "face_outside_changed": 0
             },
             "60": {
               "source_eye": 11425,
-              "lash_covered": 633,
-              "eye_component_sizes": [
-                10791,
-                1
-              ],
-              "lid_visible_alpha_ge12": 610,
-              "lid_components_8connected": 1,
-              "gap": {
+              "old": {
                 "columns": 139,
                 "gt2px": 89,
                 "gt5px": 58,
                 "median_px": 4,
-                "max_px": 25
+                "max_px": 25,
+                "eye_covered": 633,
+                "iris_covered": 0,
+                "lash_pixels": 8688
               },
-              "original_dark_proxy_gap": {
-                "columns": 141,
-                "gt2px": 9,
-                "gt5px": 6,
+              "new": {
+                "columns": 139,
+                "gt2px": 31,
+                "gt5px": 11,
                 "median_px": 0,
-                "max_px": 7
-              }
+                "max_px": 8,
+                "eye_covered": 665,
+                "iris_covered": 30,
+                "lash_pixels": 10125,
+                "eye_component_sizes": [
+                  10759,
+                  1
+                ],
+                "lid_components": 1
+              },
+              "outside_changed": 0,
+              "lid_alpha_changed": 0,
+              "lash_depth_deficit": 0,
+              "lid_depth_deficit": 0
             },
             "75": {
               "source_eye": 7830,
-              "lash_covered": 537,
-              "eye_component_sizes": [
-                7293
-              ],
-              "lid_visible_alpha_ge12": 451,
-              "lid_components_8connected": 1,
-              "gap": {
+              "old": {
                 "columns": 99,
                 "gt2px": 51,
                 "gt5px": 35,
                 "median_px": 3,
-                "max_px": 39
+                "max_px": 39,
+                "eye_covered": 537,
+                "iris_covered": 0,
+                "lash_pixels": 6686
               },
-              "original_dark_proxy_gap": {
+              "new": {
                 "columns": 99,
-                "gt2px": 6,
-                "gt5px": 4,
-                "median_px": 0,
-                "max_px": 22
-              }
+                "gt2px": 23,
+                "gt5px": 17,
+                "median_px": 1,
+                "max_px": 39,
+                "eye_covered": 539,
+                "iris_covered": 0,
+                "lash_pixels": 7745,
+                "eye_component_sizes": [
+                  7291
+                ],
+                "lid_components": 1
+              },
+              "outside_changed": 0,
+              "lid_alpha_changed": 0,
+              "lash_depth_deficit": 0,
+              "lid_depth_deficit": 0
             },
             "90": {
               "source_eye": 4036,
-              "lash_covered": 377,
-              "eye_component_sizes": [
-                3659
-              ],
-              "lid_visible_alpha_ge12": 272,
-              "lid_components_8connected": 1,
-              "gap": {
+              "old": {
                 "columns": 56,
                 "gt2px": 27,
                 "gt5px": 22,
                 "median_px": 2,
-                "max_px": 56
+                "max_px": 56,
+                "eye_covered": 377,
+                "iris_covered": 88,
+                "lash_pixels": 4235
               },
-              "original_dark_proxy_gap": {
+              "new": {
                 "columns": 56,
-                "gt2px": 4,
-                "gt5px": 4,
-                "median_px": 0,
-                "max_px": 34
+                "gt2px": 27,
+                "gt5px": 18,
+                "median_px": 2,
+                "max_px": 56,
+                "eye_covered": 378,
+                "iris_covered": 89,
+                "lash_pixels": 4834,
+                "eye_component_sizes": [
+                  3658
+                ],
+                "lid_components": 1
+              },
+              "outside_changed": 0,
+              "lid_alpha_changed": 0,
+              "lash_depth_deficit": 0,
+              "lid_depth_deficit": 0,
+              "face_outside_changed": 0
+            }
+          },
+          "residual_side": {
+            "method": "Diagnostic only, not another artwork candidate. On new B, mark intervening skin gap segments longer than2 raster pixels; intersect original visible warm-dark proxy. Encode actual full physical board UV texel IDs, nearest sample at each projected gap ray and test board depth against actual original depth. Report only original-dark proxy subset; not proof all gaps should be filled or impossibility.",
+            "views": {
+              "75": {
+                "gap_pixels": 213,
+                "original_dark_proxy": 149,
+                "board_in_front": 149,
+                "outside_board": 0,
+                "behind_source": 0,
+                "front_registered_uv_xy_bounds": [
+                  [
+                    1118.765625,
+                    429.9052734375
+                  ],
+                  [
+                    1174.765625,
+                    439.4775390625
+                  ]
+                ],
+                "outer_x_lt1146": 25,
+                "middle_x1146_1180": 124,
+                "inner_x_ge1180": 0
+              },
+              "90": {
+                "gap_pixels": 387,
+                "original_dark_proxy": 281,
+                "board_in_front": 281,
+                "outside_board": 0,
+                "behind_source": 0,
+                "front_registered_uv_xy_bounds": [
+                  [
+                    1109.359375,
+                    425.7818359375
+                  ],
+                  [
+                    1153.546875,
+                    436.2376953125
+                  ]
+                ],
+                "outer_x_lt1146": 244,
+                "middle_x1146_1180": 37,
+                "inner_x_ge1180": 0
               }
             }
           },
-          "gap_definition": "For every image column with a remaining visible source eye pixel and a lash pixel above its uppermost eye pixel, measure the number of intervening pixels from nearest overlying lash bottom to eye top. Only include zero gaps or gaps entirely covered by actual source skin primitive IDs 690..694. Original comparison uses unchanged original visible source eye and original warm-dark color proxy R<140,G<90,B<100,R>1.15G,R>1.08B; not perfect semantic segmentation. Thresholds 2px/5px at 9.36 raster px/mm, descriptive only. Projected vertical gap, not 3D separation. No forced zero overlap or exact width. B source eye coverage and lash pixel counts at 0/45/90 equal prior record. Lid count here uses >=12 alpha, unlike previous nonzero visible metric; not evidence of loss. At 60 degrees remaining visible eye has one additional isolated raster pixel; no gross fragmentation.",
-          "contacts": "Historical static triangle contact 0 for exact matching B board arrays and unchanged source; do not redo same result. Motion not verified."
+          "contacts": "Prior full static contact zero applies to identical exact B board and unchanged original geometry; not rerun.",
+          "source_hashes_unchanged": true
         },
-        "visual_review": "New intermediate angles show single continuous visible crease component throughout 0..90. Original art and actual reference visually join lash and eye; current B shows a continuous skin-colored strip between lash lower contour and source upper eye rim, especially 0..60. Original dark-proxy median projected gap zero at all 7 views, B median 2..6 raster px (0.21..0.64mm); front >2px 208/220 shared columns, original proxy24/220. This is a connection defect rather than source eye width or a split crease. Some gaps also occur in original especially side tips; not require every column zero. Do not claim eye geometry needs replacement. B board inclination and existing artwork retained as current diagnostic, no further slope search. Next single P3 task: use actual upper rim to establish one coherent lower lash edge on same board in UV, preserving outer tip/upper silhouette/lid/skin/geometry. Assess possibility of visually joining rim across angles; if fixed plate cannot cover necessary rim without unacceptable overlap or distortion, document actual constraint rather than repeated small changes or forced silhouette equality. Formal R00 not accepted; tiny static margins, provisional skin, Blender/GPU/filter/rig/motion unverified. No R01/Muse/other steps.",
+        "visual_review": "B lower contour joins the source upper rim across the majority of front through60deg, median gap0 (old4..6px), and at75deg median1 vs3. Side median2 unchanged, residual primarily outer corner. Front additional iris occlusion606px and total eye coverage669/16419 (4.07%); this is tradeoff of natural upper rim continuity, not automatically defect. Side total coverage377→378/4036, 45deg593→721/14290. Current B coherent and visibly closer to integrated original eye than A, adopt provisionally; upper band becomes heavier toward medial tip, residual outer corner side gap remains. No need for original eye geometry change demonstrated: every 75/90 residual gap pixel that was originally warm-dark lies in front of source on existing physical board, no outside/behind rays. Do not pursue exact zero gap, and do not reopen prior accepted tests. Next single P3 work: one evidence-based review of whether residual side outer connection requires any correction, using current actual UV attribution and original corner characteristic (not dimensional match). If concrete visible defect warrants, one coherent design limited to outer connection while preserving newly established central rim and eye visibility; otherwise retain current static design and explicitly adjudicate the static method versus formal unresolved gates. No geometry change or fourth part, no repeated gap chasing. Formal R00 not yet accepted; GPU/Blender, motion and skin final quality unverified.",
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 706815,
-          "sha256": "270ad427c5435ef4914434a270561389b0bf2c387dae0a36d0a91a8f0260be81",
-          "content": "Actual front/right artwork, reference GLB native source diagnostic 0/45/90, exact B source/clean/integrated/ID seven-angle strip. Orange: projected source skin gap >2px. CPU diagnostic.",
+          "bytes": 720335,
+          "sha256": "5154330b6ff009cbd14c41c43292a77015b94e4fc6037ce5281a39a94487cf6d",
+          "content": "Actual A/B CPU render and visible ID overlay seven angles, three whole-face pairs, actual UV drawings, original front/right art. Orange skin gap >2 raster px.",
           "chat_presented": true,
           "remote_saved": false,
           "blocker": "Existing fixed/pending Dropbox held; safe overwrite unavailable."
         },
         "diagnostic_source": {
-          "local_filename": "p3_integrated_audit.py",
-          "bytes": 14916,
-          "sha256": "21bd582add61471d7a56dfe9711f3a8e06baebea3a8f0775a14f0325153b4f7d",
+          "local_filename": "p3_rim.py",
+          "bytes": 5993,
+          "sha256": "e065dd1042a77bb9f33a7c00159eb299dc074ad69a45b5e3a1dd29d3375a78d9",
           "local_dependencies": [
+            "p3_integrated_audit.py SHA21bd582add61471d7a56dfe9711f3a8e06baebea3a8f0775a14f0325153b4f7d",
             "restore_rev33.py",
             "model.glb",
             "ph3_00078_.png",
-            "ph3_00084_1.png",
-            "reference GLB attached"
+            "ph3_00084_1.png"
           ],
-          "remote_saved": false,
-          "note": "Exact board/art reconstruction prefix independently SHA verified after consolidating script; no repeat full render. Prior scripts absent in new environment."
+          "metrics_filename": "/tmp/p3_rim_metrics.json",
+          "residual_probe": "/tmp/rim_limit.py; method and aggregate results saved here",
+          "remote_saved": false
         },
         "formal_pass": false
       },
@@ -920,15 +1035,9 @@
             "bytes": 57767472,
             "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
             "sha256_match": true,
-            "actual_material_modes_checked": {
-              "401": "MASK",
-              "440": "MASK",
-              "442": "BLEND",
-              "470": "MASK"
-            },
             "library_access_current_chat_verified": false,
             "cross_chat_access_verified": false,
-            "note": "Actual source native reference face, right iris, lash and lid rendered in three directions at separate normalization, not reference target matching."
+            "note": "Actual reference rendering reviewed from verified previous comparison; no new reference-dependent geometry design."
           }
         }
       },
@@ -1008,9 +1117,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "FIXED_B_RIM_CONNECTION_DEFECT_VISUAL_NOT_PASSED",
+            "status": "UPPER_RIM_CONNECTION_IMPROVED_VISUAL_NOT_PASSED",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "Exact B geometry/art restored. Actual 7-direction CPU and reference/art comparison; lid component1 all views. Projected skin strip between lash and eye, median B2..6px vs original proxy0, concrete visual connection defect."
+            "evidence": "Same exact B boards; one coherent lower lash curve, median projected skin gap0 at0..60deg and1 at75deg; 90deg2 unchanged. All originally dark remaining side gap rays lie on board ahead of source. Current B provisional."
           }
         ],
         "formal_pass": false
