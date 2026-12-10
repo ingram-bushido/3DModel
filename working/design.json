@@ -119,12 +119,14 @@
               "current_model_sha256_verified": true,
               "original_model_sha256_verified": true,
               "reference_sha256_verified": true,
-              "all_three_hashes_unchanged_after_trial": true,
-              "original_art_and_standalone_P0_P1_hashes_unchanged": true,
+              "original_front_right_art_sha256_verified": true,
               "geometry_changed": false,
-              "utf8_source_rerun_this_turn": false,
-              "gate": "Existing original, rev33, reference, front/right art and P0/P1 exact hashes checked before/after. Original image bytes unchanged; temporary RGB copies only."
+              "utf8_source_rerun_this_turn": true,
+              "gate": "Environment reset, rev33 absent; private page source returned 20418 bytes and exact SHA. Previously transferred local file was 20392 bytes, SHA 7ee9d8067aa22fb8060a8808b969cc72772901860c796306446369b818bc89af. Compared line lengths/checksums and per-line FNV-1a, isolated differences to lines90/91; repaired source from exact page chunks. Verified local source bytes 20418 and exact SHA before final restore. Reconstructed rev33 output SHA 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea, bytes117608464. Earlier erroneous attempt failed expected SHA assertion and did not write output. No original/model edits."
             }
+          },
+          "transfer_repair": {
+            "method": "If manually transferred source differs, do not stop or repeat entire copy. Compare authoritative UTF-8 source split by newline, per-line FNV-1a (offset2166136261, multiply16777619 modulo2^32), length, then chunks of differing long lines. Replace only mismatched chunks and require whole-source SHA256. For line90 NORMAL_ROUNDING split numeric tokens by accessor and 20 tokens; line91 META compare 200-character slices. This repaired transfer exactly in current run; no relaxation of source or output SHA gate. Prior failure due to assistant transcription, not storage corruption."
           }
         }
       },
@@ -428,185 +430,57 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "TEXTURE_ONLY_SEPARATION_FEASIBLE_ARTWORK_NOT_PASSED",
+        "status": "FIXED_LASH_BOARD_PROJECTION_DIAGNOSTIC_NOT_PASSED",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "P3 only: evaluate and improve independent plate artwork in UV with coherent front/right/oblique drawing on unchanged diagnostic placement and original geometry; retain temporary texture cleaning separate. No new eye carrier or fourth support, no original edits, no dense mesh/individual vertex correction. Use actual fixed original front and right references; distinguish target graphic silhouette and underlying original eye. If genuine geometric incompatibility is demonstrated after board-only art test, document as separate review, not preemptive edits. No R01/Muse before R00 passed.",
+        "first_work": "Continue P3 independent plate diagnostic only. Use exact original/reference identities and verified rev33, restore previous diagnostic from recorded formulas as needed. Check coherent front/right board artwork and gross board curvature as a whole, no iterative per-face correction; no original geometry changes. The common mask on current reconstructed board sacrifices front coverage; do not adopt it as final drawing. Reconstruct previous cleaned texture diagnostic separately for integrated appearance, then evaluate front/right/oblique with actual occlusion and full face protection. No eye/skin edits or fourth part; no R01/Muse until R00 acceptance.",
         "blockers": [
-          "Skin inpaint provisional, pale faceted patch and remaining subtle shading visible; cleaned dark threshold 0 does not establish full texture quality.",
-          "New lash graphic jagged/hole and side profile unnatural; target contours not accepted. Prior static clearance only; motion/GPU blend, mipmap filtering, final UV/skin appearance not verified.",
-          "Comparison local/chat only; Dropbox old fixed/pending retained, no safe overwrite. Cross-chat reference library retrieval not proven."
+          "Fixed board reconstructed from records, prior temporary standalone binary/scripts absent; only projection diagnostic performed this turn, no integrated skin/lid/eye render.",
+          "Front mask projects to right IoU45.93%; common mask coverage front67.02%, right59.90% on approximate threshold masks. Not accepted art; no proof that original eye needs alteration.",
+          "Prior skin restoration and side appearance unresolved; formal GPU/Blender, filtering, rig/motion unverified. Dropbox comparison local/chat only, library cross-chat access unproven."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-10 JST",
-        "input_commit": "576ad4a9cfed3bc9dd70edfd87348789f796ecc6",
-        "previous_record": "Git 576ad4a9cfed3bc9dd70edfd87348789f796ecc6 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result",
-        "scope": "P3 baked drawing separation in read-only CPU diagnostic. Actual original visible source triangles, UVs, source atlas bytes and prior independent two boards; original geometry, board geometry and board artwork unchanged. Only temporary copies of decoded images 37 and 31 processed. No production GLB, original file or formal Blender edit.",
-        "placement_reference": {
-          "commit": "576ad4a9cfed3bc9dd70edfd87348789f796ecc6",
-          "prior_result_key": "incremental_checkpoint.full_redesign.r00_layout_result",
-          "unchanged": true,
-          "prior_static_contact_pairs": {
-            "lash": 0,
-            "lid": 0,
-            "between_boards": 0
-          },
-          "prior_min_same_xy_depth_mm": {
-            "lash": 0.04001152924,
-            "lid": 0.1872397173,
-            "between_boards": 0.0079168671
-          },
-          "note": "Not repeated collision test because triangle coordinates and UV unchanged; static result only. Prior placement formulas and temporary board texture extraction preserved in Git."
-        },
+        "input_commit": "9b8d01c648fb2d0bced84084aba3a19c3c6dacb5",
+        "previous_record": "Git 9b8d01c648fb2d0bced84084aba3a19c3c6dacb5 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (prior texture separation)",
+        "scope": "P3 fixed lash-board projection feasibility subtest only after exact rev33 recovery. No character editing, no new integrated render. Prior temporary scripts and standalone P0/P1 binaries unavailable in new environment; reconstruct the recorded P0 grid/P3 placement numerically, not claim byte-identity of previous trial. Reference actual file hash checked, no new reference-dependent shape design.",
         "construction": {
-          "image_sources": [
-            {
-              "node": 69,
-              "primitive": 0,
-              "material": 20,
-              "material_name": "V43_skin_0",
-              "image": 31,
-              "dimensions_wh": [
-                4096,
-                4096
-              ]
-            },
-            {
-              "node": 69,
-              "primitives": [
-                1,
-                2
-              ],
-              "material": 31,
-              "material_name": "V65_ContinuousSkin_0",
-              "image": 37,
-              "dimensions_wh": [
-                659,
-                565
-              ]
-            }
-          ],
-          "other_materials": "Original eye carrier and iris images unchanged; opposite eye unchanged. All mesh primitive baseColorTexture references checked: image31 only mesh0 p0, image37 only mesh0 p1/p2.",
-          "method": "Original depth-buffer CPU renders of actual posed triangles, same fixed registration and previous P3 crops; primitive-ID flat colors identify source of dark warm pixels, source texel ID RGB encoding maps actual visible body ink pixels to original UV atlas index. Image37 largest connected dark-warm component selected with R<170,G<100,R>1.16G,R>1.12B, 8-neighbor component labels; 5-pixel 4-connected dilation. Image31 dark-warm components linked to 615 actual sampled texels from three views; same 5px dilation. Inpaint RGB only via cv2.INPAINT_TELEA radius5 within mask, preserve alpha and all outside-mask bytes. Original full source images not saved or modified. Reuse prior CPU unlit nearest-sampled original raster and same board placement/alpha artwork; compare identical depth buffers before and after texture-only change. Original shaded appearance under removed ink unknown; inpaint is provisional reconstruction, not approved skin texture.",
-          "body_uv_check": "Exact union of unit texel rectangles (horizontal run boxes) for mask in crop, intersect with all original p0 UV triangles, including boundary contact and degenerate UV hulls. Only four triangles intersect; actual posed registered coordinate bounding box x1099.604–1120.932,y412.209–431.847,z1338.226–1374.788, right outer eye only. This establishes sampled nearest UV isolation, not proof of mipmap/filter bleed or animation safety."
+          "coordinate_system": "fixed original front/right registration, registered pixel coordinates; 3120px/m",
+          "geometry": "6x5 uniform u,v grid, x=1160+56(2u-1), y=445+58*1.3(v-.5), z=PCHIP(y stations 390,405,425,445,465,485 /1422,1412,1398,1390,1388,1402)+PCHIP(x-1160 stations -60,-30,0,30,60 /-42,-17,0,12,33)+3.5. 20 quad control faces; diagonal a-c, piecewise affine UV mapping. Reconstruction from Git 576ad4a9cfed3bc9dd70edfd87348789f796ecc6 and P0 record; actual previous standalone binary not present. No new face/eye/skin or geometry fitting.",
+          "target_masks": "Original front ph3_00078_.png bbox [1103,411,1212,465], right ph3_00084_1.png bbox [1360,408,1438,458], half-open pixel coordinates. Warm dark R>1.16G,R>1.12B,G<100,R<170, largest 8-connected component, fill enclosed holes. Approximate test masks; not approved manual contours.",
+          "test": "512x512 UV texel centers piecewise affine map to registered (x,y,z); sample binary front(x,y) and right(z,y) masks by floor pixel. Compare front-derived alpha and intersection of front/right-derived alpha. Project each triangle with nearest UV sampling at 4x art crop; union of all surface fragments, no character occlusion or depth sorting, not integrated render. No optimized drawing, no claim of final incompatibility."
         },
         "measurements": {
-          "atlas37": {
-            "dimensions_wh": [
-              659,
-              565
-            ],
-            "core_texels": 31203,
-            "mask_texels": 37687,
-            "changed_texels": 37327,
-            "outside_mask_changed": 0,
-            "alpha_changed": 0
+          "uv_texels": {
+            "front": 36673,
+            "right": 39097,
+            "common": 24523
           },
-          "atlas31": {
-            "dimensions_wh": [
-              4096,
-              4096
-            ],
-            "seed_texels": 615,
-            "seed_bounds_xyxy": [
-              1642,
-              1205,
-              1666,
-              1252
-            ],
-            "crop_xyxy": [
-              1612,
-              1175,
-              1697,
-              1283
-            ],
-            "core_texels": 700,
-            "mask_texels": 1315,
-            "changed_texels": 1293,
-            "outside_mask_changed": 0,
-            "alpha_changed": 0,
-            "uv_intersecting_triangles": 4,
-            "triangle_bbox_registered": [
-              [
-                1099.6042439949874,
-                412.20930657292456,
-                1338.225811289256
-              ],
-              [
-                1120.932370379217,
-                431.8474812074928,
-                1374.7883125782137
-              ]
-            ]
+          "front": {
+            "target_pixels_4x": 18848,
+            "target_outside_board": 0,
+            "front_only_iou": 1,
+            "common_iou": 0.6702037351443124,
+            "common_recall": 0.6702037351443124
           },
-          "views": {
-            "front": {
-              "original_dark_warm": 6505,
-              "by_primitive69_0_1_2": [
-                408,
-                3251,
-                2846
-              ],
-              "after_image37_only": 408,
-              "after_both": 0,
-              "changed_visible_pixels": 7474,
-              "outside_projected_mask_changed": 0,
-              "new_dark_pixels_over_old_footprint": 4755
-            },
-            "right": {
-              "original_dark_warm": 3920,
-              "by_primitive69_0_1_2": [
-                1073,
-                1449,
-                1398
-              ],
-              "after_image37_only": 1073,
-              "after_both": 0,
-              "changed_visible_pixels": 5043,
-              "outside_projected_mask_changed": 0,
-              "new_dark_pixels_over_old_footprint": 1790
-            },
-            "oblique45": {
-              "original_dark_warm": 7124,
-              "by_primitive69_0_1_2": [
-                757,
-                3386,
-                2981
-              ],
-              "after_image37_only": 757,
-              "after_both": 0,
-              "changed_visible_pixels": 8263,
-              "outside_projected_mask_changed": 0,
-              "new_dark_pixels_over_old_footprint": 4270
-            }
-          },
-          "metric_definition": "Original right eye closeup 230x160, scale2.4 at prior P3 center, actual visible primitive ID and dark-warm threshold R<140,G<90,B<100,R>1.15G,R>1.08B. Zero after cleaning refers only to threshold pixels in tested crop, not all visual remnants or final artistic quality. After clean+boards new ink may cover old footprint; not residual old pigment. Depth buffers equal and projected mask exterior unchanged in measured crops.",
-          "all_input_hashes_unchanged": true
+          "right": {
+            "target_pixels_4x": 12320,
+            "target_outside_board": 224,
+            "front_only_iou": 0.45926940070944056,
+            "common_iou": 0.599025974025974,
+            "common_recall": 0.599025974025974
+          }
         },
-        "visual_review": "Two original sources of dark baked lash ink isolated, temporary texture-only removal eliminates threshold pixels in all three tested views. Texture-only separation feasibility established, no evidence yet of need to change source geometry. Remaining pale faceted skin patch, subtle darker inner-corner spot and original lid shading remain; inpainting not final skin artwork. New plate ink has jagged tips and small hole, side appearance and depth fit not accepted; original eye/skin not edited. Next P3 single diagnostic: improve independent board artwork from original front/right views with coherent UV drawing and evaluate its silhouette/side appearance on unchanged geometry, keeping cleaning diagnostic separate and unchanged; do not change existing face/eye geometry or local sheet topology. Formal GPU/Blender, UV filtering/mipmaps, rig/motion and complete target acceptance unverified. R00 not passed.",
+        "visual_review": "Front-derived alpha directly matches selected front mask by construction, but side IoU45.93%. Intersection mask removes excess in both projections but reduces front coverage to67.02%, right59.90%. This is a diagnostic limit for the sampled fixed-board construction and binary masks, not proof that original eye geometry needs change. No integrated skin cleaning, lid, occlusion, formal GPU, motion or final contour approval in this turn. Prior P3 static placement and texture-separation evidence retained in previous Git; do not reclassify them as tested this turn. R00 not passed.",
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 834120,
-          "sha256": "4eec7daf9cee3c8909aa38336b87e2b7c4060b20453a2d2e084c49617e78ded9",
-          "content": "Actual source atlas 37 and targeted atlas31 crop before/after, original face, both texture copies cleaned, original+two boards, cleaned copies+same boards, local closeups and actual unchanged quad wires front/right/45.",
+          "bytes": 315021,
+          "sha256": "8a70d14dcb4f1d310d84279f8ae6833ea658001d4fc144e4829a79bffd64515e",
+          "content": "Front/right artwork with reconstructed control edges, front alpha and common front/right alpha mask projection overlap. Red missed, blue extra, green overlap. Not an integrated model render.",
           "chat_presented": true,
           "remote_saved": false,
-          "blocker": "Existing Dropbox fixed/pending comparison held; safe overwrite unavailable; no extra remote filename."
-        },
-        "diagnostic_source": {
-          "local_paths": [
-            "/tmp/p3_final.py",
-            "/tmp/p3_uv_probe.py",
-            "/tmp/p3_texture_combined.py"
-          ],
-          "sha256": [
-            "e0a7efb8ae5937a524402e6009960f7d691ce3da3e581be6bfcfe74d178aee95",
-            "58057fffd3e6b0bab6962038d6972a01123662be94e34cec610309afa6713825",
-            "d555ca494c2e43fbba6c146c8da02df6488781a1565e4c56409304c842ea7306"
-          ],
-          "remote_saved": false,
-          "dependency_note": "uv probe and combined scripts also use /tmp/p3_texture_test.py prelude and /mnt/data/r35_continue.py / restore_rev33.py loader; formulas and previous placement recorded in Git; no claim that current temporary scripts are a remote reproducible checkpoint."
+          "blocker": "Existing Dropbox fixed/pending comparison retained; no safe overwrite."
         },
         "formal_pass": false
       },
@@ -648,14 +522,10 @@
           "previous_chat_reference_missing": true,
           "latest_attempt": {
             "date": "2026-12-10 JST",
-            "method": "existing local reference attachment raw file",
+            "method": "current attached local raw file",
             "bytes": 57767472,
             "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
             "sha256_match": true,
-            "actual_material_modes_checked": {
-              "440": "MASK",
-              "442": "BLEND"
-            },
             "library_access_current_chat_verified": false,
             "cross_chat_access_verified": false
           }
