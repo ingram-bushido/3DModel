@@ -123,7 +123,7 @@
               "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
               "utf8_source_rerun_this_turn": false,
-              "gate": "Original/rev33/reference/front/right art, p3_integrated_audit.py, p3_rim.py and previous comparison SHA verified before work. Reconstructed exact previous board and A artwork hashes. Source and prior script SHA unchanged after. No restore needed. B artwork rejected; no source files modified."
+              "gate": "Original/rev33/reference/front/right art and p3_integrated_audit.py/p3_rim.py/p3_corner.py/previous comparison exact SHA checked. Exact adopted A board and art hashes reconstructed, source hashes and previous script hashes rechecked unchanged after main audit. No restoration needed. Detached-node test only diagnostic render list, no scene or source write."
             }
           },
           "transfer_repair": {
@@ -432,21 +432,21 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "STATIC_BOARD_METHOD_FEASIBLE_A_RETAINED_MOTION_COMPATIBILITY_PENDING",
+        "status": "SAVED_GAZE_COMPATIBLE_CLOSURE_FUNCTION_MISSING",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "P3 one bounded compatibility audit of actual original eye-related morph/skin/animation data for the fixed adopted A boards and artwork. Close static local tuning. Identify actual binding/deformation inputs and constraints, evaluate a concrete read-only diagnostic motion test only where actual source data permits. Distinguish static method feasibility from formal Blender/GPU/motion/skin quality; actual GUI unavailable here. No source editing, invented animation, fourth support or R01/Muse until R00 acceptance.",
+        "first_work": "P3 one bounded closure feasibility design: use actual source upper/lower rim and existing authored detached closed-key evidence in read-only diagnostic arrays to establish minimum continuous face-integrated eyelid closure motion domain (no independent fourth support), while preserving current eye carrier, primitive0/non-target/source data and static A boards. Verify source eye coverage at closed and intermediate states front/right/oblique; separate new diagnostic design from saved animation playback. Only then coordinate board morph binding; no automatic revival of old detached geometry, no source edit, no reference shape/weights direct transfer. No static artwork repetition or R01/Muse before acceptance.",
         "blockers": [
-          "Static independent-board method demonstrated feasible in CPU. Adopted A retains outer corner; B rejected due to shape and side carrier coverage, residual small side gaps documented. No proof of original eye shape change required; final skin/art visual quality not formally accepted.",
-          "Prior exact static contacts zero, tiny minimum same-XY gaps. Actual deformation binding, formal Blender/GPU/filtering and motion unverified; blender executable and bpy unavailable in current environment.",
-          "Latest comparison/code local/chat only, existing fixed/pending Dropbox held; safe overwrite unavailable. Reference cross-chat retrieval unproven."
+          "Actual source scene has 6 detached animated lash/lid nodes; current Blink/Wink_R closed key leaves right eye visible. Diagnostic display of old nodes closes front but leaves side669px, so old part revival not accepted. Face closure function and coordinated plate deformation not established.",
+          "Saved gaze inputs zero sampled board depth deficits at front/right with fixed head pose; no new plate weight binding, full 3D dynamic contacts, Blender/GPU/filtering, head bone animation, left eye or compound motion proof. Final skin quality provisional.",
+          "Latest comparison/code local/chat only, existing fixed/pending Dropbox held; safe overwrite unavailable. Cross-chat reference access unproven."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-10 JST",
-        "input_commit": "189058cd116b968009319dc7e09d392b37c44306",
-        "scope": "P3 single outer-return A/B on exact fixed board; B rejected by visual review. No further static local tuning. Previous lower-rim-connected A retained. Source geometry and bytes, UV, topology, board placement, harmonic skin and lid fixed. Actual original posed CPU seven-view and face comparisons; no formal Blender/motion proof.",
-        "previous_record": "Git 189058cd116b968009319dc7e09d392b37c44306 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result.",
+        "input_commit": "cc6cea7fee214644b3815220c9673edc97e3d7c9",
+        "scope": "P3 read-only actual saved animation compatibility audit of retained A on exact fixed B-placement boards; static art tuning closed. No source, board, UV, artwork, skin copy or rig changes. All existing GLB/primary art/prior script hashes verified. No new binding or fabricated animation. Right-eye diagnostic crop only, all source channels evaluated on reachable geometry; left wink inspected from right eye, not full left-eye proof.",
+        "previous_record": "Git cc6cea7fee214644b3815220c9673edc97e3d7c9 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (retained A static construction and rejected outer return).",
         "construction": {
           "geometry": "Recorded P3 formulas retained; 6x5 UV grid, 20 quads per board, 40 triangles each. x=1160+sx(2u-1), lash y=445+58*1.3(v-.5), lid y=425+49*(-.62+v*(1.22-.40*(1-(2u-1)^2))); sx=56/52. z=PCHIP(y)+PCHIP(x-1160)+3.5/4.7; stations in prior record. This is A (base placement). B applies one common affine depth change to both whole boards; see global_placement. No per-face or independent vertex optimization.",
           "quad_indices": "Exact previous triangle array recovered: concatenate Q[:,[0,1,2]] then Q[:,[0,2,3]], not interleaved per quad. A SHA720aef68e4b5ec7f929e0a88aadc24081bd194ae29ee2b4e5b56c0cbad89d0fc, B SHAe801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179. Both verified independently. Same geometry formula and UV, no shape change.",
@@ -683,443 +683,244 @@
         "measurements": {
           "board_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
           "art_sha256": "bd785360ac60bf62c7605597c8715e88c4497aa481cd4e41c69ba325207d71d7",
-          "adopted_A_opaque_texels": 40954,
-          "adopted_A_views": {
-            "0": {
-              "source_eye": 16419,
-              "old": {
-                "columns": 220,
-                "gt2px": 208,
-                "gt5px": 97,
-                "median_px": 5,
-                "max_px": 11,
-                "eye_covered": 7,
-                "iris_covered": 0,
-                "lash_pixels": 10031
-              },
-              "new": {
-                "columns": 220,
-                "gt2px": 10,
-                "gt5px": 6,
-                "median_px": 0,
-                "max_px": 8,
-                "eye_covered": 669,
-                "iris_covered": 606,
-                "lash_pixels": 11874,
-                "eye_component_sizes": [
-                  15750
-                ],
-                "lid_components": 1
-              },
-              "outside_changed": 0,
-              "lid_alpha_changed": 0,
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0,
-              "face_outside_changed": 0
-            },
-            "15": {
-              "source_eye": 16891,
-              "old": {
-                "columns": 217,
-                "gt2px": 186,
-                "gt5px": 109,
-                "median_px": 6,
-                "max_px": 17,
-                "eye_covered": 232,
-                "iris_covered": 0,
-                "lash_pixels": 10787
-              },
-              "new": {
-                "columns": 217,
-                "gt2px": 11,
-                "gt5px": 8,
-                "median_px": 0,
-                "max_px": 11,
-                "eye_covered": 695,
-                "iris_covered": 437,
-                "lash_pixels": 12723,
-                "eye_component_sizes": [
-                  16196
-                ],
-                "lid_components": 1
-              },
-              "outside_changed": 0,
-              "lid_alpha_changed": 0,
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0
-            },
-            "30": {
-              "source_eye": 16155,
-              "old": {
-                "columns": 201,
-                "gt2px": 164,
-                "gt5px": 98,
-                "median_px": 5,
-                "max_px": 24,
-                "eye_covered": 435,
-                "iris_covered": 0,
-                "lash_pixels": 10796
-              },
-              "new": {
-                "columns": 201,
-                "gt2px": 12,
-                "gt5px": 6,
-                "median_px": 0,
-                "max_px": 13,
-                "eye_covered": 703,
-                "iris_covered": 258,
-                "lash_pixels": 12694,
-                "eye_component_sizes": [
-                  15452
-                ],
-                "lid_components": 1
-              },
-              "outside_changed": 0,
-              "lid_alpha_changed": 0,
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0
-            },
-            "45": {
-              "source_eye": 14290,
-              "old": {
-                "columns": 176,
-                "gt2px": 131,
-                "gt5px": 83,
-                "median_px": 5,
-                "max_px": 29,
-                "eye_covered": 593,
-                "iris_covered": 0,
-                "lash_pixels": 10090
-              },
-              "new": {
-                "columns": 176,
-                "gt2px": 16,
-                "gt5px": 5,
-                "median_px": 0,
-                "max_px": 14,
-                "eye_covered": 721,
-                "iris_covered": 125,
-                "lash_pixels": 11819,
-                "eye_component_sizes": [
-                  13569
-                ],
-                "lid_components": 1
-              },
-              "outside_changed": 0,
-              "lid_alpha_changed": 0,
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0,
-              "face_outside_changed": 0
-            },
-            "60": {
-              "source_eye": 11425,
-              "old": {
-                "columns": 139,
-                "gt2px": 89,
-                "gt5px": 58,
-                "median_px": 4,
-                "max_px": 25,
-                "eye_covered": 633,
-                "iris_covered": 0,
-                "lash_pixels": 8688
-              },
-              "new": {
-                "columns": 139,
-                "gt2px": 31,
-                "gt5px": 11,
-                "median_px": 0,
-                "max_px": 8,
-                "eye_covered": 665,
-                "iris_covered": 30,
-                "lash_pixels": 10125,
-                "eye_component_sizes": [
-                  10759,
-                  1
-                ],
-                "lid_components": 1
-              },
-              "outside_changed": 0,
-              "lid_alpha_changed": 0,
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0
-            },
-            "75": {
-              "source_eye": 7830,
-              "old": {
-                "columns": 99,
-                "gt2px": 51,
-                "gt5px": 35,
-                "median_px": 3,
-                "max_px": 39,
-                "eye_covered": 537,
-                "iris_covered": 0,
-                "lash_pixels": 6686
-              },
-              "new": {
-                "columns": 99,
-                "gt2px": 23,
-                "gt5px": 17,
-                "median_px": 1,
-                "max_px": 39,
-                "eye_covered": 539,
-                "iris_covered": 0,
-                "lash_pixels": 7745,
-                "eye_component_sizes": [
-                  7291
-                ],
-                "lid_components": 1
-              },
-              "outside_changed": 0,
-              "lid_alpha_changed": 0,
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0
-            },
-            "90": {
-              "source_eye": 4036,
-              "old": {
-                "columns": 56,
-                "gt2px": 27,
-                "gt5px": 22,
-                "median_px": 2,
-                "max_px": 56,
-                "eye_covered": 377,
-                "iris_covered": 88,
-                "lash_pixels": 4235
-              },
-              "new": {
-                "columns": 56,
-                "gt2px": 27,
-                "gt5px": 18,
-                "median_px": 2,
-                "max_px": 56,
-                "eye_covered": 378,
-                "iris_covered": 89,
-                "lash_pixels": 4834,
-                "eye_component_sizes": [
-                  3658
-                ],
-                "lid_components": 1
-              },
-              "outside_changed": 0,
-              "lid_alpha_changed": 0,
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0,
-              "face_outside_changed": 0
-            }
+          "source_hashes_unchanged": true,
+          "actual_animation_count": 6,
+          "skin_joints": 67,
+          "source_binding": {
+            "head_joint_index": 39,
+            "head_node": 43,
+            "neck_joint_index": 38,
+            "eye_joints": [
+              65,
+              66
+            ],
+            "eye_nodes": [
+              74,
+              75
+            ],
+            "source_eye_carrier_and_iris": "100% mixamorig:Head weights; all32 eye POSITION morphs move iris; carrier deltas zero",
+            "face_right_roi": "node69 primitive0 2631 vertices in registered XY x1104..1216 y390..485; Neck and Head weights, max transformed individual target delta 1.5286493751586316 mm; p1/p2 each1857 ROI vertices with max .8988463560014069mm",
+            "iris_right_max_delta_mm": 3.1426989196856994,
+            "old_detached_lash_and_lids": "nodes72/73/76..79 each 100% Head, targets Blink/BlinkMid/OpenContour; none reachable from default scene root0; animation channels present but cannot render these nodes in current scene. Node69 OpenContour_R/L default[1,1], closed key [0,0] Blink, [0,1] Wink_R, [1,0] Wink_L. No bone animation channel."
           },
-          "adopted_A_residual_side": {
-            "method": "Diagnostic only, not another artwork candidate. On new B, mark intervening skin gap segments longer than2 raster pixels; intersect original visible warm-dark proxy. Encode actual full physical board UV texel IDs, nearest sample at each projected gap ray and test board depth against actual original depth. Report only original-dark proxy subset; not proof all gaps should be filled or impossibility.",
-            "views": {
-              "75": {
-                "gap_pixels": 213,
-                "original_dark_proxy": 149,
-                "board_in_front": 149,
-                "outside_board": 0,
-                "behind_source": 0,
-                "front_registered_uv_xy_bounds": [
-                  [
-                    1118.765625,
-                    429.9052734375
-                  ],
-                  [
-                    1174.765625,
-                    439.4775390625
-                  ]
-                ],
-                "outer_x_lt1146": 25,
-                "middle_x1146_1180": 124,
-                "inner_x_ge1180": 0
+          "method": "Actual source posed default and linear morph displacement transformed by per-vertex weighted joint world*inverseBind matrices; all 6 clips LINEAR weights only; evaluate every distinct authored time and adjacent midpoint, clamp interpolation at endpoint. Source visible eye ID700/701, actual source positions/UV, existing verified harmonic skin copies, fixed board arrays and artwork. CPU nearest MASK/constant linear-light BLEND, right crop408x252, registered center1160,436,1390, scale3, angles0/90. Missing projected alpha pixel vs accepted fragment, not full 3D collision or continuous animation proof. Dedup72 unique visible channel weight tuples, 182 sampled times total across clips, 364 view-time records. No bone binding implemented; fixed head pose only.",
+          "clips": {
+            "EyeYaw_Test": {
+              "channels": 2,
+              "keys": 17,
+              "samples": 33,
+              "min_source_eye": {
+                "front": 16419,
+                "right": 4033
               },
-              "90": {
-                "gap_pixels": 387,
-                "original_dark_proxy": 281,
-                "board_in_front": 281,
-                "outside_board": 0,
-                "behind_source": 0,
-                "front_registered_uv_xy_bounds": [
-                  [
-                    1109.359375,
-                    425.7818359375
-                  ],
-                  [
-                    1153.546875,
-                    436.2376953125
-                  ]
-                ],
-                "outer_x_lt1146": 244,
-                "middle_x1146_1180": 37,
-                "inner_x_ge1180": 0
+              "min_visible_eye_with_fixed_A": {
+                "front": 15750,
+                "right": 3655
+              },
+              "max_lash_depth_deficit": {
+                "front": 0,
+                "right": 0
+              },
+              "max_lid_depth_deficit": {
+                "front": 0,
+                "right": 0
+              }
+            },
+            "EyePitch_Test": {
+              "channels": 2,
+              "keys": 17,
+              "samples": 33,
+              "min_source_eye": {
+                "front": 16419,
+                "right": 4031
+              },
+              "min_visible_eye_with_fixed_A": {
+                "front": 15750,
+                "right": 3653
+              },
+              "max_lash_depth_deficit": {
+                "front": 0,
+                "right": 0
+              },
+              "max_lid_depth_deficit": {
+                "front": 0,
+                "right": 0
+              }
+            },
+            "Blink_Test": {
+              "channels": 7,
+              "keys": 9,
+              "samples": 17,
+              "min_source_eye": {
+                "front": 16419,
+                "right": 4034
+              },
+              "min_visible_eye_with_fixed_A": {
+                "front": 15750,
+                "right": 3656
+              },
+              "max_lash_depth_deficit": {
+                "front": 0,
+                "right": 0
+              },
+              "max_lid_depth_deficit": {
+                "front": 0,
+                "right": 0
+              }
+            },
+            "Wink_R_Test": {
+              "channels": 4,
+              "keys": 9,
+              "samples": 17,
+              "min_source_eye": {
+                "front": 16419,
+                "right": 4034
+              },
+              "min_visible_eye_with_fixed_A": {
+                "front": 15750,
+                "right": 3656
+              },
+              "max_lash_depth_deficit": {
+                "front": 0,
+                "right": 0
+              },
+              "max_lid_depth_deficit": {
+                "front": 0,
+                "right": 0
+              }
+            },
+            "Wink_L_Test": {
+              "channels": 4,
+              "keys": 9,
+              "samples": 17,
+              "min_source_eye": {
+                "front": 16419,
+                "right": 4036
+              },
+              "min_visible_eye_with_fixed_A": {
+                "front": 15750,
+                "right": 3658
+              },
+              "max_lash_depth_deficit": {
+                "front": 0,
+                "right": 0
+              },
+              "max_lid_depth_deficit": {
+                "front": 0,
+                "right": 0
+              }
+            },
+            "EyeDiagonal_Curve_Test": {
+              "channels": 2,
+              "keys": 33,
+              "samples": 65,
+              "min_source_eye": {
+                "front": 16419,
+                "right": 4016
+              },
+              "min_visible_eye_with_fixed_A": {
+                "front": 15750,
+                "right": 3638
+              },
+              "max_lash_depth_deficit": {
+                "front": 0,
+                "right": 0
+              },
+              "max_lid_depth_deficit": {
+                "front": 0,
+                "right": 0
               }
             }
           },
-          "gap_definition": "For every image column with a remaining visible source eye pixel and a lash pixel above its uppermost eye pixel, measure the number of intervening pixels from nearest overlying lash bottom to eye top. Only include zero gaps or gaps entirely covered by actual source skin primitive IDs 690..694. Original comparison uses unchanged original visible source eye and original warm-dark color proxy R<140,G<90,B<100,R>1.15G,R>1.08B; not perfect semantic segmentation. Thresholds 2px/5px at 9.36 raster px/mm, descriptive only. Projected vertical gap, not 3D separation. No forced zero overlap or exact width. B source eye coverage and lash pixel counts at 0/45/90 equal prior record. Lid count here uses >=12 alpha, unlike previous nonzero visible metric; not evidence of loss. At 60 degrees remaining visible eye has one additional isolated raster pixel; no gross fragmentation.",
-          "contacts": "Prior full static contact zero applies to identical exact B board and unchanged original geometry; not rerun.",
-          "source_hashes_unchanged": true
-        },
-        "rejected_trial": {
-          "description": "One coherent outer return on fixed board: segment index10 control points [[1116,437],[1113,429],[1107,425]] instead of A [[1121,429],[1114,427],[1107,425]]. Both endpoints fixed, no upper/central/outer tip change. Based on actual UV attribution, not exact fit. At 90deg 194 of281 original-dark residual gap pixels map to x1108..1120, where front visible eye begins at x~1132; y range425.78..434.18. At75deg outer x1116..1124 has25 pixels. Broaden the tapered outer return to assess connection tradeoff, no mask clipping.",
-          "art_sha256": "e007fa463d1da6125f3afeb0dd6688b4a3c42a356830cd27880dafc4794e7858",
-          "uv": {
-            "opaque": 42855,
-            "added": 1901,
-            "removed": 0,
-            "changed_rgba": 2244,
-            "components": 1,
-            "holes": 0
+          "detached_probe": {
+            "method": "Separate CPU comparison only: evaluate actual detached nodes72/73/76/77/78/79 with original weighted joint matrices and original Blink/BlinkMid/OpenContour animation weights; add to diagnostic render list, not modify scene graph or GLB. Actual baseColorTexture and material factors. No fixed new boards in detached-node column. 0,.07,.14s, same right crop. Shows actual original closure mechanism and failure; not adopt old shapes.",
+            "rows": [
+              {
+                "time": 0,
+                "scene_front_eye": 16419,
+                "fixed_A_front_eye": 15750,
+                "detached_front_eye": 13102,
+                "detached_side_eye": 1744
+              },
+              {
+                "time": 0.07,
+                "scene_front_eye": 16419,
+                "fixed_A_front_eye": 15750,
+                "detached_front_eye": 13910,
+                "detached_side_eye": 2296
+              },
+              {
+                "time": 0.14,
+                "scene_front_eye": 16419,
+                "scene_side_eye": 4034,
+                "fixed_A_front_eye": 15750,
+                "fixed_A_side_eye": 3656,
+                "detached_front_eye": 0,
+                "detached_side_eye": 669
+              }
+            ],
+            "closed_key_skin_source_note": "No visible original eye closure from node69 alone at front. Detached original upper/lower eyelid meshes enable front closure only, side still exposed. Existing original carrier geometry not demonstrated to need replacement; do not revive detached nodes as finished parts."
           },
-          "views": {
-            "0": {
-              "A": {
-                "gap_median": 0,
-                "gap_gt2_columns": 10,
-                "eye_covered": 669,
-                "iris_covered": 606
-              },
-              "B": {
-                "gap_median": 0,
-                "gap_gt2_columns": 10,
-                "eye_covered": 669,
-                "iris_covered": 606
-              },
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0,
-              "outside_changed": 0,
-              "lid_alpha_changed": 0
+          "reference_actual": {
+            "animations": 0,
+            "node401": {
+              "morphs": 0,
+              "skin_joints": 1
             },
-            "15": {
-              "A": {
-                "gap_median": 0,
-                "gap_gt2_columns": 11,
-                "eye_covered": 695,
-                "iris_covered": 437
-              },
-              "B": {
-                "gap_median": 0,
-                "gap_gt2_columns": 11,
-                "eye_covered": 695,
-                "iris_covered": 437
-              },
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0,
-              "outside_changed": 0,
-              "lid_alpha_changed": 0
+            "node440": {
+              "morphs": 53,
+              "skin_joints": 25,
+              "closed_nonzero": 672,
+              "vertices": 676,
+              "winkL": 369,
+              "winkR": 381
             },
-            "30": {
-              "A": {
-                "gap_median": 0,
-                "gap_gt2_columns": 12,
-                "eye_covered": 703,
-                "iris_covered": 258
-              },
-              "B": {
-                "gap_median": 0,
-                "gap_gt2_columns": 12,
-                "eye_covered": 703,
-                "iris_covered": 258
-              },
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0,
-              "outside_changed": 0,
-              "lid_alpha_changed": 0
+            "node442": {
+              "morphs": 53,
+              "skin_joints": 22,
+              "closed_nonzero": 334,
+              "vertices": 334,
+              "winkL": 188,
+              "winkR": 192
             },
-            "45": {
-              "A": {
-                "gap_median": 0,
-                "gap_gt2_columns": 16,
-                "eye_covered": 721,
-                "iris_covered": 125
-              },
-              "B": {
-                "gap_median": 0,
-                "gap_gt2_columns": 16,
-                "eye_covered": 721,
-                "iris_covered": 125
-              },
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0,
-              "outside_changed": 0,
-              "lid_alpha_changed": 0
+            "node470": {
+              "morphs": 53,
+              "skin_joints": 41,
+              "closed_nonzero": 1507,
+              "vertices": 5062,
+              "winkL": 784,
+              "winkR": 796
             },
-            "60": {
-              "A": {
-                "gap_median": 0,
-                "gap_gt2_columns": 31,
-                "eye_covered": 665,
-                "iris_covered": 30
-              },
-              "B": {
-                "gap_median": 0,
-                "gap_gt2_columns": 31,
-                "eye_covered": 666,
-                "iris_covered": 30
-              },
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0,
-              "outside_changed": 0,
-              "lid_alpha_changed": 0
-            },
-            "75": {
-              "A": {
-                "gap_median": 1,
-                "gap_gt2_columns": 23,
-                "eye_covered": 539,
-                "iris_covered": 0
-              },
-              "B": {
-                "gap_median": 1,
-                "gap_gt2_columns": 22,
-                "eye_covered": 615,
-                "iris_covered": 0
-              },
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0,
-              "outside_changed": 0,
-              "lid_alpha_changed": 0
-            },
-            "90": {
-              "A": {
-                "gap_median": 2,
-                "gap_gt2_columns": 27,
-                "eye_covered": 378,
-                "iris_covered": 89
-              },
-              "B": {
-                "gap_median": 0,
-                "gap_gt2_columns": 18,
-                "eye_covered": 542,
-                "iris_covered": 89
-              },
-              "lash_depth_deficit": 0,
-              "lid_depth_deficit": 0,
-              "outside_changed": 0,
-              "lid_alpha_changed": 0
-            }
+            "note": "Actual POSITION delta nonzero counts for named closed/wink targets. Reference proves separate coordinated morph data exist; no reference motion playback or direct shape/weight transfer."
           },
-          "decision": "Reject B. B decreases 90deg projected gap median 2→0 but expands side eye occlusion 378→542/4036 (9.37→13.43%), iris occlusion stays89; added164 pixels all carrier. 75deg cover539→615/7830. Front through45 cover unchanged, but outer silhouette becomes rounded and heavier instead of sharp original-art corner. No benefit to central connection. Naturalness above zero gap; retain previous A; no more local static artwork iteration."
+          "contacts": "Historical exact static contacts0 retained; no new 3D motion contact checks, no actual continuous or compound motion proof."
         },
-        "visual_review": "Static independent-board method demonstrated feasible on unchanged original in CPU: two broad low-density independent surfaces with MASK/BLEND, natural upper rim connection substantially improved in adopted A and no demonstrated need for source-eye replacement or fourth skin support. Exact board static triangle contacts 0 retained from verified previous result; adopted A seven-angle continuous lash/lid, skin copy provisional. Residual side gaps and stylized differences documented, not automatically failures because of dimension tolerance; rejected B demonstrates further filling worsens shape/eye visibility. Static design candidate retained for method validation only, not formal visual/skin quality pass. Close the static local-tuning loop. Next single P3 task: audit actual source eye-related morph/skin/animation inputs and define a concrete deformation/binding verification for these same independent boards in a separate diagnostic copy; assess available actual motion inputs and quantify static-to-motion compatibility only if real deformation data supports it. Do not invent motion, claim static clearances guarantee motion, or modify source geometry/rig. If actual Blender GUI/GPU unavailable, document exact unverified gates, no formal R00 pass or R01/Muse formal implementation. No rerun of accepted static tests.",
+        "visual_review": "Actual gaze morphs evaluated on fixed head/boards show zero sampled depth deficits in front and right; this is a conditional diagnostic pass only for saved gaze inputs. Current scene Blink/Wink_R does not close: front source eye 16419 and fixed-board visible15750 at closed key .14s. Detached source lid/lash six nodes have actual authored morphs but are not scene reachable. Diagnostic activation closes right frontal eye0 but side eye669 pixels, and open state old lid distorts eye; reject restoring old nodes as production solution. The source closure function must be designed independently of independent lash/lid drawing motion, consistent with actual reference face and separate plate morphs. Static method feasibility remains, no further static curve tuning. No proof original carrier needs replacement or independent fourth support required. Next single P3 design verification: evaluate existing face-region closure potential on read-only diagnostic arrays using actual source upper/lower rim and detached closed-key evidence; define minimum continuous face-integrated upper/lower eyelid closure motion domain and coordinated two-board morph binding, preserving primitive0/non-target, actual existing head weights and source UV/morphs. First establish closure feasibility on actual source eye in front/right/oblique with closed and middle states; do not automatically reattach detached parts or modify source, transfer reference shapes, or invent authored animation. Separate new diagnostic design from existing key playback. Formal Blender/GPU/filters/continuous/compound motion and final skin quality unverified; no R01/Muse formal implementation until gate accepted.",
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 705351,
-          "sha256": "c5be041540fa0d15cdbdb0549851aa2d093229ced108c4e77a68af79ba2ab01b",
-          "content": "Actual A (retained) and B (rejected) CPU seven-view, face crops, UV drawings and original front/right art. Orange projected gap >2px. B not adopted.",
+          "bytes": 758927,
+          "sha256": "5c6b7a8ac39ef697e556d1b109473c0869e9c0457bae787456cfe232adbde0b9",
+          "content": "Actual saved Blink key0/.07/.14s, source skin copies vs fixed A vs detached old authored nodes in front/right; actual EyeYaw/EyePitch extremes from fixed-board control. CPU diagnostic, right eye only.",
           "chat_presented": true,
           "remote_saved": false,
           "blocker": "Existing fixed/pending Dropbox held; safe overwrite unavailable."
         },
         "diagnostic_source": {
-          "local_filename": "p3_corner.py",
-          "bytes": 6300,
-          "sha256": "e3c3e7b4d212860f2fc44f23eb05c3f0f5919b07cf74bb4999ed61ce9fed563c",
+          "local_filename": "p3_motion.py",
+          "bytes": 10234,
+          "sha256": "8c26041d81ffd78a9f65d5530184a66fc97ff66ae5ee8564b2ace1a3f75a6e54",
           "local_dependencies": [
             "p3_integrated_audit.py SHA21bd582add61471d7a56dfe9711f3a8e06baebea3a8f0775a14f0325153b4f7d",
             "restore_rev33.py",
             "model.glb",
-            "ph3_00078_.png",
-            "ph3_00084_1.png"
+            "reference GLB"
           ],
-          "metrics_filename": "/tmp/p3_corner_metrics.json",
-          "remote_saved": false
+          "metrics_filenames": [
+            "/tmp/p3_motion_metrics.json",
+            "/tmp/p3_blink_probe_metrics.json"
+          ],
+          "remote_saved": false,
+          "note": "Executed main and detached probe separately, consolidated source and image composition after successful runs; consolidated copy not rerun."
         },
         "formal_pass": false
       },
@@ -1167,7 +968,7 @@
             "sha256_match": true,
             "library_access_current_chat_verified": false,
             "cross_chat_access_verified": false,
-            "note": "No new reference-dependent geometry design; current actual reference and original art visual evidence from verified prior comparison."
+            "note": "Actual reference nodes401/440/442/470 morph target names, nonzero POSITION deltas and skin joint counts inspected; no animation clips or reference motion playback."
           }
         }
       },
@@ -1247,9 +1048,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "STATIC_METHOD_FEASIBLE_FORMAL_COMPATIBILITY_PENDING",
+            "status": "STATIC_METHOD_FEASIBLE_SAVED_CLOSURE_DEFECT",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "Outer-return A/B rejected B: side median projected gap2→0 but eye cover378→542 and sharp silhouette lost. Retain A with static method feasibility; no further local static optimization, formal quality/motion still unverified."
+            "evidence": "Exact fixed A, 6 source clips/182 authored+midpoint samples, right crop front/right zero sampled alpha depth deficit. Source closed key leaves front15750px with fixed A. Detached actual old-node comparison closes front0 but side669. Separate face closure and coordinated plate motion design required; no formal pass."
           }
         ],
         "formal_pass": false
