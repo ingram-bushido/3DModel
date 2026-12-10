@@ -435,10 +435,10 @@
         "status": "FACE_INTEGRATED_CLOSURE_PROJECTED_FEASIBLE_SELF_CROSSING_REJECTED_IRIS_PENDING",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "P3 single next diagnostic: determine structural cause of nasal commissure fold on existing integrated patch (rings0..5, x1203.78..1207.56) and one coherent commissure-aware closure deformation preserving original carrier, outer connection, primitive0, UV and static A. No local iteration, no source changes, no fourth part. Verify actual middle/closed mesh self and source eye/body intersections and intended seam separately, not simply coverage. User iris mismatch verified, independent iris texture work explicitly pending after closure/board compatibility; preserve original image and use actual art. No R01/Muse until R00 acceptance.",
+        "first_work": "P3 single next diagnostic: determine structural cause of nasal commissure fold on existing integrated patch (rings0..5, x1203.78..1207.56) and one coherent commissure-aware closure deformation preserving original carrier, outer connection, primitive0, UV and static A. No local iteration, no source changes, no fourth part. Verify actual middle/closed mesh self and source eye/body intersections and intended seam separately, not simply coverage. User iris mismatch verified, independent iris contour and texture work explicitly pending after closure/board compatibility; preserve original image and use actual art. No R01/Muse until R00 acceptance.",
         "blockers": [
           "New diagnostic skin-only closure reaches visible eye0 in 3 views and eye/body crossings0, but69 nonadjacent self-crossing pairs at nasal corner in closed state; candidate rejected. No board motion verified; adjacent-face/continuous/compound motion untested.",
-          "User iris texture discrepancy confirmed: original/rev33 shared image30 differs from original eye artwork; texture not accepted or modified. Final skin quality provisional.",
+          "User iris texture and contour discrepancy: current posed original iris is near-circular ellipse (14.64x13.88mm, H/W .948); supplied art lower/side visible contour differs, upper hidden. Neither iris shape nor texture accepted; physical-mesh change necessity not established. Final skin provisional.",
           "Formal Blender/GPU/rig/motion unverified. Latest comparison/code local/chat only; Dropbox fixed/pending held, safe overwrite unavailable. Cross-chat reference access unproven."
         ]
       },
@@ -831,8 +831,29 @@
           },
           "iris_review": {
             "user_feedback": "なお虹彩のテクスチャは違うと思います",
-            "status": "ARTWORK_TEXTURE_MISMATCH_NOT_PASSED",
-            "source": "Actual original GLB and exact rev33 node70/71 primitive1 use material30 V53_shared_iris, texture30 -> image30 V54_shared_iris_centered_pupil, decoded pixel arrays identical for original/rev33; 1024x1024. Original front artwork actual crop [1103,400,1220,478] compared to embedded image and actual diagnostic rendered eye. Artwork has complex upper dark-blue shading/internal highlights and light cyan lower area; current atlas uses simple vertical gradient, centered oval pupil, two pale highlights. Original artwork crop is not an unoccluded complete UV atlas; no claim of hidden pixels or exact color equality. User's observation confirmed visually. No iris change in closure trial; keep independent texture task explicitly open, not final appearance pass."
+            "status": "ARTWORK_TEXTURE_AND_CONTOUR_NOT_PASSED",
+            "source": "Actual original GLB and exact rev33 node70/71 primitive1 use material30 V53_shared_iris, texture30 -> image30 V54_shared_iris_centered_pupil, decoded pixel arrays identical for original/rev33; 1024x1024. Original front artwork actual crop [1103,400,1220,478] compared to embedded image and actual diagnostic rendered eye. Artwork has complex upper dark-blue shading/internal highlights and light cyan lower area; current atlas uses simple vertical gradient, centered oval pupil, two pale highlights. Original artwork crop is not an unoccluded complete UV atlas; no claim of hidden pixels or exact color equality. User's observation confirmed visually. No iris change in closure trial; keep independent texture task explicitly open, not final appearance pass.",
+            "contour": {
+              "user_feedback": "そもそも真円ではないはずなんですが大丈夫ですか？",
+              "source": "User supplied eye close-up image(20261210-133313).webp,235x143, visually inspected. Visible lower/side iris contour under upper lash; upper contour occluded. Full contour or height/width ratio cannot be uniquely inferred. Do not assume exact circle, simple ellipse or definite vertical elongation from occluded art.",
+              "actual_original_mesh": {
+                "nodes": [
+                  70,
+                  71
+                ],
+                "primitive": 1,
+                "vertices_each": 4097,
+                "triangles_each": 8064,
+                "boundary_vertices_each": 128,
+                "posed_default_front_width_mm": 14.64470238,
+                "posed_default_front_height_mm": 13.88167312,
+                "depth_mm": 4.38391295,
+                "height_width_ratio": 0.9478972506967461,
+                "method": "Actual source POSITION, default morph weights, weighted joint matrices, fixed registration; projected convex hull 128 points, fitted ellipse diameters 43.3109245/45.6914597 registered px, 90deg. Existing physical projected outline is near-circular horizontal ellipse, not a literal circle. Do not infer visible iris quality from physical outline alone."
+              },
+              "status": "NOT_PASSED",
+              "requirement": "Separate iris visible artwork contour from physical carrier perimeter and upper occlusion. Review actual visible lower/side curvature and artwork proportions under fixed source views, then establish character-specific non-circular visible iris shape and matching internal texture; confirm natural gaze compatibility. Do not force true circle or a prescribed ellipse, infer hidden contour exactly, or modify eye opening/face to fit iris. Preserve original image and source data. Whether physical iris mesh requires change remains to be determined in separate authorized iris design stage."
+            }
           }
         },
         "visual_review": "One bounded candidate achieves zero visible eye at full closure in front, oblique45, right and monotonic decrease at sampled middle state without replacing carrier or creating a separate support. Existing body seam and non-target geometry fixed. But 69 nonadjacent true self-crossing pairs at closed state near nasal corner x1203.78..1207.56, first-member triangles across rings0..5. Reject candidate; projected closure alone is not a quality pass. No assumption that all touch-only pairs are safe. Diagnosis suggests current common circumferential ring displacement and fixed commissure constraints create a local fold when opening narrows; next verify that structural cause via actual nasal-section connectivity, design one coherent commissure-aware deformation mapping on existing integrated patch (not random per-vertex correction), evaluate full close and intermediate self-contact and eye/body protection, distinguish intended rim meeting and unintended crossing. Keep original carrier and static A. Iris user feedback verified and explicitly unresolved; after closure feasibility and coordinated board motion design, separate iris artwork audit/redesign with original multi-view character-specific drawing and preserved original image; not silently accept existing texture. Formal R00 not passed, board deformation, left eye, continuous/compound motion, GPU/Blender and final skin/iris unverified.",
