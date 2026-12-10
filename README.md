@@ -2,10 +2,11 @@
 
 ## 現況（2026-12-10 JST）
 - 工程00固定登録維持。STAGE01-EYES-001 revision36 / R-EYE-RESET-R00-P3。保存GLB実体rev33。R00/工程01未合格。導入順を板単体→2板→原本変更なしの配置へ修正。旧rev34帯状面/旧rev35眼・皮膚支持・合わせ込み案は不採用（Git b396bc5592ead59018535c604424518d7666d199）。既存眼部・顔を維持し独立第4支持パーツを作らない。
-- P0/P1/P2 CPU方式検証済み、P3静止独立板方式成立性確認・現行A維持、局所静止反復終了。実保存6クリップ182時点（右眼正面/側面）で視線3本の固定板深度不足0。瞬き/右ウインク閉眼時固定A可視15750/3656px、原本旧まつ毛72/73・まぶた76〜79はシーン到達不能。実旧モーフを診断表示すると正面0/側面669px、旧形状復帰不採用。参考顔/まつ毛/まぶた各53モーフ実確認。左ウインクは右眼側のみ。
-- P3/R00未合格。次は実眼部上/下縁・旧閉眼キーから顔連続の最小閉眼変形範囲の成立性を別診断で検証、既存眼基面/primitive0/非対象/原本保護、第4部品禁止。その後に独立2板追従モーフ。原本編集・旧ノード単純復帰・静止反復禁止。正式Blender/GPU/動的3D交差/連続複合動作未検証、R01/Muse・工程02以降禁止。
+- P0/P1/P2 CPU方式検証済み、P3静止独立板方式成立性確認・現行A維持。皮膚閉眼限定診断、原本右眼p1/2内周160を旧実閉眼断面へ3次減衰変形、primitive0/外境界/眼部固定、板非表示。開眼→中間→閉眼の可視眼部 正面16419→8192→0、45°14290→6844→0、側面4036→1540→0。眼部/本体交差0、閉眼自己交差69組（目頭ring0..5）、閉眼候補不採用。
+- 虹彩テクスチャ違いのユーザー指摘を実原画/画像30で確認。原本/rev33同一共通虹彩、原画の複雑な濃淡/反射と異なる単純グラデ。虹彩未合格・未変更、独立作業として保持。
+- P3/R00未合格。次は目頭自己交差の構造原因と一貫した閉眼変形設計1案、原本眼基面/primitive0/非対象/外境界保護、局所反復禁止。その後に板追従モーフ、虹彩別単位。正式Blender/GPU/連続複合動作未検証、原本編集/第4部品/R01/Muse・工程02以降禁止。
 
 ## 実体・保護
-- rev33 Dropbox /3DModel/character.glb 117608464 bytes SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea、原本 SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da、参考GLB 57767472 bytes SHA-256 2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281。今回はrev33/前回コード残存、3GLB/正面・右原画SHA一致、復元不要、変更なし。毎回実体照合。rev33不在時はdesign.json incremental_checkpoint.storage.automatic_handoff.checkpoint復元、参考不在時はfull_redesign.reference_accessを適用。参考ライブラリID libfile_e2072965895c8191b0d965286e274e19、現添付 file_000000009f748206be4463f07aeb5939。別チャットライブラリ取得未実証。
+- rev33 Dropbox /3DModel/character.glb 117608464 bytes SHA-256 5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea、原本 SHA-256 a110fac76db0ac3e21d7d01de7f3249df053f7a8276f24fc2de8637ce31527da、参考GLB 57767472 bytes SHA-256 2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281。今回は環境切替でrev33不在→正本コード20418 bytes/SHA一致、rev33完全復元。3GLB/正面・右原画SHA一致、変更なし。毎回実体照合。rev33不在時はdesign.json incremental_checkpoint.storage.automatic_handoff.checkpoint復元、参考不在時はfull_redesign.reference_accessを適用。参考ライブラリID libfile_e2072965895c8191b0d965286e274e19、現添付 file_000000009f748206be4463f07aeb5939。別チャットライブラリ取得未実証。
 - 正式BLEND、67骨/保護属性/元画像/アクション・原本外形・固定登録維持。固定登録3120px/m、θ/du/dv 正面0/1252.7096/3273.2382、左90/1183.4812/3273.2382、右-90/1308.5188/3273.2382、背180/1241.67008/3264.2382。
-- P3比較 r00_comparison.png 758927 bytes SHA-256 5c6b7a8ac39ef697e556d1b109473c0869e9c0457bae787456cfe232adbde0b9、ローカル/チャット。Dropbox旧固定/一時比較保持、安全上書き不可。詳細design.json r00_layout_result。p3_motion.pyローカル保存、環境切替残存未証明。
+- P3比較 r00_comparison.png 450849 bytes SHA-256 d4e3308ac484b4a2e670b7f065c0df9f5d5159f93e590101f85491ffa5ead0bc、ローカル/チャット。Dropbox旧固定/一時比較保持、安全上書き不可。詳細design.json r00_layout_result。p3_closure.py/restore_rev33.pyローカル保存、環境切替残存未証明。
