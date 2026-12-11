@@ -434,14 +434,14 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "USER_VISUAL_GUIDE_PRESERVED_RESTART_FROM_REGISTERED_ART_COMPARISON",
+        "status": "LAST_VISUAL_TRIAL_C_E2_RECONSTRUCTION_REQUIRED",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "Read main AGENTS/README/task and design user_visual_guide. Restore exact rev33 and verify actual reference, original front/side art and user guide before geometry. Use actual posed scene and fixed registration, same correct front/right axes, material alpha and occlusion. Generate original/current visible component contour overlays red lash, blue eye, and actual integrated renders; no AI illustration or G reuse. Identify user's marked side white-eye/lash relation, then one coherent structural diagnostic keeping character-specific visible front and side appearance close to original, not exact matching or copying reference look. C structural feasibility is historical only; all integrated alternatives D/E2/G not adopted. Maintain elliptical unified drawing, independent broad lash/lid method, protected face/body and source. No repeat P0-P2; R00 unaccepted, no R01/Muse.",
+        "first_work": "Restore/verify rev33 as protected old input, but do not display rev33 as current visual candidate. Reconstruct actual immediately preceding C+E2 eye/rim + unified elliptical atlas + E2 lash + D lid from last_visual_trial and referenced historical geometry. Confirm same appearance against archived actual comparison before using it as pre-correction baseline. Exact previous trial model/scripts not preserved; disclose mismatch if not reproducible. Then actual user red/blue guide and registered art comparison with face occlusion and material alpha, correct white-eye/lash relation. No G/AI lines or old standalone iris/lash substitution. No R01/Muse.",
         "blockers": [
-          "User's side white-eye/lash relation and original appearance not resolved. E2 rejected; G used wrong source/projection and is invalid. No visually accepted integrated candidate.",
-          "Current environment lacks rev33 and exact prior diagnostic scripts; source original/reference/front/right art and ellipse atlas checked exact. Handoff is metadata-only; restore code reference unchanged and restoration not executed this turn. Next execution must restore/verify before modeling.",
-          "Actual user guide persistent private page write and readback SHA verified; cross-chat access untested. Prior formal skin/closure/gaze/Blender/GPU/bilateral/motion unverified; Dropbox fixed/pending unchanged."
+          "Handoff incorrectly resumed with old original/rev33 only. Current C+E2 is not present in saved model; last visual trial baseline must be reconstructed and verified first.",
+          "Actual previous comparison archived private page, readback digest verified this chat; cross-chat pixel access unproven. Previous trial exact scripts/GLB not available; record and art reconstruction recipe preserved, exact reproducibility not established.",
+          "Original/rev33 fixed-projection diagnostic retained as old reference only. User's side issue unresolved. Formal skin/gaze/closure/Blender/GPU/bilateral/continuous motion not accepted."
         ]
       },
       "r00_layout_result": {
@@ -878,6 +878,224 @@
           },
           "limitations": "Red overlay only material37 free lash tips, not complete lash outline. Material36 lash-root partition shares skin atlas; original lash is integrated in face texture. Blue is visible unified eye material33, not hidden contour. Diagnostic unlit base color only, not Blender/GPU PBR or motion. Original eye side appearance is not equivalent to guide; no formal design adoption, no shape change. Guide visual comparison and coherent new structure diagnostic not completed.",
           "formal_pass": false
+        },
+        "last_visual_trial": {
+          "status": "REQUIRED_LAST_VISUAL_TRIAL_RECONSTRUCTION_NOT_YET_VERIFIED",
+          "role": "直前の修正前外観の比較対象。未合格・不採用でも消去やrev33への代替を禁止。正式採用を意味しない。rev33は復元・保護する旧保存GLBで、C＋E2試作は含まない。",
+          "source_record": "51aea314bc0677196ccf6fa552299fa4f66b932d:working/design.json / incremental_checkpoint.full_redesign.r00_layout_result.shape_rebuild.geometry and construction",
+          "comparison": {
+            "page_id": "page_94ec7dbc27f48191b18f8493d3eafba0",
+            "reference": "library-file:fde1_bGliZmlsZV9NZGE0WmhNWFhreS1OdEQ3N1BxZlZ3_FileDrive_fa5037351de08191a05a2bfd89a43264",
+            "bytes": 277188,
+            "sha256": "279156787fb6236382311f1b5dda90ae5bdb045eece764df980dfa9beb8009c8",
+            "size": [
+              856,
+              634
+            ],
+            "local_filename": "eye_art_current_comparison.png",
+            "readback_verified": true,
+            "linked_from_page": true,
+            "cross_chat_pixel_access_verified": false
+          },
+          "assembly": {
+            "eye": "C (153v/128quad non-spherical unified opaque eye, separate old right iris omitted from render only), original source skin69p1/p2 diagnostic C opening/ring shape, body primitive0 and non-target unchanged. See source_record.",
+            "ellipse": {
+              "file": "iris_trial.png",
+              "bytes": 111219,
+              "sha256": "0608f2858ae9815a044e738a8739259c439ec695d96da548820f32e5408ae59d",
+              "uv": "(XY-[1118,405])/[100,75]",
+              "note": "Local atlas exists and hash verified this turn; if absent reconstruct exact from Git e24c687207e636752d672ee0fbaba9f27f15b354 and 9807436c1d7766ceaa8c02e1a4d9a8724ec806bc, not source circular iris. Atlas cross-chat file access not proven."
+            },
+            "lash": "Prior p3_lash_adjust.py used LA from p3_shape_rebuild.py (A-like retained 30v/20quad sheet), V[:,1]-=1, V[:,2]+=3, same faces/quads, E2 art below. Historical LA array exact identity cannot be asserted from absent script; recover from source_record construction and recorded global placement and compare with archived rendered evidence before accepting identity. Do not use detached Stylized_upper_lash meshes in original GLB.",
+            "lid": "MD from p3_shape_rebuild.py, D 35v/24quad independent sheet, same D geometry and earlier lid curve; not original detached eyelids. See source_record shape_rebuild.geometry.layers_D and art.",
+            "skin": "Temporary harmonic image31/37 clean copies per source_record. No protected geometry/texture edit."
+          },
+          "E2_art": {
+            "start": [
+              1107,
+              424
+            ],
+            "segments": [
+              [
+                [
+                  1116,
+                  419
+                ],
+                [
+                  1129,
+                  416
+                ],
+                [
+                  1144,
+                  415
+                ]
+              ],
+              [
+                [
+                  1141,
+                  414
+                ],
+                [
+                  1137,
+                  413
+                ],
+                [
+                  1133,
+                  412
+                ]
+              ],
+              [
+                [
+                  1143,
+                  415
+                ],
+                [
+                  1148,
+                  414.5
+                ],
+                [
+                  1154,
+                  415
+                ]
+              ],
+              [
+                [
+                  1174,
+                  416
+                ],
+                [
+                  1191,
+                  422
+                ],
+                [
+                  1205,
+                  433
+                ]
+              ],
+              [
+                [
+                  1202,
+                  433
+                ],
+                [
+                  1199,
+                  433
+                ],
+                [
+                  1196,
+                  433
+                ]
+              ],
+              [
+                [
+                  1200,
+                  436
+                ],
+                [
+                  1203,
+                  439
+                ],
+                [
+                  1205,
+                  441
+                ]
+              ],
+              [
+                [
+                  1198,
+                  439.5
+                ],
+                [
+                  1192,
+                  438.8
+                ],
+                [
+                  1185,
+                  437
+                ]
+              ],
+              [
+                [
+                  1168,
+                  432.2
+                ],
+                [
+                  1150,
+                  427.8
+                ],
+                [
+                  1132,
+                  428.4
+                ]
+              ],
+              [
+                [
+                  1131,
+                  432
+                ],
+                [
+                  1134,
+                  438
+                ],
+                [
+                  1137,
+                  441
+                ]
+              ],
+              [
+                [
+                  1133,
+                  439
+                ],
+                [
+                  1128,
+                  436
+                ],
+                [
+                  1123,
+                  433
+                ]
+              ],
+              [
+                [
+                  1118,
+                  428
+                ],
+                [
+                  1112,
+                  426
+                ],
+                [
+                  1107,
+                  424
+                ]
+              ]
+            ],
+            "samples_per_segment": 81,
+            "chart_origin": [
+              1100,
+              390
+            ],
+            "chart_size": [
+              125,
+              90
+            ],
+            "raster": 2048,
+            "downsample": 1024,
+            "filter": "Lanczos",
+            "rgb": [
+              55,
+              22,
+              24
+            ],
+            "alpha": 255,
+            "mode": "MASK .5"
+          },
+          "verification": "The immediately preceding legitimate rendered trial is C+E2, not saved rev33 and not invalid G. Local exact source scripts p3_shape_rebuild.py and p3_lash_adjust.py and saved trial GLB absent; no exact C+E2 binary ever exported. This handoff preserves recipe and actual comparison pixels, NOT a verified reconstructed model. Reconstruct in read-only diagnostic environment after required rev33/original/ref SHA checks. Compare full visible geometry, iris and plates in same registered view to archived prior actual image; if reconstruction does not agree, explicitly label discrepancy and do not silently replace with rev33 or claim exact identity. Then use actual user red/blue guide and art to address defect; no new geometry before baseline identity is established."
+        },
+        "previous_baseline_projection_disposition": {
+          "record": "4a0dfef69ce00bfcd1a5510063e8a41e613b64cb",
+          "note": "Original/rev33 fixed-registration projection may remain reference-only evidence of restored old model identity. It is not current trial reconstruction, not a substitute for C+E2 comparison. No need to rerun that same old-model comparison."
         }
       },
       "reference_access": {
@@ -1004,9 +1222,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "BASELINE_FIXED_PROJECTION_PARTIAL_GUIDE_PIXEL_BLOCKED",
+            "status": "LAST_VISUAL_TRIAL_C_E2_RECONSTRUCTION_REQUIRED",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "User red/blue annotated actual source image saved unchanged in private checkpoint, readback digest verified. Prior integrated D/E2 rejected; G and generated contour invalid. C static structural evidence only. No formal pass."
+            "evidence": "User identified prior trial appearance missing in handoff. Actual C+E2 comparison archived and readback verified; rev33 remains protected old model only. Trial reconstruction not performed. No formal pass."
           }
         ],
         "formal_pass": false
