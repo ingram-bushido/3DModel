@@ -115,13 +115,17 @@
             "actual_failure_required_for_blocker": true,
             "last_check": {
               "date": "2026-12-11 JST",
-              "gate": "Metadata-only handoff; no new geometry work. Actual original/reference/front/right/left/back artwork/ellipse atlas SHA verified; current rev33 and exact prior diagnostic scripts absent. No restoration executed during handoff. Required restore on next modeling execution; canonical restoration reference/command unchanged. User guide private page original 10422-byte SHA exact after readback.",
-              "current_model_sha256_verified": false,
+              "gate": "Current execution: private UTF-8 restore source acquired with exact 20418-byte SHA, compressed transfer repaired one character using chunk FNV and whole SHA verified before execution; reconstruction command executed successfully; actual output size and SHA exactly match rev33.",
+              "current_model_sha256_verified": true,
               "original_model_sha256_verified": true,
               "reference_sha256_verified": true,
               "original_front_right_art_sha256_verified": true,
               "geometry_changed": false,
-              "utf8_source_rerun_this_turn": false
+              "utf8_source_rerun_this_turn": true,
+              "source_sha256": "7de5f47944603b73993e1c8a0afbccc7079abba63f828806fc81d52b87f36f8b",
+              "output_bytes": 117608464,
+              "output_sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
+              "local_path": "/mnt/data/character.glb"
             }
           },
           "transfer_repair": {
@@ -794,7 +798,17 @@
           "page_url": "https://chatgpt.com/space/page_94ec7dbc27f48191b18f8493d3eafba0",
           "read_method": "Read actual image with ChatGPT Space read_page_reference using exact page_id/reference; SHA and bytes must match. File reference was written and re-read with byte/hash match, and linked from private checkpoint page sequence3. Cross-chat retrieval not yet tested.",
           "meaning": "User-authored red eyelash and blue eye contours on front and side artwork; user explicitly confirmed this is what they mean. Use actual guide, not prior AI-generated red/blue line art. Side blue guide indicates required relative visible eye/white arrangement beneath lash, not the iris-only contour; do not infer exact hidden geometry or demand identical masks. In side projection toward nose (right in image), inspect outer/temple-side (left) eye area, lash's lower edge, and visible white immediately beneath/along lash. Original appearance must not change substantially; approximate character-specific artwork, not reference character appearance or absolute pixel equality.",
-          "authority": "User messages: 見た目は大きく変えてはいけない。100％は求めていない。でもある程度は近づけないと意味がない。あくまでも手法は参考GLBを使うというだけ。"
+          "authority": "User messages: 見た目は大きく変えてはいけない。100％は求めていない。でもある程度は近づけないと意味がない。あくまでも手法は参考GLBを使うというだけ。",
+          "current_retrieval": {
+            "date": "2026-12-11 JST",
+            "page_reference_read_success": true,
+            "remote_bytes": 10422,
+            "remote_sha256": "2e24ff4fbf7af63c45e21c7c1974826f4543ce8557bea829d7dd886400e51a7f",
+            "remote_metadata_match": true,
+            "pixel_access": false,
+            "local_byte_hash_verified": false,
+            "blocker": "read_page_reference returned kind=image, byte_size and SHA but no image payload exposed to execution; files.materialize using underlying library IDs and exact page reference IDs returned File is not visible in the requested files surface; title search no results. No actual visual comparison with guide performed."
+          }
         },
         "rejected_after_last_commit": {
           "E2": {
@@ -822,7 +836,49 @@
           "status": "Prior C design and formulas preserved in Git 51aea314bc0677196ccf6fa552299fa4f66b932d. Local prior p3_shape_rebuild.py and p3_lash_adjust.py absent in current runtime; do not claim available. G script remains but rejected. No new model output or restore run in this metadata-only handoff.",
           "remote_saved": false
         },
-        "formal_pass": false
+        "formal_pass": false,
+        "baseline_projection_current": {
+          "status": "PARTIAL_DIAGNOSTIC_ONLY_GUIDE_PIXELS_UNAVAILABLE",
+          "date": "2026-12-11 JST",
+          "inputs": "Original and exact restored rev33; all four original art SHA and reference GLB SHA matched. No model changes.",
+          "method": "Active scene only; actual scene transforms, default morphs and skin matrices, per-pixel barycentric depth, triangle culling and glTF baseColor UV bilinear sampling, OPAQUE/MASK alpha, face occlusion; fixed 3120 px/m, front and +/-90 registration; correct nose direction and Y-up mapping checked against actual art. No per-view scale adjustment.",
+          "comparison": {
+            "local_path": "/mnt/data/comparison.png",
+            "size": [
+              2400,
+              1262
+            ],
+            "bytes": 826885,
+            "sha256": "bf7ee4cf8b1d11534a29b498037dd099546e733527c1eaa079e0f917099cbe24",
+            "remote_saved": false,
+            "reason": "Incomplete guide comparison; no fixed Dropbox overwrite or duplicate."
+          },
+          "diagnostic_source": {
+            "local_path": "/mnt/data/checkpoint/project_baseline.py",
+            "sha256": "32bb5fa310d5805b28da7c3268a32c0177c5a412f7e9b017d97d0ccd9d87ef11",
+            "bytes": 6675,
+            "remote_saved": false
+          },
+          "visible_pixels": {
+            "front": {
+              "eye33": 1683,
+              "free_tip37": 80,
+              "root36": 829
+            },
+            "right": {
+              "eye33": 467,
+              "free_tip37": 57,
+              "root36": 295
+            },
+            "left": {
+              "eye33": 0,
+              "free_tip37": 0,
+              "root36": 0
+            }
+          },
+          "limitations": "Red overlay only material37 free lash tips, not complete lash outline. Material36 lash-root partition shares skin atlas; original lash is integrated in face texture. Blue is visible unified eye material33, not hidden contour. Diagnostic unlit base color only, not Blender/GPU PBR or motion. Original eye side appearance is not equivalent to guide; no formal design adoption, no shape change. Guide visual comparison and coherent new structure diagnostic not completed.",
+          "formal_pass": false
+        }
       },
       "reference_access": {
         "filename": "AL_柳瀬 香_20261208_105410_705_50ca05dd3f85483697e569bf1ce9bbb0.glb",
@@ -948,7 +1004,7 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "USER_VISUAL_GUIDE_PRESERVED_RESTART_COMPARISON",
+            "status": "BASELINE_FIXED_PROJECTION_PARTIAL_GUIDE_PIXEL_BLOCKED",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
             "evidence": "User red/blue annotated actual source image saved unchanged in private checkpoint, readback digest verified. Prior integrated D/E2 rejected; G and generated contour invalid. C static structural evidence only. No formal pass."
           }
