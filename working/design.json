@@ -123,7 +123,7 @@
               "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
               "utf8_source_rerun_this_turn": false,
-              "gate": "Original/rev33/reference/front/right art and prior scripts exact SHA checked before trial. Source hashes unchanged afterward. No restoration needed. E original geometry used in memory, local fixed texture/comparison replaced."
+              "gate": "Original/rev33/reference/front/right art SHA checked, exact rev33 no restore needed. Original/rev33 rechecked after presentation restoration. Board array B exact, artwork counts reproduced not byte-identical. No source geometry or image write."
             }
           },
           "transfer_repair": {
@@ -432,21 +432,21 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "IRIS_E_NONCIRCULAR_ARTWORK_TESTED_NOT_FORMAL_PASS",
+        "status": "REFERENCE_UNIFIED_EYE_VERIFIED_RETAINED_PLATES_PRESERVED",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "Retain E actual noncircular contour. Evaluate size/position and source-art appearance with E proportions fixed; only coherent global diagnostic placement/support if necessary, no return to circular contour and no face/white/opening edits. Hidden top and final RGB provisional. Source gaze crossings and closure69 self-crossings remain distinct unresolved tasks. No R01/Muse until R00 accepted.",
+        "first_work": "One actual unified eye artwork feasibility trial on existing original white carrier; separate original iris hidden only in diagnostic render list. Own noncircular iris/pupil/reflections within opaque sclera+iris drawing independent of physical boundary. Maintain retained independent lash/lid and harmonic skin in every integrated comparison; if isolated component shown label it and also show current integrated state. Source original and face preserved. Reconstructed artwork byte identity not proven, retained historic SHA remains canonical. If actual carrier constraints prevent natural appearance, justify one coherent low-density carrier separately. No reference geometry/UV/art/rig reuse, no disk fitting, no fourth support, no R01/Muse until R00 acceptance.",
         "blockers": [
-          "E noncircular artwork physically supported, visible neutral area 83.3% of original, center inward ~.575mm and hidden upper region provisional. Final appearance not accepted, physical geometry unchanged.",
-          "Source gaze intersections and closure self-crossings69 remain; static plates not rendered in iris test.",
-          "Formal Blender/GPU/continuous/bilateral motion unverified; comparison/code local/chat only, Dropbox fixed/pending held, safe overwrite unavailable."
+          "Previous B/C/D/E iris disk approach rejected. Reference one surface white+iris verified; target unified drawing not yet tested.",
+          "Retained boards exact; reconstructed art hash differs although alpha counts and three-view visible counts agree. No actual alteration to retained design; exact artwork restoration unresolved.",
+          "Unity runtime/gaze drawing, original gaze contacts, closure69 self-crossings, formal Blender/GPU/continuous bilateral motion unverified. Comparison/code local/chat only, Dropbox fixed/pending held; safe overwrite unavailable."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-11 JST",
-        "input_commit": "2d614d391bc648960e0345f43e2d9f977f494a0f",
-        "scope": "User reiterated non-circular iris. One coherent E visible contour and artwork diagnostic, no physical mesh change, on actual original right iris. Prior source and rev33 verified, no source edits. Do not retain circular D outline as target or force exact source-art dimensions. Actual original baked lashes, independent boards not rendered.",
-        "previous_record": "Git 2d614d391bc648960e0345f43e2d9f977f494a0f / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (D safe static domain and source gaze contacts).",
+        "input_commit": "bc10caa95257f2bbb938fc1995c2b45c3154ebaf",
+        "scope": "Actual reference eye architecture audit, with corrected retained independent lash/lid presentation after user questioned omission. No new iris, board, skin geometry or source edits. Prior E iris work failed to use reference eye architecture; original baked lashes were used for isolation, not a rollback, but comparison was inappropriate as integrated state.",
+        "previous_record": "Git bc10caa95257f2bbb938fc1995c2b45c3154ebaf / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (E trial; earlier iris/closure history).",
         "construction": {
           "geometry": "Recorded P3 formulas retained; 6x5 UV grid, 20 quads per board, 40 triangles each. x=1160+sx(2u-1), lash y=445+58*1.3(v-.5), lid y=425+49*(-.62+v*(1.22-.40*(1-(2u-1)^2))); sx=56/52. z=PCHIP(y)+PCHIP(x-1160)+3.5/4.7; stations in prior record. This is A (base placement). B applies one common affine depth change to both whole boards; see global_placement. No per-face or independent vertex optimization.",
           "quad_indices": "Exact previous triangle array recovered: concatenate Q[:,[0,1,2]] then Q[:,[0,2,3]], not interleaved per quad. A SHA720aef68e4b5ec7f929e0a88aadc24081bd194ae29ee2b4e5b56c0cbad89d0fc, B SHAe801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179. Both verified independently. Same geometry formula and UV, no shape change.",
@@ -684,259 +684,193 @@
           "retained_board_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
           "retained_art_sha256": "bd785360ac60bf62c7605597c8715e88c4497aa481cd4e41c69ba325207d71d7",
           "closure_previous_record": "3b1f4722fced8614af8af84301b78fd1e7cb85fb",
-          "closure_status": "Previous closure self-crossings69, not rerun.",
-          "iris_review": {
-            "user_feedback": "だから真円ではないです",
-            "status": "NONCIRCULAR_VISIBLE_CONTOUR_E_TESTED",
-            "source_contour_observation": "Directly inspected supplied image(20261210-133313).webp and enlarged actual original front art with registered coordinate grid. Relatively upright side rim, rounded broad lower contour and flatter lower center than ellipse. Upper hidden by lash; upper continuation not uniquely determined. D rejected as too close to circle. Do not infer physical mesh shape exclusively from visible ink.",
-            "design": {
-              "method": "Trace one closed 7-segment cubic Bezier silhouette in actual original art coordinates. No radial minimum, radial contour clipping or circular remapping. Hidden upper cap chosen provisionally. Fit by one uniform scale and translation using original posed projected hull half-plane constraints, margin .25px, center translation bounds +/-2 registered px; maximize scale by LP (analyst diagnostic choice, not acceptance criterion). Preserve relative silhouette curvature. Fit original UV->registered XY affine, max actual vertex residual .00019102894px, inverse map outline into UV. Draw 2048 then Lanczos downsample1024 alpha MASK .5. RGB direct source bilinear sampling below manually selected lash cutoff, hidden upper cap dark-blue blended smoothed continuation; 1.15px navy edge transition .85px. No reference texture or original image modification. Right iris material diagnostic only.",
-              "start": [
-                1145,
-                426
+          "closure_status": "Previous closure69 self-crossings unresolved, not rerun.",
+          "reference_eye_audit": {
+            "date": "2026-12-11 JST",
+            "scope": "Actual reference eye architecture audit, with corrected retained independent lash/lid presentation after user questioned omission. No new iris, board, skin geometry or source edits. Prior E iris work failed to use reference eye architecture; original baked lashes were used for isolation, not a rollback, but comparison was inappropriate as integrated state.",
+            "reference": {
+              "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
+              "right_node": 401,
+              "left_node": 395,
+              "right_name": "cf_O_hitomi_R (Skin)",
+              "mesh": "cf_O_hitomi_R",
+              "primitives": 1,
+              "vertices": 145,
+              "triangles": 252,
+              "boundary_edges": 36,
+              "nonmanifold_edges": 0,
+              "posed_extent": [
+                0.4275239745291257,
+                0.3349310708489899,
+                0.21715927635635157
               ],
-              "segments": [
+              "uv_bounds": [
                 [
-                  [
-                    1145,
-                    420
-                  ],
-                  [
-                    1154,
-                    416
-                  ],
-                  [
-                    1165,
-                    416
-                  ]
+                  -0.07645511627197266,
+                  0.004063546657562256
                 ],
                 [
-                  [
-                    1175,
-                    416
-                  ],
-                  [
-                    1188,
-                    419
-                  ],
-                  [
-                    1190.5,
-                    429
-                  ]
-                ],
-                [
-                  [
-                    1192,
-                    435
-                  ],
-                  [
-                    1192,
-                    444
-                  ],
-                  [
-                    1188.5,
-                    451.7
-                  ]
-                ],
-                [
-                  [
-                    1185,
-                    459
-                  ],
-                  [
-                    1180,
-                    462
-                  ],
-                  [
-                    1173,
-                    462.2
-                  ]
-                ],
-                [
-                  [
-                    1169,
-                    462.6
-                  ],
-                  [
-                    1164,
-                    462.6
-                  ],
-                  [
-                    1160,
-                    461.4
-                  ]
-                ],
-                [
-                  [
-                    1150,
-                    458
-                  ],
-                  [
-                    1147,
-                    450
-                  ],
-                  [
-                    1145.3,
-                    441
-                  ]
-                ],
-                [
-                  [
-                    1144,
-                    435
-                  ],
-                  [
-                    1144.5,
-                    430
-                  ],
-                  [
-                    1145,
-                    426
-                  ]
+                  1.1675984859466553,
+                  0.9483630061149597
                 ]
               ],
-              "samples_per_segment": 160,
-              "art_anchor": [
-                1168.5,
-                439
+              "material": 24,
+              "unityShader": "AL/eye",
+              "base_texture": 57,
+              "base_alpha_range": [
+                255,
+                255
               ],
-              "scale": 0.8421670296584916,
-              "registered_center": [
-                1176.089548355556,
-                443.9414079314321
-              ],
-              "uv_to_xy": [
-                [
-                  47.595268540069554,
-                  0.00000763299420696696
-                ],
-                [
-                  -0.000006826091293987702,
-                  45.11553422688803
-                ],
-                [
-                  1150.4984170221585,
-                  421.3911208837798
-                ]
-              ],
-              "cutoff_x": [
-                1144,
-                1146,
-                1152,
-                1160,
-                1168,
-                1176,
-                1184,
-                1192,
-                1194
-              ],
-              "cutoff_y": [
-                426.5,
-                426.5,
-                427,
-                428.5,
-                430.5,
-                433,
-                436,
-                439.5,
-                441
-              ],
-              "cutoff_margin": 1.4
-            },
-            "drawn_dims_mm": [
-              12.680867980598428,
-              12.535123744424407
-            ],
-            "normalized_lower_width": {
-              "method": "Horizontal cross-section width / entire path width, measured at fractions from top of full provisional drawing. Compare normalized ideal ellipse (same bounds), not actual old mesh.",
-              "at95pct": {
-                "E": 0.5169686405122547,
-                "ellipse": 0.43588989435406755
+              "base_color_content": "Opaque baked sclera and iris on one curved eye surface; MASK mode .5 does not cut iris outline in exported texture.",
+              "source_slots": {
+                "iris_mask": 49,
+                "pupil": 50,
+                "gradation": 51,
+                "highlight1": 52,
+                "highlight2": 53,
+                "highlight3": 54,
+                "shadow_mask": 55
               },
-              "at98pct": {
-                "E": 0.37181611917062823,
-                "ellipse": 0.28
+              "iris_mask_alpha_bbox": [
+                250,
+                152,
+                757,
+                861
+              ],
+              "iris_mask_resolution": [
+                1024,
+                1024
+              ],
+              "iris_mask_fraction": 0.26955127716064453,
+              "eye_position": [
+                1.3278,
+                1.6294,
+                -0.08420102,
+                0.049899988
+              ],
+              "pupil_size": [
+                1.1537002,
+                0.9527482,
+                0,
+                0
+              ],
+              "skin_joint": {
+                "node": 399,
+                "name": "cf_J_Eye_s_R"
+              },
+              "morphs": 0,
+              "sampler": {
+                "wrapS": 33071,
+                "wrapT": 33071,
+                "magFilter": 9729,
+                "minFilter": 9985
               }
             },
-            "opaque_texels": 632421,
-            "uv_outside": 0,
-            "components": 1,
-            "holes": 0,
-            "rgba_sha256": "326bf92071a1868c54910c1ceffc4b75ed86db10b05055adf381add3cd5b6b29",
+            "original": {
+              "node": 70,
+              "carrier": {
+                "primitive": 0,
+                "vertices": 3073,
+                "triangles": 6048
+              },
+              "iris": {
+                "primitive": 1,
+                "vertices": 4097,
+                "triangles": 8064,
+                "position_morphs": 32
+              }
+            },
+            "method": "Actual reference posed mesh/UV/images, all JOINTS_0/1 and WEIGHTS_0/1, CPU wire and exported atlas projection in 0/45/90; reference composite face470, eyes395/401, lash440 (lid442 omitted). Reference and source separately scaled. No Unity shader evaluation or actual gaze runtime reproduced."
+          },
+          "retained_plate_view": {
+            "scope": "Restore retained A view from recorded construction without modifying static design; original right-eye baked-lash skin copies cleaned, same retained original iris pending unified design; no E adoption.",
+            "board_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
+            "board_exact": true,
+            "retained_art_sha256": "bd785360ac60bf62c7605597c8715e88c4497aa481cd4e41c69ba325207d71d7",
+            "reconstructed_rgba_sha256": "33b88e92203bcd33aef21bd8083c2e0807a6dbc1ce42e419c40888e75a0f8f0d",
+            "art_exact": false,
+            "art_note": "Same recorded cubic control points, 80 samples, 1024 L polygon to512 Lanczos; counts exactly match, byte hash mismatch. Do not overwrite accepted historical artwork identity or claim exact restoration of texture. No change of design. One limited reconstruction check; no repeat artistic revisions.",
+            "lash_alpha_ge128": 40954,
+            "lid_alpha_ge12": 4693,
+            "skin": {
+              "31": {
+                "core": 700,
+                "mask": 1315,
+                "changed": 1216
+              },
+              "37": {
+                "core": 31203,
+                "mask": 37687,
+                "changed": 35678
+              }
+            },
             "views": {
-              "neutral_0": {
-                "old_visible": 10735,
-                "new_visible": 8940,
-                "outside_changed": 0,
-                "components": 1
+              "0": {
+                "source_eye": 16419,
+                "lash_visible": 11874,
+                "lid_alpha_ge12": 754,
+                "eye_covered": 669,
+                "eye_remaining": 15750,
+                "matches_previous_counts": true
               },
-              "neutral_45": {
-                "old_visible": 9085,
-                "new_visible": 7461,
-                "outside_changed": 0,
-                "components": 1
+              "45": {
+                "source_eye": 14290,
+                "lash_visible": 11819,
+                "lid_alpha_ge12": 730,
+                "eye_covered": 721,
+                "eye_remaining": 13569,
+                "matches_previous_counts": true
               },
-              "neutral_90": {
-                "old_visible": 2290,
-                "new_visible": 1745,
-                "outside_changed": 0,
-                "components": 1
-              },
-              "Yneg_0": {
-                "old_visible": 11273,
-                "new_visible": 9468,
-                "outside_changed": 0,
-                "components": 1
-              },
-              "Ypos_0": {
-                "old_visible": 9956,
-                "new_visible": 8306,
-                "outside_changed": 0,
-                "components": 1
-              },
-              "Zneg_0": {
-                "old_visible": 11473,
-                "new_visible": 9983,
-                "outside_changed": 0,
-                "components": 1
-              },
-              "Zpos_0": {
-                "old_visible": 9245,
-                "new_visible": 7570,
-                "outside_changed": 0,
-                "components": 1
+              "90": {
+                "source_eye": 4036,
+                "lash_visible": 4834,
+                "lid_alpha_ge12": 272,
+                "eye_covered": 378,
+                "eye_remaining": 3658,
+                "matches_previous_counts": true
               }
             },
-            "physical_geometry": "Actual original right iris POSITION, morph, UV, triangle arrays used unchanged. Only copied RGB/alpha modified. Existing original neutral static intersections0 and four gaze intersections are prior verified results, not rerun. Alpha masking does not fix physical intersection. No assertion of dynamic pass.",
-            "render": "Actual source posed triangles, same source scene for A/E, nearest CPU depth and alpha mask, 408x252 scale3, neutral0/45/90 and four source cardinal morph weight1 frontal. Only right iris material changed in memory. No Blender/GPU, opposite eye, continuous motion."
-          }
+            "method": "Original posed geometry nearest CPU unlit depth raster, actual recovered lash MASK and lid sampled alpha constant-color linear-light blend against opaque depth; 408x252 scale3 center1160/436/1390. Three view counts equal prior retained-A audit. No new static acceptance or motion/GPU proof. Source hash unchanged."
+          },
+          "source_hashes_unchanged": true
         },
-        "visual_review": "E visibly less circular: broad rounded lower contour, relatively upright sides and flatter bottom. Actual original art and new isolated ink shown next to existing physical hull. Direct mapping avoids C/D circularization. New neutral visible pixels8940 vs10735 (-16.72%), drawing shifted 1.7935px inward in registered x (~0.575mm); size/position tradeoff from constrained fit, not final approval. Upper cap and sampled texture still provisional; source silhouette not guaranteed exact hidden shape. Retain E as actual noncircular visible design candidate, do not reduce back toward circle to increase area. Next single work assess iris width/position and source-art appearance within opening while preserving E contour proportions, distinguish actual physical vs drawn silhouette; verify coherent global placement/support if needed, not arbitrary local tuning or changing face/white/opening. Existing source gaze intersections and closure remain separate unresolved gates. No production mesh edits, no R01/Muse before R00 accepted.",
+        "visual_review": "Reference unified drawing architecture verified. Standalone circle/disk constrained iris B/C/D/E approach rejected. Preserve existing independent lash/lid design; user objected to showing original baked lash instead. Corrected integrated comparison now shows retained plates, actual board arrays exact, same three-view visual counts, reconstructed RGBA not exact. Use current retained independent plates in all integrated eye comparisons; isolation must be explicitly labeled, not replace the integrated view. Next one diagnostic unified opaque sclera+noncircular iris artwork on existing source white carrier, hide separate iris only in diagnostic list; preserve current independent lash/lid and skin copies and original face. Design own UV/art, no direct reference reuse. If actual carrier fails, justify coherent low-density replacement separately. Actual gaze drawing and closure pending, no fourth support, no R01/Muse until R00 accepted.",
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 477389,
-          "sha256": "d0688fd8d3e7d469957534c5f41516780d8e3bf5dfd86ce145063c48bb34854b",
+          "bytes": 365323,
+          "sha256": "bfe0b20e1bd2e5fae6bece5773a27e0ad9057dacfe4adfba6100089279a5a70b",
+          "content": "Reference native wire, masks49/50 and baked white+iris atlas57, native three directions, original separate iris and supplied art; appended actual original vs retained lash/lid design three-view comparison.",
           "chat_presented": true,
           "remote_saved": false,
-          "blocker": "Existing Dropbox fixed/pending retained; safe overwrite unavailable."
+          "blocker": "Existing fixed/pending Dropbox retained; safe overwrite unavailable."
         },
         "diagnostic_source": {
-          "local_filename": "p3_iris_contour.py",
-          "bytes": 6642,
-          "sha256": "8a81a358d42c06f9d86f3464374778f08bf062f66c74e54f004df78cf361b6c3",
-          "dependencies": [
-            "iris_base.py",
-            "p3_iris.py (raster/pack definitions only)",
-            "restore_rev33.py",
-            "model.glb",
-            "ph3_00078_.png"
+          "local_files": [
+            {
+              "name": "p3_reference_eye_audit.py",
+              "bytes": 6223,
+              "sha256": "2e8f32ea6d1b12c791617ba78708085c4b51715346c5708b54eec07d7bea611b"
+            },
+            {
+              "name": "p3_board_reconstruct.py",
+              "bytes": 3259,
+              "sha256": "72a347ec51bd081de62358a159e10ef4071063927ca07679d43a074f671efe68"
+            },
+            {
+              "name": "p3_restore_view.py",
+              "bytes": 5548,
+              "sha256": "2b12c7da4844c018ce76eabfd31b72afee7558d9fb02968686dd70220339f579"
+            }
           ],
-          "texture_file": {
-            "name": "iris_trial.png",
-            "bytes": 328222,
-            "sha256": "8655cd7bdde0f5fce5eabc9a939ad0d80edb58b91a58e8603d771c17facc00de",
-            "note": "Overwrites rejected C local draft; noncircular E artwork, not formal production."
-          },
+          "dependencies": [
+            "restore_rev33.py",
+            "iris_base.py",
+            "p3_iris.py (raster/pack only)",
+            "reference GLB",
+            "model.glb",
+            "image(20261210-133313).webp"
+          ],
+          "run_order": "Reference audit -> board reconstruct -> restore view, last appends to fixed comparison. Script assumes prior audit image hash. Original artwork historical SHA retained.",
           "remote_saved": false
         },
         "formal_pass": false
@@ -979,13 +913,13 @@
           "previous_chat_reference_missing": true,
           "latest_attempt": {
             "date": "2026-12-11 JST",
-            "method": "existing mounted reference attachment",
+            "method": "existing mounted reference attachment; actual eye mesh/UV/material/image inspection and CPU projection",
             "bytes": 57767472,
             "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
             "sha256_match": true,
             "library_access_current_chat_verified": false,
             "cross_chat_access_verified": false,
-            "note": "Reference identity checked, no new reference-dependent design or direct reference reuse."
+            "note": "Reference eye node401 actual one surface and opaque exported texture57, separate iris/pupil/highlights/mask textures49..55. Unity runtime and gaze not verified."
           }
         }
       },
@@ -1065,9 +999,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "IRIS_E_NONCIRCULAR_VISIBLE_CONTOUR_TESTED",
+            "status": "REFERENCE_EYE_ARCHITECTURE_VERIFIED_RETAINED_PLATES_PRESERVED",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "Source-derived closed Bezier shape E, uniform scale/translation and direct projected UV, no radial circular remapping. Original physical support unchanged; UV outside0, visible component1 in 7 views; original contour no longer imposed. Size/position and provisional artwork remain unresolved."
+            "evidence": "Reference node401 single surface opaque white+iris atlas57 and separate AL/eye texture slots49..55. Restored retained plate exact board array and matching prior three-view visible counts, artwork byte identity not proven; no design rollback. Target unified drawing pending."
           }
         ],
         "formal_pass": false
