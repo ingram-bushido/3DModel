@@ -122,8 +122,8 @@
               "original_front_right_art_sha256_verified": true,
               "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
-              "utf8_source_rerun_this_turn": false,
-              "gate": "Original/rev33/reference/atlas/previous script and comparison hashes verified at start, exact board and reconstruction RGBA hashes. Front/right artwork hashes checked, source/rev33/reference/atlas hashes verified unchanged at end. Prior reference side crop from exact verified comparison. No restore needed; no original or formal model write."
+              "utf8_source_rerun_this_turn": true,
+              "gate": "Environment reset, prior scripts/rev33 absent. Direct library materialize failed visibility and title search no result. Exact private canonical page read20418 bytes SHA7de5f47944603b73993e1c8a0afbccc7079abba63f828806fc81d52b87f36f8b; existing verified lossless LZSS transport decoded identical bytes first try, restore output exact rev33 SHA. Original/ref/front/right art/ellipse atlas/previous comparison checked at start, original/rev33/ref/art/atlas checked unchanged after. Exact board and previous reconstruction RGBA recovered by matching arithmetic and texture pixel scale. No source or production model changes."
             }
           },
           "transfer_repair": {
@@ -432,21 +432,21 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "MARKED_SIDE_CONNECTION_DEFECTS_UNRESOLVED_BOARD_TRIAL_REJECTED",
+        "status": "REFERENCE_LAYER_GAPS_CONFIRMED_LAYOUT_TRIALS_REJECTED",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "Review actual reference relative carrier/skin/lash/lid placement in horizontal and vertical sections through the user's marked side regions (lower lash-eye junction, outer visible sclera/iris boundary, detached-looking crease). Do not infer requested exact contour from color marks. Previous revised carrier A and retained plates/ellipse preserved. Common affine board adjustment B rejected; do not repeat it. Establish a coherent surface arrangement and diagnose the actual causes before one justified structural candidate, using untextured wire and integrated render, not numerical matching. Prior interface quality pending, no original/primitive0/non-target edits, no fourth part, no R01/Muse before R00 accepted.",
+        "first_work": "Stop board-only affine/offset/shape-fit repetitions. Actual reference near-skin layer structure and normalized gaps established; examine the existing contiguous face rim transition (prior 131 normal changes/min area ratio .06384) and protected outer face versus transparent physical perimeter as a coherent design unit, using gross sections and independent low-density eye/lash/lid geometry, without pointwise skin following or protected body changes. Preserve A/ellipse/independent boards as fallback, all new trials rejected. Blue sclera boundary and red connection unresolved. A specific structural redesign must be justified by section/physical topology, not another ungrounded coefficient search. Formal R00 unaccepted, no R01/Muse before gate.",
         "blockers": [
-          "User marked three side-view issues; trial B moves lid posterior mean1.23mm but leaves crease isolated and lower lash/white edge unresolved. B rejected despite zero tested crossings and unchanged front. Existing A not aesthetic pass.",
-          "Prior carrier interface large normal change131 triangles/min area ratio.06384 unresolved. Actual gaze/closure/morph binding and formal Blender/GPU/bilateral/continuous motion unverified.",
-          "Exact retained boards and latest reconstructed RGBA, historic RGBA identity unverified. Latest comparison/script local/chat only; Dropbox fixed/pending held."
+          "Reference versus current actual median ink same-XY gaps normalized by frontal visible eye width: lash .00709/.09258, lid .00332/.09072. Isolated lid trial9 lash crossings, two bounded quadratic domains infeasible; paired trials static crossings0 but larger gaps and worse side appearance. None adopted.",
+          "Original retained carrier interface quality (131 large normal rotations/min area ratio .06384), marked lash connection/sclera/crease, closure/gaze unresolved. No formal Blender/GPU/bilateral/continuous motion.",
+          "Rev33 restored exact, source/atlas unchanged. Board and reconstruction RGBA match previous reconstruction, not historical canonical RGBA. Comparison/code local only, Dropbox fixed/pending held."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-11 JST",
-        "input_commit": "d3793eb52218d26099789e75a6c86344040fe395",
-        "scope": "Marked side-view visual defect diagnosis and rejected bounded board-placement trial. Previous carrier/interface geometry and retained independent board construction unchanged; no formal model edit.",
-        "previous_record": "Git d3793eb52218d26099789e75a6c86344040fe395 (previous revised carrier/interface and static metrics).",
+        "input_commit": "d60b0d1e3a309b0f8044cece4ebde18ae262415b",
+        "scope": "Actual reference and retained A native triangle sections, and bounded diagnostic independent lid/new broad two-sheet layouts in response to the marked side-view regions. Reconstruct retained A exact board array and previous reconstructed artwork, actual source carrier/rim and harmonic skin. No eye/face/iris or original file changes. All proposed new layouts rejected; no production mesh write.",
+        "previous_record": "Git d60b0d1e3a309b0f8044cece4ebde18ae262415b (previous common-affine trial and original retained A carrier/interface).",
         "construction": {
           "geometry": "Recorded P3 formulas retained; 6x5 UV grid, 20 quads per board, 40 triangles each. x=1160+sx(2u-1), lash y=445+58*1.3(v-.5), lid y=425+49*(-.62+v*(1.22-.40*(1-(2u-1)^2))); sx=56/52. z=PCHIP(y)+PCHIP(x-1160)+3.5/4.7; stations in prior record. This is A (base placement). B applies one common affine depth change to both whole boards; see global_placement. No per-face or independent vertex optimization.",
           "quad_indices": "Exact previous triangle array recovered: concatenate Q[:,[0,1,2]] then Q[:,[0,2,3]], not interleaved per quad. A SHA720aef68e4b5ec7f929e0a88aadc24081bd194ae29ee2b4e5b56c0cbad89d0fc, B SHAe801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179. Both verified independently. Same geometry formula and UV, no shape change.",
@@ -970,115 +970,279 @@
           },
           "source_hashes_unchanged": true
         },
-        "visual_review": "Do not mistake carrier width and collision metrics for integrated visual success. Marked three regions not resolved. Need review reference's relative arrangement of independent carrier/lash/lid and visible boundaries; compare untextured surfaces and actual horizontal/vertical sections specifically through marked regions. Establish coherent gross placement of each surface without assuming fixed old board tilt is correct, retaining prior board design/art and ellipse as protected diagnostic input, no arbitrary micro-adjustment or exact art match. Distinguish intended user annotation from hypothesis. No repeated common-affine optimization. Surface quality issue from prior carrier trial remains pending; no R01/Muse until R00 acceptance.",
+        "visual_review": "Retain prior A, but not aesthetic pass. Blue sclera/iris boundary and red lash lower connection remain unresolved, no iris/eye alterations during this task. Reference actual topology and relative positions confirmed; reducing common shift or changing texture alone does not solve these arrangements. Avoid another repeated global-offset/fit loop. Prior integrated skin rim has large normal rotation/area compression; assess actual smooth gross face/interface surface and transparent physical perimeter relation as a coherent structural design unit, keeping protected primitive0/cheek/nose/temple fixed. Need structural transition surface and separately positioned boards rather than current oversize surfaces pushed forward for non-target clearance. No claim that every fixed-interface solution is impossible. No direct reference transfer or exact dimension match. Formal R00 not passed.",
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 277251,
-          "sha256": "bffd328f24bd5b00f06b9cbb99866c8c07e1c7b200a5af168ba257c96ed84169",
-          "content": "User marked side view, verified prior native reference side crop, retained A side view, actual three-angle A/B common-inclination diagnostic, ID/color proxy overlays. B rejected.",
+          "bytes": 309051,
+          "sha256": "9b080eda3a6a7dfb29bc75b65bbae4215274944409ecb9b7bf2e98bb6b675215",
+          "content": "Actual user annotation, actual native reference/current side, rejected isolated lid and broad pair side comparison, actual normalized horizontal/vertical triangle sections with ink highlights.",
           "chat_presented": true,
           "remote_saved": false,
-          "blocker": "Existing fixed/pending Dropbox held; safe overwrite unavailable."
+          "blocker": "Existing fixed/pending Dropbox held, safe overwrite unavailable."
         },
         "diagnostic_source": {
-          "local_filename": "p3_marked_side.py",
-          "bytes": 4756,
-          "sha256": "2ab73b819dcfcd907d9a9bd9fc273986996d7b79974a302ea369ae8287acb476",
+          "local_filename": "p3_marked_sections.py",
+          "bytes": 36620,
+          "sha256": "1a7b69c2983d0ceac52fa20088c0d5932d627feaa8d1177b2597d46de2e5b840",
           "dependencies": [
-            "p3_carrier_interface.py SHA b86619b7a41b6af6eccf782d6cd1f023d33826fae3d404b4ca9c242aa1eba391",
             "restore_rev33.py",
             "model.glb",
+            "character.glb",
             "reference GLB",
-            "iris_trial.png"
+            "iris_trial.png",
+            "image(20261211-022959).webp"
           ],
-          "metrics_filename": "/tmp/marks_metrics.json",
-          "note": "Executed exact /tmp/probe_marks_fast.py then copied fixed source. Produces /tmp/marks_trial.png. Final comparison montage assembled separately using verified previous comparison crop and supplied annotation. Initial longer probe timed out, reduced duplicate sample evaluations; corrected missing CU then successful. Script relies on prior source prelude and fixed input hashes.",
+          "metrics": [
+            "/tmp/section_report_metrics.json",
+            "/tmp/lid_section_metrics.json",
+            "/tmp/lid_feasible_metrics.json",
+            "/tmp/lid_upper_metrics.json",
+            "/tmp/arr_metrics.json",
+            "/tmp/broad_metrics.json"
+          ],
+          "note": "Actual stages executed individually; consolidated exact formulas into single fixed source, syntax checked only, not rerun. Intermediate local scripts removed. No model export.",
           "remote_saved": false
         },
         "formal_pass": false,
         "marked_side_review": {
-          "input_commit": "d3793eb52218d26099789e75a6c86344040fe395",
-          "user_marked_image": "image(20261211-022959).webp",
-          "scope": "Interpret visible marked regions cautiously: red lower lash/eye connection, blue outer visible sclera/iris boundary, red circle crease location/shape. The user supplied annotation alone, no explicit requested coordinates or meaning of colors. Do not assume exact desired outline or target pixel mask. Compare retained revised carrier and independent boards to reference side view. One common whole-board affine depth trial only, no eye or skin geometry or atlas changes.",
-          "method": "Exact p3_carrier_interface.py prefix reconstructs retained carrier/rim and board arrays; same atlas and harmonic skin copies. Actual reference side image from preceding verified comparison included with supplied annotation. Recover ink texel-center xyz by barycentric UV inverse. Same-XY anterior depth difference to nearest front skin or eye mesh: lash alpha>=128, lid>=12. One common affine depth correction to both boards (not rigid transform), z+=c+ax*(x-1168)+ay*(y-436), min mean displacement of two ink centroids, both boards share parameters; preserve existing depth order against skin/eye at all actual projected overlap vertices, margin min(old gap,.25 registered px), slope bounds ±.15 and c±20 px. Bounds chosen diagnostic, not art target. 38077 constraints, prior positive overlap pairs5240/3622, negative0. No per-vertex fitting. First extended probe timed out; reduced duplicate sample evaluations, corrected missing CU in rendering, successful full A/B. No source edits or actual Blender draw.",
-          "old_ink_depth_gap_mm": {
-            "lash": [
-              0.47951959,
-              2.17511049,
-              4.25071166
+          "input_commit": "d60b0d1e3a309b0f8044cece4ebde18ae262415b",
+          "scope": "Actual reference and retained A native triangle sections, and bounded diagnostic independent lid/new broad two-sheet layouts in response to the marked side-view regions. Reconstruct retained A exact board array and previous reconstructed artwork, actual source carrier/rim and harmonic skin. No eye/face/iris or original file changes. All proposed new layouts rejected; no production mesh write.",
+          "reconstruction": {
+            "board_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
+            "art_sha256": "33b88e92203bcd33aef21bd8083c2e0807a6dbc1ce42e419c40888e75a0f8f0d",
+            "skin_changed": [
+              1216,
+              35678
             ],
-            "lid": [
-              1.80304319,
-              2.13227698,
-              2.54223121
+            "view_eye_pixels": [
+              15750,
+              15482,
+              6014
             ],
-            "definition": "min/median/max same XY depth in registered frontal coordinates, not Euclidean distance"
+            "view_lash_pixels": [
+              11874,
+              11819,
+              4834
+            ],
+            "view_lid_alpha_ge12": [
+              754,
+              730,
+              272
+            ],
+            "note": "All exactly match prior retained reconstruction counts and board/reconstructed RGBA hashes. Historical canonical artwork RGBA differs, not claimed byte identical to it. Reference native nodes470/401/395/440/442 loaded from actual GLB with default morph/weighted joint matrices, nearest texture MASK/BLEND. Reference scene scale500; current registered scale3, crops408x252. Both sides' comparison uses each actual front visible eye width as normalization, no strict matching target."
           },
-          "trial": {
-            "coeff": [
-              0.655944677701986,
-              -0.07462852693728353,
-              0.15
-            ],
-            "mean_ink_shift_mm": {
-              "lash": 0.07231304079981606,
-              "lid": -1.2274973115186651
+          "sections": {
+            "method": "Exact triangle-plane intersection, interpolated UV along segment, 25 samples per segment, bold portions with alpha>=128 for lash and >=12 for lid (no occlusion test in sections), thin physical geometry, gray face, blue carrier, magenta lash, green lid. Normalized each model by actual frontal visible eye bbox width and x midpoint, eye top and median visible eye depth. Horizontal section y=eye_top+.075*width, vertical section x=eye_center+.19*width. Reference origin[-.408,-14.505,.5257098141], width .328; current origin[1168,430.8333333,1383.54045868], width73.3333333 registered px. Sections reference y-14.4804/x-.34568, current y436.3333333/x1181.9333333. Native reference and current side views displayed.",
+            "relative_gap_method": "For frontal projected opaque ink samples (alpha>=128, also for blend lid in gap measurement only), compare nearest board fragment z with anterior base skin/eye depth at identical pixel. Divide by each model front eye width. Not Euclidean distance, not exhaustive physical clearance, not a target ratio or exact art fit.",
+            "reference": {
+              "lash": {
+                "samples": 6684,
+                "relative_gap_percentiles": [
+                  0.005619843046588992,
+                  0.006216322969556591,
+                  0.007090246236407945,
+                  0.05004717090168922,
+                  0.052355700789478564
+                ]
+              },
+              "lid": {
+                "samples": 920,
+                "relative_gap_percentiles": [
+                  0.0032057633515744743,
+                  0.003235306158587448,
+                  0.0033155457424159087,
+                  0.003430991368142161,
+                  0.003654087108002337
+                ]
+              },
+              "front_eye_width_px": 164,
+              "side_lid_bbox": [
+                200,
+                48,
+                268,
+                88
+              ],
+              "side_eye_centroid": [
+                204.2904786150713,
+                147.13798370672097
+              ],
+              "side_lid_centroid": [
+                246.77252252252254,
+                58.340090090090094
+              ]
             },
-            "contacts": {
-              "lash_skin_eye": {
-                "pairs": 5240,
-                "cross": 0,
-                "touch": 0,
-                "degenerate": 0
+            "current": {
+              "lash": {
+                "samples": 11874,
+                "relative_gap_percentiles": [
+                  0.020377138757402335,
+                  0.03734941774099023,
+                  0.09257748619385997,
+                  0.13022749002784245,
+                  0.18096056406648345
+                ]
               },
-              "lid_skin_eye": {
-                "pairs": 3622,
-                "cross": 0,
-                "touch": 0,
-                "degenerate": 0
+              "lid": {
+                "samples": 678,
+                "relative_gap_percentiles": [
+                  0.07714602584837499,
+                  0.08010829151293916,
+                  0.09071878725781649,
+                  0.10620205196817152,
+                  0.10798097447672463
+                ]
               },
-              "board_board": {
-                "pairs": 105,
-                "cross": 0,
-                "touch": 0,
-                "degenerate": 0
-              }
+              "front_eye_width_px": 220,
+              "side_lid_bbox": [
+                263,
+                42,
+                286,
+                91
+              ],
+              "side_eye_centroid": [
+                189.4333222480878,
+                163.0073162620552
+              ],
+              "side_lid_centroid": [
+                279.4485294117647,
+                60.61764705882353
+              ]
             },
-            "views": {
-              "0": {
-                "eye_A": 15750,
-                "eye_B": 15750,
-                "lash_A": 11874,
-                "lash_B": 11874,
-                "rgb_diff": 0,
-                "lid_visible_RGB_difference_proxy_B": 805,
-                "white_RGB_proxy_B": 7023,
-                "iris_RGB_proxy_B": 8727
-              },
-              "45": {
-                "eye_A": 15482,
-                "eye_B": 15347,
-                "lash_A": 11819,
-                "lash_B": 11190,
-                "rgb_diff": 2272,
-                "lid_visible_RGB_difference_proxy_B": 722,
-                "white_RGB_proxy_B": 6313,
-                "iris_RGB_proxy_B": 9034
-              },
-              "90": {
-                "eye_A": 6014,
-                "eye_B": 6059,
-                "lash_A": 4834,
-                "lash_B": 3959,
-                "rgb_diff": 2070,
-                "lid_visible_RGB_difference_proxy_B": 230,
-                "white_RGB_proxy_B": 2639,
-                "iris_RGB_proxy_B": 3420
-              }
-            },
-            "decision": "Reject B. Front RGB unchanged, static test zero crossing, but common tilt does not resolve marked lower lash connection or isolated crease; visible posterior sclera remains, and lash position relative to iris appears worse in side. Region overlay is actual eye/lash ID and color-based iris/sclera approximation (B-R>14), lid RGB-difference proxy; no exact semantic mask or user's intended correction inferred. Retain A (previous revised carrier and original retained plates), not formal pass."
+            "visual": "Reference actual ink is very close to face/eye; current retained drawing gap normalized median lash13.06x/lid27.36x reference. Current side lid narrow and forward; reference broad arc. This is a structural difference, not proof the ratios must be matched."
           },
-          "conclusion": "Do not mistake carrier width and collision metrics for integrated visual success. Marked three regions not resolved. Need review reference's relative arrangement of independent carrier/lash/lid and visible boundaries; compare untextured surfaces and actual horizontal/vertical sections specifically through marked regions. Establish coherent gross placement of each surface without assuming fixed old board tilt is correct, retaining prior board design/art and ellipse as protected diagnostic input, no arbitrary micro-adjustment or exact art match. Distinguish intended user annotation from hypothesis. No repeated common-affine optimization. Surface quality issue from prior carrier trial remains pending; no R01/Muse until R00 acceptance."
+          "trials": [
+            {
+              "name": "isolated upper lid",
+              "method": "30v/20quad. x=1128+88u, upper y=393+12u, lower y=420+18u. One global quadratic fitted to18 broad macro skin samples, X=(x-1172)/44,Y=(y-412)/24; basis[1,X,Y,X²,XY,Y²], coeff[1406.3898999865776,14.261690491098843,-12.69100439306687,-.1494547870186367,-3.036466055797255,-.9846163696217395]. Global +7.91432282370514 registered px clearance determined from actual skin/eye intersection vertices; minimum .6px. Independently authored broader crease Bezier start[1138,411], segments[[[1156,402.5],[1187,406.5],[1209,424.4]],[[1194,413.8],[1163,406.7],[1138,411]]], same RGB100/48/48 alpha210, 80 samples 1024->512 Lanczos. Diagnostic curve design choice, not user approved. Existing lash fixed.",
+              "contacts": {
+                "skin_eye": {
+                  "pairs": 1393,
+                  "cross": 0
+                },
+                "lash": {
+                  "pairs": 88,
+                  "cross": 9,
+                  "bounds": [
+                    [
+                      1198.4,
+                      407.3
+                    ],
+                    [
+                      1216,
+                      438
+                    ]
+                  ]
+                }
+              },
+              "side_lid_pixels": 493,
+              "side_lid_components": 2,
+              "side_lid_bbox": [
+                245,
+                38,
+                292,
+                88
+              ],
+              "gap_median_mm": 2.4652753485701813,
+              "decision": "Reject, crossings9 and split side crease, even though arc wider. Actual opaque depth/IDs identical all views and outside lid union difference0."
+            },
+            {
+              "name": "whole quadratic between existing lash and skin feasibility",
+              "method": "Same broad physical lid domain and a second upper footprint x1126+86u top386+14u bottom422+8u, six common polynomial parameters, no independent vertex variables. Exact overlap vertices impose +.15 registered px anterior of skin/eye and -.15 posterior of fixed lash. Bounds c0[1370,1430],x[-5,40],y[-35,5],quadratics[-15,15]. Linear feasibility only, not a production fitting method.",
+              "constraints": [
+                6657,
+                5639
+              ],
+              "status": [
+                "HiGHS infeasible",
+                "HiGHS infeasible"
+              ],
+              "minimax_slack_px": [
+                0.8743065721032508,
+                0.30251345958959064
+              ],
+              "decision": "Only these domains/degree/bounds/order infeasible. Do not generalize to all surfaces or continue coefficient optimization."
+            },
+            {
+              "name": "paired broad rectangular macro sheets",
+              "method": "Distinct low-density sheets with same broad gross profile at common overlap stations (not common affine move of old boards). 42v/30quad lash,35v/24quad lid. x=linspace(1104,1216,7), lash y405/415/425/435/450/465; lid389/405/415/425/435. z=carrier_profile+PCHIP_y([389,400,410,420,430,440,450,465],[9.5,10,10,5,1.25,1.25,1.25,2])+PCHIP_x([1104,1118,1128,1148,1175,1196,1216],[-18,-5,-.8,0,0,0,0])-34*s²*(3t²-2t³), s=clip((1128-x)/24,0,1),t=clip((y-415)/50,0,1). One shared global anterior shift12.259635472958655px, lash+.6px. Independent physical sheets, unchanged lash artwork mapped from previous frontal coordinates, same new lid arc. Macro profile hand-chosen from sparse actual face section table, not copied reference or per-vertex skin follow.",
+              "contacts": {
+                "lash_skin_eye": {
+                  "pairs": 4905,
+                  "cross": 0
+                },
+                "lid_skin_eye": {
+                  "pairs": 2609,
+                  "cross": 0
+                },
+                "lash_lid": {
+                  "pairs": 420,
+                  "cross": 0
+                }
+              },
+              "gap_medians_mm": [
+                4.3346046323690635,
+                4.256261592181913
+              ],
+              "side_eye_pixels": 5961,
+              "side_lash_pixels": 6067,
+              "side_lid_components": 3,
+              "limiting_point": {
+                "source_ids": [
+                  690,
+                  692
+                ],
+                "xy": [
+                  1113.3151827928673,
+                  448.63961302372627
+                ],
+                "note": "Actual protected body primitive0 and contiguous patch both constrain physical outer-lower transparent corner; cannot fix by moving body."
+              },
+              "decision": "Reject. Larger gap despite zero crossings, side lash thicker, side crease split."
+            },
+            {
+              "name": "nonrectangular broad physical envelopes",
+              "method": "Keep same macro z profile, two broad low-density sheets with swept outer-lower physical perimeter to exclude limiting transparent point. Lash 35v/24quad (7x5), lid30v/20quad (6x5). x as previous7 columns; u=(x-1104)/112, common y rows r0=402+4u,r1=413+5u,r2=424+7u. Lash bottom[434,442,454,460,462,460,450], r3=(r2+bottom)/2. Lash rows r0/r1/r2/r3/bottom. Lid rows387+12u,395+8u,r0,r1,r2 on last6 columns. Same two original independent parts; physical boundary not cut to ink, same lash outline all in support. Common z shift9.991207282399477px, lash+.6px. New lid curve same previous trial.",
+              "contacts": {
+                "lash_skin_eye": {
+                  "pairs": 4045,
+                  "cross": 0
+                },
+                "lid_skin_eye": {
+                  "pairs": 1409,
+                  "cross": 0
+                },
+                "lash_lid": {
+                  "pairs": 241,
+                  "cross": 0
+                }
+              },
+              "gap_medians_mm": [
+                3.4870245658110477,
+                3.4399244849364488
+              ],
+              "views": {
+                "front": {
+                  "eye": 15750,
+                  "lash": 11874,
+                  "lid": 1542
+                },
+                "oblique45": {
+                  "eye": 15508,
+                  "lash": 12673,
+                  "lid": 1518
+                },
+                "side": {
+                  "eye": 5951,
+                  "lash": 6058,
+                  "lid": 612,
+                  "lid_components": 1
+                }
+              },
+              "decision": "Reject. Side crease visibly broad continuous arc but lash protrusion and both ink gaps worse than A. All three views outside board union RGB difference0. No new geometry adopted."
+            }
+          ],
+          "contact_definition": "Actual XY projected triangle intersections and affine signed gap extrema at all overlap vertices; touch distinct, tolerance1e-7 registered px. No degenerate candidate overlaps for reported trials. No continuous motion or Euclidean minimum clearance proof.",
+          "decision": "Retain prior A, but not aesthetic pass. Blue sclera/iris boundary and red lash lower connection remain unresolved, no iris/eye alterations during this task. Reference actual topology and relative positions confirmed; reducing common shift or changing texture alone does not solve these arrangements. Avoid another repeated global-offset/fit loop. Prior integrated skin rim has large normal rotation/area compression; assess actual smooth gross face/interface surface and transparent physical perimeter relation as a coherent structural design unit, keeping protected primitive0/cheek/nose/temple fixed. Need structural transition surface and separately positioned boards rather than current oversize surfaces pushed forward for non-target clearance. No claim that every fixed-interface solution is impossible. No direct reference transfer or exact dimension match. Formal R00 not passed."
         }
       },
       "reference_access": {
@@ -1119,13 +1283,13 @@
           "previous_chat_reference_missing": true,
           "latest_attempt": {
             "date": "2026-12-11 JST",
-            "method": "Mounted exact reference GLB, native posed geometry/UV/baseColor actual three directions",
+            "method": "Mounted exact reference GLB, native posed mesh/UV/baseColor actual 0/45/90 and exact horizontal/vertical sections with sampled ink",
             "bytes": 57767472,
             "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
             "sha256_match": true,
             "library_access_current_chat_verified": false,
             "cross_chat_access_verified": false,
-            "note": "Reference face/eye/lash/lid actual source meshes and images; no direct design data transfer or Unity runtime verification."
+            "note": "Actual mesh/material and joint matrices, separate normalized visual comparison; no direct geometry transfer or Unity runtime."
           }
         }
       },
@@ -1205,9 +1369,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "MARKED_SIDE_CONNECTION_DEFECTS_UNRESOLVED",
+            "status": "REFERENCE_LAYER_GAPS_CONFIRMED_LAYOUT_TRIALS_REJECTED",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "User side annotation; actual reference side/retained A/B comparison. Shared board affine trial static crossings0 but visual junction/white boundary/crease defects unresolved; reject B, keep A. Formal pass false."
+            "evidence": "Actual reference/current native sections and normalized projected ink depth gaps confirmed. Isolated lid and paired broad layouts rejected for crossings or larger gaps. Retain A, marked issues unresolved, no formal pass."
           }
         ],
         "formal_pass": false
