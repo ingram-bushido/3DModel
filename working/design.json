@@ -122,8 +122,8 @@
               "original_front_right_art_sha256_verified": true,
               "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
-              "utf8_source_rerun_this_turn": false,
-              "gate": "Existing original/rev33/reference/front/right art and prior atlas/comparison/script hashes checked; original/rev33/reference and atlas verified unchanged after both trials. No restoration needed. Exact retained board SHA and previous reconstructed RGBA SHA verified, same both comparisons. No source or formal model write."
+              "utf8_source_rerun_this_turn": true,
+              "gate": "Environment reset; character.glb and scripts absent. Source/ref/atlas/old comparison SHA matched; exact private code read once, deterministic LZSS transport decoded20418 bytes SHA7de5f47944603b73993e1c8a0afbccc7079abba63f828806fc81d52b87f36f8b matched first try. Executed restore, exact rev33 SHA/size. Final source/rev33/ref/front/right art/ellipse atlas SHA checked unchanged. Reconstructed boards exact prior array hash, artwork exact previous reconstruction hash (not historic canonical). Final consolidated script rerun and image exact SHA verified. No production mesh edit."
             }
           },
           "transfer_repair": {
@@ -432,21 +432,21 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "EYE_CARRIER_ARCHITECTURE_INCOMPATIBLE_SHALLOW_TRIAL_REJECTED",
+        "status": "CARRIER_INTERFACE_SIDE_PLACEMENT_IMPROVED_STATIC_CONTACT_ZERO_SURFACE_QUALITY_PENDING",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "Stop iris position tuning. One coherent reference-inspired eye carrier and minimal contiguous existing facial opening/rim interface design feasibility, in separate read-only diagnostic only, using actual reference structure and protected original. Establish low-density untextured mesh/sections and three views first, then retain same elliptical artwork and independent lash/lid design in integrated review. Current source convex carrier has different depth/slope and side width; previous shallow 63v/48quad trial rejected skin6 crossings and worse side appearance. Do not infer unlimited facial changes or all fixed-rim solutions impossible. Preserve primitive0/cheek/nose/temple/non-target/rig/UV/source, no fourth support, no direct reference geometry reuse, no exact ratios or per-vertex optimization loop. No R01/Muse before R00 acceptance.",
+        "first_work": "Preserve revised low-density inclined carrier and ellipse/lash/lid design. Assess actual surface quality of the contiguous existing face rim interface: 131 triangles with negative normal dot and minimum area ratio .06384; distinguish intended inner collar rotation from defects, verify adjacent-face folds and smoothness without altering carrier placement/outer face or repeating iris adjustments. Static contact zero is only diagnostic feasibility. Actual closure/gaze binding, opposite eye, Blender/GPU/motion pending; no R01/Muse until R00 acceptance.",
         "blockers": [
-          "Current source eye support is not reference-like; side width/front .25 vs reference .390, visible plane fit tilt15.5 vs21.9deg. Not an exact target. Current convex carrier rejected as binding design baseline. Shallow alternative skin6 crossings, visible white protrusion, side appearance worse; rejected.",
-          "Existing retained plates and ellipse unchanged; historical plate RGBA byte identity unresolved. Prior closure69 self crossings/gaze unresolved.",
-          "Formal Blender/GPU/continuous/bilateral motion and final art unverified. Local comparison/code only, Dropbox fixed/pending held."
+          "Side wedge improved by coherent new carrier/rim, visible area3541→6014 and width55→79, front eye and lash masks maintained. Tested static crossings0; 131 triangles large normal orientation change and local area compression, final skin quality not accepted.",
+          "Old closure69 self crossings pending; new interface has no actual morph binding or continuous motion proof. Adjacent self-contacts, formal Blender/GPU, opposite eye unverified.",
+          "Retained board exact; reconstructed RGBA equals last reconstruction, historic artwork byte identity unverified. Latest comparison/code local/chat only, Dropbox fixed/pending held."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-11 JST",
-        "input_commit": "9807436c1d7766ceaa8c02e1a4d9a8724ec806bc",
-        "scope": "User corrected physical eye position and reference-based design. Actual three-view and horizontal section architecture comparison, then one shallow support feasibility alternative; trial rejected. No source/model/skin/board/atlas edits. Prior iris placement-only approach stopped.",
-        "previous_record": "Git 9807436c1d7766ceaa8c02e1a4d9a8724ec806bc / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (current unified ellipse and position).",
+        "input_commit": "4625bd88e8f52cafdb63686e4141289116673567",
+        "scope": "User supplied image(20261211-020411).webp specifically identifies side eye too posterior/wedge below lash; requested actual work. Coherent new shallow inclined independent carrier and contiguous existing eye-rim interface in read-only diagnostic arrays. Actual reference mesh and source rendered, no reference geometry/UV/art transfer. Original/rev33, primitive0 and other eye unchanged; no production mesh write. Preserve previous ellipse atlas and independent lash/lid design, not old baked lashes.",
+        "previous_record": "Git 4625bd88e8f52cafdb63686e4141289116673567 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (reference structural comparison and rejected shallow fixed-rim trial).",
         "construction": {
           "geometry": "Recorded P3 formulas retained; 6x5 UV grid, 20 quads per board, 40 triangles each. x=1160+sx(2u-1), lash y=445+58*1.3(v-.5), lid y=425+49*(-.62+v*(1.22-.40*(1-(2u-1)^2))); sx=56/52. z=PCHIP(y)+PCHIP(x-1160)+3.5/4.7; stations in prior record. This is A (base placement). B applies one common affine depth change to both whole boards; see global_placement. No per-face or independent vertex optimization.",
           "quad_indices": "Exact previous triangle array recovered: concatenate Q[:,[0,1,2]] then Q[:,[0,2,3]], not interleaved per quad. A SHA720aef68e4b5ec7f929e0a88aadc24081bd194ae29ee2b4e5b56c0cbad89d0fc, B SHAe801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179. Both verified independently. Same geometry formula and UV, no shape change.",
@@ -683,56 +683,6 @@
         "measurements": {
           "retained_board_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
           "retained_art_sha256": "bd785360ac60bf62c7605597c8715e88c4497aa481cd4e41c69ba325207d71d7",
-          "retained_plate_view": {
-            "scope": "Restore retained A view from recorded construction without modifying static design; original right-eye baked-lash skin copies cleaned, same retained original iris pending unified design; no E adoption.",
-            "board_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
-            "board_exact": true,
-            "retained_art_sha256": "bd785360ac60bf62c7605597c8715e88c4497aa481cd4e41c69ba325207d71d7",
-            "reconstructed_rgba_sha256": "33b88e92203bcd33aef21bd8083c2e0807a6dbc1ce42e419c40888e75a0f8f0d",
-            "art_exact": false,
-            "art_note": "Same recorded cubic control points, 80 samples, 1024 L polygon to512 Lanczos; counts exactly match, byte hash mismatch. Do not overwrite accepted historical artwork identity or claim exact restoration of texture. No change of design. One limited reconstruction check; no repeat artistic revisions.",
-            "lash_alpha_ge128": 40954,
-            "lid_alpha_ge12": 4693,
-            "skin": {
-              "31": {
-                "core": 700,
-                "mask": 1315,
-                "changed": 1216
-              },
-              "37": {
-                "core": 31203,
-                "mask": 37687,
-                "changed": 35678
-              }
-            },
-            "views": {
-              "0": {
-                "source_eye": 16419,
-                "lash_visible": 11874,
-                "lid_alpha_ge12": 754,
-                "eye_covered": 669,
-                "eye_remaining": 15750,
-                "matches_previous_counts": true
-              },
-              "45": {
-                "source_eye": 14290,
-                "lash_visible": 11819,
-                "lid_alpha_ge12": 730,
-                "eye_covered": 721,
-                "eye_remaining": 13569,
-                "matches_previous_counts": true
-              },
-              "90": {
-                "source_eye": 4036,
-                "lash_visible": 4834,
-                "lid_alpha_ge12": 272,
-                "eye_covered": 378,
-                "eye_remaining": 3658,
-                "matches_previous_counts": true
-              }
-            },
-            "method": "Original posed geometry nearest CPU unlit depth raster, actual recovered lash MASK and lid sampled alpha constant-color linear-light blend against opaque depth; 408x252 scale3 center1160/436/1390. Three view counts equal prior retained-A audit. No new static acceptance or motion/GPU proof. Source hash unchanged."
-          },
           "reference_eye_audit": {
             "date": "2026-12-11 JST",
             "scope": "Actual reference eye architecture audit, with corrected retained independent lash/lid presentation after user questioned omission. No new iris, board, skin geometry or source edits. Prior E iris work failed to use reference eye architecture; original baked lashes were used for isolation, not a rollback, but comparison was inappropriate as integrated state.",
@@ -830,102 +780,7 @@
             },
             "method": "Actual reference posed mesh/UV/images, all JOINTS_0/1 and WEIGHTS_0/1, CPU wire and exported atlas projection in 0/45/90; reference composite face470, eyes395/401, lash440 (lid442 omitted). Reference and source separately scaled. No Unity shader evaluation or actual gaze runtime reproduced."
           },
-          "closure_previous_record": "3b1f4722fced8614af8af84301b78fd1e7cb85fb",
-          "closure_status": "Previous closure69 self crossings pending, not rerun.",
-          "iris_position": {
-            "old_iris_center": [
-              1174,
-              440
-            ],
-            "new_iris_center": [
-              1168.5,
-              436
-            ],
-            "old_pupil_center": [
-              1173.4625,
-              434.87
-            ],
-            "new_pupil_center": [
-              1168.5,
-              436
-            ],
-            "radii": [
-              21.5,
-              27
-            ],
-            "unsupported_old": 0,
-            "unsupported_new": 0,
-            "board_sha": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
-            "art_sha": "33b88e92203bcd33aef21bd8083c2e0807a6dbc1ce42e419c40888e75a0f8f0d",
-            "views": {
-              "0": {
-                "iris_old": 9717,
-                "iris_new": 8714,
-                "pupil_old": 1261,
-                "pupil_new": 1580,
-                "iris_components": 1,
-                "pupil_components": 1,
-                "outside_iris_changed": 27,
-                "outside_eye_changed": 0,
-                "depth_equal": true,
-                "id_equal": true,
-                "lid_alpha_equal": true
-              },
-              "45": {
-                "iris_old": 8710,
-                "iris_new": 8511,
-                "pupil_old": 1312,
-                "pupil_new": 1663,
-                "iris_components": 1,
-                "pupil_components": 1,
-                "outside_iris_changed": 23,
-                "outside_eye_changed": 0,
-                "depth_equal": true,
-                "id_equal": true,
-                "lid_alpha_equal": true
-              },
-              "90": {
-                "iris_old": 2088,
-                "iris_new": 2528,
-                "pupil_old": 426,
-                "pupil_new": 633,
-                "iris_components": 1,
-                "pupil_components": 1,
-                "outside_iris_changed": 5,
-                "outside_eye_changed": 0,
-                "depth_equal": true,
-                "id_equal": true,
-                "lid_alpha_equal": true
-              },
-              "face": {
-                "iris_old": 1188,
-                "iris_new": 1064,
-                "pupil_old": 152,
-                "pupil_new": 193,
-                "iris_components": 1,
-                "pupil_components": 1,
-                "outside_iris_changed": 1,
-                "outside_eye_changed": 0,
-                "depth_equal": true,
-                "id_equal": true,
-                "lid_alpha_equal": true
-              }
-            },
-            "atlas_rgba_sha": "2bbf72bc8f1a22d97d0681900ccedf87d77ae158fa43dbef535d0cc77bc80bb8",
-            "atlas": {
-              "bytes": 111219,
-              "sha256": "0608f2858ae9815a044e738a8739259c439ec695d96da548820f32e5408ae59d"
-            },
-            "comparison": {
-              "bytes": 341191,
-              "sha256": "20b9077f5e40d60e75962fac60860d4c7d71ce87ba773e54c4b047cca2351f6e"
-            },
-            "script": {
-              "bytes": 5542,
-              "sha256": "1a1a42fe79c6a92b05792657c936ae984a9a88b12183b959c6b7c107cf6a1986"
-            }
-          },
-          "eye_structure": {
+          "reference_structure_prior": {
             "method": "Actual reference node401 and face470/lash440/lid442 native posed triangles, reference exported opaque/MASK atlas, diagnostic BLEND via nearest depth and linear-light source-over. Current original right carrier70p0 and fixed unified ellipse atlas with exact retained board arrays and same reconstructed art, harmonic skin copies; independent right iris omitted in both current renders. CPU orthographic 450x310, reference center[-.4,-14.47,.53], scale500 in reference scene units; source center[1160,436,1390], scale3 registration. Front mask from visible carrier ID (before BLEND), measure bbox and fit plane z=a*x+b*y+c to actual front-visible depth samples. Horizontal exact triangle-plane sections at y=center +/- .14*front visible width, individually normalized to front visible width and centered at visible bbox midpoint x/y and median visible depth. Gray face, blue eye, purple/green complete physical lash/lid incl transparent. Reference native geometry not transferred; not exact dimension target or full GPU/runtime proof.",
             "reference": {
               "front_width": 0.328,
@@ -973,115 +828,173 @@
             },
             "visual": "Reference eye support follows face inclination in all three horizontal sections; source support has pronounced convex arc turning backward at medial end, and plate separation is more apparent. Actual side visible width ratio smaller in source. Not just ellipse center; fixed source carrier geometry is an inappropriate design constraint. These relative measures characterize architecture differences, not numerical acceptance targets."
           },
-          "shallow_carrier_trial": {
-            "method": "One new read-only shallow sloped support using source eye opening inner ring first160 vertices node69p1. Source-independent low-density 9x7 grid, 63v/48quads/96tri. u,v in[-1,1], x=1168+42u, y=448+3u+26*(.55+.45*sqrt(1-u*u))*v. Fit one global z=c0+c1*X+c2*Y+c3*Y^2 to actual rim samples, X=(x-1168)/40,Y=(y-448)/20, no horizontal dome term, then move whole curve posterior by min residual-.25 registered px. Domain and margin analyst-chosen diagnostic design, not exact reference transfer or approved final parameters. Same current opaque ellipse atlas and projected UV, current source carrier and separate iris replaced only in render list. All face, original data and independent plates fixed. Exact triangle projected overlap and signed affine depth intersection sign range with all source face and retained plates, no projected degenerate candidate pairs. One condition only, not optimization loop.",
-            "coeff": [
-              1371.0701942510952,
-              12.601998799678965,
-              -1.544624858805063,
-              6.709086410569798
+          "closure_previous_record": "3b1f4722fced8614af8af84301b78fd1e7cb85fb",
+          "closure_status": "Prior closed-eye skin self-crossings69 unresolved, not rerun.",
+          "board_reconstruction": {
+            "exact_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
+            "reconstructed_art_sha256": "33b88e92203bcd33aef21bd8083c2e0807a6dbc1ce42e419c40888e75a0f8f0d",
+            "art_alpha_counts": [
+              40954,
+              4693
             ],
-            "rim_offset_px": -5.135615373446399,
-            "fit_residual_px": [
-              -4.885615373446399,
-              6.8565283887023725
+            "note": "Reconstructed RGBA equals prior reconstruction, not historical canonical bd785...; preserve history. Old/current A counts exactly match previous position trial. Skin harmonic masks31/37 exact changed counts1216/35678."
+          },
+          "carrier_interface": {
+            "geometry": "91 vertices, 72 quads, 144 diagnostic triangles; 13 columns x7 rows. x=linspace(1128,1206,13), upper/lower y via PCHIP at x stations [1128,1133,1140,1150,1160,1170,1180,1190,1200,1208] with upper [427,426,426,426,427,428,432,435,440,443] and lower [435,443,452,462,468,470,469,466,457,450], y linearly interpolated in columns. Physical domain covers source opening and small overlap, not iris drawing contour. z=1387.545721765126+.4*(x-1168)-.33*(y-436)+.0025*(y-436)^2 registered px. Gross slopes chosen as design approximation informed by reference orientation, not copied vertex geometry or exact numeric target. Global z intercept derived from exact all projected overlap vertices against two retained plates (upper intercept limits1389.745721765126/1391.019382971055) minus chosen 2.2 registered px clearance. No per-face lifting.",
+            "interface": "Existing node69 p1/p2 shared1870 vertex patch, original 3550tri. XY/UV/indices unchanged; z only. For k=0..9 of 160-vertex rings, target=carrier analytic profile at original XY + .45+.4*min(k,2). t=max(0,(k-5)/5); w=t^2*(3-2*t); z=(1-w)*target+w*original_z. Ring10 and transition vertices index1600..1869 exactly unchanged, body primitive0 and all other primitives unchanged. Depth transition established through ring5 because exact intermediate carrier/skin crossing locations were rings3..5, after which blend to unchanged exterior. Physical medial extent reduced from x1208 to1206 after residual crossing bounds x1206.30..1208 showed support extended beyond nasal transition, still past rim x1204.826846. No ink resizing. This is read-only structural feasibility, not a completed topology/morph design.",
+            "trial_sequence": [
+              {
+                "name": "initial independent inclined carrier + translated old ring",
+                "carrier_skin_cross": 312,
+                "carrier_lash_cross": 6,
+                "skin_lash_cross": 320,
+                "skin_lid_cross": 164,
+                "decision": "Reject: white protrusion and skin occludes lashes."
+              },
+              {
+                "name": "coupled analytic collar; global plane placement with clearance",
+                "carrier_skin_cross": 102,
+                "other_tested_cross": 0,
+                "reason": "Nasal crossing pairs entirely patch rings3-4(72)/4-5(30), not primitive0; original transition begins too early."
+              },
+              {
+                "name": "collar through ring5",
+                "carrier_skin_cross": 10,
+                "other_tested_cross": 0,
+                "reason": "Residual localized at medial physical support x1206.3048..1208.0; not artwork."
+              },
+              {
+                "name": "final coherent carrier/interface",
+                "carrier_skin_cross": 0,
+                "other_tested_cross": 0,
+                "decision": "Static diagnostic candidate retained, not formal acceptance."
+              }
             ],
-            "analytic_rim_clearance_px": [
-              0.25,
-              11.992143762148771
+            "rim_shift_mm": [
+              -3.318235210286083,
+              5.00683063967033
             ],
+            "unchanged_outer": true,
+            "xy_unchanged": true,
+            "skin_degenerate": 0,
+            "skin_normal_dot_negative": 131,
+            "min_area_ratio": 0.06384343058667104,
+            "normal_note": "Negative dot between original/current face normals measures >90deg orientation change, not sufficient proof of inverted mesh. Significant local area compression remains; no smooth-shading or motion acceptance.",
+            "contact_method": "Actual full triangle XY projected intersections with Shapely STRtree and affine depth-gap extrema over polygon/line/point vertices; crossing tolerance1e-7 registered px, touch distinct. Conservative bbox filtering. Self-test excludes shared-vertex faces, checks nonadjacent only. No degenerate projected candidate pairs. Skin/body expected boundary contacts374, body cross0. Retained board-board earlier exact verified zero, not repeated. No exhaustive adjacent overlap, normal quality or continuous motion proof.",
             "contacts": {
-              "skin": {
-                "pairs": 4288,
-                "cross": 6,
+              "carrier_skin": {
+                "pairs": 2676,
+                "cross": 0,
                 "touch": 0,
-                "cross_bounds": [
-                  [
-                    1126,
-                    455.24504459119646
-                  ],
-                  [
-                    1135.56485255504,
-                    465.19978661099594
-                  ]
-                ]
+                "projected_degenerate": 0
               },
-              "lash": {
-                "pairs": 260,
+              "carrier_lash": {
+                "pairs": 289,
                 "cross": 0,
-                "touch": 0
+                "touch": 0,
+                "projected_degenerate": 0
               },
-              "lid": {
-                "pairs": 111,
+              "carrier_lid": {
+                "pairs": 134,
                 "cross": 0,
-                "touch": 0
+                "touch": 0,
+                "projected_degenerate": 0
+              },
+              "skin_lash": {
+                "pairs": 4495,
+                "cross": 0,
+                "touch": 0,
+                "projected_degenerate": 0
+              },
+              "skin_lid": {
+                "pairs": 3263,
+                "cross": 0,
+                "touch": 0,
+                "projected_degenerate": 0
+              },
+              "skin_self": {
+                "pairs": 13,
+                "cross": 0,
+                "touch": 0,
+                "projected_degenerate": 0
+              },
+              "skin_body": {
+                "pairs": 5109,
+                "cross": 0,
+                "touch": 374,
+                "projected_degenerate": 0
               }
             },
             "views": {
               "0": {
-                "old_eye_pixels": 15750,
-                "new_eye_pixels": 15949,
-                "new_eye_width_px": 236,
-                "old_eye_not_covered": 0,
-                "outside_eye_union_diff": 0
+                "old_eye": 15750,
+                "new_eye": 15750,
+                "old_width": 220,
+                "new_width": 220,
+                "old_centroid_x": 226.88628571428572,
+                "new_centroid_x": 226.88628571428572,
+                "lash_pixels": 11874,
+                "lash_mask_diff": 0,
+                "rgb_diff": 20
               },
               "45": {
-                "old_eye_pixels": 13569,
-                "new_eye_pixels": 13779,
-                "new_eye_width_px": 221,
-                "old_eye_not_covered": 0,
-                "outside_eye_union_diff": 0
+                "old_eye": 13569,
+                "new_eye": 15482,
+                "old_width": 176,
+                "new_width": 203,
+                "old_centroid_x": 199.65458029331563,
+                "new_centroid_x": 211.56878956207208,
+                "lash_pixels": 11819,
+                "lash_mask_diff": 0,
+                "rgb_diff": 14523
               },
               "90": {
-                "old_eye_pixels": 3541,
-                "new_eye_pixels": 2875,
-                "new_eye_width_px": 90,
-                "old_eye_not_covered": 765,
-                "outside_eye_union_diff": 0
+                "old_eye": 3541,
+                "new_eye": 6014,
+                "old_width": 55,
+                "new_width": 79,
+                "old_centroid_x": 175.9711945778029,
+                "new_centroid_x": 189.4333222480878,
+                "lash_pixels": 4834,
+                "lash_mask_diff": 0,
+                "rgb_diff": 7862
               }
             },
-            "decision": "Reject trial. Visible white protrusion through skin near outer/lower corner, six skin crossings. Side iris largely concealed and new eye visible area falls to2875 from3541 despite larger bbox due partly to protrusion; do not report width as improvement. Existing opening and local supporting surface cannot simply be held as a priori fixed design while changing gross carrier. This one candidate failure does not prove all fixed-opening solutions impossible or authorize broad face deformation. Need coherent reference-inspired joint design of independent eye carrier and minimum adjacent existing face integrated rim in separate diagnostic, with body primitive0/cheek/nose/temple/non-target fixed. Preserve retained lash/lid design and ellipse artwork; assess their placement compatibility but no rollback or ungrounded micro-adjustment."
+            "side_visible_width_ratio": [
+              0.25,
+              0.35909090909090907
+            ],
+            "side_projected_eye_centroid_forward_mm": 1.4382615032355663,
+            "atlas_sha256": "0608f2858ae9815a044e738a8739259c439ec695d96da548820f32e5408ae59d",
+            "render": "CPU actual original and reference posed meshes (reference 470/401/395/440/442), nearest baseColor, MASK alpha128, nearest depth BLEND linear-light source-over. 408x252, source registration center1160/436/1390 scale3; reference center(-.4,-14.47,.53) scale500, separately scaled, not identical model units. Actual 0/45/90 renders and horizontal y440 source sections, untextured white carrier with actual quad wire overlay (not hidden-line). Current and revised same UV projected from registered XY and unchanged atlas. New carrier uses same UV formula. Whole image frontal RGB difference20px from sampling, no claim zero all pixels. Lash visible masks exact equal 3 views; lid RGBA and shape unchanged, visible alpha arrays not separately compared in this run. All source files unchanged."
           },
           "source_hashes_unchanged": true
         },
-        "visual_review": "User's physical eye placement objection confirmed by actual reference comparison. Reference-inspired one surface artwork is necessary but not sufficient; previous fixed original convex carrier assumption is structurally wrong for desired architecture. Current candidate not accepted. Stop iris center/size tuning. One shallow low-density alternative failed skin contacts and side view. Next R00-P3 single integrated design verification: derive own gross eye support and minimal continuous existing facial opening/rim interface using actual reference architecture and original protected face, establish front/side/oblique sections and untextured solid/wire before overlaying retained ellipse and plates. Keep original file, primitive0 and non-target face fixed; no fourth support, no direct reference data reuse. Do not claim all fixed-rim solutions mathematically impossible, do not force reference ratios or exact art, no local per-vertex contact tuning. Retained lash/lid design not reverted; previous original placement remains history, formal pass false. Prior closure/gaze unresolved, no R01/Muse before gate.",
+        "visual_review": "User's pointed side wedge addressed: visible eye width55→79 and visible area3541→6014, centroid advances1.44mm in side projection. Front eye area/width and lash masks maintained. Revised side iris no longer narrow wedge and sits more naturally beneath unchanged lash; actual comparison reference/current/revised and section. This is not 100% art matching or formal aesthetic pass. Static full triangle test listed pairs has zero crossings, preserved outer body boundary. However 131 patch triangles have negative normal dot, minimum area ratio.06384, needs structural transition quality evaluation; adjacent faces, smooth shading, left eye, actual coordinated morph binding/closure and GPU/Blender unverified. Retain revised gross carrier and static interface as feasibility candidate; do not revert lashes or iris or repeat centroid tuning. Next single work validate interface surface quality, inspect actual orientation changes/area distribution and distinguish intended inner collar rotation from unacceptable fold/compression; preserve established carrier position and gross silhouette and non-target protection. No R01/Muse before R00 acceptance.",
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 480951,
-          "sha256": "8969ffcfb1e7a721f3d9e32cd303c441705675f9e8dd90c2e82a16a99ca6b54a",
-          "content": "Actual reference/current three views and normalized exact horizontal sections; appendix A/B actual shallow support render and crossing counts.",
+          "bytes": 291934,
+          "sha256": "bd6be81602ad1aa1dc5355c89ef0a42734a6cea45fa31bfae39d398db24715f0",
+          "content": "Actual reference/current/revised three directions, final carrier actual quad wire and two actual horizontal sections. Final consolidated rerun reproduced exact image SHA.",
           "chat_presented": true,
           "remote_saved": false,
           "blocker": "Existing fixed/pending Dropbox held, safe overwrite unavailable."
         },
         "diagnostic_source": {
-          "local_files": [
-            {
-              "name": "p3_eye_structure.py",
-              "bytes": 6282,
-              "sha256": "5b7738bfa75b90215e0a367b187fe48487b56d3b5105999ac9ba0d01b095a8fe"
-            },
-            {
-              "name": "p3_eye_placement_trial.py",
-              "bytes": 4422,
-              "sha256": "dfa6be0197543c88d653a5203436eb236210368386a048aa3a454890771ab1a9"
-            }
-          ],
+          "local_filename": "p3_carrier_interface.py",
+          "bytes": 17214,
+          "sha256": "b86619b7a41b6af6eccf782d6cd1f023d33826fae3d404b4ca9c242aa1eba391",
           "dependencies": [
-            "p3_reference_eye_audit.py prefix",
-            "p3_restore_view.py prefix",
-            "p3_iris_domain.py contact function",
-            "iris_trial.png unchanged SHA0608f2858ae9815a044e738a8739259c439ec695d96da548820f32e5408ae59d",
-            "retained_boards.npz or reconstruction",
-            "iris_base.py",
-            "restore_rev33.py",
-            "actual original/reference"
+            "restore_rev33.py exact verified SHA",
+            "model.glb",
+            "mounted reference GLB",
+            "iris_trial.png exact previous SHA"
           ],
-          "run_order": "p3_eye_structure.py then p3_eye_placement_trial.py appends comparison; no model export.",
           "metrics": [
-            "/tmp/p3_eye_structure_metrics.json",
-            "/tmp/p3_eye_placement_trial_metrics.json"
+            "/tmp/coupled_contacts.json",
+            "/tmp/carrier_views.json"
           ],
+          "note": "Final consolidated script executed successfully, exact previous final image SHA reproduced, all final contacts repeated. Intermediate temporary trials not persisted as separate models.",
           "remote_saved": false
         },
         "formal_pass": false
@@ -1124,13 +1037,13 @@
           "previous_chat_reference_missing": true,
           "latest_attempt": {
             "date": "2026-12-11 JST",
-            "method": "Mounted exact reference GLB, actual posed meshes/UV/materials rendered and horizontal triangle sections inspected",
+            "method": "Mounted exact reference GLB, native posed geometry/UV/baseColor actual three directions",
             "bytes": 57767472,
             "sha256": "2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281",
             "sha256_match": true,
             "library_access_current_chat_verified": false,
             "cross_chat_access_verified": false,
-            "note": "Reference 401/470/440/442 actual geometry; no direct data transfer or Unity runtime proof."
+            "note": "Reference face/eye/lash/lid actual source meshes and images; no direct design data transfer or Unity runtime verification."
           }
         }
       },
@@ -1210,9 +1123,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "EYE_CARRIER_ARCHITECTURE_INCOMPATIBLE_SHALLOW_TRIAL_REJECTED",
+            "status": "CARRIER_INTERFACE_SIDE_PLACEMENT_IMPROVED_STATIC_CONTACT_ZERO",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "Actual reference vs current three-view and exact sections show different carrier profile and side visibility. One low-density shallow support trial has skin6 crossing pairs, side appearance worse; rejected. Stop iris tuning, redesign coherent carrier/rim interface diagnostically."
+            "evidence": "New 91v/72quad independent sloped carrier and contiguous existing rim depth interface, exact retained plates and same ellipse. Side visible area3541→6014, width55→79, front eye unchanged, lash masks identical, tested static crossings0; surface quality and motion pending."
           }
         ],
         "formal_pass": false
