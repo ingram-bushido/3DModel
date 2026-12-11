@@ -115,15 +115,13 @@
             "actual_failure_required_for_blocker": true,
             "last_check": {
               "date": "2026-12-11 JST",
-              "current_model_bytes": 117608464,
-              "current_model_sha256_verified": true,
+              "gate": "Metadata-only handoff; no new geometry work. Actual original/reference/front/right/left/back artwork/ellipse atlas SHA verified; current rev33 and exact prior diagnostic scripts absent. No restoration executed during handoff. Required restore on next modeling execution; canonical restoration reference/command unchanged. User guide private page original 10422-byte SHA exact after readback.",
+              "current_model_sha256_verified": false,
               "original_model_sha256_verified": true,
               "reference_sha256_verified": true,
               "original_front_right_art_sha256_verified": true,
-              "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
-              "utf8_source_rerun_this_turn": true,
-              "gate": "Environment reset: rev33 and prior scripts absent. Verified original/reference/art/atlas/previous comparison. Initial compressed source transfer incorrect padding, then SHA mismatch; used chunk checks to replace erroneous 1000-character chunk, decoded exact20418 bytes SHA7de5f47944603b73993e1c8a0afbccc7079abba63f828806fc81d52b87f36f8b; only then executed restore and verified exact rev33 SHA/size. Final original/rev33/reference/art/ellipse atlas hashes unchanged. No production changes. New independent diagnostic geometry and same common artwork raster for A/D."
+              "utf8_source_rerun_this_turn": false
             }
           },
           "transfer_repair": {
@@ -432,21 +430,21 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "SHAPE_REBUILT_C_INTERFACE_FEASIBLE_D_INTEGRATED_REJECTED",
+        "status": "USER_VISUAL_GUIDE_PRESERVED_RESTART_FROM_REGISTERED_ART_COMPARISON",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "Retain isolated C opening/support/rim feasibility candidate separately from historical A fallback. Actual 5230 adjacent edges show smoother connection and 20587 shared-vertex projected candidates no positive-area overlap; C tested static crossings0 and aperture uncovered0. D sheet shape rejected visually despite contact0, eyelash protrusion worse and crease remains narrow. Review reference intrinsic gross curvature and independent sheet shape in relation to C, do not repeat common-offset or original shape-fitting loop. No formal adoption, source edit, fourth part, R01/Muse before R00 acceptance.",
+        "first_work": "Read main AGENTS/README/task and design user_visual_guide. Restore exact rev33 and verify actual reference, original front/side art and user guide before geometry. Use actual posed scene and fixed registration, same correct front/right axes, material alpha and occlusion. Generate original/current visible component contour overlays red lash, blue eye, and actual integrated renders; no AI illustration or G reuse. Identify user's marked side white-eye/lash relation, then one coherent structural diagnostic keeping character-specific visible front and side appearance close to original, not exact matching or copying reference look. C structural feasibility is historical only; all integrated alternatives D/E2/G not adopted. Maintain elliptical unified drawing, independent broad lash/lid method, protected face/body and source. No repeat P0-P2; R00 unaccepted, no R01/Muse.",
         "blockers": [
-          "C shape: actual adjacent angles improved, p05 area ratio improved, but minimum area ratio .04667 and negative original-normal dot247; final skin/morph quality not accepted. D integrated board shape rejected, side lash protrusion and marked three regions not resolved.",
-          "Historical A remains fallback; comparison uses same authored Bezier curves rerasterized for both A/D, not exact historic RGBA. Source atlas unchanged.",
-          "Closure/gaze/Blender/GPU/left/continuous motion unverified. Local comparison and code only, Dropbox fixed/pending held."
+          "User's side white-eye/lash relation and original appearance not resolved. E2 rejected; G used wrong source/projection and is invalid. No visually accepted integrated candidate.",
+          "Current environment lacks rev33 and exact prior diagnostic scripts; source original/reference/front/right art and ellipse atlas checked exact. Handoff is metadata-only; restore code reference unchanged and restoration not executed this turn. Next execution must restore/verify before modeling.",
+          "Actual user guide persistent private page write and readback SHA verified; cross-chat access untested. Prior formal skin/closure/gaze/Blender/GPU/bilateral/motion unverified; Dropbox fixed/pending unchanged."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-11 JST",
-        "input_commit": "542dedb71b19849e360054baf31d21428ca75c4a",
-        "scope": "User asks to address shape itself. Actual source/reference meshes, independent new diagnostic right-eye opening and contiguous face-rim shape (XY and depth, not depth translation), new independent non-spherical support, and new broad lash/lid physical sheet arrangement. Original and retained design A remain immutable; no production mesh export. CPU diagnostic, no reference geometry/UV/art/rig reuse. Prior fixed A is comparison only, not new design constraint.",
-        "previous_record": "Git 542dedb71b19849e360054baf31d21428ca75c4a / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (reference sections, prior A, rejected layouts).",
+        "input_commit": "51aea314bc0677196ccf6fa552299fa4f66b932d",
+        "scope": "Handoff only. No new geometric trial, no formal model edit. Latest user clarification supersedes the erroneous visual design interpretation, retain all protected files and prior results in Git history. No claims of acceptance based on failed comparisons.",
+        "previous_record": "Git 51aea314bc0677196ccf6fa552299fa4f66b932d / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (C isolated feasibility and rejected D sheets, exact recorded formulas and metrics).",
         "construction": {
           "geometry": "Recorded P3 formulas retained; 6x5 UV grid, 20 quads per board, 40 triangles each. x=1160+sx(2u-1), lash y=445+58*1.3(v-.5), lid y=425+49*(-.62+v*(1.22-.40*(1-(2u-1)^2))); sx=56/52. z=PCHIP(y)+PCHIP(x-1160)+3.5/4.7; stations in prior record. This is A (base placement). B applies one common affine depth change to both whole boards; see global_placement. No per-face or independent vertex optimization.",
           "quad_indices": "Exact previous triangle array recovered: concatenate Q[:,[0,1,2]] then Q[:,[0,2,3]], not interleaved per quad. A SHA720aef68e4b5ec7f929e0a88aadc24081bd194ae29ee2b4e5b56c0cbad89d0fc, B SHAe801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179. Both verified independently. Same geometry formula and UV, no shape change.",
@@ -780,370 +778,48 @@
             },
             "method": "Actual reference posed mesh/UV/images, all JOINTS_0/1 and WEIGHTS_0/1, CPU wire and exported atlas projection in 0/45/90; reference composite face470, eyes395/401, lash440 (lid442 omitted). Reference and source separately scaled. No Unity shader evaluation or actual gaze runtime reproduced."
           },
-          "reference_structure_prior": {
-            "method": "Actual reference node401 and face470/lash440/lid442 native posed triangles, reference exported opaque/MASK atlas, diagnostic BLEND via nearest depth and linear-light source-over. Current original right carrier70p0 and fixed unified ellipse atlas with exact retained board arrays and same reconstructed art, harmonic skin copies; independent right iris omitted in both current renders. CPU orthographic 450x310, reference center[-.4,-14.47,.53], scale500 in reference scene units; source center[1160,436,1390], scale3 registration. Front mask from visible carrier ID (before BLEND), measure bbox and fit plane z=a*x+b*y+c to actual front-visible depth samples. Horizontal exact triangle-plane sections at y=center +/- .14*front visible width, individually normalized to front visible width and centered at visible bbox midpoint x/y and median visible depth. Gray face, blue eye, purple/green complete physical lash/lid incl transparent. Reference native geometry not transferred; not exact dimension target or full GPU/runtime proof.",
-            "reference": {
-              "front_width": 0.328,
-              "front_height": 0.154,
-              "visible_depth_slope_x": 0.40133825277778434,
-              "visible_depth_slope_y": -0.2939439437555288,
-              "average_horizontal_tilt_deg": 21.867479171633587,
-              "depth_span_over_front_width": 0.3845380851299549,
-              "views": {
-                "0": {
-                  "eye_pixels": 10151,
-                  "width_over_front": 1
-                },
-                "45": {
-                  "eye_pixels": 10032,
-                  "width_over_front": 0.9207317073170731
-                },
-                "90": {
-                  "eye_pixels": 3928,
-                  "width_over_front": 0.3902439024390244
-                }
-              }
-            },
-            "current": {
-              "front_width_registered_px": 73.33333333333333,
-              "front_height_registered_px": 35.666666666666664,
-              "visible_depth_slope_x": 0.2764880079754869,
-              "visible_depth_slope_y": -0.04146272998372591,
-              "average_horizontal_tilt_deg": 15.45548341668648,
-              "depth_span_over_front_width": 0.3201762677191419,
-              "views": {
-                "0": {
-                  "eye_pixels": 15750,
-                  "width_over_front": 1
-                },
-                "45": {
-                  "eye_pixels": 13569,
-                  "width_over_front": 0.8
-                },
-                "90": {
-                  "eye_pixels": 3541,
-                  "width_over_front": 0.25
-                }
-              }
-            },
-            "visual": "Reference eye support follows face inclination in all three horizontal sections; source support has pronounced convex arc turning backward at medial end, and plate separation is more apparent. Actual side visible width ratio smaller in source. Not just ellipse center; fixed source carrier geometry is an inappropriate design constraint. These relative measures characterize architecture differences, not numerical acceptance targets."
-          },
           "closure_previous_record": "3b1f4722fced8614af8af84301b78fd1e7cb85fb",
-          "closure_status": "Prior closed-eye skin self-crossings69 unresolved, not rerun.",
-          "board_reconstruction": {
-            "exact_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
-            "reconstructed_art_sha256": "33b88e92203bcd33aef21bd8083c2e0807a6dbc1ce42e419c40888e75a0f8f0d",
-            "art_alpha_counts": [
-              40954,
-              4693
-            ],
-            "note": "Reconstructed RGBA equals prior reconstruction, not historical canonical bd785...; preserve history. Old/current A counts exactly match previous position trial. Skin harmonic masks31/37 exact changed counts1216/35678."
-          },
-          "carrier_interface": {
-            "geometry": "91 vertices, 72 quads, 144 diagnostic triangles; 13 columns x7 rows. x=linspace(1128,1206,13), upper/lower y via PCHIP at x stations [1128,1133,1140,1150,1160,1170,1180,1190,1200,1208] with upper [427,426,426,426,427,428,432,435,440,443] and lower [435,443,452,462,468,470,469,466,457,450], y linearly interpolated in columns. Physical domain covers source opening and small overlap, not iris drawing contour. z=1387.545721765126+.4*(x-1168)-.33*(y-436)+.0025*(y-436)^2 registered px. Gross slopes chosen as design approximation informed by reference orientation, not copied vertex geometry or exact numeric target. Global z intercept derived from exact all projected overlap vertices against two retained plates (upper intercept limits1389.745721765126/1391.019382971055) minus chosen 2.2 registered px clearance. No per-face lifting.",
-            "interface": "Existing node69 p1/p2 shared1870 vertex patch, original 3550tri. XY/UV/indices unchanged; z only. For k=0..9 of 160-vertex rings, target=carrier analytic profile at original XY + .45+.4*min(k,2). t=max(0,(k-5)/5); w=t^2*(3-2*t); z=(1-w)*target+w*original_z. Ring10 and transition vertices index1600..1869 exactly unchanged, body primitive0 and all other primitives unchanged. Depth transition established through ring5 because exact intermediate carrier/skin crossing locations were rings3..5, after which blend to unchanged exterior. Physical medial extent reduced from x1208 to1206 after residual crossing bounds x1206.30..1208 showed support extended beyond nasal transition, still past rim x1204.826846. No ink resizing. This is read-only structural feasibility, not a completed topology/morph design.",
-            "trial_sequence": [
-              {
-                "name": "initial independent inclined carrier + translated old ring",
-                "carrier_skin_cross": 312,
-                "carrier_lash_cross": 6,
-                "skin_lash_cross": 320,
-                "skin_lid_cross": 164,
-                "decision": "Reject: white protrusion and skin occludes lashes."
-              },
-              {
-                "name": "coupled analytic collar; global plane placement with clearance",
-                "carrier_skin_cross": 102,
-                "other_tested_cross": 0,
-                "reason": "Nasal crossing pairs entirely patch rings3-4(72)/4-5(30), not primitive0; original transition begins too early."
-              },
-              {
-                "name": "collar through ring5",
-                "carrier_skin_cross": 10,
-                "other_tested_cross": 0,
-                "reason": "Residual localized at medial physical support x1206.3048..1208.0; not artwork."
-              },
-              {
-                "name": "final coherent carrier/interface",
-                "carrier_skin_cross": 0,
-                "other_tested_cross": 0,
-                "decision": "Static diagnostic candidate retained, not formal acceptance."
-              }
-            ],
-            "rim_shift_mm": [
-              -3.318235210286083,
-              5.00683063967033
-            ],
-            "unchanged_outer": true,
-            "xy_unchanged": true,
-            "skin_degenerate": 0,
-            "skin_normal_dot_negative": 131,
-            "min_area_ratio": 0.06384343058667104,
-            "normal_note": "Negative dot between original/current face normals measures >90deg orientation change, not sufficient proof of inverted mesh. Significant local area compression remains; no smooth-shading or motion acceptance.",
-            "contact_method": "Actual full triangle XY projected intersections with Shapely STRtree and affine depth-gap extrema over polygon/line/point vertices; crossing tolerance1e-7 registered px, touch distinct. Conservative bbox filtering. Self-test excludes shared-vertex faces, checks nonadjacent only. No degenerate projected candidate pairs. Skin/body expected boundary contacts374, body cross0. Retained board-board earlier exact verified zero, not repeated. No exhaustive adjacent overlap, normal quality or continuous motion proof.",
-            "contacts": {
-              "carrier_skin": {
-                "pairs": 2676,
-                "cross": 0,
-                "touch": 0,
-                "projected_degenerate": 0
-              },
-              "carrier_lash": {
-                "pairs": 289,
-                "cross": 0,
-                "touch": 0,
-                "projected_degenerate": 0
-              },
-              "carrier_lid": {
-                "pairs": 134,
-                "cross": 0,
-                "touch": 0,
-                "projected_degenerate": 0
-              },
-              "skin_lash": {
-                "pairs": 4495,
-                "cross": 0,
-                "touch": 0,
-                "projected_degenerate": 0
-              },
-              "skin_lid": {
-                "pairs": 3263,
-                "cross": 0,
-                "touch": 0,
-                "projected_degenerate": 0
-              },
-              "skin_self": {
-                "pairs": 13,
-                "cross": 0,
-                "touch": 0,
-                "projected_degenerate": 0
-              },
-              "skin_body": {
-                "pairs": 5109,
-                "cross": 0,
-                "touch": 374,
-                "projected_degenerate": 0
-              }
-            },
-            "views": {
-              "0": {
-                "old_eye": 15750,
-                "new_eye": 15750,
-                "old_width": 220,
-                "new_width": 220,
-                "old_centroid_x": 226.88628571428572,
-                "new_centroid_x": 226.88628571428572,
-                "lash_pixels": 11874,
-                "lash_mask_diff": 0,
-                "rgb_diff": 20
-              },
-              "45": {
-                "old_eye": 13569,
-                "new_eye": 15482,
-                "old_width": 176,
-                "new_width": 203,
-                "old_centroid_x": 199.65458029331563,
-                "new_centroid_x": 211.56878956207208,
-                "lash_pixels": 11819,
-                "lash_mask_diff": 0,
-                "rgb_diff": 14523
-              },
-              "90": {
-                "old_eye": 3541,
-                "new_eye": 6014,
-                "old_width": 55,
-                "new_width": 79,
-                "old_centroid_x": 175.9711945778029,
-                "new_centroid_x": 189.4333222480878,
-                "lash_pixels": 4834,
-                "lash_mask_diff": 0,
-                "rgb_diff": 7862
-              }
-            },
-            "side_visible_width_ratio": [
-              0.25,
-              0.35909090909090907
-            ],
-            "side_projected_eye_centroid_forward_mm": 1.4382615032355663,
-            "atlas_sha256": "0608f2858ae9815a044e738a8739259c439ec695d96da548820f32e5408ae59d",
-            "render": "CPU actual original and reference posed meshes (reference 470/401/395/440/442), nearest baseColor, MASK alpha128, nearest depth BLEND linear-light source-over. 408x252, source registration center1160/436/1390 scale3; reference center(-.4,-14.47,.53) scale500, separately scaled, not identical model units. Actual 0/45/90 renders and horizontal y440 source sections, untextured white carrier with actual quad wire overlay (not hidden-line). Current and revised same UV projected from registered XY and unchanged atlas. New carrier uses same UV formula. Whole image frontal RGB difference20px from sampling, no claim zero all pixels. Lash visible masks exact equal 3 views; lid RGBA and shape unchanged, visible alpha arrays not separately compared in this run. All source files unchanged."
-          },
-          "source_hashes_unchanged": true
+          "closure_status": "Unresolved; see previous record. No new checks."
         },
-        "shape_rebuild": {
-          "input_commit": "542dedb71b19849e360054baf31d21428ca75c4a",
-          "scope": "User asks to address shape itself. Actual source/reference meshes, independent new diagnostic right-eye opening and contiguous face-rim shape (XY and depth, not depth translation), new independent non-spherical support, and new broad lash/lid physical sheet arrangement. Original and retained design A remain immutable; no production mesh export. CPU diagnostic, no reference geometry/UV/art/rig reuse. Prior fixed A is comparison only, not new design constraint.",
-          "reference": "Actual native reference 470/401/395/440/442 posed using stored node transforms and joint weights, SHA2889c7f43f87bcf2eb2593a5ca9a6bb5a99133aeab29087a6fc4f933425c8281. Native three directions rendered, separately scaled. Prior verified actual reference normalized near-surface gaps and sections retained at 542dedb71b19849e360054baf31d21428ca75c4a.",
-          "geometry": {
-            "macro": "Target-specific gross section profile z=1386+.44*X-.56*Y+.0038*X²+.011*Y²-.0015*X*Y, X=x-1168, Y=y-436, registered px. Chosen from original ring10 coarse upper/lower/outer anchors, not exact fit, user-prescribed numbers or reference transfer.",
-            "opening": "160 samples phi=2*pi*i/160, x=1168-36*cos(phi), y periodic CubicSpline at phi0..2pi nine equally spaced stations [431.5,429.9,431.2,439,445.5,460,466,451,431.5]. Inner outline newly designed, not exact art target. Existing node69p1/p2 share1870v/3550tri; ring k=0..9 new XY=(1-t)*inner+t*original ring10 XY, t=k/10. C uses w=smoothstep(clip((t-.3)/.7,0,1)), z=macro(newXY)+.65*(1-w)+w*(originalRing10z-macro(originalRing10XY)). Outer ring10 and all original vertices1600..1869 fixed; primitive0 and all other primitives fixed; original indices/UV retained in diagnostic, no actual model write. B used earlier blend start0 and .40px core margin; rejected with199 eye-skin crosses, not retained.",
-            "carrier_C": "153v/128quads/256tri, x=linspace(1130,1206,17); upper/lower y=PCHIP of new opening upper and lower arcs at clipped x[1132,1204] minus/plus1.8px; 9 rows linearly interpolate y; z=macro(x,y)-1.2. Broad independent eye support covers whole newly designed aperture; opaque unified ellipse UV=(XY-[1118,405])/[100,75], same atlas. Not an ink-outline mesh. C actual projected aperture not covered area0.",
-            "layers_D": "Gross section control grid, x[1104,1120,1136,1152,1176,1196,1216], y[395,405,415,425,435,445,455,465]. Tensor cubic RectBivariateSpline of rounded broad anterior section corrections to macro, controls=[[-38,-20,-14,-12,-16,-23,-29],[-32,-11,-4,-2,-7,-14,-20],[-30,-6,3,6,-1,-9,-14],[-35,-6,1,1,0,-5,-10],[-45,-9,0,0,0,0,-7],[-60,-10,1,-1,-1,0,-6],[-75,-21,0,-1,-1,0,-7],[-90,-30,1,0,0,-4,-4]]. Broad physical shape not per-vertex skin-following. x stations[1104,1116,1128,1140,1152,1168,1184,1200,1216], u=(x-1104)/112; rows r0=[414,410,408,408,408,410,412,415,420], r1=max(418+8u,r0+2), r2=max(426+10u,r1+2), bottom=max([432,441,447,454,459,462,462,455,450],r2+4). Lash rows r0/r1/r2/(r2+bottom)/2/bottom,45v/32quad/64tri. Lid last7 columns, rows ytop=395+10u, (ytop+r0)/2,r0,r1,r2,35v/24quad/48tri. Shared gross overlap chart, separate meshes, lash+.8px. Actual triangle overlap extrema determine one common global shift8.827979245715824px and then independent lid posterior shift5.0775493015321445px to retain .25px margin. All D trial layouts rejected visually, not adopted.",
-            "art": "Same recorded front-coordinate Bezier lash/lid paths rasterized into one common registered XY atlas in both A and C/D; 2048 polygon Lanczos1024, UV=(XY-[1100,390])/[125,90]. No silhouette redesign or reference art reuse. Not byte-identical historical board texture; comparison counts differ slightly from historical A, compare only same-render A/D. Source image31/37 temporary harmonic restoration exactly same mask/core/changed counts [700,1315,1216]/[31203,37687,35678]. Original ellipse atlas SHA0608f2858ae9815a044e738a8739259c439ec695d96da548820f32e5408ae59d unchanged."
-          },
-          "quality": {
-            "A": {
-              "negative_original_normal_dot": 131,
-              "min_area_ratio": 0.06384343058669388,
-              "p05_area_ratio": 0.24029888325499277,
-              "degenerate": 0
-            },
-            "C": {
-              "negative_original_normal_dot": 247,
-              "min_area_ratio": 0.04667013475188671,
-              "p05_area_ratio": 0.3008405363505005,
-              "degenerate": 0
-            },
-            "adjacent_edges": 5230,
-            "adjacent_angles": {
-              "original": {
-                "p95": 24.657349363216476,
-                "max": 89.71230371554003,
-                "gt90": 0,
-                "gt45": 48
-              },
-              "A": {
-                "p95": 32.298408186217536,
-                "max": 114.9052702821651,
-                "gt90": 10,
-                "gt45": 150
-              },
-              "C": {
-                "p95": 19.5427765492447,
-                "max": 78.73209231481077,
-                "gt90": 0,
-                "gt45": 30
-              }
-            },
-            "shared_vertex_pair_check_C": {
-              "projected_bbox_pairs": 20587,
-              "one_vertex": 15357,
-              "two_vertices": 5230,
-              "projected_positive_area_overlap": 0,
-              "cross": 0,
-              "coplanar_overlap": 0,
-              "touch_away": 0
-            },
-            "note": "New radial spacing substantially reduces actual adjacent face angle discontinuities. Negative normal dot to original grows because shape/orientation changed, minimum area ratio worsens, p05 improves; not final surface acceptance. No continuous motion or smooth normal bake proof."
-          },
-          "contacts": {
-            "method": "Actual triangles conservative XY bbox, exact projected polygon/line/point intersections and affine signed depth extrema, 1e-7 registered px tolerance. Body/eyeC/skinC projected degenerate0. Self nonshared vertices and separate shared-vertex positive projected-area overlap audit. Expected outer body boundary contact retained, not reclassify every line-only touch. Not Euclidean or continuous clearance.",
-            "B_eye_skin_cross": 199,
-            "C": {
-              "eye_skin": {
-                "pairs": 1370,
-                "cross": 0,
-                "touch": 0,
-                "signed_gap_px": [
-                  -1.859326993429903,
-                  -1.6126900550150083
-                ]
-              },
-              "eye_body": {
-                "pairs": 435,
-                "cross": 0,
-                "touch": 0
-              },
-              "skin_body": {
-                "pairs": 5092,
-                "cross": 0,
-                "touch": 339
-              },
-              "skin_self": {
-                "nonshared_projected_pairs": 0,
-                "cross": 0,
-                "touch": 0
-              },
-              "aperture_uncovered_area_px2": 0
-            },
-            "C_with_first_B_sheets_cross": {
-              "lash": 69,
-              "lid": 86
-            },
-            "D": {
-              "lash_base": {
-                "pairs": 4436,
-                "cross": 0,
-                "touch": 0,
-                "min_signed_gap_px": 0.25
-              },
-              "lid_base": {
-                "pairs": 1921,
-                "cross": 0,
-                "touch": 0,
-                "min_signed_gap_px": 0.25000000000005684
-              },
-              "lash_lid": {
-                "pairs": 293,
-                "cross": 0,
-                "touch": 0,
-                "min_signed_gap_px": 5.877549301531872
-              }
-            },
-            "all_recorded_bezier_paths_outside_physical_projected_support_area_px2": 0
-          },
-          "views": {
-            "0": {
-              "A_eye": 15753,
-              "D_eye": 15228,
-              "A_lash": 11861,
-              "D_lash": 11861,
-              "A_lid_alpha_ge12": 739,
-              "D_lid_alpha_ge12": 738
-            },
-            "45": {
-              "A_eye": 15499,
-              "D_eye": 15388,
-              "A_lash": 11785,
-              "D_lash": 12637,
-              "A_lid_alpha_ge12": 707,
-              "D_lid_alpha_ge12": 646
-            },
-            "90": {
-              "A_eye": 6020,
-              "D_eye": 6321,
-              "A_lash": 4824,
-              "D_lash": 6010,
-              "A_lid_alpha_ge12": 265,
-              "D_lid_alpha_ge12": 175
-            }
-          },
-          "median_projected_ink_gap_mm": {
-            "A": {
-              "lash": 2.1772426465280073,
-              "lid": 2.135627979642304
-            },
-            "D": {
-              "lash": 3.041802450152963,
-              "lid": 1.236142675409224
-            },
-            "definition": "Same frontal XY depth from alpha>=128 sampled ink to actual anterior base skin/eye; not Euclidean. A/D same Bezier artwork, different physical shapes."
-          },
-          "render": "Actual source and reference posed GLB geometry and images, nearest unlit CPU raster, MASK128, linear-light BLEND, 408x252 0/45/90 source center1160/436/1390 scale3, reference center(-.4,-14.47,.53) scale500, separately normalized. Lower row new meshes actual quad X-ray and solid skin/eye. Right only, no formal Blender/GPU, no actual motion.",
-          "decision": "C opening/support/contiguous face-rim geometry demonstrates a substantial structural improvement in actual adjacent angle continuity and complete aperture coverage with tested zero crossings. Retain as isolated geometric feasibility candidate, NOT integrated acceptance or final topology. D independent sheets all static crossings zero and lid ink gap2.14→1.24mm, but lash gap2.18→3.04mm and side visible lash4824→6010, side crease remains narrow; red lower lash/blue sclera boundary/circled crease not all resolved. Reject D integrated sheet arrangement, maintain historical A as fallback, preserve C as separate diagnostic design. Do not mistake larger eye visibility or contact0 for visual success. No more unrelated common-offset or old-shape iterations. Need address actual intrinsic lash/lid gross shape and relative curvature in reference-based structure with C as separate proved candidate, not assume all geometry accepted. Skin minimum area ratio and original-normal deviation, gaze/closure/left/GPU remain unaccepted."
+        "user_visual_guide": {
+          "name": "image(20261211-073812).webp",
+          "bytes": 10422,
+          "dimensions": [
+            390,
+            544
+          ],
+          "sha256": "2e24ff4fbf7af63c45e21c7c1974826f4543ce8557bea829d7dd886400e51a7f",
+          "page_id": "page_94ec7dbc27f48191b18f8493d3eafba0",
+          "reference": "library-file:fde1_bGliZmlsZV83amt6NEZDNDgwNjZ3dExpSHlucWx3_FileDrive_fa5037351de08191a05a2bfd89a43264",
+          "page_url": "https://chatgpt.com/space/page_94ec7dbc27f48191b18f8493d3eafba0",
+          "read_method": "Read actual image with ChatGPT Space read_page_reference using exact page_id/reference; SHA and bytes must match. File reference was written and re-read with byte/hash match, and linked from private checkpoint page sequence3. Cross-chat retrieval not yet tested.",
+          "meaning": "User-authored red eyelash and blue eye contours on front and side artwork; user explicitly confirmed this is what they mean. Use actual guide, not prior AI-generated red/blue line art. Side blue guide indicates required relative visible eye/white arrangement beneath lash, not the iris-only contour; do not infer exact hidden geometry or demand identical masks. In side projection toward nose (right in image), inspect outer/temple-side (left) eye area, lash's lower edge, and visible white immediately beneath/along lash. Original appearance must not change substantially; approximate character-specific artwork, not reference character appearance or absolute pixel equality.",
+          "authority": "User messages: 見た目は大きく変えてはいけない。100％は求めていない。でもある程度は近づけないと意味がない。あくまでも手法は参考GLBを使うというだけ。"
         },
-        "visual_review": "C opening/support/contiguous face-rim geometry demonstrates a substantial structural improvement in actual adjacent angle continuity and complete aperture coverage with tested zero crossings. Retain as isolated geometric feasibility candidate, NOT integrated acceptance or final topology. D independent sheets all static crossings zero and lid ink gap2.14→1.24mm, but lash gap2.18→3.04mm and side visible lash4824→6010, side crease remains narrow; red lower lash/blue sclera boundary/circled crease not all resolved. Reject D integrated sheet arrangement, maintain historical A as fallback, preserve C as separate diagnostic design. Do not mistake larger eye visibility or contact0 for visual success. No more unrelated common-offset or old-shape iterations. Need address actual intrinsic lash/lid gross shape and relative curvature in reference-based structure with C as separate proved candidate, not assume all geometry accepted. Skin minimum area ratio and original-normal deviation, gaze/closure/left/GPU remain unaccepted.",
+        "rejected_after_last_commit": {
+          "E2": {
+            "disposition": "Not adopted. Prior C eye with A-style sheet moved dy=-1/dz=+3 registered px, changed lash Bezier; D lid retained. Reported diagnostic contact0 and side lash pixels6010→4748, gap3.04→2.30mm, but user explicitly rejected the misunderstanding: white still lies behind lash. No formal mesh output. Code absent in current runtime; prior metrics not independently reverified here. Do not treat E2 as accepted."
+          },
+          "generated_line_art": {
+            "disposition": "Invalid comparison. AI-generated illustration not actual projection or accurate trace of art. User drew own guide instead. Never use 赤と青のアニメ目線画.png as design evidence."
+          },
+          "G": {
+            "disposition": "Invalid trial and comparison. Actual local p3_eye_forward_fix.py uses detached old lash/lid and original separate iris geometry, not C/E2 unified support, does not apply actual scene posing, wrong vertical mapping and independent per-view auto scale; depth test uses triangle mean, no face occlusion. Code moves sclera/iris/old lids only; lash unchanged, contrary to previous report. Prior numerical values not valid for production comparison. Do not continue G or use any G metrics as pass evidence.",
+            "script_sha256": "59351dda73045591437ca3b158b4f862c302b833fd38e339ff7a6fbb1c80591e",
+            "comparison_sha256": "bed0c22fdfb50a235d5822a08d96d930a2ffc609b776c1f33da6b742bdc2e1ee"
+          }
+        },
+        "visual_review": "Latest mandatory baseline is actual original art and user red/blue guides, not prior C/D/E2/G silhouettes. Reference GLB defines method (one curved unified sclera/elliptical iris, independent broad curved alpha lash and lid), not target character appearance. Preserve the visible character-specific eye contour and lash/eye relative position in both views. 100% exact agreement is not required; close meaningful appearance required. C is isolated static structural evidence only (previous commit), not accepted visual baseline. Next work after exact restoration and actual reference/guide acquisition: validate camera/projected axis and handedness, render original/retained diagnostic at fixed registration with face occlusion and real material alpha, draw actual red lash/blue eye contours from visible component IDs (not generative redraw or complete physical plate contour), overlay on actual art using shared registration; mark real differences and any cross-art scale difference. Compare side eye position directly against user's drawn blue shape and red lash lower junction. Then design one coherent reference-method support and broad independent lash sheet arrangement to approximate the user-confirmed front/side appearance, avoiding forced 100% match and local retries. Show actual same-scale front/side/oblique comparisons inline including current retained lash/lid. User does not need to confirm already specified intent again. Protect primitive0 and non-target; no extra fourth part or direct reference data transfer; formal Blender and motion gates still pending. Do not re-run accepted P0-P2.",
         "comparison": {
-          "local_filename": "r00_comparison.png",
-          "bytes": 289685,
-          "sha256": "13dcfe1f7f30fb3551e99be24ba20eb0d190d20c6aad0ab11314319c6ea52694",
-          "content": "Actual native reference / same-render retained A / C-D new shape front45side, actual untextured X-ray quad wire front45side; unchanged iris atlas and same Bezier artwork.",
-          "chat_presented": true,
-          "remote_saved": false,
-          "blocker": "Existing fixed/pending Dropbox held; safe overwrite unavailable."
+          "status": "Prior E2 comparison exists locally but not accepted; G image invalid. No new comparison rendered during handoff.",
+          "local_filename": "eye_art_current_comparison.png",
+          "bytes": 277188,
+          "sha256": "279156787fb6236382311f1b5dda90ae5bdb045eece764df980dfa9beb8009c8",
+          "note": "Prior art/C+E2 comparison only; do not treat as a newly verified render. Actual user guide saved separately in private checkpoint page, same bytes re-read.",
+          "remote_saved": false
         },
         "diagnostic_source": {
-          "local_filename": "p3_shape_rebuild.py",
-          "bytes": 19853,
-          "sha256": "1b68f30bdc3c666fab70bf12b2e2ed4ae159f3f9c685730d22eedcdbd1eeb0fe",
-          "dependencies": [
-            "restore_rev33.py exact SHA",
-            "model.glb",
-            "mounted reference GLB",
-            "iris_trial.png"
-          ],
-          "metrics_filename": "/tmp/shape_metrics.json",
-          "note": "Executed three temporary scripts plus adjacent-angle and shared-vertex checks; consolidated exact final geometry/render logic in fixed local file and syntax checked, consolidated copy not rerun; complete contact and adjacency results recorded here. No production model export.",
+          "status": "Prior C design and formulas preserved in Git 51aea314bc0677196ccf6fa552299fa4f66b932d. Local prior p3_shape_rebuild.py and p3_lash_adjust.py absent in current runtime; do not claim available. G script remains but rejected. No new model output or restore run in this metadata-only handoff.",
           "remote_saved": false
         },
         "formal_pass": false
@@ -1272,9 +948,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "SHAPE_REBUILT_C_INTERFACE_FEASIBLE_D_INTEGRATED_REJECTED",
+            "status": "USER_VISUAL_GUIDE_PRESERVED_RESTART_COMPARISON",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "Actual new opening/rim/support shape, adjacent edge >90deg10→0 and >45deg150→30, C static crossings0 and aperture uncovered0. D all tested crossings0 but side lash protrusion worsens, integrated layout rejected. Formal quality/motion not accepted."
+            "evidence": "User red/blue annotated actual source image saved unchanged in private checkpoint, readback digest verified. Prior integrated D/E2 rejected; G and generated contour invalid. C static structural evidence only. No formal pass."
           }
         ],
         "formal_pass": false
