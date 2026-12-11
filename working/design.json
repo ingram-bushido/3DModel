@@ -803,7 +803,7 @@
             "remote_metadata_match": true,
             "pixel_access": false,
             "local_byte_hash_verified": false,
-            "blocker": "read_page_reference returned kind=image, byte_size and SHA but no image payload exposed to execution; files.materialize using underlying library IDs and exact page reference IDs returned File is not visible in the requested files surface; title search no results. No actual visual comparison with guide performed."
+            "blocker": "Page image response metadata only; opaque and decoded library IDs not visible to files.materialize."
           }
         },
         "rejected_after_last_commit": {
@@ -1125,6 +1125,78 @@
             "sha256": "d5d0944683cc449c8414d4ef534c339c32a442a2653849371ac2e104d7ab4da6",
             "chat_displayed": true,
             "remote_saved": false
+          },
+          "current_handoff": {
+            "date": "2026-12-11 JST",
+            "status": "PARTIAL_GEOMETRY_RECOVERED_ARCHIVE_AND_IMAGE_BYTES_BLOCKED",
+            "inputs": {
+              "original_sha_match": true,
+              "rev33_sha_match": true,
+              "reference_sha_match": true,
+              "all_four_art_sha_match": true,
+              "rev33_restore_code_sha_match": true,
+              "formal_geometry_changed": false
+            },
+            "archive": {
+              "page_link_and_size_verified": true,
+              "raw_sha_verified": false,
+              "error": "read_page_reference: Unsupported reference format (ordinary ZIP archives not supported). files.materialize: File is not visible in the requested files surface (original conversation file ID, opaque page ref ID, decoded library ID). Title search returned no result.",
+              "expected_sha256": "e2343df9169d75fc75c20f405e6c5d96f86f86428c79ab41cdb50755a7ab2a1f",
+              "npz_sha_verified": false,
+              "script_sha_verified": false
+            },
+            "archived_comparison": {
+              "remote_metadata_bytes_sha_match": true,
+              "pixels_available": false,
+              "error": "read_page_reference returned image metadata only; raw materialize rejected file visibility."
+            },
+            "guide": {
+              "remote_metadata_bytes_sha_match": true,
+              "pixels_available": false,
+              "error": "read_page_reference returned image metadata only; raw materialize rejected file visibility."
+            },
+            "partial_geometry": {
+              "status": "RECONSTRUCTED_FROM_RECORDED_FORMULAS_ONLY_NOT_CE2_CHECKPOINT_IDENTITY",
+              "source_record": "51aea314bc0677196ccf6fa552299fa4f66b932d:working/design.json shape_rebuild.geometry",
+              "lash_depth_record": "6607286c136d9c5fd2b26ef60c849e4dc6248188:working/design.json r00_layout_result.construction.geometry; apply E2 y-=1,z+=3 from last_visual_trial.assembly",
+              "method": "Actual original node69 p1/p2 default morph and weighted world pose, registered xyz; restore inner rings 0..9 and C carrier; independent E2 lash and D lid sheets from formula. 270 outer vertices exactly unchanged. C quality independently reproduced versus historical record. No iris atlas, prior texture array, saved historical render, or full identity assertion. Python displayed physical quad edges on art and separately front/right at same scale; not a visible contour or alpha/occlusion comparison.",
+              "counts": {
+                "eye": [
+                  153,
+                  128
+                ],
+                "lash": [
+                  30,
+                  20
+                ],
+                "lid": [
+                  35,
+                  24
+                ],
+                "skin_vertices": 1870,
+                "skin_triangles": 3550,
+                "unchanged_outer_vertices": 270
+              },
+              "C_quality": {
+                "negative_original_normal_dot": 247,
+                "min_area_ratio": 0.04667013475188671,
+                "p05_area_ratio": 0.30084053635051994,
+                "degenerate": 0
+              },
+              "local_npz": {
+                "path": "/mnt/data/ce2/partial_geometry.npz",
+                "sha256": "1558c0d61a81942b3a9c0f13a2f059bc32897a854c37762f282f48d8b51f7bbc",
+                "remote_saved": false
+              },
+              "local_script": {
+                "path": "/mnt/data/ce2/recover_geometry.py",
+                "sha256": "83c1e352a53a688fa5a3d00b8dfebd84c0ef474aa31bb1443b459f43ed791010",
+                "dependency": "/mnt/data/checkpoint/project_baseline.py",
+                "remote_saved": false
+              },
+              "comparison": "Python display succeeded; file save in commentary kernel denied permission; no new remotely saved comparison."
+            },
+            "decision": "Do not substitute rev33 or partial mesh-only reconstruction for verified C+E2 appearance. Prior visual baseline verification remains historical evidence only. No repair of side appearance until archive/atlas and actual user guide and previous comparison can be read and checked. Original and formal files preserved. Fixed private ZIP retained; no new binary copies or overwrite. Current partial local files are not independent cross-chat checkpoint."
           }
         },
         "previous_baseline_projection_disposition": {
@@ -1256,7 +1328,7 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "CE2_VISUAL_BASELINE_RECONSTRUCTED_CHECKPOINT_SAVED",
+            "status": "CE2_PARTIAL_GEOMETRY_RECOVERED_RAW_CHECKPOINT_BLOCKED",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
             "evidence": "Reconstructed actual C/E2/D arrays, front102789/102816 and side102812/102816 exact archived RGB pixels. Compact ZIP187352 bytes saved private page, digest upload and link verified; raw/cross-chat retrieval not yet verified. No formal pass."
           }
