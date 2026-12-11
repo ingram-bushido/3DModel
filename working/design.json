@@ -115,17 +115,13 @@
             "actual_failure_required_for_blocker": true,
             "last_check": {
               "date": "2026-12-11 JST",
-              "gate": "Current execution: private UTF-8 restore source acquired with exact 20418-byte SHA, compressed transfer repaired one character using chunk FNV and whole SHA verified before execution; reconstruction command executed successfully; actual output size and SHA exactly match rev33.",
+              "gate": "Current runtime: exact private UTF8 restore source acquired, LZSS transfer decoded20418 bytes SHA7de5f47944603b73993e1c8a0afbccc7079abba63f828806fc81d52b87f36f8b first try; executed restore, exact rev33 117608464 bytes SHA5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea. Original/reference/front/right art/atlas/archived comparison SHA verified. Reconstructed C+E2 arrays twice, stable NPZ. No source or formal production geometry edit.",
               "current_model_sha256_verified": true,
               "original_model_sha256_verified": true,
               "reference_sha256_verified": true,
               "original_front_right_art_sha256_verified": true,
               "geometry_changed": false,
-              "utf8_source_rerun_this_turn": true,
-              "source_sha256": "7de5f47944603b73993e1c8a0afbccc7079abba63f828806fc81d52b87f36f8b",
-              "output_bytes": 117608464,
-              "output_sha256": "5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea",
-              "local_path": "/mnt/data/character.glb"
+              "utf8_source_rerun_this_turn": true
             }
           },
           "transfer_repair": {
@@ -434,20 +430,20 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "LAST_VISUAL_TRIAL_C_E2_RECONSTRUCTION_REQUIRED",
+        "status": "CE2_VISUAL_BASELINE_RECONSTRUCTED_CHECKPOINT_SAVED",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "Restore/verify rev33 as protected old input, but do not display rev33 as current visual candidate. Reconstruct actual immediately preceding C+E2 eye/rim + unified elliptical atlas + E2 lash + D lid from last_visual_trial and referenced historical geometry. Confirm same appearance against archived actual comparison before using it as pre-correction baseline. Exact previous trial model/scripts not preserved; disclose mismatch if not reproducible. Then actual user red/blue guide and registered art comparison with face occlusion and material alpha, correct white-eye/lash relation. No G/AI lines or old standalone iris/lash substitution. No R01/Muse.",
+        "first_work": "Restore exact rev33 and source/reference inputs; recover compact checkpoint from last_visual_trial.checkpoint, verify bytes and contents; use actual reconstructed C+E2 arrays and executable source. The baseline was reproduced 99.974% front/99.996% side, not accepted visual design. Use actual art and user red/blue guide to correct side white/eye-lash relation without substantially changing character-specific appearance. If archive raw access blocked, use source/recorded formulas and exact available atlas; never silently substitute rev33 or invalid G. No R01/Muse until gate.",
         "blockers": [
-          "Handoff incorrectly resumed with old original/rev33 only. Current C+E2 is not present in saved model; last visual trial baseline must be reconstructed and verified first.",
-          "Actual previous comparison archived private page, readback digest verified this chat; cross-chat pixel access unproven. Previous trial exact scripts/GLB not available; record and art reconstruction recipe preserved, exact reproducibility not established.",
-          "Original/rev33 fixed-projection diagnostic retained as old reference only. User's side issue unresolved. Formal skin/gaze/closure/Blender/GPU/bilateral/continuous motion not accepted."
+          "C+E2 reproduced, saved compact actual diagnostic checkpoint, not a formal GLB or final model. Side issue and original appearance mismatch still unresolved.",
+          "Private ZIP upload SHA and page link verified, but independent raw download and cross-chat byte access not verified. Exact prior trial binary absent; new arrays are stable and old rendered appearance visually matches, not exact byte identity.",
+          "Formal skin/closure/gaze/Blender/GPU/bilateral/continuous motion not accepted. Dropbox fixed files unchanged."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-11 JST",
-        "input_commit": "51aea314bc0677196ccf6fa552299fa4f66b932d",
-        "scope": "Handoff only. No new geometric trial, no formal model edit. Latest user clarification supersedes the erroneous visual design interpretation, retain all protected files and prior results in Git history. No claims of acceptance based on failed comparisons.",
+        "input_commit": "b775c90f3a18f53ebd087d842984ea1436e32074",
+        "scope": "Actual reconstruction of last visual trial C+E2 for handoff, no design change. Preserve old exact rev33 and original; no formal pass.",
         "previous_record": "Git 51aea314bc0677196ccf6fa552299fa4f66b932d / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (C isolated feasibility and rejected D sheets, exact recorded formulas and metrics).",
         "construction": {
           "geometry": "Recorded P3 formulas retained; 6x5 UV grid, 20 quads per board, 40 triangles each. x=1160+sx(2u-1), lash y=445+58*1.3(v-.5), lid y=425+49*(-.62+v*(1.22-.40*(1-(2u-1)^2))); sx=56/52. z=PCHIP(y)+PCHIP(x-1160)+3.5/4.7; stations in prior record. This is A (base placement). B applies one common affine depth change to both whole boards; see global_placement. No per-face or independent vertex optimization.",
@@ -823,7 +819,7 @@
             "comparison_sha256": "bed0c22fdfb50a235d5822a08d96d930a2ffc609b776c1f33da6b742bdc2e1ee"
           }
         },
-        "visual_review": "Latest mandatory baseline is actual original art and user red/blue guides, not prior C/D/E2/G silhouettes. Reference GLB defines method (one curved unified sclera/elliptical iris, independent broad curved alpha lash and lid), not target character appearance. Preserve the visible character-specific eye contour and lash/eye relative position in both views. 100% exact agreement is not required; close meaningful appearance required. C is isolated static structural evidence only (previous commit), not accepted visual baseline. Next work after exact restoration and actual reference/guide acquisition: validate camera/projected axis and handedness, render original/retained diagnostic at fixed registration with face occlusion and real material alpha, draw actual red lash/blue eye contours from visible component IDs (not generative redraw or complete physical plate contour), overlay on actual art using shared registration; mark real differences and any cross-art scale difference. Compare side eye position directly against user's drawn blue shape and red lash lower junction. Then design one coherent reference-method support and broad independent lash sheet arrangement to approximate the user-confirmed front/side appearance, avoiding forced 100% match and local retries. Show actual same-scale front/side/oblique comparisons inline including current retained lash/lid. User does not need to confirm already specified intent again. Protect primitive0 and non-target; no extra fourth part or direct reference data transfer; formal Blender and motion gates still pending. Do not re-run accepted P0-P2.",
+        "visual_review": "C+E2 baseline visually reproduced. Compare archived actual image and reconstructed actual geometry; no return to old rev33 appearance. Side white-eye/lash relationship and original artwork match remain unresolved. User annotation remains authoritative. Next actual work use verified reconstructed state and actual art/guide, no generation or erroneous G. Save only one active compact diagnostic checkpoint; no additional old candidates.",
         "comparison": {
           "status": "Prior E2 comparison exists locally but not accepted; G image invalid. No new comparison rendered during handoff.",
           "local_filename": "eye_art_current_comparison.png",
@@ -880,7 +876,7 @@
           "formal_pass": false
         },
         "last_visual_trial": {
-          "status": "REQUIRED_LAST_VISUAL_TRIAL_RECONSTRUCTION_NOT_YET_VERIFIED",
+          "status": "RECONSTRUCTED_C_E2_VISUAL_BASELINE_VERIFIED_NOT_ACCEPTED",
           "role": "直前の修正前外観の比較対象。未合格・不採用でも消去やrev33への代替を禁止。正式採用を意味しない。rev33は復元・保護する旧保存GLBで、C＋E2試作は含まない。",
           "source_record": "51aea314bc0677196ccf6fa552299fa4f66b932d:working/design.json / incremental_checkpoint.full_redesign.r00_layout_result.shape_rebuild.geometry and construction",
           "comparison": {
@@ -1091,7 +1087,45 @@
             "alpha": 255,
             "mode": "MASK .5"
           },
-          "verification": "The immediately preceding legitimate rendered trial is C+E2, not saved rev33 and not invalid G. Local exact source scripts p3_shape_rebuild.py and p3_lash_adjust.py and saved trial GLB absent; no exact C+E2 binary ever exported. This handoff preserves recipe and actual comparison pixels, NOT a verified reconstructed model. Reconstruct in read-only diagnostic environment after required rev33/original/ref SHA checks. Compare full visible geometry, iris and plates in same registered view to archived prior actual image; if reconstruction does not agree, explicitly label discrepancy and do not silently replace with rev33 or claim exact identity. Then use actual user red/blue guide and art to address defect; no new geometry before baseline identity is established."
+          "verification": "Actual reconstruction executed twice in current runtime. Original, rev33, reference, art, prior atlas and archived comparison SHA checked. Exact source 20418 bytes restored and rev33 output exact. New C/E2/D arrays reconstructed from recorded formulas, actual default morph and weighted world pose. Original skin31/37 mask/changed counts exactly reproduced700/1315/1216 and31203/37687/35678. Actual fixed-registered CPU depth/material alpha/face occlusion, 408x252. Same archived crop: front102789/102816 RGB pixels exact, MAE.001005, side102812/102816 exact, MAE.000415. Old side background244 reproduced. Side lash4748 exactly prior report; front lash11684, eye16042; side eye6515. 27/4 pixel differences remain, not exact old mesh byte identity. Newly generated actual geometry/texture array hash verified stable across two runs. C+E2 visually reproduced as comparison baseline only, not adopted or corrected. No new formal geometry/model write. Next work is user guide/art visual correction, not another old rev33 comparison.",
+          "checkpoint": {
+            "page_id": "page_94ec7dbc27f48191b18f8493d3eafba0",
+            "reference": "library-file:fde1_bGliZmlsZV9INVpNdnpqWFFKYXRIRUJySndlUC1R_FileDrive_fa5037351de08191a05a2bfd89a43264",
+            "filename": "ce2_checkpoint.zip",
+            "bytes": 187352,
+            "sha256": "e2343df9169d75fc75c20f405e6c5d96f86f86428c79ab41cdb50755a7ab2a1f",
+            "conversation_file_id": "file_00000000119c8206935061900fb9b278",
+            "upload_sha_match": true,
+            "page_link_verified": true,
+            "remote_raw_readback_verified": false,
+            "cross_chat_raw_access_verified": false,
+            "contents": {
+              "npz": {
+                "name": "ce2_trial.npz",
+                "bytes": 198133,
+                "sha256": "0316453441385e9ef94ea51eaeac6819ec73ec5fc79f1a70007d972d944b41ed",
+                "description": "Actual posed diagnostic skin vertex array, carrier/lash/lid vertices/triangles/quads, exact RGBA textures. Reconstructed C153v/128quad, E2 30v/20quad, D lid35v/24quad. Source mesh and UV recovered from original; chart UV formula from last_visual_trial. No formal rigged GLB."
+              },
+              "script": {
+                "name": "p3_reconstruct_ce2.py",
+                "bytes": 11200,
+                "sha256": "19e8a1f75e6d8aa6c61a9e58bf3d66ff914b8a6f3dc12c2a2a5fa00018f08187",
+                "description": "Executed exact reconstruction and same-scale CPU render from source/ref/rev33/atlas and archived comparison, original source untouched. Run after verified rev33 restoration, with exact restore_rev33.py at /tmp. When archive raw access works, restore iris_trial.png from npz eye_rgba with Pillow PNG compress_level=6; verified exact 111219 bytes SHA0608f2858ae9815a044e738a8739259c439ec695d96da548820f32e5408ae59d. Script expects archived comparison at /mnt/data/eye_art_current_comparison.png. Do not substitute old geometry. If previous comparison missing, retrieve from last_visual_trial.comparison; if access fails, report rather than invent."
+              },
+              "metrics": {
+                "name": "ce2_metrics.json",
+                "description": "Two-view render metrics."
+              }
+            },
+            "limitations": "Actual ZIP saved in private page and metadata verified, raw bytes not independently re-downloaded from page; file search ce2_checkpoint returned no result in conversation index. Do not treat cross-chat raw retrieval as proven. Local archive, NPZ and script verified. No additional full GLB, Dropbox fixed model/comparison unchanged."
+          },
+          "reconstruction_comparison": {
+            "local_filename": "r00_comparison.png",
+            "bytes": 282144,
+            "sha256": "d5d0944683cc449c8414d4ef534c339c32a442a2653849371ac2e104d7ab4da6",
+            "chat_displayed": true,
+            "remote_saved": false
+          }
         },
         "previous_baseline_projection_disposition": {
           "record": "4a0dfef69ce00bfcd1a5510063e8a41e613b64cb",
@@ -1222,9 +1256,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "LAST_VISUAL_TRIAL_C_E2_RECONSTRUCTION_REQUIRED",
+            "status": "CE2_VISUAL_BASELINE_RECONSTRUCTED_CHECKPOINT_SAVED",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "User identified prior trial appearance missing in handoff. Actual C+E2 comparison archived and readback verified; rev33 remains protected old model only. Trial reconstruction not performed. No formal pass."
+            "evidence": "Reconstructed actual C/E2/D arrays, front102789/102816 and side102812/102816 exact archived RGB pixels. Compact ZIP187352 bytes saved private page, digest upload and link verified; raw/cross-chat retrieval not yet verified. No formal pass."
           }
         ],
         "formal_pass": false
