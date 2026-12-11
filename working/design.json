@@ -115,13 +115,13 @@
             "actual_failure_required_for_blocker": true,
             "last_check": {
               "date": "2026-12-11 JST",
-              "gate": "Current runtime: exact private UTF8 restore source acquired, LZSS transfer decoded20418 bytes SHA7de5f47944603b73993e1c8a0afbccc7079abba63f828806fc81d52b87f36f8b first try; executed restore, exact rev33 117608464 bytes SHA5f0ad60397f67a937e131473480d64f8fa7c8281f7ede9fa947bf26476fc1bea. Original/reference/front/right art/atlas/archived comparison SHA verified. Reconstructed C+E2 arrays twice, stable NPZ. No source or formal production geometry edit.",
               "current_model_sha256_verified": true,
               "original_model_sha256_verified": true,
               "reference_sha256_verified": true,
               "original_front_right_art_sha256_verified": true,
               "geometry_changed": false,
-              "utf8_source_rerun_this_turn": true
+              "utf8_source_rerun_this_turn": false,
+              "gate": "Existing local exact original/rev33/reference/front/right art/restore source verified by isolated C+E2 executable. New UTF8 private text actual remote payload SHA verified, local exact extraction/replay; direct raw transfer still invisible. No formal model changes."
             }
           },
           "transfer_repair": {
@@ -430,14 +430,14 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "CE2_VISUAL_BASELINE_RECONSTRUCTED_CHECKPOINT_SAVED",
+        "status": "CE2_UTF8_REMOTE_BYTES_VERIFIED_LOCAL_REPLAY_EXACT_TRANSFER_PENDING",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "Restore exact rev33 and source/reference inputs; recover compact checkpoint from last_visual_trial.checkpoint, verify bytes and contents; use actual reconstructed C+E2 arrays and executable source. The baseline was reproduced 99.974% front/99.996% side, not accepted visual design. Use actual art and user red/blue guide to correct side white/eye-lash relation without substantially changing character-specific appearance. If archive raw access blocked, use source/recorded formulas and exact available atlas; never silently substitute rev33 or invalid G. No R01/Muse until gate.",
+        "first_work": "If local verified C+E2 files exist, use them without repeating baseline reconstruction; side-shape correction remains current modeling task. For new environment, verify protected sources and exact rev33; prioritize last_visual_trial.utf8_checkpoint text read (actual payload decode/hash and actual guide/comparison image display possible in functions.exec). Transfer exact UTF8 checkpoint to runtime via authorized path and run compact decoder; isolated replay verified exact NPZ/metrics/comparison. Do not claim direct transfer or cross-chat execution proven. If blocked, distinguish remote bytes accessible from Python copy unavailable, do not fall back to old rev33/partial wire, no repeated ZIP requests or huge payload dumps. Use actual guide/registered comparison to address side white-eye/lash relation, preserve appearance, no formal pass or R01/Muse.",
         "blockers": [
-          "C+E2 reproduced, saved compact actual diagnostic checkpoint, not a formal GLB or final model. Side issue and original appearance mismatch still unresolved.",
-          "Private ZIP upload SHA and page link verified, but independent raw download and cross-chat byte access not verified. Exact prior trial binary absent; new arrays are stable and old rendered appearance visually matches, not exact byte identity.",
-          "Formal skin/closure/gaze/Blender/GPU/bilateral/continuous motion not accepted. Dropbox fixed files unchanged."
+          "User's actual side shape and appearance correction pending; C+E2 restored baseline only, no formal pass.",
+          "New private UTF8 checkpoint actual remote text and decoded file hashes verified, images recovered/displayed from payload. Local isolated replay exact. Direct remote-to-runtime materialize still invisible, cross-chat Python execution not proven; do not equate remote storage with runtime availability.",
+          "Formal skin/gaze/closure/Blender/GPU/bilateral/continuous motion pending. Old protected model and Dropbox unchanged."
         ]
       },
       "r00_layout_result": {
@@ -819,7 +819,7 @@
             "comparison_sha256": "bed0c22fdfb50a235d5822a08d96d930a2ffc609b776c1f33da6b742bdc2e1ee"
           }
         },
-        "visual_review": "C+E2 baseline visually reproduced. Compare archived actual image and reconstructed actual geometry; no return to old rev33 appearance. Side white-eye/lash relationship and original artwork match remain unresolved. User annotation remains authoritative. Next actual work use verified reconstructed state and actual art/guide, no generation or erroneous G. Save only one active compact diagnostic checkpoint; no additional old candidates.",
+        "visual_review": "Current work is persistence fix, not appearance edit. C+E2 restored visual baseline remains the required pre-correction comparison. Use UTF8 checkpoint primary, not old binary ZIP. Exact remote payload readback and local isolated replay proved; direct cross-chat runtime transfer unresolved. See last_visual_trial.utf8_checkpoint.",
         "comparison": {
           "status": "Prior E2 comparison exists locally but not accepted; G image invalid. No new comparison rendered during handoff.",
           "local_filename": "eye_art_current_comparison.png",
@@ -1128,75 +1128,47 @@
           },
           "current_handoff": {
             "date": "2026-12-11 JST",
-            "status": "PARTIAL_GEOMETRY_RECOVERED_ARCHIVE_AND_IMAGE_BYTES_BLOCKED",
-            "inputs": {
-              "original_sha_match": true,
-              "rev33_sha_match": true,
-              "reference_sha_match": true,
-              "all_four_art_sha_match": true,
-              "rev33_restore_code_sha_match": true,
-              "formal_geometry_changed": false
+            "status": "UTF8_REMOTE_BYTES_RECOVERED_LOCAL_REPLAY_EXACT_DIRECT_RUNTIME_TRANSFER_STILL_BLOCKED",
+            "previous_record": "3f47e9ad235e8cd09dc1d6fb7f8cda34701cf880",
+            "scope": "Fix handoff transport, not shape. Existing exact local C+E2 archive, NPZ, script, iris, guide and old comparison checked; remote UTF8 text payload uploaded to private checkpoint, actual text retrieved and hashes independently computed in functions.exec. Real two original images displayed from decoded remote data. Local isolated extraction and reconstruction exact.",
+            "local_recovered": true,
+            "remote_payload_verified": true,
+            "remote_image_pixels_available_in_functions": true,
+            "remote_direct_runtime_materialize": false,
+            "cross_chat_independent_execution": false,
+            "detail": "See utf8_checkpoint; do not report guaranteed cross-chat Python access. Current local restoration is complete, remote actual bytes are available as text. Direct copy from remote private page into Python remains invisible. Old ZIP binary unsupported. No new modeling, source/rev33/Dropbox preserved."
+          },
+          "utf8_checkpoint": {
+            "status": "REMOTE_ACTUAL_TEXT_AND_PAYLOAD_HASH_VERIFIED_LOCAL_ISOLATED_REPLAY_VERIFIED_RUNTIME_TRANSFER_BLOCKED",
+            "page_id": "page_94ec7dbc27f48191b18f8493d3eafba0",
+            "reference": "library-file:fde1_bGliZmlsZV80cDdlVkZONTE3VU54RUpwUGl1aXBn_FileDrive_fa5037351de08191a05a2bfd89a43264",
+            "filename": "ce2_checkpoint_utf8.txt",
+            "mime_type": "text/plain",
+            "bytes": 634265,
+            "sha256": "1afbdfc74c44c1871c4104b4716de743819ac546507af529f23379aef7fae787",
+            "format": "CE2_PRIVATE_UTF8_CHECKPOINT_V1; ASCII JSON, files[name]={bytes,sha256,base64}, zip_members manifests, iris_png manifest. Actual private storage; do not put encoded art/model payload in public GitHub or conversation.",
+            "primary": true,
+            "supersedes": "Old ZIP raw retrieval and binary image metadata-only retrieval; old ZIP/guide/image preserved, not deleted. Private page current link replaced, sequence7 verified.",
+            "verification": {
+              "remote_actual_text_read": true,
+              "remote_text_recomputed_sha_match": true,
+              "remote_decoded_files_recomputed_sha_match": true,
+              "remote_actual_guide_and_archived_comparison_pixels_displayed": true,
+              "local_clean_directory_recovery": true,
+              "local_extracted_member_sha_match": true,
+              "local_iris_png_sha_match": true,
+              "local_replayed_npz_sha_match": true,
+              "local_replayed_metrics_sha_match": true,
+              "local_replayed_comparison_sha_match": true,
+              "isolated_test_note": "Decoded identical local UTF-8 file, all three payloads and three ZIP member hashes matched. Reconstructed iris PNG from exact NPZ eye_rgba. Executed extracted source with only ROOT binding changed to temporary directory containing symlinks to immutable inputs; /tmp/restore_rev33.py exact. New NPZ 0316453441385e9ef94ea51eaeac6819ec73ec5fc79f1a70007d972d944b41ed; metrics 67432bbc2deaf3482fe646b8c42028aa8d15dddc14ef6ef04f5c7f4220073c30; comparison d5d0944683cc449c8414d4ef534c339c32a442a2653849371ac2e104d7ab4da6 all exact. Temporary directory removed. No geometry modifications.",
+              "local_direct_remote_materialize": false,
+              "materialize_error": "files.materialize libfile_4p7eVFN517UNxEJpPiuipg: File is not visible in the requested files surface.",
+              "cross_chat_text_read_verified": false,
+              "cross_chat_runtime_transfer_verified": false
             },
-            "archive": {
-              "page_link_and_size_verified": true,
-              "raw_sha_verified": false,
-              "error": "read_page_reference: Unsupported reference format (ordinary ZIP archives not supported). files.materialize: File is not visible in the requested files surface (original conversation file ID, opaque page ref ID, decoded library ID). Title search returned no result.",
-              "expected_sha256": "e2343df9169d75fc75c20f405e6c5d96f86f86428c79ab41cdb50755a7ab2a1f",
-              "npz_sha_verified": false,
-              "script_sha_verified": false
-            },
-            "archived_comparison": {
-              "remote_metadata_bytes_sha_match": true,
-              "pixels_available": false,
-              "error": "read_page_reference returned image metadata only; raw materialize rejected file visibility."
-            },
-            "guide": {
-              "remote_metadata_bytes_sha_match": true,
-              "pixels_available": false,
-              "error": "read_page_reference returned image metadata only; raw materialize rejected file visibility."
-            },
-            "partial_geometry": {
-              "status": "RECONSTRUCTED_FROM_RECORDED_FORMULAS_ONLY_NOT_CE2_CHECKPOINT_IDENTITY",
-              "source_record": "51aea314bc0677196ccf6fa552299fa4f66b932d:working/design.json shape_rebuild.geometry",
-              "lash_depth_record": "6607286c136d9c5fd2b26ef60c849e4dc6248188:working/design.json r00_layout_result.construction.geometry; apply E2 y-=1,z+=3 from last_visual_trial.assembly",
-              "method": "Actual original node69 p1/p2 default morph and weighted world pose, registered xyz; restore inner rings 0..9 and C carrier; independent E2 lash and D lid sheets from formula. 270 outer vertices exactly unchanged. C quality independently reproduced versus historical record. No iris atlas, prior texture array, saved historical render, or full identity assertion. Python displayed physical quad edges on art and separately front/right at same scale; not a visible contour or alpha/occlusion comparison.",
-              "counts": {
-                "eye": [
-                  153,
-                  128
-                ],
-                "lash": [
-                  30,
-                  20
-                ],
-                "lid": [
-                  35,
-                  24
-                ],
-                "skin_vertices": 1870,
-                "skin_triangles": 3550,
-                "unchanged_outer_vertices": 270
-              },
-              "C_quality": {
-                "negative_original_normal_dot": 247,
-                "min_area_ratio": 0.04667013475188671,
-                "p05_area_ratio": 0.30084053635051994,
-                "degenerate": 0
-              },
-              "local_npz": {
-                "path": "/mnt/data/ce2/partial_geometry.npz",
-                "sha256": "1558c0d61a81942b3a9c0f13a2f059bc32897a854c37762f282f48d8b51f7bbc",
-                "remote_saved": false
-              },
-              "local_script": {
-                "path": "/mnt/data/ce2/recover_geometry.py",
-                "sha256": "83c1e352a53a688fa5a3d00b8dfebd84c0ef474aa31bb1443b459f43ed791010",
-                "dependency": "/mnt/data/checkpoint/project_baseline.py",
-                "remote_saved": false
-              },
-              "comparison": "Python display succeeded; file save in commentary kernel denied permission; no new remotely saved comparison."
-            },
-            "decision": "Do not substitute rev33 or partial mesh-only reconstruction for verified C+E2 appearance. Prior visual baseline verification remains historical evidence only. No repair of side appearance until archive/atlas and actual user guide and previous comparison can be read and checked. Original and formal files preserved. Fixed private ZIP retained; no new binary copies or overwrite. Current partial local files are not independent cross-chat checkpoint."
+            "retrieval": "Use exact ChatGPT Space read_page_reference(page_id,reference) in functions.exec. Require returned text string, verify actual ASCII UTF-8 text length and SHA256 (not metadata alone); JSON.parse; decode files[name].base64 and compute actual SHA256 and length. Read actual images with image('data:image/webp;base64,'+p.files['image(20261211-073812).webp'].base64) and image('data:image/png;base64,'+p.files['eye_art_current_comparison.png'].base64) inside functions.exec. Do not emit entire payload, base64 or arrays in tool output/conversation. Use an authorized direct file transfer to place the exact UTF-8 source at /mnt/data/ce2_checkpoint_utf8.txt if not already present; do not assert this transfer succeeded until local size/hash match. Current files.materialize invisible; no indefinite retries or huge manual transfer. If current local file exists exact, run extraction immediately. If direct transfer unavailable, remote actual bytes can be verified and images displayed in functions.exec, but Python reproduction remains blocked until transfer; explicitly report the distinction, not metadata-only read or full completion.",
+            "local_decoder_python": "import base64, hashlib, json, zipfile, io\nfrom pathlib import Path\nimport numpy as np\nfrom PIL import Image\nroot = Path('/mnt/data')\nsource = root / 'ce2_checkpoint_utf8.txt'\nsha = lambda b: hashlib.sha256(b).hexdigest()\nraw = source.read_bytes()\nassert len(raw) == 634265 and sha(raw) == '1afbdfc74c44c1871c4104b4716de743819ac546507af529f23379aef7fae787'\np = json.loads(raw)\nassert p['format'] == 'CE2_PRIVATE_UTF8_CHECKPOINT_V1'\ndef save(name, b, meta):\n    assert Path(name).name == name and len(b) == meta['bytes'] and sha(b) == meta['sha256']\n    dst = root / name\n    if dst.exists():\n        assert sha(dst.read_bytes()) == meta['sha256'], 'Existing different file; do not overwrite: ' + name\n    else:\n        dst.write_bytes(b)\nfor name, meta in p['files'].items():\n    save(name, base64.b64decode(meta['base64'], validate=True), meta)\nwith zipfile.ZipFile(root/'ce2_checkpoint.zip') as z:\n    assert set(z.namelist()) == set(p['zip_members'])\n    for name, meta in p['zip_members'].items():\n        save(name, z.read(name), meta)\nwith np.load(root/'ce2_trial.npz', allow_pickle=False) as z:\n    b = io.BytesIO()\n    Image.fromarray(z['eye_rgba'], 'RGBA').save(b, format='PNG', compress_level=6)\n    save('iris_trial.png', b.getvalue(), p['iris_png'])\nprint('C+E2 checkpoint, source, iris and original guide/archived comparison byte hashes verified')\n",
+            "run": "After extraction, verify protected original/rev33/reference/four art and /tmp/restore_rev33.py per existing rules. Run OPENBLAS_NUM_THREADS=1 python /mnt/data/p3_reconstruct_ce2.py. Require NPZ, ce2_metrics.json and r00_comparison.png expected exact SHA256 on same dependencies. C+E2 is pre-correction diagnostic, no formal pass. No repeated baseline audit if same hashes already verified in current runtime."
           }
         },
         "previous_baseline_projection_disposition": {
