@@ -123,7 +123,7 @@
               "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
               "utf8_source_rerun_this_turn": false,
-              "gate": "Original/rev33/reference/front/right art, iris_base.py/p3_iris.py/p3_iris_shape.py/previous comparison and iris_trial.png all matched prior SHA. Exact prior C mesh and RGBA reproduced; source and iris_trial hashes unchanged after. No restoration needed, no source/production geometry write."
+              "gate": "Original/rev33/reference/front/right art and prior scripts exact SHA checked before trial. Source hashes unchanged afterward. No restoration needed. E original geometry used in memory, local fixed texture/comparison replaced."
             }
           },
           "transfer_repair": {
@@ -432,21 +432,21 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "IRIS_STATIC_DOMAIN_FEASIBLE_CONTOUR_GAZE_NOT_PASSED",
+        "status": "IRIS_E_NONCIRCULAR_ARTWORK_TESTED_NOT_FORMAL_PASS",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "P3 single coherent visible iris contour design within established safe original surface domain, separate physical perimeter from visible art. D static no contacts and retained area97.8% but nearly original circle; cannot accept contour. Derive noncircular lower/side drawing from actual original art, use fixed safe physical support and compare original art/front/oblique/side, no local geometry iteration or arbitrary shrink. Source gaze intersections already proven at four endpoints; later classify visible versus hidden and coordinate actual gaze/closure/board motion, no claim dynamic pass. Previous closure 69 self crossings remains pending. No source edit, no fourth part, no R01/Muse until R00 acceptance.",
+        "first_work": "Retain E actual noncircular contour. Evaluate size/position and source-art appearance with E proportions fixed; only coherent global diagnostic placement/support if necessary, no return to circular contour and no face/white/opening edits. Hidden top and final RGB provisional. Source gaze crossings and closure69 self-crossings remain distinct unresolved tasks. No R01/Muse until R00 accepted.",
         "blockers": [
-          "D neutral contacts0, but near-circular physical silhouette and provisional artwork not accepted. Gaze source/D both skin crossings at four actual weight1 targets; D is original surface subset, pair counts differ by subdivision; actual visibility and acceptable hidden intersections not adjudicated.",
-          "Prior closure diagnostic69 self crossings, independent-board closure binding unverified. Static plate method retained but not rendered in iris trial.",
-          "Formal Blender/GPU/motion, bilateral and continuous inputs unverified; comparison/code local/chat only, Dropbox fixed/pending held; safe overwrite unavailable."
+          "E noncircular artwork physically supported, visible neutral area 83.3% of original, center inward ~.575mm and hidden upper region provisional. Final appearance not accepted, physical geometry unchanged.",
+          "Source gaze intersections and closure self-crossings69 remain; static plates not rendered in iris test.",
+          "Formal Blender/GPU/continuous/bilateral motion unverified; comparison/code local/chat only, Dropbox fixed/pending held, safe overwrite unavailable."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-11 JST",
-        "input_commit": "dc31e97923af4855701b967164180ff89cdf9706",
-        "scope": "Single right-iris static physical feasibility trial D using exact original piecewise-linear surface subset, not vertex-depth resampling. Previous C exact geometry and RGBA verified. Original/rev33/reference/primary art and prior script hashes match, no restoration needed. Skin, white carrier, face, original files and retained independent-board design unchanged; baked original lashes rendered, independent boards not rendered. No formal Blender geometry, actual morph binding, or source model write.",
-        "previous_record": "Git dc31e97923af4855701b967164180ff89cdf9706 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (B/C artwork and geometry, rejected closure history).",
+        "input_commit": "2d614d391bc648960e0345f43e2d9f977f494a0f",
+        "scope": "User reiterated non-circular iris. One coherent E visible contour and artwork diagnostic, no physical mesh change, on actual original right iris. Prior source and rev33 verified, no source edits. Do not retain circular D outline as target or force exact source-art dimensions. Actual original baked lashes, independent boards not rendered.",
+        "previous_record": "Git 2d614d391bc648960e0345f43e2d9f977f494a0f / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (D safe static domain and source gaze contacts).",
         "construction": {
           "geometry": "Recorded P3 formulas retained; 6x5 UV grid, 20 quads per board, 40 triangles each. x=1160+sx(2u-1), lash y=445+58*1.3(v-.5), lid y=425+49*(-.62+v*(1.22-.40*(1-(2u-1)^2))); sx=56/52. z=PCHIP(y)+PCHIP(x-1160)+3.5/4.7; stations in prior record. This is A (base placement). B applies one common affine depth change to both whole boards; see global_placement. No per-face or independent vertex optimization.",
           "quad_indices": "Exact previous triangle array recovered: concatenate Q[:,[0,1,2]] then Q[:,[0,2,3]], not interleaved per quad. A SHA720aef68e4b5ec7f929e0a88aadc24081bd194ae29ee2b4e5b56c0cbad89d0fc, B SHAe801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179. Both verified independently. Same geometry formula and UV, no shape change.",
@@ -684,228 +684,259 @@
           "retained_board_sha256": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
           "retained_art_sha256": "bd785360ac60bf62c7605597c8715e88c4497aa481cd4e41c69ba325207d71d7",
           "closure_previous_record": "3b1f4722fced8614af8af84301b78fd1e7cb85fb",
-          "closure_status": "Prior rejected closure self crossings69 unchanged and pending.",
+          "closure_status": "Previous closure self-crossings69, not rerun.",
           "iris_review": {
-            "user_feedback": "なお虹彩のテクスチャは違うと思います",
-            "contour": {
-              "user_feedback": "そもそも真円ではないはずなんですが大丈夫ですか？",
-              "source": "User supplied eye close-up image(20261210-133313).webp,235x143, visually inspected. Visible lower/side iris contour under upper lash; upper contour occluded. Full contour or height/width ratio cannot be uniquely inferred. Do not assume exact circle, simple ellipse or definite vertical elongation from occluded art.",
-              "actual_original_mesh": {
-                "nodes": [
-                  70,
-                  71
-                ],
-                "primitive": 1,
-                "vertices_each": 4097,
-                "triangles_each": 8064,
-                "boundary_vertices_each": 128,
-                "posed_default_front_width_mm": 14.64470238,
-                "posed_default_front_height_mm": 13.88167312,
-                "depth_mm": 4.38391295,
-                "height_width_ratio": 0.9478972506967461,
-                "method": "Actual source POSITION, default morph weights, weighted joint matrices, fixed registration; projected convex hull 128 points, fitted ellipse diameters 43.3109245/45.6914597 registered px, 90deg. Existing physical projected outline is near-circular horizontal ellipse, not a literal circle. Do not infer visible iris quality from physical outline alone."
-              },
-              "status": "NOT_PASSED",
-              "requirement": "Separate iris visible artwork contour from physical carrier perimeter and upper occlusion. Review actual visible lower/side curvature and artwork proportions under fixed source views, then establish character-specific non-circular visible iris shape and matching internal texture; confirm natural gaze compatibility. Do not force true circle or a prescribed ellipse, infer hidden contour exactly, or modify eye opening/face to fit iris. Preserve original image and source data. Whether physical iris mesh requires change remains to be determined in separate authorized iris design stage."
-            },
-            "status": "STATIC_SURFACE_SUBSET_FEASIBLE_CONTOUR_AND_GAZE_NOT_PASSED",
-            "prior_artwork": "Exact C draft RGBA SHA dfe3a516ac8f67aa08dd168827accfdf54eb91168a30fd292c0c28b4c2aab945 from dc31e97923af4855701b967164180ff89cdf9706; texture unchanged, hidden upper cap provisional.",
-            "C_collision_localization": {
-              "carrier": {
-                "cross": 6,
-                "bounds_xy": [
+            "user_feedback": "だから真円ではないです",
+            "status": "NONCIRCULAR_VISIBLE_CONTOUR_E_TESTED",
+            "source_contour_observation": "Directly inspected supplied image(20261210-133313).webp and enlarged actual original front art with registered coordinate grid. Relatively upright side rim, rounded broad lower contour and flatter lower center than ellipse. Upper hidden by lash; upper continuation not uniquely determined. D rejected as too close to circle. Do not infer physical mesh shape exclusively from visible ink.",
+            "design": {
+              "method": "Trace one closed 7-segment cubic Bezier silhouette in actual original art coordinates. No radial minimum, radial contour clipping or circular remapping. Hidden upper cap chosen provisionally. Fit by one uniform scale and translation using original posed projected hull half-plane constraints, margin .25px, center translation bounds +/-2 registered px; maximize scale by LP (analyst diagnostic choice, not acceptance criterion). Preserve relative silhouette curvature. Fit original UV->registered XY affine, max actual vertex residual .00019102894px, inverse map outline into UV. Draw 2048 then Lanczos downsample1024 alpha MASK .5. RGB direct source bilinear sampling below manually selected lash cutoff, hidden upper cap dark-blue blended smoothed continuation; 1.15px navy edge transition .85px. No reference texture or original image modification. Right iris material diagnostic only.",
+              "start": [
+                1145,
+                426
+              ],
+              "segments": [
+                [
                   [
-                    1177.6606911255435,
-                    466.54650526561744
+                    1145,
+                    420
                   ],
                   [
-                    1178.9359999792725,
-                    467.27545980249454
-                  ]
-                ]
-              },
-              "skin": {
-                "cross": 192,
-                "bounds_xy": [
-                  [
-                    1152.3703413694052,
-                    429.5333543515727
+                    1154,
+                    416
                   ],
                   [
-                    1191.4841362250916,
-                    466.2995176331826
+                    1165,
+                    416
                   ]
-                ]
-              },
-              "method": "Reproduce exact C array SHA9510f03e840c12e48d1aedbbf643ba5ae757109e593afc806ea7ea147b198432; compute intersection coordinates of all crossing triangle projection pairs. Carrier crossing at lower rim; skin at upper and lower boundaries as shown in actual overlay."
-            },
-            "D": {
-              "method": "Actual original posed right iris center v0[0,:2]; 512 angular samples [-pi,pi). Original projected convex hull exact ray intersections via half-plane equations. Art radius from previous C Bezier with same uniform factor. Smooth min r=min(a,b)-max(.7-abs(a-b),0)^2/(4*.7), a=original ray radius-.25 registered px, b=C art radius. .25px inset and .7px blend chosen once as diagnostic design parameters, not user-specified tolerance. Clip original XY triangles individually to resulting polygon, fan-triangulate valid contained pieces with barycentric coordinates on parent triangle, no z offset or original surface movement. Original triangular topology not a final quad design; 8704 triangle soup diagnostic, no weld or mesh export. Barycentric map applied to actual original posed gaze target arrays, so each D triangle is a subset of its actual source parent in every sampled state, up to numerical roundoff. UV remapped angularly to prior C radial artwork: .5+.48*r/r_domain*[cos,sin]. Old RGBA unchanged. No texture refinement, no reference data copied.",
-              "triangles": 8704,
-              "dims_mm": [
-                14.406883464409448,
-                13.72141666266614,
-                4.304159519860025
-              ],
-              "footprint_area_ratio": 0.9754163007559441,
-              "max_radial_inset_mm": 0.17098308382768615,
-              "parent_bary_sha256": "9f661af778a4ad9a187fc8101b08af993bce5d91b10f02aea55128eb8606e141",
-              "triangle_sha256": "4029389ab17793f2a77ad42e659d20762f48c72f816230639ef74ec39d716495",
-              "uv_sha256": "c6a30a2fac4b5a5faf2013aa36badb0b1abd22e9a0a110cdf5e74c6b6c047ec1",
-              "barycentric_bounds": [
-                -1.9186470711860328e-13,
-                1.000000000000001
-              ],
-              "uv_bounds": [
-                [
-                  0.02,
-                  0.02
                 ],
                 [
-                  0.98,
-                  0.98
+                  [
+                    1175,
+                    416
+                  ],
+                  [
+                    1188,
+                    419
+                  ],
+                  [
+                    1190.5,
+                    429
+                  ]
+                ],
+                [
+                  [
+                    1192,
+                    435
+                  ],
+                  [
+                    1192,
+                    444
+                  ],
+                  [
+                    1188.5,
+                    451.7
+                  ]
+                ],
+                [
+                  [
+                    1185,
+                    459
+                  ],
+                  [
+                    1180,
+                    462
+                  ],
+                  [
+                    1173,
+                    462.2
+                  ]
+                ],
+                [
+                  [
+                    1169,
+                    462.6
+                  ],
+                  [
+                    1164,
+                    462.6
+                  ],
+                  [
+                    1160,
+                    461.4
+                  ]
+                ],
+                [
+                  [
+                    1150,
+                    458
+                  ],
+                  [
+                    1147,
+                    450
+                  ],
+                  [
+                    1145.3,
+                    441
+                  ]
+                ],
+                [
+                  [
+                    1144,
+                    435
+                  ],
+                  [
+                    1144.5,
+                    430
+                  ],
+                  [
+                    1145,
+                    426
+                  ]
                 ]
               ],
-              "decision": "Static shape feasibility only: neutral white carrier and skin crossings/touches0, visible iris retained97.84%, outline remains close to source near-circle and does not satisfy user's noncircular appearance requirement yet. Reject final shape adoption. Retain safe surface-subset domain as diagnostic evidence, not production mesh."
+              "samples_per_segment": 160,
+              "art_anchor": [
+                1168.5,
+                439
+              ],
+              "scale": 0.8421670296584916,
+              "registered_center": [
+                1176.089548355556,
+                443.9414079314321
+              ],
+              "uv_to_xy": [
+                [
+                  47.595268540069554,
+                  0.00000763299420696696
+                ],
+                [
+                  -0.000006826091293987702,
+                  45.11553422688803
+                ],
+                [
+                  1150.4984170221585,
+                  421.3911208837798
+                ]
+              ],
+              "cutoff_x": [
+                1144,
+                1146,
+                1152,
+                1160,
+                1168,
+                1176,
+                1184,
+                1192,
+                1194
+              ],
+              "cutoff_y": [
+                426.5,
+                426.5,
+                427,
+                428.5,
+                430.5,
+                433,
+                436,
+                439.5,
+                441
+              ],
+              "cutoff_margin": 1.4
             },
-            "states": {
-              "neutral": {
-                "original_skin_cross": 0,
-                "D_skin_cross": 0,
-                "original_carrier_cross": 0,
-                "D_carrier_cross": 0,
-                "D_carrier_pairs": 30343,
-                "D_skin_pairs": 14268,
-                "D_carrier_min_same_xy_mm": 0.00702274025354946,
-                "D_carrier_touch": 0,
-                "D_skin_touch": 0,
-                "projected_degenerate_A_B": 0,
-                "front_source_visible": 10735,
-                "front_D_visible": 10503,
-                "front_D_components": 1,
-                "front_outside_iris_union_changed": 0
+            "drawn_dims_mm": [
+              12.680867980598428,
+              12.535123744424407
+            ],
+            "normalized_lower_width": {
+              "method": "Horizontal cross-section width / entire path width, measured at fractions from top of full provisional drawing. Compare normalized ideal ellipse (same bounds), not actual old mesh.",
+              "at95pct": {
+                "E": 0.5169686405122547,
+                "ellipse": 0.43588989435406755
               },
-              "Yneg": {
-                "original_skin_cross": 180,
-                "D_skin_cross": 184,
-                "original_carrier_cross": 0,
-                "D_carrier_cross": 0,
-                "D_carrier_pairs": 31362,
-                "D_skin_pairs": 13226,
-                "D_carrier_min_same_xy_mm": 0.0019279510358781128,
-                "D_carrier_touch": 0,
-                "D_skin_touch": 0,
-                "projected_degenerate_A_B": 0,
-                "front_source_visible": 11273,
-                "front_D_visible": 11037,
-                "front_D_components": 1,
-                "front_outside_iris_union_changed": 0
-              },
-              "Ypos": {
-                "original_skin_cross": 305,
-                "D_skin_cross": 338,
-                "original_carrier_cross": 0,
-                "D_carrier_cross": 0,
-                "D_carrier_pairs": 28333,
-                "D_skin_pairs": 16213,
-                "D_carrier_min_same_xy_mm": 0.006898926166306806,
-                "D_carrier_touch": 0,
-                "D_skin_touch": 0,
-                "projected_degenerate_A_B": 0,
-                "front_source_visible": 9956,
-                "front_D_visible": 9792,
-                "front_D_components": 1,
-                "front_outside_iris_union_changed": 0
-              },
-              "Zneg": {
-                "original_skin_cross": 254,
-                "D_skin_cross": 266,
-                "original_carrier_cross": 0,
-                "D_carrier_cross": 0,
-                "D_carrier_pairs": 31850,
-                "D_skin_pairs": 13881,
-                "D_carrier_min_same_xy_mm": 0.006533296839906236,
-                "D_carrier_touch": 0,
-                "D_skin_touch": 0,
-                "projected_degenerate_A_B": 0,
-                "front_source_visible": 11473,
-                "front_D_visible": 11285,
-                "front_D_components": 1,
-                "front_outside_iris_union_changed": 0
-              },
-              "Zpos": {
-                "original_skin_cross": 239,
-                "D_skin_cross": 236,
-                "original_carrier_cross": 0,
-                "D_carrier_cross": 0,
-                "D_carrier_pairs": 28599,
-                "D_skin_pairs": 16303,
-                "D_carrier_min_same_xy_mm": 0.008337823568018767,
-                "D_carrier_touch": 0,
-                "D_skin_touch": 0,
-                "projected_degenerate_A_B": 0,
-                "front_source_visible": 9245,
-                "front_D_visible": 9041,
-                "front_D_components": 1,
-                "front_outside_iris_union_changed": 0
+              "at98pct": {
+                "E": 0.37181611917062823,
+                "ellipse": 0.28
               }
             },
-            "neutral_other_views": {
-              "45": {
-                "original": 9085,
-                "D": 8885,
-                "components": 1,
-                "outside_changed": 0
+            "opaque_texels": 632421,
+            "uv_outside": 0,
+            "components": 1,
+            "holes": 0,
+            "rgba_sha256": "326bf92071a1868c54910c1ceffc4b75ed86db10b05055adf381add3cd5b6b29",
+            "views": {
+              "neutral_0": {
+                "old_visible": 10735,
+                "new_visible": 8940,
+                "outside_changed": 0,
+                "components": 1
               },
-              "90": {
-                "original": 2290,
-                "D": 2240,
-                "components": 1,
-                "outside_changed": 0
+              "neutral_45": {
+                "old_visible": 9085,
+                "new_visible": 7461,
+                "outside_changed": 0,
+                "components": 1
+              },
+              "neutral_90": {
+                "old_visible": 2290,
+                "new_visible": 1745,
+                "outside_changed": 0,
+                "components": 1
+              },
+              "Yneg_0": {
+                "old_visible": 11273,
+                "new_visible": 9468,
+                "outside_changed": 0,
+                "components": 1
+              },
+              "Ypos_0": {
+                "old_visible": 9956,
+                "new_visible": 8306,
+                "outside_changed": 0,
+                "components": 1
+              },
+              "Zneg_0": {
+                "old_visible": 11473,
+                "new_visible": 9983,
+                "outside_changed": 0,
+                "components": 1
+              },
+              "Zpos_0": {
+                "old_visible": 9245,
+                "new_visible": 7570,
+                "outside_changed": 0,
+                "components": 1
               }
             },
-            "motion_original_cross_pairs_note": "Original gaze four actual source POSITION morph weight1 endpoints (not entire saved animation playback) independently checked: skin180/305/254/239, D184/338/266/236. Parent subdivision changes count of crossing triangle pairs, so raw counts are not comparable as severity or newly created physical crossing. D subset of original per-state parent triangles by construction; source gaze already has crossings. No claim that all are intentional/hidden or visual defects. Need distinguish concealed carrier passing below rim from visible protrusion, no source face edits.",
-            "render": "Same verified CPU raster, nearest unlit baseColor, right eye 408x252 scale3 registration center1160/436/1390, neutral0/45/90 and actual Yneg/Ypos/Zneg/Zpos weight1 front. Compare source vs D using same other primitive arrays and actual original baked lash. Seven outputs one component and outside visible iris union diff0.",
-            "contact_method": "Actual full triangle overlap test in XY via Shapely STRtree, polygon/line/point overlap coordinates, affine z gap range sign crossing tol1e-7 registered px, touch-only separate. Conservative source triangle XY bbox filter, projected degeneracy0. Not continuous motion/self-intersection proof. Both D and original source gaze endpoints tested; original neutral accepted historical result not rerun.",
-            "source_hashes_unchanged": true
+            "physical_geometry": "Actual original right iris POSITION, morph, UV, triangle arrays used unchanged. Only copied RGB/alpha modified. Existing original neutral static intersections0 and four gaze intersections are prior verified results, not rerun. Alpha masking does not fix physical intersection. No assertion of dynamic pass.",
+            "render": "Actual source posed triangles, same source scene for A/E, nearest CPU depth and alpha mask, 408x252 scale3, neutral0/45/90 and four source cardinal morph weight1 frontal. Only right iris material changed in memory. No Blender/GPU, opposite eye, continuous motion."
           }
         },
-        "visual_review": "D demonstrates static collision-free physical subset of original iris surface while keeping visible area near original, unlike B's 23% shrink or C's collision-producing extension. However D silhouette is still substantially source-like: max radial trim .171mm, footprint97.54%; cannot label noncircular character-specific appearance accepted. Art still provisional with upper streak/blur, original art's flatter lower outline not adequately expressed. Next single work: determine feasible noncircular visible outline using safe physical domain rather than simply trimming to original hull; distinguish visible outline and hidden physical footprint, design one coherent rounded-bottom artwork shape with actual art proportions, preserving visible iris area as naturally feasible and current source carrier. Verify using fixed geometry/domain, compare front/oblique/side and original art, no arbitrary local geometry iteration. Source motion crossing is separate demonstrated issue; classify visible vs hidden in actual gaze and coordinate subsequent binding/closure design, not claim dynamic pass. Previous closure 69 self crossings pending. No production D, no source edits, no R01/Muse. Formal GPU/Blender, actual binding, full bilateral/continuous motion and final artwork unverified.",
+        "visual_review": "E visibly less circular: broad rounded lower contour, relatively upright sides and flatter bottom. Actual original art and new isolated ink shown next to existing physical hull. Direct mapping avoids C/D circularization. New neutral visible pixels8940 vs10735 (-16.72%), drawing shifted 1.7935px inward in registered x (~0.575mm); size/position tradeoff from constrained fit, not final approval. Upper cap and sampled texture still provisional; source silhouette not guaranteed exact hidden shape. Retain E as actual noncircular visible design candidate, do not reduce back toward circle to increase area. Next single work assess iris width/position and source-art appearance within opening while preserving E contour proportions, distinguish actual physical vs drawn silhouette; verify coherent global placement/support if needed, not arbitrary local tuning or changing face/white/opening. Existing source gaze intersections and closure remain separate unresolved gates. No production mesh edits, no R01/Muse before R00 accepted.",
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 495542,
-          "sha256": "fe71ee1399ff46319a8fdb314700fcdaa8994f817143bfcb4b9e37c9c89fff83",
-          "content": "Original actual artwork, front original/C/D physical outlines and C crossing projection coordinates, unchanged C draft atlas, neutral three-angle and four cardinal gaze endpoint A/D renders.",
+          "bytes": 477389,
+          "sha256": "d0688fd8d3e7d469957534c5f41516780d8e3bf5dfd86ce145063c48bb34854b",
           "chat_presented": true,
           "remote_saved": false,
-          "blocker": "Existing fixed/pending Dropbox held; safe overwrite unavailable."
+          "blocker": "Existing Dropbox fixed/pending retained; safe overwrite unavailable."
         },
         "diagnostic_source": {
-          "local_filename": "p3_iris_domain.py",
-          "bytes": 7384,
-          "sha256": "529250a90f779811cdf8e93f2a42475252cef537dec375f59bd52e3a16322e11",
-          "local_dependencies": [
-            {
-              "name": "iris_base.py",
-              "sha256": "cde89a9343ef40d81182a9f7da9893a0c6172d93edd0e164d0348318ec6d14f4"
-            },
-            {
-              "name": "p3_iris.py",
-              "sha256": "6b28700d2b9b1d1b5155ba37e36753484dbe362c0a54658bd92aa01462499286"
-            },
-            {
-              "name": "p3_iris_shape.py",
-              "sha256": "c4975b3f147f877195b146b5a60f940585159bf134c457d6cd536fa7efac166a"
-            }
+          "local_filename": "p3_iris_contour.py",
+          "bytes": 6642,
+          "sha256": "8a81a358d42c06f9d86f3464374778f08bf062f66c74e54f004df78cf361b6c3",
+          "dependencies": [
+            "iris_base.py",
+            "p3_iris.py (raster/pack definitions only)",
+            "restore_rev33.py",
+            "model.glb",
+            "ph3_00078_.png"
           ],
           "texture_file": {
             "name": "iris_trial.png",
-            "bytes": 373135,
-            "sha256": "6c0eecc44f99eda533212872b87adc387029026f57051da5fe0b78d52bc492f8",
-            "note": "C rejected geometry UV art draft, not accepted artwork; B reproduced in script, no second persistent atlas."
+            "bytes": 328222,
+            "sha256": "8655cd7bdde0f5fce5eabc9a939ad0d80edb58b91a58e8603d771c17facc00de",
+            "note": "Overwrites rejected C local draft; noncircular E artwork, not formal production."
           },
-          "metrics_filename": "/tmp/p3_iris_domain_metrics.json",
-          "source_gaze_probe": "/tmp/iris_source_gaze.py, reuse contact() from p3_iris_domain.py with original prim(70,1,weight), prim(70,0,weight), actual face69 all primitives; /tmp/iris_source_gaze.json",
           "remote_saved": false
         },
         "formal_pass": false
@@ -1034,9 +1065,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "IRIS_STATIC_DOMAIN_FEASIBLE_CONTOUR_GAZE_PENDING",
+            "status": "IRIS_E_NONCIRCULAR_VISIBLE_CONTOUR_TESTED",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "D static white/skin intersections0; original surface subset with same parent morph interpolation, front retained97.8%. Near-circular contour remains. Original/D gaze skin crossings, not dynamic pass; prior closure unresolved."
+            "evidence": "Source-derived closed Bezier shape E, uniform scale/translation and direct projected UV, no radial circular remapping. Original physical support unchanged; UV outside0, visible component1 in 7 views; original contour no longer imposed. Size/position and provisional artwork remain unresolved."
           }
         ],
         "formal_pass": false
