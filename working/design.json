@@ -1179,7 +1179,9 @@
                 "materialize_error": "File is not visible in the requested files surface.",
                 "local_replay_this_check": false,
                 "geometry_changed": false
-              }
+              },
+              "local_geometry_alpha_recovery_12_of_13": true,
+              "local_visible_id_replay_exact_counts": true
             },
             "retrieval": "Use exact ChatGPT Space read_page_reference(page_id,reference) in functions.exec. Require returned text string, verify actual ASCII UTF-8 text length and SHA256 (not metadata alone); JSON.parse; decode files[name].base64 and compute actual SHA256 and length. Read actual images with image('data:image/webp;base64,'+p.files['image(20261211-073812).webp'].base64) and image('data:image/png;base64,'+p.files['eye_art_current_comparison.png'].base64) inside functions.exec. Do not emit entire payload, base64 or arrays in tool output/conversation. Use an authorized direct file transfer to place the exact UTF-8 source at /mnt/data/ce2_checkpoint_utf8.txt if not already present; do not assert this transfer succeeded until local size/hash match. Current files.materialize invisible; no indefinite retries or huge manual transfer. If current local file exists exact, run extraction immediately. If direct transfer unavailable, remote actual bytes can be verified and images displayed in functions.exec, but Python reproduction remains blocked until transfer; explicitly report the distinction, not metadata-only read or full completion.",
             "local_decoder_python": "import base64, hashlib, json, zipfile, io\nfrom pathlib import Path\nimport numpy as np\nfrom PIL import Image\nroot = Path('/mnt/data')\nsource = root / 'ce2_checkpoint_utf8.txt'\nsha = lambda b: hashlib.sha256(b).hexdigest()\nraw = source.read_bytes()\nassert len(raw) == 634265 and sha(raw) == '1afbdfc74c44c1871c4104b4716de743819ac546507af529f23379aef7fae787'\np = json.loads(raw)\nassert p['format'] == 'CE2_PRIVATE_UTF8_CHECKPOINT_V1'\ndef save(name, b, meta):\n    assert Path(name).name == name and len(b) == meta['bytes'] and sha(b) == meta['sha256']\n    dst = root / name\n    if dst.exists():\n        assert sha(dst.read_bytes()) == meta['sha256'], 'Existing different file; do not overwrite: ' + name\n    else:\n        dst.write_bytes(b)\nfor name, meta in p['files'].items():\n    save(name, base64.b64decode(meta['base64'], validate=True), meta)\nwith zipfile.ZipFile(root/'ce2_checkpoint.zip') as z:\n    assert set(z.namelist()) == set(p['zip_members'])\n    for name, meta in p['zip_members'].items():\n        save(name, z.read(name), meta)\nwith np.load(root/'ce2_trial.npz', allow_pickle=False) as z:\n    b = io.BytesIO()\n    Image.fromarray(z['eye_rgba'], 'RGBA').save(b, format='PNG', compress_level=6)\n    save('iris_trial.png', b.getvalue(), p['iris_png'])\nprint('C+E2 checkpoint, source, iris and original guide/archived comparison byte hashes verified')\n",
@@ -1189,6 +1191,211 @@
         "previous_baseline_projection_disposition": {
           "record": "4a0dfef69ce00bfcd1a5510063e8a41e613b64cb",
           "note": "Original/rev33 fixed-registration projection may remain reference-only evidence of restored old model identity. It is not current trial reconstruction, not a substitute for C+E2 comparison. No need to rerun that same old-model comparison."
+        },
+        "current_geometry_alpha_recovery": {
+          "status": "EXACT_12_OF_13_NPY_ARRAYS_LOCAL_AND_VISIBLE_IDS_REPLAYED",
+          "date": "2026-12-11 JST",
+          "inputs": "Actual original GLB, rev33, reference GLB, all four original art, and restore_rev33.py SHA-256 verified. Archived UTF8 checkpoint and all ZIP members previously independently decoded and SHA verified in functions.exec; no repeated raw ZIP attempt. Actual guide and archived comparison inspected there. Local full UTF8/eye_rgba transfer still unavailable.",
+          "method": "Read small verified sections of archived 11200-byte source from private UTF8 ZIP (lines 19–49,61–82,84–110). Correct original pose arithmetic from archived source: visit node0, sum np.einsum('nkij,nj->nki',M[js],h)*w[:,:,None] over joints per JOINTS_0/1, register [3120,-3120,3120]+[1252.7096,3273.2382,1308.5188]. Crucial correction for E2 board: before y-1,z+3, add common B affine depth -3.157367264419977-.15*(x-1160)-.10046956545274086*(y-425). Earlier partial geometry omitted this. Rebuild C/D grids per source, reconstruct actual E2 and D alpha via recorded 81-sample Bezier polygon 2048 and Lanczos1024. Exact NPY SHA computed by np.save(BytesIO(),array,allow_pickle=False). For independent recovery, use verified original archived source lines 20–49 and 61–82 (including grid definitions and LSEG; skip iris_trial.png read and full-render prerequisite only for ID diagnostic). Use source read/accessor from exact restore_rev33.py, same scipy/numpy/Pillow; compare all 12 expected member hashes below before use. Source line ranges are from verified p3_reconstruct_ce2.py, not new invented baseline. Retain original archived UTF8 as authoritative actual full-color data.",
+          "member_sha256": {
+            "skin": "13b1b3f4cdb9f9dbc4b665ec239d729fce939c994463c8800136237809669a4f",
+            "carrier": "a14ad6beeb258838c4aeb5766fefa220368816cb5ee525c699eec56efc1fd2c1",
+            "carrier_faces": "8edcd7c26d1a22c63809532e9fe0cf61571a3b2fce2526f45c48a4680f32ef79",
+            "carrier_quads": "552e3a257239d2f8a4e6e35635cb97e0c84e9f4ae2b18bb3bf5ba721abac1b62",
+            "lash": "668336c18037a8c556cecfdf36ba422b497525eb565a51ba4b12d8fc3cc89bf8",
+            "lash_faces": "ff9355f2783a0ddc34762e6356f23f307359f6ecfbd8e9a0cc76f5a9305131c7",
+            "lash_quads": "600634c7e326f387c0dbbca48fd9fd17aa37e0a78b0cf282a1db3ed429e8f11f",
+            "lid": "4261a5289ff5db7f1c7392742c69e3e3e302a04a2f619778e52833eccccf7936",
+            "lid_faces": "37772e358df4858096b896a628684b3eca0ab37d981a4575199b8d230d9116df",
+            "lid_quads": "30ffd4b54354653329b4f24c1da0493d511e26ffeb845d2f1d394be5062e1fe6",
+            "lash_rgba": "dbbb3dbb85886d66e87a0011def33c400a6630158a2c1474c3937d5852a4695f",
+            "lid_rgba": "1bd5fc94b8540ee44b3c978d16bda2d09fed74784c2283f34beb9938ba608f04"
+          },
+          "untransferred_member": {
+            "eye_rgba": "1177bede151ce84aa2353ecc2fdc0bade3291c1563bece7c5d685d6687c4d41c",
+            "status": "Actual remote NPY bytes decoded and hash verified previously, local Python absent. Do not generate replacement atlas or claim full RGB replay. Analytic iris domain center(1168.5,436), radii(21.5,27) used only for sectional visibility diagnosis."
+          },
+          "baseline_visible_pixels": {
+            "0": {
+              "eye": 16042,
+              "lash": 11684,
+              "lid_alpha_nonzero": 856
+            },
+            "45": {
+              "eye": 16073,
+              "lash": 11617,
+              "lid_alpha_nonzero": 753
+            },
+            "90": {
+              "eye": 6515,
+              "lash": 4748,
+              "lid_alpha_nonzero": 197
+            }
+          },
+          "baseline_metrics_match": "Exact archived front/side eye and lash counts reproduced via real posed source primitives 69p0..4 + 71p0..1, pixel-wise nearest alpha/depth; no full RGB comparison claimed. Same 408×252 3x fixed crop center(1160,436,1390).",
+          "local_artifacts": {
+            "geometry_alpha_npz": {
+              "path": "/mnt/data/r00_work/ce2_geometry_alpha.npz",
+              "bytes": 71664,
+              "sha256": "326e199612de484536892817f7f26530a7ca0a6fe72d12e1a842a5f933efe6c4"
+            },
+            "recovery_script": {
+              "path": "/mnt/data/r00_work/verify_geometry.py",
+              "sha256": "a8c67a3cd434519f683503f43b94882ff793bf0fdde663c87fb07b311568868b"
+            },
+            "visibility_script": {
+              "path": "/mnt/data/r00_work/side_diagnostic.py",
+              "sha256": "f559df1be97d5476233abd5e96b3180d54df7138fe5aebc9a9b707cb316a0717"
+            },
+            "baseline_comparison": {
+              "path": "/mnt/data/r00_work/baseline_visibility.png",
+              "bytes": 240533,
+              "sha256": "024e2f22e0075749711957d7224eae62db00dfc219266af978c1b04ed140f9ac"
+            }
+          },
+          "remote_saved": false
+        },
+        "current_section_diagnostic": {
+          "status": "REJECTED_GROSS_SECTION_CONTACT_AND_FRONT_LASH_LOSS",
+          "date": "2026-12-11 JST",
+          "baseline": "Exact 12 geometry/plate alpha arrays and archived visible ID counts above. Actual guide inspected in previous independent UTF8 read. Guide side relative white area interpreted visually; no measured guide mask, no exact pixel equality requirement.",
+          "profile": "z=1380+17*tanh((x-1168+22)/14)-.1*(y-436)+.004*(y-436)^2 in registered px. Single global smooth section chosen from approximate desired side extent and narrow more vertical iris, no optimizer. Replace macro in C skin ring formula (k0..9, same smooth residual interpolation to original ring10), carrier z=profile-1.2. Apply profile-macro to independent existing lash/lid whole control nets. XY/UV/alpha/topology unchanged; all 270 original outer skin vertices fixed and non-target primitives untouched.",
+          "results": {
+            "front": {
+              "eye_pixels": [
+                16042,
+                16042
+              ],
+              "eye_mask_iou": 1,
+              "lash_pixels": [
+                11684,
+                8344
+              ],
+              "lash_mask_iou": 0.7141389934953783
+            },
+            "oblique": {
+              "eye_pixels": [
+                16073,
+                15688
+              ],
+              "lash_pixels": [
+                11617,
+                7872
+              ]
+            },
+            "side": {
+              "eye_pixels": [
+                6515,
+                5318
+              ],
+              "lash_pixels": [
+                4748,
+                3580
+              ],
+              "temple_side_white_pixels_analytic": [
+                190,
+                1747
+              ],
+              "nose_side_white_pixels_analytic": [
+                2187,
+                53
+              ],
+              "eye_bbox_before": [
+                152,
+                109,
+                242,
+                216
+              ],
+              "eye_bbox_after": [
+                143,
+                108,
+                222,
+                213
+              ]
+            },
+            "local_physical_crossing_triangle_pairs": {
+              "carrier_skin": [
+                0,
+                0
+              ],
+              "lash_skin": [
+                0,
+                258
+              ],
+              "lid_skin": [
+                0,
+                128
+              ],
+              "lash_carrier": [
+                0,
+                0
+              ],
+              "lid_carrier": [
+                0,
+                0
+              ],
+              "lash_lid": [
+                0,
+                3
+              ]
+            },
+            "sampled_ink_crossing_triangle_pairs": {
+              "lash_skin": [
+                0,
+                147
+              ],
+              "lid_skin": [
+                0,
+                0
+              ],
+              "lash_lid": [
+                0,
+                0
+              ]
+            },
+            "skin_quality": {
+              "adjacent_over90": [
+                0,
+                4
+              ],
+              "adjacent_max_deg": [
+                78.73209231481077,
+                103.14248732127999
+              ],
+              "negative_original_normal_dot": [
+                247,
+                331
+              ],
+              "degenerate": [
+                0,
+                0
+              ]
+            }
+          },
+          "limits": "Exact physical XY triangle pair crossing interior sign test for local skin + three plates, sampled ink alpha along intersection; not all scene contacts/formal validation. Iris mask analytic only, flat ID colors not actual RGBA render. Full C+E2 RGB replay remains blocked by Python atlas transfer. No production model or accepted shape updated.",
+          "decision": "Reject entire integrated candidate; not adopted. Evidence confirms changing whole section can shift visible white to temple side without altering frontal eye silhouette, but previous broad plate net cannot simply receive same depth deformation: contact and lash clipping, plus connection ring angle deterioration. Preserve C+E2 baseline; next single diagnostic should separately justify a new coherent outer section and broad independent lash/lid curvature/placement with explicit contact and face-quality gate; no repetition of same failed profile, per-vertex lifting or full color substitute.",
+          "local_artifacts": {
+            "script": {
+              "path": "/mnt/data/r00_work/section_trial.py",
+              "sha256": "55ae7831bcf8f087edac22aa6510ee12e0460b55ec2beae1484c48fdea1ed71f"
+            },
+            "metrics": {
+              "path": "/mnt/data/r00_work/section_metrics.json",
+              "sha256": "dd724ae4d6b56da2aab78ddfc2b9f88b73d8e588620f6c5f7c5b58fd176821eb"
+            },
+            "comparison": {
+              "path": "/mnt/data/r00_work/section_comparison.png",
+              "bytes": 253868,
+              "sha256": "f783329db8df4c8f88fcf9b7eba817c5139c6fd54c19824ec987bf1d120b009f",
+              "python_direct_display": true
+            },
+            "temporary_candidate": {
+              "path": "/mnt/data/r00_work/section_trial.npz",
+              "sha256": "b2db6e01de260c44593d5799480aa99f3cad0f9b39fcf330b0d59670dffbea2c"
+            }
+          },
+          "remote_saved": false,
+          "formal_pass": false
         }
       },
       "reference_access": {
@@ -1315,9 +1522,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "CE2_PARTIAL_GEOMETRY_RECOVERED_RAW_CHECKPOINT_BLOCKED",
+            "status": "CE2_EXACT_GEOMETRY_ALPHA_REPLAY_SECTION_TRIAL_REJECTED",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "Reconstructed actual C/E2/D arrays, front102789/102816 and side102812/102816 exact archived RGB pixels. Compact ZIP187352 bytes saved private page, digest upload and link verified; raw/cross-chat retrieval not yet verified. No formal pass."
+            "evidence": "12 of 13 original NPY arrays exact SHA local including C skin, 3 mesh arrays and 2 plate RGBA. Exact front/side visible IDs counts. Actual eye atlas remote verified, local absent; no full RGB. One new sectional diagnostic rejected for lash-skin ink crossing, frontal lash loss and skin angle deterioration. Formal pass false; C+E2 retained."
           }
         ],
         "formal_pass": false
