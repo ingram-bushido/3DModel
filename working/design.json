@@ -123,7 +123,7 @@
               "all_three_hashes_unchanged_after_trial": true,
               "geometry_changed": false,
               "utf8_source_rerun_this_turn": false,
-              "gate": "Existing original/rev33/reference/front/right art and prior reference/restore scripts SHA checked. Reference image49 inspected directly. Original model and source art hashes rechecked unchanged after trial. Board exact, reconstructed art same in A/B. No restoration needed."
+              "gate": "Original/rev33/reference/front/right art and previous atlas/comparison/script SHA matched before work. Regenerated old atlas exact equality. Board array exact, reconstructed RGBA identical A/B. Source model and art hashes unchanged after trial. No restore needed."
             }
           },
           "transfer_repair": {
@@ -432,21 +432,21 @@
       ],
       "current": {
         "id": "R00-P3",
-        "status": "UNIFIED_ELLIPTICAL_IRIS_STATIC_FEASIBLE_MOTION_PENDING",
+        "status": "UNIFIED_ELLIPSE_POSITION_CORRECTED_PROVISIONAL",
         "formal_pass": false,
         "model_changed": false,
-        "first_work": "Maintain unified opaque elliptical iris candidate and current independent lash/lid. Evaluate concrete carrier projection and reference-like gaze drawing compatibility in separate bounded diagnostic. No exact original artwork matching, no disk fitting, no unrequested local tuning. Source face/white carrier fixed unless justified by actual defect. Right-only neutral trial; opposite eye, final art and formal Blender/GPU/motion unverified. Prior closure self crossings69 pending; no R01/Muse until R00 acceptance.",
+        "first_work": "Retain corrected B elliptical unified artwork center1168.5/436 and centered pupil as provisional candidate, same dimensions and retained lash/lid. Verify natural placement/visibility and reference-like gaze compatibility as bounded diagnostic, no exact matching or face/white/opening edits. Opposite eye and formal motion/closure pending.",
         "blockers": [
-          "Unified ellipse static drawing feasible (UV support0 outside, one visible component all three angles). Side compression and occluded highlight remain; formal low-density carrier and final texture quality not accepted.",
-          "Original gaze/closure compatibility unverified for unified drawing. Previous skin closure69 self crossings unresolved.",
-          "Retained plate coordinates exact; historical artwork byte identity still unresolved, current reconstructed RGBA identical A/B. Formal Blender/GPU/motion and opposite eye unverified; local comparison/atlas/script only, Dropbox fixed/pending held."
+          "Position corrected in right-eye CPU diagnostic, pupil centered, unsupported texels0. Visible iris front decreases10.3%, lower white more visible, side naturalness and final artwork not accepted.",
+          "Prior closure69 self-crossings, actual gaze drawing and formal Blender/GPU/left/continuous motion unresolved.",
+          "Retained board coordinates exact and current reconstruction identical A/B; historical RGBA identity still unresolved. Latest local comparison/atlas/script; Dropbox fixed/pending held."
         ]
       },
       "r00_layout_result": {
         "date": "2026-12-11 JST",
-        "input_commit": "ddb613e5447dc0aece8d8eda508d441d19163d78",
-        "scope": "User explicitly specified elliptical iris, reference GLB architecture, no 100% artwork matching. Actual CPU right-eye unified white+iris opaque drawing on unchanged existing white carrier. Original separate right iris removed only from diagnostic render list. Both comparison columns retain identical reconstructed independent lash/lid and harmonic skin. Other eye unchanged. Original/rev33/reference/front/right art hashes verified unchanged. No formal mesh or material edits.",
-        "previous_record": "Git ddb613e5447dc0aece8d8eda508d441d19163d78 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (actual reference architecture and restored plate evidence).",
+        "input_commit": "e24c687207e636752d672ee0fbaba9f27f15b354",
+        "scope": "User pointed out iris/pupil position. One diagnostic texture-only placement A/B on same unified white carrier, retained independent lash/lid and skin. Original and rev33/reference/art hash match before/after. Right eye only.",
+        "previous_record": "Git e24c687207e636752d672ee0fbaba9f27f15b354 / working/design.json incremental_checkpoint.full_redesign.r00_layout_result (previous unified ellipse).",
         "construction": {
           "geometry": "Recorded P3 formulas retained; 6x5 UV grid, 20 quads per board, 40 triangles each. x=1160+sx(2u-1), lash y=445+58*1.3(v-.5), lid y=425+49*(-.62+v*(1.22-.40*(1-(2u-1)^2))); sx=56/52. z=PCHIP(y)+PCHIP(x-1160)+3.5/4.7; stations in prior record. This is A (base placement). B applies one common affine depth change to both whole boards; see global_placement. No per-face or independent vertex optimization.",
           "quad_indices": "Exact previous triangle array recovered: concatenate Q[:,[0,1,2]] then Q[:,[0,2,3]], not interleaved per quad. A SHA720aef68e4b5ec7f929e0a88aadc24081bd194ae29ee2b4e5b56c0cbad89d0fc, B SHAe801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179. Both verified independently. Same geometry formula and UV, no shape change.",
@@ -947,44 +947,137 @@
             "comparison_sha": "40afdc0a6f3c8ed07cacaf4eefbda0def7f460868ca20911b49ad793a64529d5",
             "comparison_bytes": 370409
           },
-          "source_hashes_unchanged": true
+          "source_hashes_unchanged": true,
+          "iris_position": {
+            "old_iris_center": [
+              1174,
+              440
+            ],
+            "new_iris_center": [
+              1168.5,
+              436
+            ],
+            "old_pupil_center": [
+              1173.4625,
+              434.87
+            ],
+            "new_pupil_center": [
+              1168.5,
+              436
+            ],
+            "radii": [
+              21.5,
+              27
+            ],
+            "unsupported_old": 0,
+            "unsupported_new": 0,
+            "board_sha": "e801c05023219b35219babc47957d842b614f94833f2e674719448bac07f7179",
+            "art_sha": "33b88e92203bcd33aef21bd8083c2e0807a6dbc1ce42e419c40888e75a0f8f0d",
+            "views": {
+              "0": {
+                "iris_old": 9717,
+                "iris_new": 8714,
+                "pupil_old": 1261,
+                "pupil_new": 1580,
+                "iris_components": 1,
+                "pupil_components": 1,
+                "outside_iris_changed": 27,
+                "outside_eye_changed": 0,
+                "depth_equal": true,
+                "id_equal": true,
+                "lid_alpha_equal": true
+              },
+              "45": {
+                "iris_old": 8710,
+                "iris_new": 8511,
+                "pupil_old": 1312,
+                "pupil_new": 1663,
+                "iris_components": 1,
+                "pupil_components": 1,
+                "outside_iris_changed": 23,
+                "outside_eye_changed": 0,
+                "depth_equal": true,
+                "id_equal": true,
+                "lid_alpha_equal": true
+              },
+              "90": {
+                "iris_old": 2088,
+                "iris_new": 2528,
+                "pupil_old": 426,
+                "pupil_new": 633,
+                "iris_components": 1,
+                "pupil_components": 1,
+                "outside_iris_changed": 5,
+                "outside_eye_changed": 0,
+                "depth_equal": true,
+                "id_equal": true,
+                "lid_alpha_equal": true
+              },
+              "face": {
+                "iris_old": 1188,
+                "iris_new": 1064,
+                "pupil_old": 152,
+                "pupil_new": 193,
+                "iris_components": 1,
+                "pupil_components": 1,
+                "outside_iris_changed": 1,
+                "outside_eye_changed": 0,
+                "depth_equal": true,
+                "id_equal": true,
+                "lid_alpha_equal": true
+              }
+            },
+            "atlas_rgba_sha": "2bbf72bc8f1a22d97d0681900ccedf87d77ae158fa43dbef535d0cc77bc80bb8",
+            "atlas": {
+              "bytes": 111219,
+              "sha256": "0608f2858ae9815a044e738a8739259c439ec695d96da548820f32e5408ae59d"
+            },
+            "comparison": {
+              "bytes": 341191,
+              "sha256": "20b9077f5e40d60e75962fac60860d4c7d71ce87ba773e54c4b047cca2351f6e"
+            },
+            "script": {
+              "bytes": 5542,
+              "sha256": "1a1a42fe79c6a92b05792657c936ae984a9a88b12183b959c6b7c107cf6a1986"
+            }
+          }
         },
         "unified_ellipse_design": {
           "method": "Existing source right white carrier node70 primitive0, 3073v/6048tri. All original UV=(.015,.015). In diagnostic only set UV=(posed registered XY-[1118,405])/[100,75]. Opaque RGBA1024x1024. Ellipse center(1174,440), radii(21.5,27) in registration px; ratio .796 chosen for a vertically elongated appearance, not exact artwork fit or copied reference mask ratio. Elliptical mask r=hypot((x-cx)/rx,(y-cy)/ry); opacity all255, iris coverage clip((1-r)*300+.5,0,1), original white RGB231/231/237. Original authored pupil/gradient/reflections layered then baked. Palette stops v=-1,-.55,-.1,.38,1 RGB [22,42,70],[42,76,122],[68,110,159],[137,183,219],[196,225,240], dark side weighting, rim navy. Exact layer parameters in p3_unified_ellipse.py. No reference image/mesh/UV transfer. Physical source carrier unchanged; no extra iris disk in diagnostic. Reference image49 checked from actual bytes, alpha>=128 inclusive bbox [250,152,756,860].",
           "render": "Actual source geometry/UV except diagnostic new UV and omission of right iris. Retained plate array hash exact, reconstructed artwork hash identical between A/B and previous reconstruction but differs from historical canonical artwork; do not claim exact historic RGBA. CPU nearest depth, MASK/linear-light lid blend. 408x252 scale3 at0/45/90 and whole-face 408x214 scale1.05 frontal. Iris coverage via analytic mask rendered on identical carrier. UV support by projected triangle raster, unsupported0. No new geometry contact proof or gaze motion.",
-          "decision": "Static unified drawing feasibility demonstrated; retain as candidate. No need to force exact original silhouette or redraw ellipse to nonelliptical shape. Right-only neutral comparison; side iris compressed, highlights under lash, final artwork not accepted, source carrier still dense and not low-density formal design. Existing motion/closure compatibility and GPU/Blender unverified."
+          "decision": "Retain corrected placement B as provisional candidate; no formal aesthetic pass. Visible iris frontal area decreases 9717→8714; more white below, side appearance still provisional. Pupil visible increases1261→1580; both iris/pupil one component each. All depth/primitive-ID/lid-alpha arrays equal, outside-eye pixel difference0. Outside hard iris-mask union changes27/23/5/1px because of soft antialiased edge (not claim hard-mask outside0). No motion test.",
+          "position_correction": "Previous actual atlas regenerated exact RGBA SHA 87a2212a25c584ca6df51c66c15c435136e2b5e3fad898fd6edf412909c2860b. From actual registered front artwork crop [1090,390,1400,490], approximate side-rim midpoint x1168.5 and lower edge y463; use center1168.5/436 with unchanged radii21.5/27. This is one manually chosen visual design placement, not exact source contour registration or user-approved coordinates. Pupil normalized center from(-.025,-.19) to(0,0), unchanged radii .36/.46. Palette, highlights, gradient and rim unchanged. Shift iris -5.5,-4 registered px (1.76mm outward,1.28mm upward). Diagnostic new UV same as prior. No reference texture reuse."
         },
-        "visual_review": "User's ellipse instruction supersedes prior insistence on nonelliptical traced contour. Unified ellipse visible in three directions, retained independent lash/lid visible masks unchanged and other visible regions unchanged. Static feasibility confirmed; no formal R00 pass. No circular disk fitting. Next bounded work: assess whole-carrier projection and actual reference-like gaze mechanism on same opaque drawing; preserve ellipse and retained plates, no exact original-art match. Distinguish source carrier constraints and real visibility issues; no source geometry changes unless justified in separate stage. Previous closure69 self crossings remain unresolved. No R01/Muse until R00 accepted.",
+        "visual_review": "Corrected pupil to geometric center per AGENTS and moved iris toward actual art's visible side-rim midpoint, keeping ellipse proportions, palette and physical surfaces unchanged. Both iris and pupil appear continuously in all three sampled views; more lower white and side profile still need aesthetic adjudication. No exact-match requirement. B only right-eye diagnostic, opposite eye original. Maintain existing independent plates. Formal quality/motion/closure pending; no R01/Muse until gate.",
         "comparison": {
           "local_filename": "r00_comparison.png",
-          "bytes": 370409,
-          "sha256": "40afdc0a6f3c8ed07cacaf4eefbda0def7f460868ca20911b49ad793a64529d5",
-          "content": "User eye art, new opaque atlas, actual carrier UV wire, A/B three views with identical retained independent lash/lid, frontal whole face right eye only.",
+          "bytes": 341191,
+          "sha256": "20b9077f5e40d60e75962fac60860d4c7d71ce87ba773e54c4b047cca2351f6e",
+          "content": "Actual source closeup, same-scale A/B atlas center markers, three-view actual right-eye renders and whole face. Same carrier and both retained plates.",
           "chat_presented": true,
           "remote_saved": false,
-          "blocker": "Existing fixed/pending Dropbox retained; safe overwrite unavailable."
+          "blocker": "Existing Dropbox fixed/pending retained; safe overwrite unavailable."
         },
         "diagnostic_source": {
-          "local_filename": "p3_unified_ellipse.py",
-          "bytes": 5900,
-          "sha256": "5d2682c3b302702c4a1b644efd586aec5d31b9a91cd3b72e5729e573e326cdbe",
+          "local_filename": "p3_iris_position.py",
+          "bytes": 5542,
+          "sha256": "1a1a42fe79c6a92b05792657c936ae984a9a88b12183b959c6b7c107cf6a1986",
           "dependencies": [
-            "p3_restore_view.py verified prefix",
-            "p3_board_reconstruct.py",
-            "retained_boards.npz reconstructed from recorded formulas",
+            "p3_restore_view.py prefix",
+            "retained_boards.npz in /tmp, reconstruct via p3_board_reconstruct.py",
             "iris_base.py",
-            "p3_iris.py raster/pack",
+            "p3_iris.py raster/pack definitions",
             "restore_rev33.py",
-            "original GLB",
-            "reference GLB",
-            "user eye closeup"
+            "model.glb",
+            "image(20261210-133313).webp"
           ],
           "texture_file": {
             "name": "iris_trial.png",
-            "bytes": 110913,
-            "sha256": "0dbf2f25e7c9b65c09d74f7ced893ea28ab6b10cc3c806c4d6c8b307bb44f90c"
+            "bytes": 111219,
+            "sha256": "0608f2858ae9815a044e738a8739259c439ec695d96da548820f32e5408ae59d"
           },
-          "metrics_filename": "/tmp/p3_unified_ellipse_metrics.json",
+          "metrics_filename": "/tmp/iris_position_metrics.json",
+          "note": "Executed A/B with old atlas exact array equality. After successful execution changed script to assert regenerated A hash instead of reading overwritten atlas; syntax checked, no second render.",
           "remote_saved": false
         },
         "formal_pass": false
@@ -1113,9 +1206,9 @@
           {
             "id": "P3",
             "unit": "read-only original placement",
-            "status": "UNIFIED_ELLIPTICAL_IRIS_STATIC_FEASIBLE_NOT_FORMAL_PASS",
+            "status": "UNIFIED_ELLIPSE_POSITION_CORRECTED_PROVISIONAL",
             "gate": "Only now compare target original, art, protection, full contacts, natural view; no changes to original/eye/skin, separately justify any later change",
-            "evidence": "Actual opaque white+ellipse texture on existing white carrier, unchanged source/independent plates. Three view single visible iris, supported UV, lash/lid masks unchanged. User specified ellipse and no exact art matching; static right eye only."
+            "evidence": "Right eye iris shifted -5.5/-4 registered px, pupil centered, same ellipse dimensions. Actual three-view A/B depths and IDs equal, outside eye difference0, iris/pupil component1; formal pass pending."
           }
         ],
         "formal_pass": false
